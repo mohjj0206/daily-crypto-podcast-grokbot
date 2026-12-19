@@ -1,0 +1,165 @@
+name: Daily Crypto Report v2 (30fps VTuber Engine + Shorts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_json:
+        description: '節目分鏡與腳本 JSON 路徑（預設使用 repo 內最新日報劇本）'
+        required: false
+        default: 'video_engine_v2/episodes/sample_daily_report.json'
+        type: string
+      laomo_mp4:
+        description: '選填：老莫分析預先產製影片路徑（有提供時自動接在主節目後、固定片尾前）'
+        required: false
+        default: ''
+        type: string
+      generate_shorts:
+        description: '是否自動同步產出 30-45 秒 9:16 導流 YouTube Shorts'
+        required: false
+        default: true
+        type: boolean
+      privacy_status:
+        description: 'YouTube 上傳隱私狀態（預設 unlisted，驗收後再公開）'
+        required: false
+        default: 'unlisted'
+        type: choice
+        options:
+          - unlisted
+          - private
+          - public
+      upload_to_youtube:
+        description: '是否透過既有 YouTube OAuth 直接上傳正片與導流 Shorts'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: daily-report-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-v2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install system media & CJK font dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk chromium-browser || sudo apt-get install -y ffmpeg fonts-noto-cjk chromium
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install edge-tts numpy pillow pytest
+          if [ -f requirements-youtube.txt ]; then pip install -r requirements-youtube.txt; fi
+
+      - name: Run video_engine_v2 unit tests
+        run: pytest -q tests/test_video_engine_v2.py
+
+      - name: Render 30fps VTuber Episode + Companion 9:16 Shorts
+        env:
+          VIDEO_GEN_API_URL: ${{ secrets.VIDEO_GEN_API_URL }}
+          VIDEO_GEN_API_KEY: ${{ secrets.VIDEO_GEN_API_KEY }}
+          LAOMO_MP4: ${{ inputs.laomo_mp4 }}
+          GEN_SHORTS: ${{ inputs.generate_shorts }}
+        run: |
+          mkdir -p output_v2
+          CMD=(python3 -m video_engine_v2.cli
+            --episode "${{ inputs.episode_json }}"
+            --out output_v2/daily_report_v2.mp4
+            --work-dir output_v2/_work_v2
+            --contact-sheet output_v2/contact_sheet_v2.jpg)
+          if [ -n "$LAOMO_MP4" ] && [ -f "$LAOMO_MP4" ]; then
+            CMD+=(--laomo-mp4 "$LAOMO_MP4")
+          fi
+          if [ "$GEN_SHORTS" = "true" ]; then
+            CMD+=(--shorts-out output_v2/shorts_v2.mp4 --shorts-contact-sheet output_v2/shorts_contact_v2.jpg)
+          fi
+          "${CMD[@]}"
+
+      - name: Upload rendered preview & QA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-report-v2-${{ github.run_id }}
+          path: |
+            output_v2/daily_report_v2.mp4
+            output_v2/contact_sheet_v2.jpg
+            output_v2/shorts_v2.mp4
+            output_v2/shorts_contact_v2.jpg
+            output_v2/_work_v2/qa.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Main Episode & Companion Shorts to YouTube (OAuth)
+        if: ${{ inputs.upload_to_youtube == true }}
+        env:
+          ENABLE_YOUTUBE_UPLOAD: 'true'
+          YT_PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YOUTUBE_PLAYLIST_ID: ${{ vars.YOUTUBE_PLAYLIST_ID }}
+          GEN_SHORTS: ${{ inputs.generate_shorts }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          import youtube_uploader
+
+          ep = json.loads(Path("${{ inputs.episode_json }}").read_text(encoding="utf-8"))
+          title = ep.get("youtube_title") or ep.get("title") or "幣圈報報｜以太喵 × 比特汪 每日加密快報"
+          desc = ep.get("youtube_description") or "幣圈報報｜以太喵 × 比特汪 30fps VTuber 每日市場解析。"
+          thumb = ep.get("thumbnail_path") if ep.get("thumbnail_path") and Path(ep["thumbnail_path"]).exists() else None
+          privacy = youtube_uploader.env_privacy_status()
+
+          creds = youtube_uploader.Credentials(
+              token=None,
+              refresh_token=os.environ["YT_REFRESH_TOKEN"],
+              token_uri="https://oauth2.googleapis.com/token",
+              client_id=os.environ["YT_CLIENT_ID"],
+              client_secret=os.environ["YT_CLIENT_SECRET"],
+          )
+          yt = youtube_uploader.build("youtube", "v3", credentials=creds)
+
+          def upload_one(mp4_path, vid_title, vid_desc, thumb_path=None):
+              body = {
+                  "snippet": {
+                      "title": vid_title[:100],
+                      "description": vid_desc,
+                      "categoryId": "25",
+                      "defaultLanguage": "zh-TW",
+                  },
+                  "status": {
+                      "privacyStatus": privacy,
+                      "selfDeclaredMadeForKids": False,
+                  },
+              }
+              media = youtube_uploader.MediaFileUpload(mp4_path, chunksize=-1, resumable=True)
+              resp = yt.videos().insert(part="snippet,status", body=body, media_body=media).execute()
+              vid = resp["id"]
+              print(f"Uploaded ({privacy}): https://youtu.be/{vid} [{vid_title}]")
+              if thumb_path and Path(thumb_path).exists():
+                  yt.thumbnails().set(videoId=vid, media_body=youtube_uploader.MediaFileUpload(thumb_path)).execute()
+              return vid
+
+          main_id = upload_one("output_v2/daily_report_v2.mp4", title, desc, thumb)
+          if os.environ.get("GEN_SHORTS") == "true" and Path("output_v2/shorts_v2.mp4").exists():
+              short_title = (ep.get("shorts_title") or f"{title[:75]} #Shorts")
+              short_desc = f"完整日報解析請看正片：https://youtu.be/{main_id}\n\n{desc}\n#Shorts #幣圈報報 #加密貨幣"
+              upload_one("output_v2/shorts_v2.mp4", short_title, short_desc)
+          PY
