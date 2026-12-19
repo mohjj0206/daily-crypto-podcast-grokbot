@@ -1,0 +1,78 @@
+{
+ "schema_version": 1,
+ "pipeline": "book_deep_dive",
+ "episode_id": "beginner_btc_01",
+ "source_sha256": null,
+ "assets": [
+  {
+   "id": "beginner_supply_curve",
+   "file": "assets/book_deep_dive/beginner_btc_01/supply_curve.png",
+   "chapter": 1,
+   "anchor_text": "關鍵來了：記帳獎勵每四年左右砍半一次，這叫減半。二零零九年每頁獎勵五十顆，後來變二十五、十二點五、六點二五，二零二四年減半後只剩三點一二五顆。",
+   "duration_seconds": 20,
+   "position": "left_wide",
+   "fit": "contain",
+   "motion": "data",
+   "research_notes": "自製供給曲線圖，數據依減半排程計算。",
+   "paragraph_index": 18
+  },
+  {
+   "id": "beginner_history_timeline",
+   "file": "assets/book_deep_dive/beginner_btc_01/history_timeline.png",
+   "chapter": 2,
+   "anchor_text": "把時間軸拉開看：二零一二、二零一六、二零二零、二零二四，四次減半，全部照著二零零九年寫好的時間表發生。價格漲過、跌過、被罵過，但發行規則一次都沒有被喊停，也沒有被偷改。",
+   "duration_seconds": 20,
+   "position": "left_wide",
+   "fit": "contain",
+   "motion": "timeline",
+   "research_notes": "自製歷史時間軸。",
+   "paragraph_index": 20
+  },
+  {
+   "id": "beginner_practice_step1",
+   "file": "assets/book_deep_dive/beginner_btc_01/practice_step1_supply.png",
+   "chapter": 6,
+   "anchor_text": "觀念講完，來實作，拿手機跟著我做。第一步，打開瀏覽器搜尋比特幣區塊瀏覽器，隨便選一個公開的數據站，畫面上會看到已挖出數量，約兩千萬顆出頭。",
+   "duration_seconds": 7,
+   "position": "left_wide",
+   "fit": "contain",
+   "motion": "process",
+   "research_notes": "真實網站截圖（CoinMarketCap 公開頁，2026-12-18 擷取）紅框標示 Total supply 已挖出總量與 Max supply 上限；檢查點：兩數字對照。",
+   "paragraph_index": 2
+  },
+  {
+   "id": "beginner_practice_step2",
+   "file": "assets/book_deep_dive/beginner_btc_01/practice_step2_halving.png",
+   "chapter": 6,
+   "anchor_text": "第二步，搜尋比特幣減半倒數。畫面上會看到距離下次減半還剩多少個區塊，換算日期大約在二零二八年。",
+   "duration_seconds": 7,
+   "position": "left_wide",
+   "fit": "contain",
+   "motion": "process",
+   "research_notes": "真實網站截圖（bitcoinblockhalf.com 公開倒數頁，2026-12-18 擷取）紅框標示倒數與預估日期；檢查點：2028年。",
+   "paragraph_index": 3
+  },
+  {
+   "id": "beginner_practice_step3",
+   "file": "assets/book_deep_dive/beginner_btc_01/practice_step3_genesis.png",
+   "chapter": 6,
+   "anchor_text": "第三步，在區塊瀏覽器搜尋欄貼上一個公開已知的早期地址，例如創世區塊的地址。畫面會顯示餘額和每一筆紀錄，你會看到它從二零零九年到今天，從來沒有轉出過。",
+   "duration_seconds": 7,
+   "position": "left_wide",
+   "fit": "contain",
+   "motion": "process",
+   "research_notes": "真實網站截圖（mempool.space 公開地址頁，2026-12-18 擷取）紅框標示創世地址、餘額與總轉入相等；檢查點：從未轉出。",
+   "paragraph_index": 4
+  }
+ ],
+ "curation": {
+  "mode": "refresh_auto",
+  "source_sha256": "f8e53de706e2869405ed9bc989696ffa500379eded969c10968c445617db0ee8",
+  "paragraph_count": 101,
+  "assigned_count": 101,
+  "approved_count": 101,
+  "new_count": 96,
+  "missing_count": 0,
+  "missing_paragraph_ids": []
+ }
+}

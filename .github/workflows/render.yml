@@ -1,0 +1,408 @@
+name: Render and Upload Podcast
+
+on:
+  # 無 GitHub schedule：Mo 2026-12-16 取消 GitHub 自動排程，
+  # 日報渲染改由 Muse 排程決定時間並以 workflow_dispatch 觸發。
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: '測試模式（完整跑完影片與資料生成，但跳過 YouTube 上傳改存下載預覽）'
+        required: false
+        default: false
+        type: boolean
+      enable_youtube_upload:
+        description: '是否上傳至 YouTube（測試模式仍不會上傳）'
+        required: false
+        default: true
+        type: boolean
+      reuse_script:
+        description: '重用 Muse 寫好的當日劇本快取（cache_last_script.json），跳過 Gemini 產稿；排程觸發時自動判斷，不用手動開'
+        required: false
+        default: false
+        type: boolean
+      privacy_status:
+        description: 'YouTube 上傳隱私狀態（預設 unlisted，Mo 驗收後再決定公開；排程觸發維持 unlisted）'
+        required: false
+        default: unlisted
+        type: choice
+        options:
+          - unlisted
+          - public
+          - private
+      use_azure:
+        description: '測試模式明確指定用 Azure 台灣腔（預設不用，省額度；正式 render 自動用）'
+        required: false
+        default: false
+        type: boolean
+      manual_audio_review_completed:
+        description: 'Mo 已親自看／聽過測試成片並同意正式上傳（人工音訊審核閘門）'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: video-production-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FRESH_RENDER_IN_THIS_RUN: '1'
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      DAILY_RSS_MIN_ARTICLES: '5'
+      DAILY_RSS_MIN_PUBLISHERS: '3'
+      DAILY_RSS_MAX_ARTICLES_PER_PUBLISHER: '4'
+      DAILY_RSS_CANDIDATE_LIMIT: '10'
+      DAILY_RSS_FRESHNESS_HOURS: '36'
+      DAILY_RSS_MIN_BODY_CHARS: '120'
+      DAILY_RSS_LEADING_SELECTION_COUNT: '4'
+      DAILY_RSS_MIN_SUBSTANTIVE_ARTICLES: '3'
+      DAILY_RSS_MIN_RESEARCH_ITEMS: '1'
+      DAILY_RSS_RESEARCH_WINDOW_DAYS: '7'
+      DAILY_JOB_TIMEOUT_MINUTES: '180'
+      PRODUCTION_VISUAL_BLACK_MEAN_THRESHOLD: '7'
+      PRODUCTION_VISUAL_BLACK_STD_THRESHOLD: '5'
+      PRODUCTION_VISUAL_DUPLICATE_DIFFERENCE_THRESHOLD: '1'
+      PRODUCTION_VISUAL_STALL_RATIO_THRESHOLD: '0.85'
+      PRODUCTION_VISUAL_MAIN_STILL_WARNING_SECONDS: '24'
+    container:
+      image: ghcr.io/mohjj0206/daily-crypto-podcast:production
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: 決定是否重用 Muse 劇本快取
+        id: reuse_script_decision
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            REUSE="${{ inputs.reuse_script || 'false' }}"
+          else
+            # 排程觸發：只有 cache_last_script.json 存在、且其 cache_date
+            # 等於今天（台灣時間）才重用；否則走原來的 Gemini 路線。
+            # 日期用 UTC+8 換算，不依賴容器內的時區資料庫。
+            TODAY="$(python3 -c "from datetime import datetime, timezone, timedelta; print((datetime.now(timezone.utc) + timedelta(hours=8)).date().isoformat())")"
+            CACHE_DATE="$(python3 -c "import json; print(json.load(open('cache_last_script.json')).get('cache_date',''))" 2>/dev/null || echo "")"
+            if [ -f cache_last_script.json ] && [ -n "$CACHE_DATE" ] && [ "$CACHE_DATE" = "$TODAY" ]; then
+              REUSE="true"
+            else
+              REUSE="false"
+            fi
+          fi
+          echo "reuse=$REUSE" >> "$GITHUB_OUTPUT"
+          echo "[REUSE_SCRIPT] 決定重用劇本：$REUSE（事件：${{ github.event_name }}）"
+
+
+      - name: Restore cross-run production learning history
+        id: restore_learning_history
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            history_db
+            cache/mvrv_zscore_cache.json
+            cache/research_source_health.json
+            assets/production_learning_history.json
+            assets/broll_learning_policy.json
+            assets/presentation_history.json
+            assets/presentation_history_beginner.json
+            assets/presentation_history_miaodong.json
+            assets/asset_usage_history.json
+            assets/thumb_expression_history.json
+            azure_usage.jsonl
+            .tts_cache
+          key: production-learning-v1-${{ runner.os }}-seed
+          restore-keys: |
+            production-learning-v1-${{ runner.os }}-
+
+      - name: Verify pinned Revideo production runtime (no runtime installation)
+        run: |
+          set -euo pipefail
+          python scripts/production_runtime_check.py --revideo
+
+      - name: Smoke-test Revideo before full production render
+        id: smoke_test_revideo
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          # tee 到 revideo_smoke_test.log：smoke 失敗時 build 步驟不會跑、
+          # production_render.log 不存在，診斷必須有這份 log 才抓得到根因
+          #（run 49124385830：error_lines 全空）；pipefail 保留 python 的失敗碼。
+          python scripts/revideo_smoke_test.py 2>&1 | tee revideo_smoke_test.log
+
+      - name: Configure Git safe directory for container workspace
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel >/dev/null
+
+      - name: Show and validate effective production rules
+        run: python -m scripts.production_rules --pipeline daily --github-summary
+
+      - name: Prepare shared production environment
+        uses: ./.github/actions/prepare-production-environment
+        with:
+          asset-library-key: ${{ secrets.ASSET_LIBRARY_KEY }}
+          video-type: daily
+
+      - name: Restore CLIP visual model cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/torch
+            .cache/huggingface
+          key: clip-vit-b32-laion-v1-${{ runner.os }}
+          restore-keys: |
+            clip-vit-b32-laion-v1-
+
+
+      - name: Run render and upload script
+        id: build_video
+        env:
+          TEST_MODE: ${{ inputs.test_mode || 'false' }}
+          # Azure 額度紀律：test_mode 預設不用 Azure（快取/Google），
+          # 正式 render 自動用；dispatch 勾 use_azure 才在測試時用。
+          USE_AZURE_TTS: ${{ inputs.use_azure && 'true' || 'false' }}
+          TTS_CACHE_DIR: .tts_cache
+          AZURE_USAGE_LEDGER: azure_usage.jsonl
+          PRESENTATION_HISTORY_PATH: assets/presentation_history.json
+          ASSET_HISTORY_PATH: assets/asset_usage_history.json
+          THUMB_EXPR_HISTORY_PATH: assets/thumb_expression_history.json
+          # 重用 Muse 寫好的當日劇本快取時，script_writer 會跳過 Gemini 產稿；
+          # 沒快取或快取過期時，load_cached_script 會拒絕並走原來路線。
+          REUSE_SCRIPT: ${{ steps.reuse_script_decision.outputs.reuse }}
+          ASR_AUDIT_ENABLED: 'true'
+          REVIDEO_ENABLED: 'true'
+          ASR_MODEL: base
+          ASR_SAMPLE_COUNT: '8'
+          ASR_WINDOW_SECONDS: '24'
+          # 正式渲染預設自動上傳；手動可明確關閉。測試模式由 Python 端強制跳過上傳。
+          ENABLE_YOUTUBE_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && (inputs.enable_youtube_upload && 'true' || 'false') || 'true' }}
+          # 上傳隱私狀態：手動派送可選，排程觸發無輸入時維持 unlisted。
+          YT_PRIVACY_STATUS: ${{ inputs.privacy_status || 'unlisted' }}
+          # 人工音訊審核：Mo 看過測試成片同意後，派送時勾選帶入。
+          MANUAL_AUDIO_REVIEW_COMPLETED: ${{ inputs.manual_audio_review_completed && '1' || '0' }}
+          # Daily 分幕檢查點使用同一個 workflow token 寫入專屬 GitHub Release。
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NOTEBOOKLM_CLIENT_ID: ${{ secrets.NOTEBOOKLM_CLIENT_ID }}
+          NOTEBOOKLM_CLIENT_SECRET: ${{ secrets.NOTEBOOKLM_CLIENT_SECRET }}
+          NOTEBOOKLM_REFRESH_TOKEN: ${{ secrets.NOTEBOOKLM_REFRESH_TOKEN }}
+          NOTEBOOKLM_PROJECT_ID: ${{ secrets.NOTEBOOKLM_PROJECT_ID }}
+          NOTEBOOKLM_NOTEBOOK_ID: ${{ secrets.NOTEBOOKLM_NOTEBOOK_ID }}
+          NOTEBOOKLM_AUTH_JSON: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          COINMARKETCAP_API_KEY: ${{ secrets.COINMARKETCAP_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TORCH_HOME: ${{ github.workspace }}/.cache/torch
+          HF_HOME: ${{ github.workspace }}/.cache/huggingface
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          python build_and_upload.py 2>&1 | tee production_render.log
+
+
+      - name: Run Visual Quality 2.0 final-output validation
+        if: ${{ success() }}
+        run: |
+          python -m scripts.visual_quality_2 --pipeline daily --video daily_main.mp4 --subtitles subs.ass --frames visual_qa_frames/daily
+
+      - name: Persist shared production media caches
+        uses: ./.github/actions/persist-production-media
+        with:
+          test-mode: ${{ inputs.test_mode || 'false' }}
+          asset-library-key: ${{ secrets.ASSET_LIBRARY_KEY }}
+          skip-empty-media-library: "false"
+
+      - name: Check rendered preview file
+        id: preview_file
+        if: ${{ success() && inputs.test_mode != true }}
+        run: |
+          if [ -f daily_main.mp4 ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Daily 主片存在，準備發布 GitHub Release 預覽。"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Daily 主片不存在，略過 GitHub Release 預覽。"
+          fi
+
+      - name: Publish preview to GitHub Releases
+        id: publish_preview
+        if: ${{ success() && inputs.test_mode != true && steps.preview_file.outputs.exists == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 -m scripts.publish_preview_release daily
+          echo "YouTube 發布時，Workflow 選擇 daily。" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test preview artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: podcast-preview-${{ github.run_number }}
+          path: |
+            *.mp4
+            *.jpg
+            *.png
+            *.txt
+            daily_broll_manifest.json
+            daily_broll_audit.json
+            daily_slide_layout_audit.jsonl
+            daily_slide_layout_summary.json
+            daily_voice_delivery_audit.json
+            daily_shorts_status.json
+            content_integrity_report.json
+            publish_bundle.json
+            production_qa_report.json
+            daily_research_assist.json
+            daily_research_assist.md
+            notebooklm_studio_daily_report.json
+            notebooklm_visual_usage_daily.json
+            notebooklm_studio/daily/
+            visual_direction_daily.json
+            daily_voice_delivery_audit.json
+            production_learning_report.json
+            production_stage_timings.jsonl
+            slide_layout_cross_scene_summary.json
+            ai_provider_usage.jsonl
+            azure_usage.jsonl
+            assets/presentation_history.json
+            assets/presentation_history_beginner.json
+            assets/presentation_history_miaodong.json
+            assets/asset_usage_history.json
+            assets/thumb_expression_history.json
+            scene_plan.json
+            production_telemetry_summary.json
+            main_host_reactions.json
+            daily_short_host_reactions.json
+            assets/branding/
+            production_failure_report.json
+            visual_quality_2_report.json
+            visual_qa_frames/
+            !avatar.png
+            !info.mp4
+            !cat_vtober.mp4
+            !dor_vtober.mp4
+            !cat_think_nod_smug_ez.mp4
+          retention-days: 5
+
+      - name: Commit and push DCA ledger
+        # DCA 帳本只在正式 YouTube 發布時更新，測試或手動關閉上傳時不寫回帳本。
+        if: ${{ always() && steps.build_video.outcome == 'success' && inputs.test_mode != true && (github.event_name != 'workflow_dispatch' || inputs.enable_youtube_upload == true) }}
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          WORKSPACE="${GITHUB_WORKSPACE:?GITHUB_WORKSPACE is not set}"
+          unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+          git -C "$WORKSPACE" rev-parse --show-toplevel >/dev/null
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git -C "$WORKSPACE" status --porcelain -- dca_portfolio.json)" ]; then
+            git -C "$WORKSPACE" add -- dca_portfolio.json
+            git -C "$WORKSPACE" commit -m "chore: update BTC DCA portfolio ledger"
+            git -C "$WORKSPACE" -c rebase.autoStash=true pull --rebase origin main
+            git -C "$WORKSPACE" push origin main
+          fi
+
+      - name: Capture final workflow failure diagnostics
+        id: final_failure_diagnostics
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          JOB_STATUS: ${{ job.status }}
+          BUILD_OUTCOME: ${{ steps.build_video.outcome || 'skipped' }}
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+          TEST_MODE: ${{ inputs.test_mode || 'false' }}
+          # Azure 額度紀律：test_mode 預設不用 Azure（快取/Google），
+          # 正式 render 自動用；dispatch 勾 use_azure 才在測試時用。
+          USE_AZURE_TTS: ${{ inputs.use_azure && 'true' || 'false' }}
+          TTS_CACHE_DIR: .tts_cache
+          AZURE_USAGE_LEDGER: azure_usage.jsonl
+          PRESENTATION_HISTORY_PATH: assets/presentation_history.json
+          ASSET_HISTORY_PATH: assets/asset_usage_history.json
+          THUMB_EXPR_HISTORY_PATH: assets/thumb_expression_history.json
+        run: |
+          python3 -m scripts.production_failure_diagnostics --pipeline daily --log production_render.log --log revideo_smoke_test.log
+
+      - name: Save cross-run production learning history
+        id: save_learning_history
+        # always：TTS 快取/Azure 用量/呈現歷史跨 run 保存（額度紀律+
+        # 輪替）；呈現歷史只在正式 render 寫入，test 不污染輪替。
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            history_db
+            cache/mvrv_zscore_cache.json
+            cache/research_source_health.json
+            assets/production_learning_history.json
+            assets/broll_learning_policy.json
+            assets/presentation_history.json
+            assets/presentation_history_beginner.json
+            assets/presentation_history_miaodong.json
+            assets/asset_usage_history.json
+            assets/thumb_expression_history.json
+            azure_usage.jsonl
+            .tts_cache
+          key: production-learning-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Capture cache-save failure if any
+        id: final_failure_snapshot
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          JOB_STATUS: ${{ job.status }}
+          BUILD_OUTCOME: ${{ steps.build_video.outcome || 'skipped' }}
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+          TEST_MODE: ${{ inputs.test_mode || 'false' }}
+          # Azure 額度紀律：test_mode 預設不用 Azure（快取/Google），
+          # 正式 render 自動用；dispatch 勾 use_azure 才在測試時用。
+          USE_AZURE_TTS: ${{ inputs.use_azure && 'true' || 'false' }}
+          TTS_CACHE_DIR: .tts_cache
+          AZURE_USAGE_LEDGER: azure_usage.jsonl
+          PRESENTATION_HISTORY_PATH: assets/presentation_history.json
+          ASSET_HISTORY_PATH: assets/asset_usage_history.json
+          THUMB_EXPR_HISTORY_PATH: assets/thumb_expression_history.json
+        run: |
+          python3 -m scripts.production_failure_diagnostics --pipeline daily --log production_render.log --log revideo_smoke_test.log
+
+      - name: Summarize production timing and AI provider telemetry
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          python3 -m scripts.production_telemetry_report \
+            --stage-input production_stage_timings.jsonl \
+            --ai-input ai_provider_usage.jsonl \
+            --output production_telemetry_summary.json
+
+      - name: Upload final production diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-diagnostics-${{ github.run_number }}-daily
+          path: |
+            production_failure_report.json
+            production_learning_report.json
+            production_qa_report.json
+            production_stage_timings.jsonl
+            ai_provider_usage.jsonl
+          if-no-files-found: ignore
+          retention-days: 14

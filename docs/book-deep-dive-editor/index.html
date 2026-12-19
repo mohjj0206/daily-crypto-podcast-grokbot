@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幣看深潛｜視覺素材編輯器</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#192330;--panel2:#202d3c;--line:#344458;--text:#edf3f8;--muted:#9aabba;--accent:#77c5bd;--warn:#f0bd75;--bad:#ef8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Noto Sans TC",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:#26384a;color:var(--text);padding:9px 13px}button.primary{background:#236c68;border-color:#398e86}button.danger{color:#ffc1c1}button:disabled{opacity:.45;cursor:not-allowed}input,select{width:100%;background:#101923;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}.shell{max-width:1500px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.top h1{font-size:23px;margin:0}.muted{color:var(--muted)}.status{font-size:13px;color:var(--accent);min-height:24px}.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:15px}.authgrid{display:grid;grid-template-columns:minmax(220px,1fr) 190px 220px auto;gap:12px;align-items:end}.layout{display:grid;grid-template-columns:270px minmax(320px,1fr) 330px;gap:15px;margin-top:15px}.assetlist{display:flex;flex-direction:column;gap:8px;max-height:72vh;overflow:auto}.asset{display:grid;grid-template-columns:65px 1fr;gap:10px;padding:8px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.asset.active{border-color:var(--accent);background:#21343c}.asset img,.asset video{width:65px;height:58px;object-fit:cover;border-radius:6px;background:#000}.asset small{display:block;color:var(--muted)}.preview{min-height:360px;background:#0a0f15;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.preview img,.preview video{max-width:100%;max-height:440px;object-fit:contain}.preview video{width:100%;background:#000}.preview.cover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.preview .overlay{position:absolute;bottom:0;left:0;right:0;background:#071019d9;padding:13px 18px;min-height:58px}.timeline{display:flex;gap:8px;overflow:auto;padding:8px 0}.quoteList{display:flex;flex-direction:column;gap:6px;margin-top:8px}.quote{width:100%;text-align:left;background:#111b26;color:#dbe7ef;font-size:13px;white-space:normal}
+.chapterBrowser{margin-top:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px}
+.chapterBrowserHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.chapterBrowserHead h2{font-size:18px;margin:0}.chapterBrowserHead p{margin:3px 0;color:var(--muted);font-size:13px}
+.chapterNav{display:flex;gap:8px;overflow:auto;padding:12px 0}.chapterNav button{min-width:150px;text-align:left;background:var(--panel2);flex:0 0 auto}.chapterNav button.active{border-color:var(--accent);background:#21343c}.chapterNav small{display:block;color:var(--muted);font-size:11px}
+.paragraphGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.paragraphCard{background:#111b26;border:1px solid var(--line);border-radius:11px;padding:13px;min-width:0}.paragraphCard.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px #77c5bd33}
+.paragraphMeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:7px}.paragraphText{font-size:14px;line-height:1.65;white-space:normal;margin-bottom:10px}
+.keywordList{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.keywordChip{font-size:11px;border:1px solid #47616e;background:#1b303b;color:#b9e0dc;padding:3px 7px;border-radius:99px}
+.paragraphActions{display:flex;gap:8px;flex-wrap:wrap}.paragraphActions button{font-size:12px;padding:7px 10px}.paragraphAssets{font-size:11px;color:var(--muted);margin-top:8px}.paragraphEmpty{padding:16px;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:900px){.paragraphGrid{grid-template-columns:1fr}}.chapter{min-width:145px;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--panel2);cursor:pointer}.chapter.selected{border-color:var(--accent)}.chapter strong{display:block}.chapter small{color:var(--muted)}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{font-size:12px;color:var(--muted)}.drop{border:1px dashed #60758a;border-radius:10px;padding:18px;text-align:center;margin-top:10px}.hidden{display:none!important}.pill{font-size:11px;color:#b8dcd7;border:1px solid #426b68;padding:2px 7px;border-radius:99px}.foot{margin:16px 0;color:var(--muted);font-size:12px}@media(max-width:1050px){.layout{grid-template-columns:230px 1fr}.layout>section:last-child{grid-column:1/-1}}@media(max-width:700px){.layout{grid-template-columns:1fr}.authgrid{grid-template-columns:1fr}.assetlist{max-height:250px}.layout>section:last-child{grid-column:auto}}
+ .libraryLauncher{display:flex;flex-direction:column;gap:12px}.libraryLauncher button{width:100%;min-height:52px;font-size:16px}.libraryDialog{width:min(96vw,1780px);height:min(94vh,1100px);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);box-shadow:0 24px 90px #000b;overflow:hidden}.libraryDialog::backdrop{background:#03070dcc;backdrop-filter:blur(5px)}.libraryDialogInner{height:100%;display:flex;flex-direction:column;padding:20px;min-height:0}.libraryHeader{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}.libraryHeader h2{margin:0;font-size:21px}.libraryHeader p{margin:3px 0 0;color:var(--muted);font-size:13px}.libraryTools{display:grid;grid-template-columns:minmax(220px,1fr) 170px auto;gap:10px;margin:14px 0 8px}.libraryTools input,.libraryTools select{min-height:44px}.libraryStatus{font-size:12px;color:var(--muted);min-height:22px}.libraryList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;overflow:auto;overscroll-behavior:contain;padding:8px 4px 18px;min-height:0;flex:1;align-content:start}.libraryCard{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;background:var(--panel);display:flex;flex-direction:column;gap:6px}.libraryCard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#080d13;cursor:zoom-in}.libraryCard b{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}.libraryCard small{display:block;color:var(--muted);overflow-wrap:anywhere;font-size:12px;line-height:1.4}.libraryCard .libraryKeywords{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}.libraryCard button{width:100%;margin-top:auto;padding:9px}.libraryPreviewDialog{width:min(92vw,1500px);height:min(90vh,950px);max-width:none;max-height:none;margin:auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:#080e16;color:var(--text)}.libraryPreviewDialog::backdrop{background:#02050be8}.libraryPreviewStage{height:calc(100% - 54px);display:flex;align-items:center;justify-content:center;overflow:hidden}.libraryPreviewStage img,.libraryPreviewStage video{max-width:100%;max-height:100%;object-fit:contain}.libraryPreviewFooter{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px}@media(max-width:1350px){.libraryList{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:980px){.libraryList{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.libraryDialog{width:100vw;height:100dvh;border-radius:0}.libraryDialogInner{padding:12px}.libraryHeader h2{font-size:18px}.libraryTools{grid-template-columns:1fr 1fr}.libraryTools input{grid-column:1/-1}.libraryTools button{grid-column:1/-1}.libraryList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.libraryCard{padding:7px}.libraryCard b{font-size:12px;min-height:34px}.libraryPreviewDialog{width:100vw;height:100dvh;border-radius:0;padding:10px}.libraryPreviewFooter{align-items:flex-start;flex-direction:column}}
+/* Mobile-first interaction layer: keep desktop layout intact, optimize touch use. */
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+button,input,select{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#chapterBrowser,#assetPanel,#previewPanel,#settingsPanel{scroll-margin-top:14px}
+.mobileQuickNav{display:none}
+@media(max-width:700px){
+ body{font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .shell{padding:12px 12px calc(18px + env(safe-area-inset-bottom));width:100%;overflow-x:clip}
+ .top{align-items:flex-start;gap:8px}
+ .top h1{font-size:20px;line-height:1.3}
+ .top .pill{font-size:10px;white-space:normal;max-width:125px;text-align:center}
+ .toolbar,.panel,.chapterBrowser{padding:13px;margin-top:12px;border-radius:12px}
+ .toolbar>strong,.panel>strong{font-size:16px}
+ .authgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .authgrid>button{width:100%;min-height:50px;font-size:16px}
+ label{font-size:14px;margin:12px 0 6px}
+ input,select{min-height:48px;padding:11px 12px;font-size:16px;border-radius:10px}
+ button{min-height:46px;padding:10px 13px;font-size:15px;border-radius:10px}
+ .actions{gap:8px;margin-top:10px}
+ .actions button{flex:1 1 auto;min-height:46px}
+ .actions button.primary{flex-basis:100%}
+ .hint{font-size:13px;line-height:1.55}
+ .status{font-size:14px;line-height:1.45;padding:5px 0}
+ .chapterBrowserHead{align-items:flex-start;gap:8px}
+ .chapterBrowserHead h2{font-size:17px;line-height:1.4}
+ .chapterBrowserHead p{font-size:13px;line-height:1.5}
+ .chapterBrowserHead .pill{max-width:44%;white-space:normal;text-align:center}
+ .chapterNav{gap:8px;padding:10px 0 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ .chapterNav button{min-width:148px;min-height:58px;padding:9px 11px;scroll-snap-align:start}
+ .paragraphGrid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .paragraphCard{padding:12px}
+ .paragraphText{font-size:15px;line-height:1.7}
+ .paragraphActions button{min-height:44px;font-size:13px;padding:9px 10px}
+ .layout{display:flex;flex-direction:column;gap:0;margin-top:12px}
+ .layout>.panel{width:100%;min-width:0}
+ #assetPanel{order:1}
+ #previewPanel{order:2}
+ #settingsPanel{order:3}
+ .assetlist{max-height:34dvh;min-height:90px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+ .asset{grid-template-columns:76px minmax(0,1fr);gap:10px;padding:9px;min-height:78px}
+ .asset img,.asset video{width:76px;height:60px}
+ .drop{padding:14px 10px;min-height:66px;font-size:13px}
+ .preview{min-height:220px;max-height:48dvh}
+ .preview img,.preview video{max-height:46dvh}
+ .preview .overlay{padding:10px 12px;font-size:13px}
+ .timeline{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:9px 0 12px}
+ .chapter{min-width:132px;min-height:70px;scroll-snap-align:start}
+ .fieldrow{grid-template-columns:minmax(0,1fr);gap:0}
+ .fieldrow>div{min-width:0}
+ #settingsPanel .actions{display:grid;grid-template-columns:1fr 1fr}
+ #settingsPanel #saveAsset{grid-column:1/-1}
+ #settingsPanel #saveAll{min-height:54px;font-size:17px}
+ #fileName{overflow-wrap:anywhere}
+ .libraryLauncher button{min-height:54px}
+ .libraryDialog{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ .libraryDialogInner{padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .libraryHeader{align-items:flex-start;gap:8px}
+ .libraryHeader h2{font-size:17px}
+ .libraryHeader p{font-size:12px;line-height:1.4}
+ .libraryHeader button{min-height:44px;padding:8px 10px;white-space:nowrap}
+ .libraryTools{grid-template-columns:minmax(0,1fr) minmax(110px,.7fr);gap:8px;margin:10px 0 6px}
+ .libraryTools input{grid-column:1/-1}
+ .libraryTools button{grid-column:1/-1;min-height:46px}
+ .libraryList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 2px 14px}
+ .libraryCard{padding:7px;gap:5px}
+ .libraryCard b{font-size:12px;line-height:1.4;min-height:34px}
+ .libraryCard small{font-size:11px}
+ .libraryCard button{min-height:44px;font-size:13px;padding:8px}
+ .libraryPreviewDialog{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:10px}
+ .libraryPreviewFooter{gap:8px;align-items:stretch;flex-direction:column}
+ .libraryPreviewFooter button{width:100%;min-height:48px}
+ .foot{font-size:11px;line-height:1.5;margin-bottom:8px}
+ .mobileQuickNav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px 7px calc(7px + env(safe-area-inset-bottom));background:#101923f2;border-top:1px solid var(--line);box-shadow:0 -8px 24px #0007;backdrop-filter:blur(12px)}
+ .mobileQuickNav button{min-width:0;min-height:48px;padding:5px 2px;border-radius:9px;background:#1b2937;border-color:#34485b;font-size:11px;line-height:1.25;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;white-space:nowrap}
+ .mobileQuickNav button span{font-size:17px;line-height:1}
+ .mobileQuickNav button.primary{background:#236c68;border-color:#398e86}
+}
+@media(max-width:390px){
+ .shell{padding-left:9px;padding-right:9px}
+ .libraryList{grid-template-columns:minmax(0,1fr)}
+ .top .pill{max-width:108px}
+ .mobileQuickNav{gap:3px;padding-left:5px;padding-right:5px}
+ .mobileQuickNav button{font-size:10px}
+}
+@media(hover:none) and (pointer:coarse){
+ .asset,.chapter,.chapterNav button,.libraryCard button{ -webkit-tap-highlight-color:transparent}
+ .asset:active,.chapterNav button:active,.libraryCard button:active{filter:brightness(1.12)}
+}
+
+/* Guided workflow */
+.wizardIntro{margin:14px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.wizardProgress{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.wizardProgress button{flex:1 1 120px;text-align:left;background:var(--panel2);font-size:13px}
+.wizardProgress button.active{border-color:var(--accent);background:#21343c}
+.wizardProgress button.done{border-color:#426b68;color:#b9e0dc}
+.wizardProgress small{display:block;color:var(--muted);font-size:11px}
+.wizardStep{display:none}.wizardStep.active{display:block}
+.wizardStep>.panel,.wizardStep>.chapterBrowser,.wizardStep>.toolbar{margin-top:12px}
+.wizardActions{display:flex;justify-content:space-between;gap:10px;margin-top:14px;position:sticky;bottom:8px;z-index:5;padding:10px;background:#10151dee;border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px)}
+.wizardActions button{min-width:110px}
+.wizardStepTitle{margin:6px 0 4px;font-size:20px}
+.wizardStepHelp{margin:0;color:var(--muted);font-size:13px}
+.wizardSummary{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:10px 0}
+.wizardSummary strong{color:var(--accent)}
+body.wizard-mode .mobileQuickNav{display:none}
+@media(max-width:700px){.wizardIntro{padding:12px}.wizardProgress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wizardProgress button{min-width:0;padding:9px}.wizardActions{bottom:calc(6px + env(safe-area-inset-bottom))}.wizardStepTitle{font-size:18px}}
+
+
+/* Episode-wide visual asset workspace */
+body.visual-workspace .wizardIntro{display:none}
+body.visual-workspace #chapterBrowser,body.visual-workspace .layout{display:none}
+body.visual-workspace #visualDashboard{display:block}
+body.visual-workspace #visualParagraphWorkspace{display:none}
+body.visual-workspace.workspace-open #visualDashboard{display:none}
+body.visual-workspace.workspace-open #visualParagraphWorkspace{display:block}
+.homeLink{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel);white-space:nowrap}
+.top{align-items:center}
+.visualDashboard,.visualWorkspace{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.visualDashHead,.visualWorkspaceHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.visualChapterGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.visualChapter{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel2);min-width:0}
+.visualChapter h3{margin:0 0 8px;font-size:17px}
+.visualChapterMeta{color:var(--muted);font-size:12px;margin-bottom:10px}
+.visualParagraphList{display:grid;gap:8px}
+.visualParagraph{width:100%;text-align:left;display:grid;gap:7px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)}
+.visualParagraph:hover{border-color:var(--accent)}
+.visualParagraphTop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.visualParagraphText{font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.visualParagraphPreviews{display:flex;gap:7px;align-items:center;overflow:hidden}.visualParagraphPreviews img{width:104px;height:58px;object-fit:cover;border-radius:7px;background:#0b131d;border:1px solid var(--line);flex:0 0 auto}.visualPlanPreview{min-height:58px;min-width:150px;max-width:260px;padding:8px 10px;border:1px dashed var(--line);border-radius:7px;background:var(--panel2);color:var(--muted);font-size:11px;display:flex;flex-direction:column;justify-content:center;gap:3px}.visualPlanPreview strong{color:var(--text);font-size:12px}
+.materialStatus{font-size:11px;padding:3px 7px;border-radius:20px;background:#263b36;color:#a8e0c6;white-space:nowrap}
+.materialStatus.empty{background:#49352c;color:#ffc6a8}
+.visualWorkspaceHead{margin-bottom:14px}
+.selectedSpeech{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);line-height:1.8;margin:12px 0}
+.visualKeywords{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.visualKeywords button{border:1px solid var(--line);border-radius:20px;padding:8px 12px;background:var(--panel2);color:var(--text)}
+.visualKeywords button.active{border-color:var(--accent);background:#203c3a}
+.paragraphMaterialList{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}.paragraphPlan{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:12px 0;line-height:1.65}.paragraphPlan strong{display:block;margin-bottom:6px}.paragraphPlan small{display:block;color:var(--muted);margin-top:6px}.paragraphPlan a{display:inline-block;margin-top:8px;color:var(--accent)}.materialStatus.planned{background:#3d3c25;color:#f2df9b}
+.paragraphMaterial{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.paragraphMaterial img,.paragraphMaterial video{width:160px;height:104px;object-fit:contain;border-radius:7px;background:#080d13;flex:0 0 auto}.materialPreviewMissing{width:160px;min-height:104px;display:flex;align-items:center;justify-content:center;padding:8px;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:7px}
+.paragraphMaterial small{display:block;color:var(--muted)}
+.visualWorkspaceActions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.visualWorkspaceActions button{min-height:42px}
+#detailDialog{width:min(900px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);padding:16px}
+#detailDialog::backdrop{background:#000b}
+#detailDialog .panel{border:0;padding:4px;box-shadow:none}
+#detailDialogHeader{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index:2}
+#visualHomeDock{position:fixed;right:14px;top:14px;z-index:30}
+@media(max-width:700px){.visualDashboard,.visualWorkspace{padding:12px}.visualChapterGrid{grid-template-columns:1fr}.visualParagraphTop{align-items:flex-start}.homeLink{padding:8px 10px}}
+
+.motionDemo{height:92px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:linear-gradient(135deg,#0b1724,#26384a);margin-top:8px;display:flex;align-items:center;justify-content:center}.motionDemoAsset{width:58%;height:64%;border-radius:7px;background:linear-gradient(135deg,#4d9c99,#d8ad68);box-shadow:0 5px 18px #0008}.motionDemo[data-motion="evidence"] .motionDemoAsset{animation:motionFade 1.4s ease-in-out infinite alternate}.motionDemo[data-motion="focus"] .motionDemoAsset{animation:motionFocus 1.4s ease-in-out infinite alternate}.motionDemo[data-motion="timeline"] .motionDemoAsset{animation:motionLeft 1.4s ease-in-out infinite alternate}.motionDemo[data-motion="process"] .motionDemoAsset{animation:motionTop 1.4s ease-in-out infinite alternate}.motionDemo[data-motion="comparison"] .motionDemoAsset{animation:motionCenter 1.4s ease-in-out infinite alternate}.motionDemo[data-motion="data"] .motionDemoAsset{animation:motionBottom 1.4s ease-in-out infinite alternate}@keyframes motionFade{from{opacity:.25;filter:contrast(.7)}to{opacity:1;filter:contrast(1)}}@keyframes motionFocus{from{transform:scale(.72);opacity:.5}to{transform:scale(1);opacity:1}}@keyframes motionLeft{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes motionTop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@keyframes motionCenter{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}@keyframes motionBottom{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.positionDemo{height:84px;display:grid;grid-template-columns:1.25fr .75fr;gap:5px;padding:6px;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:#0b131d}.positionDemoText,.positionDemoMedia{display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:11px;font-weight:700}.positionDemoText{background:#26384a;color:#eaf2fa}.positionDemoMedia{background:linear-gradient(135deg,#3b8e8a,#b18b52);color:#fff}.positionDemo[data-layout="left"]{grid-template-columns:.75fr 1.25fr}.positionDemo[data-layout="left"] .positionDemoMedia{grid-column:1;grid-row:1}.positionDemo[data-layout="left"] .positionDemoText{grid-column:2;grid-row:1}.positionDemo[data-layout="left_wide"]{grid-template-columns:1.15fr .85fr}.positionDemo[data-layout="left_wide"] .positionDemoMedia{grid-column:1;grid-row:1}.positionDemo[data-layout="left_wide"] .positionDemoText{grid-column:2;grid-row:1}.positionDemo[data-layout="right_wide"]{grid-template-columns:.85fr 1.15fr}.positionDemo[data-layout="full_background"],.positionDemo[data-layout="full_overlay"]{display:block;position:relative}.positionDemo[data-layout="full_background"] .positionDemoMedia,.positionDemo[data-layout="full_overlay"] .positionDemoMedia{position:absolute;inset:6px}.positionDemo[data-layout="full_background"] .positionDemoText{position:absolute;z-index:2;left:18%;right:18%;top:22%;bottom:22%;background:#26384aee}.positionDemo[data-layout="full_overlay"] .positionDemoMedia{opacity:.35}.positionDemo[data-layout="full_overlay"] .positionDemoText{position:absolute;z-index:2;inset:18% 12%;background:#26384a99;border:1px solid #ffffff44}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><div><h1>幣看深潛｜視覺素材編輯器</h1><div class="muted">章節／段落視覺化素材工作台</div></div><a class="homeLink" href="https://mohjj0206.github.io/daily-crypto-podcast/book-deep-dive-editor/" aria-label="返回主頁">⌂ 返回主頁</a></header>
+<a id="visualHomeDock" class="homeLink" href="https://mohjj0206.github.io/daily-crypto-podcast/book-deep-dive-editor/">⌂ 主頁</a>
+
+<section class="wizardIntro" id="wizardIntro">
+  <h2 class="wizardStepTitle" id="wizardTitle">Book Deep Dive 製作精靈</h2>
+  <p class="wizardStepHelp" id="wizardHelp">依照步驟完成本集設定；每次只處理一個階段，不需要在頁面中來回尋找。</p>
+  <nav class="wizardProgress" id="wizardProgress" aria-label="製作步驟">
+    <button type="button" data-wizard-step="0">1. 選擇集數<small>選書並連線 GitHub</small></button>
+    <button type="button" data-wizard-step="1">2. 選擇章節<small>選擇要編輯的章節</small></button>
+    <button type="button" data-wizard-step="2">3. 挑選素材<small>依段落找圖像與影片</small></button>
+    <button type="button" data-wizard-step="3">4. 設定素材<small>錨點、時間與版位</small></button>
+    <button type="button" data-wizard-step="4">5. 預覽與保存<small>確認後一次保存</small></button>
+  </nav>
+  <div class="wizardSummary" id="wizardSummary">尚未開始：先選擇 EP 並連線。</div>
+</section>
+
+<section class="toolbar" id="connectionStep">
+<strong>1. 連接 GitHub</strong><div class="authgrid">
+<div><label>Fine-grained Personal Access Token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"><div class="hint" style="margin-top:7px"><label style="margin:0;color:var(--text)"><input id="rememberToken" type="checkbox" style="width:auto;margin-right:7px">在此瀏覽器記住 Token（使用 Web Crypto 加密保存）</label></div><div class="actions"><button type="button" id="forgetToken" class="danger">清除此瀏覽器記住的 Token</button></div></div>
+<div><label>製片類型</label><select id="pipeline"><option value="book_deep_dive">Book Deep Dive</option><option value="mini_story">Mini Story</option></select></div><div id="episodeField"><label id="episodeLabel">Book Deep Dive 集數（Episode ID 自動對應）</label><select id="episode"><option value="">請選擇集數</option></select></div>
+<div class="actions"><button class="primary" id="connect">連線 GitHub</button><button type="button" id="loadEpisode" disabled>載入本集</button></div></div>
+<div class="hint">勾選記住後，Token 會以 AES-GCM 加密保存於此瀏覽器的 IndexedDB，重新整理或關閉再開仍可還原；不會寫入 LocalStorage / Cookie。此方式可避免明文儲存，但同源頁面程式若遭入侵仍可能使用 Token。請只授權此 Repository 所需權限，並設定合理到期日。啟動「自動補齊缺少素材」另需 Actions: Read and write；讀取素材預覽索引需 Actions: Read。</div>
+<div id="status" class="status" role="status">尚未連線</div>
+</section>
+<dialog id="libraryDialog" class="libraryDialog" aria-labelledby="libraryDialogTitle"><div class="libraryDialogInner"><header class="libraryHeader"><div><h2 id="libraryDialogTitle">共用 Cache 素材庫</h2><p>大型瀏覽模式 · 點擊縮圖可放大預覽，確認後加入本集</p></div><button type="button" id="closeLibrary">關閉視窗 ✕</button></header><div class="libraryTools"><input id="librarySearch" type="search" placeholder="搜尋關鍵字、標題或作者"><select id="libraryType"><option value="all">全部類型</option><option value="video">影片</option><option value="image">圖片</option></select><button type="button" id="refreshLibrary" class="primary">重新整理素材</button></div><div id="libraryList" class="libraryList" aria-live="polite"></div></div></dialog><dialog id="libraryPreviewDialog" class="libraryPreviewDialog" aria-label="素材放大預覽"><div class="libraryPreviewStage" id="libraryPreviewStage"></div><footer class="libraryPreviewFooter"><span id="libraryPreviewTitle"></span><button type="button" id="closeLibraryPreview">返回素材清單</button></footer></dialog>
+
+<section id="visualDashboard" class="visualDashboard" style="display:none">
+ <div class="visualDashHead"><div><h2>本集章節與段落總覽</h2><p class="hint">系統依旁白錨點自動對應已保存素材；每張段落卡會標示素材配置狀態與預覽，點選段落即可自行調整。</p></div><div class="actions"><label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input id="autoCurateOnLoad" type="checkbox" checked style="width:auto">載入本集後自動補齊缺少素材（預設開啟）</label><button type="button" id="visualAutoCurate" class="primary">自動補齊缺少素材</button><button type="button" id="visualAutoLayout">自動編排現有素材</button><button type="button" id="visualRefresh">重新整理狀態</button><button type="button" id="visualSaveAll">保存本集全部素材</button></div></div>
+ <div id="visualEpisodeSummary" class="hint"></div>
+ <div id="visualChapterGrid" class="visualChapterGrid"></div>
+</section>
+<section id="visualParagraphWorkspace" class="visualWorkspace" style="display:none">
+ <div class="visualWorkspaceHead"><div><h2 id="visualWorkspaceTitle">段落素材配置</h2><p class="hint">選擇關鍵字搜尋素材，加入後設定素材細節。</p></div><button type="button" id="visualBackHome">← 回到本集章節／段落總覽</button></div>
+ <div id="visualSpeech" class="selectedSpeech"></div>
+ <h3>建議搜尋關鍵字</h3><div id="visualKeywordList" class="visualKeywords"></div>
+ <div class="visualWorkspaceActions"><button type="button" id="visualSearchAll" class="primary">用全部建議關鍵字搜尋</button><button type="button" id="visualUploadOwn">上傳自備圖片／影片</button></div>
+ <h3>本段簡報／視覺安排</h3><div id="visualParagraphPlan" class="paragraphPlan"></div><h3>這個段落已選素材</h3><div id="visualParagraphMaterials" class="paragraphMaterialList"></div>
+ <p class="hint">選取素材後會開啟細節設定；套用設定後自動返回本集總覽。未配置素材的段落會清楚標示，方便逐段補齊。</p>
+</section>
+<dialog id="detailDialog"><div id="detailDialogHeader"><strong>設定素材細節</strong><button type="button" id="closeDetailDialog">✕ 關閉</button></div></dialog>
+
+<section class="chapterBrowser" id="chapterBrowser"><div class="chapterBrowserHead"><div><h2>2. 先選章節與段落，再挑選素材</h2><p>逐段顯示口播內容、建議搜尋關鍵詞及已配置素材；點擊「依此段找素材」會自動帶入關鍵詞。</p></div><span id="paragraphSummary" class="pill">等待載入逐字稿</span></div><nav id="chapterNav" class="chapterNav" aria-label="章節選擇"></nav><div id="paragraphGrid" class="paragraphGrid"><div class="paragraphEmpty">連接 GitHub 並載入逐字稿後，這裡會列出每一章的每一段。</div></div></section>
+<div class="layout"><section class="panel"><strong>3. 共用 Cache 素材庫</strong><div class="libraryLauncher"><div class="hint">已收集並通過授權檢查的素材集中在獨立瀏覽視窗；可放大預覽、搜尋篩選，再加入本集。</div><button type="button" id="openLibrary" class="primary">開啟大型素材瀏覽器</button><div id="libraryStatus" class="libraryStatus" role="status">連線後載入最近一次素材採集結果。</div></div></section>
+<section class="panel" id="assetPanel"><strong>4. 本集素材庫</strong><div class="hint">選取素材以編輯；圖片支援 JPG、PNG、WebP；影片優先貼上 Pixabay 網址，也可備用上傳 MP4。</div>
+<div class="actions"><button id="newAsset">＋ 新增素材</button><button id="uploadFiles">上傳圖片／影片</button><input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4" multiple class="hidden"></div>
+<div id="assetList" class="assetlist"></div><div class="drop" id="drop">拖曳圖片或 MP4 影片到此處，或按「上傳圖片／影片」</div>
+</section>
+<section class="panel" id="previewPanel"><strong>5. 畫面預覽與時間軸</strong>
+<div class="preview" id="preview"><span class="muted">選取或新增圖片／影片後顯示預覽</span><div class="overlay hidden" id="previewCaption">旁白錨點預覽</div></div>
+<label>本集章節／旁白時間軸</label><div class="timeline" id="timeline"></div>
+<div class="hint">選取章節後，素材將依該幕口播錨點定位。點選章節卡片可快速切換目前素材的章節。</div>
+<div class="hint">段落與素材的選擇已移至上方「章節／段落導覽」，可先鎖定口播段落，再依建議關鍵詞搜尋素材。</div>
+</section>
+<section class="panel" id="settingsPanel"><strong>6. 素材設定</strong>
+<label>素材名稱 / ID</label><input id="assetId" placeholder="例如 coinbase_founder">
+<label>影片來源方式（影片建議使用 Pixabay，避免 Repository 儲存大型檔案）</label><select id="mediaSource"><option value="library">共用 Cache 素材庫</option><option value="pixabay">Pixabay 影片網址（即時指定）</option><option value="upload">自備 MP4 實體上傳（備用）</option></select>
+<div id="pixabaySourceFields"><label>Pixabay 影片頁面網址</label><input id="pixabayUrl" type="url" placeholder="https://pixabay.com/videos/reading-list-at-library-library-book-122230/"><div class="hint">貼上 Pixabay 影片頁面網址即可；製片時會依影片 ID 透過 Pixabay API 取得 MP4，暫存於執行環境，不會提交到 GitHub。</div></div>
+<label>分類</label><select id="assetType"><option value="book_cover">書籍封面</option><option value="author">作者／人物</option><option value="historical_photo">歷史照片</option><option value="chart">數據圖表</option><option value="company">公司／產品</option><option value="document">文件／截圖</option><option value="other">其他</option></select>
+<div class="hint" id="categoryHelp">分類是素材管理標籤，不會改變畫面位置或動態。只有「書籍封面」可勾選作為本集 YouTube 縮圖；其他分類用來辨識素材內容。</div>
+<label>旁白錨點（從逐字稿選取或貼上唯一片語）</label><input id="anchor" placeholder="例如：Coinbase 的第一個交易平台">
+<div class="fieldrow"><div><label>章節／分鏡</label><select id="chapter"></select></div><div><label>顯示秒數</label><input id="duration" type="number" min=".5" max="3600" step=".5" value="8"><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input id="playFullVideo" type="checkbox" style="width:auto">影片播放完整素材（自動使用最長秒數）</label><div class="hint" id="durationHelp">圖片預設顯示 8 秒；影片偵測到長度後會自動帶入完整秒數。實際顯示時間仍會受該章節長度限制。</div></div></div>
+<div class="fieldrow"><div><label>分鏡開始後秒數（留白＝依錨點估算）</label><input id="start" type="number" min="0" max="1800" step=".1" placeholder="自動"></div><div><label>位置／版型</label><select id="position"><option value="right">右側｜文字左、素材右</option><option value="left">左側｜素材左、文字右</option><option value="left_wide">左大佔比｜素材約 55%</option><option value="right_wide">右大佔比｜素材約 55%</option><option value="full_background">全螢幕（背景）｜素材鋪底、文字在上</option><option value="full_overlay">全螢幕（覆蓋）｜素材滿版半透明、文字浮在上層</option></select></div></div>
+<div class="hint" id="positionHelp">右側版型：文字區較寬，素材固定在右側。</div><div class="positionDemo" id="positionDemo" data-layout="right"><div class="positionDemoText">文字</div><div class="positionDemoMedia">素材</div></div>
+<div class="fieldrow"><div><label>圖片／影片填滿</label><select id="fit"><option value="contain">完整顯示（不裁切）</option><option value="cover">填滿裁切</option></select></div><div><label>動態效果</label><select id="motion"><option value="evidence">證據浮現</option><option value="focus">重點聚焦</option><option value="timeline">由左展開</option><option value="process">由上展開</option><option value="comparison">中央展開</option><option value="data">由下展開</option><option value="">靜態（不動）</option></select><div class="hint" id="motionHelp">證據浮現：素材淡入並稍微調整對比，適合文件、照片與來源證據。</div><div class="motionDemo" id="motionDemo"><div class="motionDemoAsset"></div></div></div></div>
+<div class="fieldrow"><div><label>影片來源起點（秒；圖片留白）</label><input id="sourceStart" type="number" min="0" max="3600" step=".1" value="0"></div><div><label>影片來源終點（秒；留白＝播放到素材片尾）</label><input id="sourceEnd" type="number" min="0" max="3600" step=".1" placeholder="片尾"></div></div><label>素材檔案</label><div class="hint" id="fileName">尚未選擇圖片或影片</div><div class="hint">影片會在成片中自動靜音；「顯示秒數」控制它在本幕出現多久，「來源起點／終點」控制使用原始 MP4 的哪一段。</div>
+<label><input id="useAsThumbnail" type="checkbox" style="width:auto;margin-right:8px">同時用於本集影片縮圖（請選「書籍封面」分類）</label><div class="hint">勾選後，這張封面會另外排入 16:9 YouTube 縮圖；不會取代章節中的圖片顯示。</div>
+<div class="actions"><button id="replaceFile">替換圖片／影片</button><button id="deleteAsset" class="danger">刪除素材</button><button id="saveAsset" class="primary">套用設定</button></div>
+<div class="actions"><button id="saveAll" class="primary">保存本集至 GitHub</button></div>
+<div class="hint">保存會先上傳圖片檔，再提交本集 JSON 設定；設定檔最後提交，避免製片流程讀到尚未上傳完的素材。同一幕可指定多筆素材；每筆依自己的旁白錨點／起始秒數與顯示秒數輪流呈現，時間不可重疊。未指定素材的 Mini Story 分鏡仍由系統自動搜尋 B-roll。</div>
+</section>
+</div>
+<p class="foot">安全提示：請勿使用 Classic PAT 或含有其他 Repository 權限的 Token。圖片及自備 MP4 會保存於 assets/book_deep_dive/&lt;episode_id&gt;/；Pixabay 影片只保存網址與定位設定，不會把影片本體提交到 GitHub。Book Deep Dive 保存於 assets/book_deep_dive/<episode_id>/；Mini Story 保存於依 CHATGPT.TXT SHA-256 產生的 assets/mini_story/&lt;episode_id&gt;/。</p>
+</main>
+<nav class="mobileQuickNav" aria-label="手機快速操作">
+<button type="button" data-scroll-target="chapterBrowser"><span>☷</span>章節</button>
+<button type="button" data-scroll-target="assetPanel"><span>▤</span>素材</button>
+<button type="button" data-scroll-target="previewPanel"><span>▣</span>預覽</button>
+<button type="button" data-scroll-target="settingsPanel"><span>⚙</span>設定</button>
+<button type="button" class="primary" id="mobileSave"><span>✓</span>保存</button>
+</nav>
+<script>
+(() => {
+const OWNER="mohjj0206", REPO="daily-crypto-podcast", API="https://api.github.com";
+let token="", assets=[], chapters=[], visualPlan=[], selected=-1, selectedParagraphIndex=-1, dirty=false, scriptPath="", sourceSha256="", stagedFiles=new Map(), replaceSelectedOnNextUpload=false, libraryAssets=[], libraryPreviewUrls=[];
+const $=id=>document.getElementById(id);
+function syncPipelineEpisodeControls(){const mini=$("pipeline").value==="mini_story";$("episodeField").classList.toggle("hidden",mini);$("loadEpisode").classList.toggle("hidden",mini);$("episodeLabel").textContent=mini?"Mini Story 版本（依原稿 SHA-256 自動識別，不需選集）":"Book Deep Dive 集數（EP01／EP02／EP03）";$("connect").textContent=mini?"連線並載入 Mini Story":"連線 GitHub";}
+const setStatus=(s,bad=false)=>{$("status").textContent=s;$("status").style.color=bad?"var(--bad)":"var(--accent)"};
+let activePipeline="book_deep_dive";const ep=()=> $("episode").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,"");const chapterLabel=index=>$("pipeline").value==="book_deep_dive"&&Number(index)===0?"書本簡介":"第 "+(Number(index)+1)+" 幕";
+const base=()=> "assets/"+$("pipeline").value+"/"+ep()+"/";
+const headers=()=>({"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+async function api(path,opts={}){const r=await fetch(API+"/repos/"+OWNER+"/"+REPO+"/contents/"+path,{...opts,headers:{...headers(),...(opts.headers||{})}});if(!r.ok){const t=await r.text();throw new Error("GitHub API "+r.status+": "+t.slice(0,260))}return r.status===204?null:r.json()}
+async function readText(path){try{const x=await api(path);return {text:decodeURIComponent(escape(atob(x.content.replace(/\n/g,"")))),sha:x.sha}}catch(e){if(String(e).includes("404"))return null;throw e}}
+async function loadBookCatalog(){const x=await readText("episodes/catalog.json");if(!x)throw new Error("找不到 episodes/catalog.json，請先更新 Repository");const catalog=JSON.parse(x.text),select=$("episode"),previous=select.value;select.innerHTML="";const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="請選擇要載入的集數";select.appendChild(placeholder);for(const item of catalog.episodes||[]){const option=document.createElement("option");option.value=item.episode_id;option.textContent="EP"+String(item.episode_number).padStart(2,"0")+"｜"+item.title_zh;select.appendChild(option)}if(!select.options.length)throw new Error("書籍目錄目前沒有已登錄集數");select.value=[...select.options].some(o=>o.value===previous)?previous:"";$("loadEpisode").disabled=!token||!select.value}
+async function writeFile(path,content,message,sha){const body={message,content:btoa(unescape(encodeURIComponent(content))),branch:"main"};if(sha)body.sha=sha;return api(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}
+async function readManifest(){const x=await readText(base()+"assets.json");if(x){const m=JSON.parse(x.text);if(m.episode_id!==ep())throw new Error("素材設定 episode_id 與目前集數不符");if($("pipeline").value==="mini_story"&&String(m.source_sha256||"").toLowerCase()!==sourceSha256)throw new Error("Mini Story 素材設定與目前原稿版本不符，請重新建立素材");assets=m.assets||[]}else if($("pipeline").value==="book_deep_dive"){const legacy=await readText("BOOK_DEEP_DIVE_ASSETS.json");assets=legacy&&JSON.parse(legacy.text).episode_id===ep()?JSON.parse(legacy.text).assets||[]:[]}else{assets=[]}assets.forEach(a=>{if(a.file&&!a._url)a._url="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/"+a.file});dirty=false;renderList()}
+async function readVisualPlan(){visualPlan=[];if($("pipeline").value==="mini_story"){const pkg=JSON.parse(window.__miniStoryRaw||"{}"),slides=(pkg.story||{}).slides||[];chapters.forEach((chapter,ci)=>(chapter.dialogue||[]).forEach((line,pi)=>{const slide=slides[ci]||{};visualPlan.push({episode_id:ep(),chapter:ci,chapter_title:chapter.title,paragraph_index:pi+1,anchor_text:line,narration_text:line,visual_title:String(slide.big||chapter.title),layout:classifyVisualParagraph(line),broll_query:suggestedKeywords(line).join(" "),slide_content:{headline:String(slide.big||chapter.title),points:(slide.points||[]).slice(0,4),key_terms:suggestedKeywords(line).slice(0,6)}})}));return}if($("pipeline").value!=="book_deep_dive")return;const x=await readText(base()+"paragraph_visual_plan.json");if(!x)return;const plan=JSON.parse(x.text);if(plan.episode_id!==ep())throw new Error("逐段視覺規劃 episode_id 與目前集數不符");visualPlan=Array.isArray(plan.records)?plan.records:[]}
+// Token 記憶：IndexedDB + 不可匯出的 AES-GCM CryptoKey；不使用 LocalStorage/Cookie。
+const TOKEN_DB="book-deep-dive-editor-secure-v1",TOKEN_STORE="vault";
+function openTokenDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(TOKEN_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(TOKEN_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function vaultGet(key){const db=await openTokenDB();return new Promise((resolve,reject)=>{const tx=db.transaction(TOKEN_STORE,"readonly"),req=tx.objectStore(TOKEN_STORE).get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
+async function vaultPut(key,value){const db=await openTokenDB();return new Promise((resolve,reject)=>{const tx=db.transaction(TOKEN_STORE,"readwrite");tx.objectStore(TOKEN_STORE).put(value,key);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error)}})}
+async function vaultClear(){const db=await openTokenDB();return new Promise((resolve,reject)=>{const tx=db.transaction(TOKEN_STORE,"readwrite");tx.objectStore(TOKEN_STORE).clear();tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function rememberToken(value){if(!window.crypto?.subtle||!window.indexedDB)throw new Error("此瀏覽器不支援安全記住 Token；請取消勾選並暫時手動輸入");let key=await vaultGet("aes-key");if(!key){key=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);await vaultPut("aes-key",key)}const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(value));await vaultPut("token-cipher",{iv:Array.from(iv),cipher:Array.from(new Uint8Array(cipher))})}
+async function restoreRememberedToken(){try{const saved=await vaultGet("token-cipher");if(!saved)return;const key=await vaultGet("aes-key");if(!key)throw new Error("找不到加密金鑰");const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(saved.iv)},key,new Uint8Array(saved.cipher));token=new TextDecoder().decode(plain);$("token").value=token;$("rememberToken").checked=true;setStatus("已還原此瀏覽器加密保存的 Token，正在重新連線…");await connect()}catch(e){token="";$("token").value="";$("rememberToken").checked=false;await vaultClear().catch(()=>{});setStatus("無法還原已記住的 Token，請重新輸入："+e.message,true)}}
+async function forgetStoredToken(){await vaultClear();$("rememberToken").checked=false}
+function parseChapters(text){
+ const lines=String(text||"").replace(/^\uFEFF/,"").split(/\r?\n/),out=[];
+ let cur=null,active=false;
+ const ordinal="[一二三四五六七八九十百零〇\\d]+";
+ for(const line of lines){
+  const trimmed=line.trim();
+  const wrapped=trimmed.match(/^【\s*(.+?)\s*】$/);
+  const heading=wrapped?wrapped[1].trim():trimmed;
+  if(/^(研究來源|研究資料|資料來源|參考資料)/.test(heading)){active=false;cur=null;continue}
+  const section=heading.match(new RegExp("^(開場|書本簡介|結語|結尾|第"+ordinal+"章|第"+ordinal+"幕)(?:[｜|：:].*)?$"));
+  if(section){
+   const prefix=section[1],detail=heading.slice(prefix.length).replace(/^[｜|：:]\s*/,"").trim();
+   cur={title:detail||prefix,full:trimmed,dialogue:[]};out.push(cur);active=true;continue;
+  }
+  if(active){
+   const m=line.match(/^主持人\s*[AB](?:（[^）]*）|\([^)]*\))?[：:]\s*(.*)$/);
+   if(m&&cur)cur.dialogue.push(m[1].trim());
+  }
+ }
+ return out;
+}
+async function loadScript(){sourceSha256="";$("episode").disabled=$("pipeline").value==="mini_story";if($("pipeline").value==="mini_story"){const x=await readText("CHATGPT_MINI_STORY.json");if(!x)throw new Error("找不到 CHATGPT_MINI_STORY.json；Mini Story 編輯器需要目前已核准的預製分鏡 JSON");const pkg=JSON.parse(x.text),source=pkg.source||{},slides=(pkg.story||{}).slides||[];sourceSha256=String(source.sha256||"").trim().toLowerCase();if(!/^[a-f0-9]{64}$/.test(sourceSha256)||!slides.length)throw new Error("Mini Story JSON 缺少有效 source.sha256 或 story.slides");window.__miniStoryRaw=JSON.stringify(pkg);const miniEpisodeId="mini_story_"+sourceSha256.slice(0,16);if(![...$("episode").options].some(option=>option.value===miniEpisodeId)){const option=document.createElement("option");option.value=miniEpisodeId;option.textContent=miniEpisodeId;$("episode").appendChild(option)}$("episode").value=miniEpisodeId;$("episode").disabled=true;scriptPath="CHATGPT_MINI_STORY.json";chapters=slides.map((slide,index)=>({title:String(slide.big||slide.chapter_title||("分鏡 "+(index+1))),full:String((slide.source_sections||[]).join(" / ")||slide.big||("分鏡 "+(index+1))),dialogue:(slide.dialogue||[]).map(line=>String(line.text||"").trim()).filter(Boolean)}));return}const candidates=["episodes/"+ep()+"/BOOK_DEEP_DIVE_SCRIPT.TXT"];for(const p of candidates){const x=await readText(p);if(x){scriptPath=p;chapters=parseChapters(x.text);return}}chapters=[];scriptPath=""}
+const KEYWORD_RULES=[
+["Coinbase","Coinbase","cryptocurrency exchange","San Francisco startup"],["Brian Armstrong","Brian Armstrong","Coinbase founder","tech entrepreneur"],["比特幣","Bitcoin","BTC","cryptocurrency"],["以太坊","Ethereum","ETH","smart contract"],["區塊鏈","blockchain","distributed ledger"],["去中心化","decentralization","peer-to-peer network"],["中心化","centralized exchange","custody platform"],["銀行","bank","traditional banking","bank transfer"],["華爾街","Wall Street","New York Stock Exchange","institutional finance"],["監管","cryptocurrency regulation","SEC","government oversight"],["政府","US government","regulatory agency"],["ICO","initial coin offering","token sale"],["代幣","crypto token","token launch"],["泡沫","crypto market bubble","bull market"],["崩跌","crypto market crash","bear market"],["寒冬","crypto winter","bear market"],["駭客","crypto hacking","cybersecurity"],["資安","cybersecurity","data security"],["錢包","cryptocurrency wallet","private key"],["私鑰","private key","hardware wallet"],["交易所","cryptocurrency exchange","trading platform"],["交易平台","crypto trading platform","exchange interface"],["上市","Coinbase Nasdaq listing","stock exchange"],["Nasdaq","Nasdaq","Coinbase direct listing"],["募資","venture capital","startup fundraising"],["投資人","venture capital investor","startup funding"],["新創","technology startup","startup office"],["創業","startup founder","entrepreneurship"],["產品","software product","product development"],["使用者","people using smartphone","mobile app"],["客戶","customer support","financial services"],["信任","trust","financial security"],["風險","financial risk","risk management"],["資產保管","crypto custody","digital asset vault"],["流動性","market liquidity","trading screen"],["價格","cryptocurrency price chart","market data"],["白皮書","crypto whitepaper","technical document"],["程式","software code","computer programming"],["智能合約","smart contract","Ethereum blockchain"],["跨境","cross-border payment","international transfer"],["金融","financial services","global finance"],["矽谷","Silicon Valley","technology campus"],["團隊","startup team meeting","office collaboration"],["內戰","corporate conflict","business meeting"],["破產","bankruptcy","financial distress"],["交易紀錄","financial transaction records","blockchain explorer"],["法遵","financial compliance","KYC identity verification"],["身分驗證","identity verification","KYC"],["客服","customer support agent","call center"],["流量","website traffic","data center servers"]
+];
+function suggestedKeywords(text){const source=String(text||"");const found=[];for(const [term,...keywords] of KEYWORD_RULES){if(source.toLowerCase().includes(term.toLowerCase()))found.push(...keywords)}const unique=[...new Set(found)];if(unique.length<4)unique.push("cryptocurrency industry","digital finance","technology startup");return unique.slice(0,7)}
+function syncChapterSelection(){const index=Number($("chapter").value);document.querySelectorAll(".chapter").forEach((node,i)=>node.classList.toggle("selected",i===index));document.querySelectorAll("#chapterNav button").forEach((node,i)=>node.classList.toggle("active",i===index));renderChapterText()}
+function populateChapters(){const s=$("chapter"),previous=s.value;s.innerHTML="";chapters.forEach((chapter,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=$("pipeline").value==="mini_story"?(i+1)+". "+chapter.title:(i===0?"書本簡介":i+". "+chapter.title);s.append(o)});if(previous!==""&&chapters[Number(previous)])s.value=previous;else if(chapters.length)s.value="0";$("timeline").innerHTML="";$("chapterNav").innerHTML="";chapters.forEach((chapter,i)=>{const el=document.createElement("div");el.className="chapter";el.dataset.index=i;el.innerHTML="<strong>"+(i+1)+". "+escapeHtml(chapter.title)+"</strong><small>"+(assets.filter(a=>Number(a.chapter)===i).length?"已配置素材":"尚無素材")+"</small>";el.onclick=()=>{$("chapter").value=String(i);selectedParagraphIndex=-1;syncChapterSelection();if(selected>=0)preview()};$("timeline").append(el);const nav=document.createElement("button");nav.type="button";nav.innerHTML="<strong>"+(i+1)+". "+escapeHtml(chapter.title)+"</strong><small>"+chapter.dialogue.length+" 段 · "+assets.filter(a=>Number(a.chapter)===i).length+" 筆素材</small>";nav.onclick=()=>{$("chapter").value=String(i);selectedParagraphIndex=-1;syncChapterSelection()};$("chapterNav").append(nav)});syncChapterSelection()}
+function renderChapterText(){const box=$("paragraphGrid");if(!box)return;box.innerHTML="";const chapterIndex=Number($("chapter").value),chapter=chapters[chapterIndex],lines=chapter?.dialogue||[];$("paragraphSummary").textContent=chapter?chapter.title+"｜"+lines.length+" 段口播":"尚未載入";if(!chapter||!lines.length){const empty=document.createElement("div");empty.className="paragraphEmpty";empty.textContent="此章節沒有解析到主持人口播，請確認逐字稿格式。";box.append(empty);return}lines.forEach((line,index)=>{const card=document.createElement("article");card.className="paragraphCard"+(selectedParagraphIndex===index?" active":"");const meta=document.createElement("div");meta.className="paragraphMeta";const speaker=document.createElement("span");speaker.textContent="段落 "+(index+1);const assigned=visualAssigned(chapterIndex,index).map(item=>item.asset);const count=document.createElement("span");count.textContent=assigned.length?"已配置 "+assigned.length+" 筆素材":"尚未配置素材";meta.append(speaker,count);const paragraph=document.createElement("div");paragraph.className="paragraphText";paragraph.textContent=line;const keywordTitle=document.createElement("div");keywordTitle.className="hint";keywordTitle.textContent="建議搜尋關鍵詞（點選可直接搜尋）：";const keywords=document.createElement("div");keywords.className="keywordList";const terms=suggestedKeywords(line);terms.forEach(term=>{const chip=document.createElement("button");chip.type="button";chip.className="keywordChip";chip.textContent=term;chip.title="以此關鍵詞搜尋素材";chip.onclick=()=>openLibraryForParagraph(chapterIndex,index,term);keywords.append(chip)});const actions=document.createElement("div");actions.className="paragraphActions";const find=document.createElement("button");find.type="button";find.className="primary";find.textContent="依此段找素材";find.onclick=()=>openLibraryForParagraph(chapterIndex,index,terms.join(" "));const anchor=document.createElement("button");anchor.type="button";anchor.textContent="設為目前旁白錨點";anchor.onclick=()=>{selectedParagraphIndex=index;$("anchor").value=line;renderChapterText();setStatus("已選取第 "+(index+1)+" 段；新增素材時會自動綁定此章節與段落")};actions.append(find,anchor);const list=document.createElement("div");list.className="paragraphAssets";list.textContent=assigned.length?"已連結："+assigned.map(a=>a.id).join("、"):"";card.append(meta,paragraph,keywordTitle,keywords,actions,list);box.append(card)})}
+function openLibraryForParagraph(chapterIndex,paragraphIndex,query){selectedParagraphIndex=paragraphIndex;$("chapter").value=String(chapterIndex);$("anchor").value=chapters[chapterIndex].dialogue[paragraphIndex];syncChapterSelection();$("librarySearch").value=query;$("libraryType").value="all";renderLibrary();$("libraryDialog").showModal();setStatus("已鎖定「"+chapters[chapterIndex].title+"」第 "+(paragraphIndex+1)+" 段；素材加入時會自動綁定這段旁白")}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function ensureJSZip(){
+  if(window.JSZip&&typeof window.JSZip.loadAsync==="function")return Promise.resolve(window.JSZip);
+  if(window.__bookDeepDiveJSZipPromise)return window.__bookDeepDiveJSZipPromise;
+  const sources=["https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"];
+  window.__bookDeepDiveJSZipPromise=(async()=>{
+    const errors=[];
+    for(const src of sources){
+      try{
+        await new Promise((resolve,reject)=>{
+          const script=document.createElement("script");let settled=false;
+          const finish=error=>{if(settled)return;settled=true;clearTimeout(timer);script.onload=null;script.onerror=null;if(error){script.remove();reject(error)}else resolve()};
+          const timer=setTimeout(()=>finish(new Error("載入逾時："+src)),12000);
+          script.src=src;script.async=true;script.onload=()=>finish();script.onerror=()=>finish(new Error("載入失敗："+src));document.head.appendChild(script);
+        });
+        if(window.JSZip&&typeof window.JSZip.loadAsync==="function")return window.JSZip;
+        errors.push(src+"：載入後找不到 JSZip");
+      }catch(error){errors.push(error.message)}
+    }
+    throw new Error("無法載入 ZIP 解壓元件。已嘗試 jsDelivr、cdnjs、unpkg；請確認網路未封鎖 CDN。"+errors.join("；"));
+  })();
+  return window.__bookDeepDiveJSZipPromise;
+}
+async function loadLibrary(){
+  $("libraryStatus").textContent="正在準備素材清單解壓元件…";
+  await ensureJSZip();
+  $("libraryStatus").textContent="正在讀取最近一次 Pixabay 素材採集結果…";
+  $("libraryList").innerHTML="";
+  for(const url of libraryPreviewUrls)URL.revokeObjectURL(url);
+  libraryPreviewUrls=[];libraryAssets=[];
+  const workflowPaths=["book_deep_dive_asset_curation.yml","pixabay_asset_collector.yml"];
+  const runCandidates=[];
+  for(const workflowPath of workflowPaths){
+    const runsResponse=await fetch(API+"/repos/"+OWNER+"/"+REPO+"/actions/workflows/"+workflowPath+"/runs?status=success&per_page=10",{headers:headers()});
+    if(!runsResponse.ok)continue;
+    const runs=(await runsResponse.json()).workflow_runs||[];
+    for(const run of runs){
+      const response=await fetch(API+"/repos/"+OWNER+"/"+REPO+"/actions/runs/"+run.id+"/artifacts?per_page=100",{headers:headers()});
+      if(!response.ok)continue;
+      const artifacts=(await response.json()).artifacts||[];
+      const artifact=artifacts.find(item=>item.name==="media-library-index"&&!item.expired);
+      if(artifact)runCandidates.push({run,artifact,workflowPath});
+    }
+  }
+  runCandidates.sort((a,b)=>String(b.run.updated_at||b.run.created_at||"").localeCompare(String(a.run.updated_at||a.run.created_at||"")));
+  const selectedArtifact=runCandidates[0]?.artifact||null;
+  if(!selectedArtifact)throw new Error("找不到素材庫預覽索引；請先執行素材採集或本集自動補作工作流程");
+  const download=await fetch(API+"/repos/"+OWNER+"/"+REPO+"/actions/artifacts/"+selectedArtifact.id+"/zip",{headers:headers()});
+  if(!download.ok)throw new Error("下載素材清單失敗（"+download.status+"）");
+  const zip=await window.JSZip.loadAsync(await download.blob());
+  const indexName=Object.keys(zip.files).find(name=>name==="index.json"||name.endsWith("/index.json"));
+  if(!indexName)throw new Error("素材清單壓縮檔缺少 index.json");
+  const index=JSON.parse(await zip.file(indexName).async("string"));
+  for(const item of index.assets||[]){
+    const previewName=Object.keys(zip.files).find(name=>name.endsWith(item.preview_path||""));
+    if(!previewName)continue;
+    const blob=await zip.file(previewName).async("blob");
+    item._preview_url=URL.createObjectURL(blob);libraryPreviewUrls.push(item._preview_url);
+    libraryAssets.push(item);
+  }
+  for(const asset of assets){const cached=libraryAssets.find(item=>(asset.library_asset_key&&item.asset_key===asset.library_asset_key)||(asset.source_url&&item.source_url===asset.source_url));if(cached){asset._url=cached._preview_url;asset._preview_is_image=true;asset.thumbnail_url=cached.thumbnail_url||cached.preview_url||cached._preview_url;asset.title=asset.title||cached.title;asset.media_type=asset.media_type||cached.media_type}}
+  $("libraryStatus").textContent="已載入 "+libraryAssets.length+" 筆素材｜採集工作流程："+selectedArtifact.id+"｜索引時間："+(index.generated_at||"未知");
+  renderLibrary();renderList();if(selected>=0)selectAsset(selected);
+}
+function renderLibrary(){
+  const box=$("libraryList");box.innerHTML="";
+  const query=$("librarySearch").value.trim().toLowerCase(),terms=query.split(/\s+/).filter(Boolean),type=$("libraryType").value;
+  const matches=libraryAssets.filter(item=>{
+    if(type!=="all"&&item.media_type!==type)return false;
+    const text=[item.title,item.tags,item.search_query,(item.keywords||[]).join(" "),item.creator].join(" ").toLowerCase();
+    return !terms.length||terms.some(term=>text.includes(term));
+  });
+  for(const item of matches){
+    const card=document.createElement("div");card.className="libraryCard";
+    const image=document.createElement("img");image.src=item._preview_url;image.alt=item.title||item.asset_key;image.loading="lazy";image.title="點擊放大預覽";
+    image.onclick=()=>previewLibraryAsset(item);
+    const title=document.createElement("b");title.textContent=item.title||item.asset_key.slice(0,12);
+    const meta=document.createElement("small");meta.textContent=(item.media_type==="video"?"影片":"圖片")+" · "+(item.provider||"來源未知")+" · "+(item.duration_seconds?item.duration_seconds+" 秒":"靜態圖片");
+    const keywords=document.createElement("small");keywords.className="libraryKeywords";keywords.textContent="關鍵字："+[...(item.keywords||[]),item.search_query].filter(Boolean).join("、");
+    const button=document.createElement("button");button.className="primary";button.textContent=assets.some(asset=>asset.library_asset_key===item.asset_key)?"已加入本集":"加入本集素材";button.disabled=assets.some(asset=>asset.library_asset_key===item.asset_key);
+    button.onclick=()=>{try{addLibraryAsset(item.asset_key);button.textContent="已加入本集";button.disabled=true}catch(error){setStatus(error.message,true)}};
+    card.append(image,title,meta,keywords,button);box.append(card);
+  }
+  if(!matches.length){const empty=document.createElement("div");empty.className="hint";empty.textContent=libraryAssets.length?"沒有符合關鍵字的素材":"目前素材庫索引沒有可挑選素材";box.append(empty)}
+}
+function previewLibraryAsset(item){
+  const stage=$("libraryPreviewStage");stage.innerHTML="";
+  const media=document.createElement("img");
+  media.src=item._preview_url;media.alt=item.title||item.asset_key;
+  stage.append(media);
+  $("libraryPreviewTitle").textContent=(item.title||item.asset_key)+" · "+(item.media_type==="video"?"影片":"圖片")+" · "+(item.provider||"來源未知");
+  $("libraryPreviewDialog").showModal();
+}
+function addLibraryAsset(key){
+  const source=libraryAssets.find(item=>item.asset_key===key);if(!source)throw new Error("找不到選取的 Cache 素材");
+  const id="cache_"+key.slice(0,12);if(assets.some(item=>item.id===id))throw new Error("這筆素材已經加入本集");
+  const chapter=Number($("chapter").value||0);const paragraph=selectedParagraphIndex>=0?chapters[chapter]?.dialogue?.[selectedParagraphIndex]||"":"";
+  const item={id,type:"other",media_type:source.media_type,media_source:"library",library_asset_key:key,library_metadata:{provider:source.provider,source_id:source.source_id,title:source.title,creator:source.creator,license:source.license,license_url:source.license_url,license_status:source.license_status,search_query:source.search_query,tags:source.tags},chapter,anchor_text:paragraph,duration_seconds:source.media_type==="video"&&$("pipeline").value==="book_deep_dive"?(Number(source.duration_seconds)||3600):8,source_duration_seconds:Number(source.duration_seconds)||null,play_full_source:source.media_type==="video"&&$("pipeline").value==="book_deep_dive",start_seconds:null,source_start_seconds:0,source_end_seconds:null,position:"right",fit:"contain",motion:"evidence",_url:source._preview_url,_preview_is_image:true};
+  assets.push(item);selected=assets.length-1;dirty=true;renderList();selectAsset(selected);
+  $("mediaSource").value="library";$("pixabaySourceFields").classList.add("hidden");
+  $("fileName").textContent="共用 Cache："+(source.title||key)+"｜"+key;
+  renderChapterText();$("libraryDialog").close();setStatus(paragraph?"已加入素材並自動綁定目前段落；請確認顯示時間後保存":"已加入 Cache 素材；請指定旁白錨點／起始秒數與顯示時間，再保存本集");openVisualAssetDetails(selected);
+}
+function renderList(){const box=$("assetList");box.innerHTML="";assets.forEach((a,i)=>{const d=document.createElement("div");d.className="asset"+(i===selected?" active":"");const src=a._url||a.preview_url||(a.file?"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/"+a.file:"");const isVideo=!a._preview_is_image&&(a.media_type==="video"||/\.mp4$/i.test(a.file||""));const thumb=src?(isVideo?'<video src="'+src+'" muted preload="metadata"></video>':'<img src="'+src+'" alt="">'):(a.source_url?'<div class="muted">Pixabay<br>網址素材</div>':'<div class="muted">無預覽</div>');const sourceLabel=a.library_asset_key?"共用 Cache":(a.source_url?"Pixabay 網址":(isVideo?"自備 MP4":"圖片"));d.innerHTML=thumb+"<div><b>"+escapeHtml(a.id)+"</b><small>"+($("pipeline").value==="book_deep_dive"&&Number(a.chapter)===0?"書本簡介":"第 "+(Number(a.chapter)+1)+" 幕")+" · "+a.duration_seconds+" 秒</small><small>"+sourceLabel+" · "+escapeHtml(a.type||"other")+"</small></div>";d.onclick=()=>selectAsset(i);box.append(d)});populateChapters()}
+function selectAsset(i){selected=i;const a=assets[i];$("chapter").value=String(a.chapter??0);selectedParagraphIndex=-1;syncChapterSelection();$("assetId").value=a.id;$("assetType").value=a.type||"other";$("anchor").value=a.anchor_text||"";$("chapter").value=String(a.chapter??1);$("duration").value=a.duration_seconds||8;$("playFullVideo").checked=$("pipeline").value==="book_deep_dive"&&a.media_type==="video"&&a.play_full_source!==false;$("start").value=a.start_seconds??"";$("sourceStart").value=a.source_start_seconds??0;$("sourceEnd").value=a.source_end_seconds??"";$("position").value=a.position||"right";$("fit").value=a.fit||"contain";$("motion").value=a.motion||"evidence";refreshVisualControlHelp();$("useAsThumbnail").checked=Boolean(a.use_as_thumbnail);$("mediaSource").value=a.library_asset_key?"library":(a.source_url?"pixabay":"upload");$("pixabayUrl").value=a.source_url||"";$("pixabaySourceFields").classList.toggle("hidden",$("mediaSource").value!=="pixabay");$("fileName").textContent=a.library_asset_key?"共用 Cache 素材："+a.library_asset_key:(a.source_url?"Pixabay："+a.source_url:(a.file||"尚未選擇圖片或影片"));preview();renderList()}
+function preview(){const a=selected>=0?assets[selected]:null,box=$("preview");box.className="preview"+(a&&a.fit==="cover"?" cover":"");box.innerHTML="";if(a&&a._url){const isVideo=!a._preview_is_image&&(a.media_type==="video"||/\.mp4$/i.test(a.file||""));const media=document.createElement(isVideo?"video":"img");media.src=a._url;media.alt=a.id;if(isVideo){media.controls=true;media.muted=true;media.playsInline=true;media.preload="metadata"}box.append(media)}else if(a&&a.source_url){const link=document.createElement("a");link.href=a.source_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="開啟 Pixabay 原始影片頁面 ↗";link.style.color="var(--accent)";box.append(link)}else{const t=document.createElement("span");t.className="muted";t.textContent="尚未選擇圖片或影片";box.append(t)}if(a){const cap=document.createElement("div");cap.className="overlay";cap.textContent=chapterLabel(a.chapter)+"｜"+(a.anchor_text||"未設定旁白錨點");box.append(cap)}}
+function applyForm(){const id=$("assetId").value.trim();if(!id||!/^[a-zA-Z0-9_-]{1,60}$/.test(id))throw new Error("素材 ID 僅能使用英數、底線與連字號，最多 60 字");const chapter=Number($("chapter").value);let duration=Number($("duration").value);const start=$("start").value===""?null:Number($("start").value);if(!Number.isInteger(chapter)||chapter<0||!chapters[chapter])throw new Error("請先載入有效章節");const maxDuration=$("pipeline").value==="book_deep_dive"?3600:180;if(!duration||duration<.5||duration>maxDuration)throw new Error("顯示秒數需介於 0.5～"+maxDuration);if(start!==null&&(start<0||start>1800))throw new Error("起始秒數需介於 0～1800");const anchor=$("anchor").value.trim();const text=(chapters[chapter].dialogue||[]).join(" ");if(anchor&&!text.includes(anchor))throw new Error("旁白錨點必須存在於所選章節的主持人口播中");if(anchor&&text.split(anchor).length-1!==1)throw new Error("旁白錨點必須在該幕口播中只出現一次，請縮短或更換片語");if(!anchor&&start===null)throw new Error("請設定旁白錨點，或填入明確起始秒數");const duplicate=assets.findIndex((a,i)=>i!==selected&&a.id===id);if(duplicate>=0)throw new Error("素材 ID 已存在");const positionConflict=assets.findIndex((a,i)=>i!==selected&&Number(a.chapter)===chapter&&(a.position||"right")!==$("position").value);if(positionConflict>=0)throw new Error("同一幕的多筆素材必須使用相同畫面版型");const duplicateAnchor=assets.findIndex((a,i)=>i!==selected&&Number(a.chapter)===chapter&&String(a.anchor_text||"").trim()===anchor&&anchor);if(duplicateAnchor>=0)throw new Error("同一幕不可重複使用相同旁白錨點；請為每筆素材選擇不同句子或片語");const old=selected>=0?assets[selected]:{};const previousId=old.id;const type=$("assetType").value;const useAsThumbnail=$("useAsThumbnail").checked;if($("pipeline").value==="mini_story"&&useAsThumbnail)throw new Error("Mini Story 人工素材目前不設定影片縮圖，請取消勾選");const mediaSource=$("mediaSource").value;const staged=stagedFiles.get(previousId||id);const mediaType=mediaSource==="pixabay"?"video":(mediaSource==="library"?old.media_type:((staged?.type==="video/mp4"||/\.mp4$/i.test(old.file||""))?"video":"image"));const playFullVideo=$("pipeline").value==="book_deep_dive"&&mediaType==="video"&&$("playFullVideo").checked;if(playFullVideo){duration=Math.max(.5,Math.min(3600,Number(old.source_duration_seconds)||3600));$("duration").value=String(duration);$("sourceEnd").value="";}const sourceUrl=$("pixabayUrl").value.trim();if(mediaSource==="pixabay"){let parsed;try{parsed=new URL(sourceUrl)}catch(e){throw new Error("請貼上有效的 Pixabay 影片頁面網址")}if(parsed.protocol!=="https:"||!["pixabay.com","www.pixabay.com"].includes(parsed.hostname)||!/^\/videos\/(?:[^/]+-)?\d+\/?$/.test(parsed.pathname))throw new Error("只接受 https://pixabay.com/videos/ 的影片頁面網址")}else if(mediaSource==="library"&&!old.library_asset_key)throw new Error("請先從共用 Cache 素材庫加入素材");else if(mediaSource==="upload"&&!old.file&&!staged)throw new Error("自備 MP4／圖片請先按左側「上傳圖片／影片」");if(useAsThumbnail&&(type!=="book_cover"||mediaType!=="image"))throw new Error("影片不可直接用於縮圖；請另外上傳書籍封面圖片");const sourceStart=Number($("sourceStart").value||0),sourceEnd=$("sourceEnd").value===""?null:Number($("sourceEnd").value);if(sourceStart<0||sourceStart>3600)throw new Error("影片來源起點需介於 0～3600 秒");if(sourceEnd!==null&&(sourceEnd<=sourceStart||sourceEnd>3600))throw new Error("影片來源終點必須大於起點且不超過 3600 秒");if(mediaType==="image"&&(sourceStart>0||sourceEnd!==null))throw new Error("圖片素材不需要影片來源裁切時間");const autoThumbnail=!useAsThumbnail&&type==="book_cover"&&mediaType==="image"&&!assets.some((a,i)=>i!==selected&&a.use_as_thumbnail);const item={...old,id,type,media_type:mediaType,media_source:mediaSource,source_url:mediaSource==="pixabay"?sourceUrl:null,library_asset_key:mediaSource==="library"?old.library_asset_key:null,chapter,anchor_text:anchor,duration_seconds:duration,start_seconds:start,source_start_seconds:mediaType==="video"?sourceStart:0,source_end_seconds:mediaType==="video"&&!playFullVideo?sourceEnd:null,source_duration_seconds:Number(old.source_duration_seconds)||null,play_full_source:playFullVideo,position:$("position").value,fit:$("fit").value,motion:$("motion").value,use_as_thumbnail:useAsThumbnail||autoThumbnail};if(old.auto_generated){item.auto_generated=false;item.asset_origin="human";item.human_edited=true;}if(mediaSource==="pixabay"||mediaSource==="library"){delete item.file;const pending=stagedFiles.get(previousId||id);if(pending?.url)URL.revokeObjectURL(pending.url);stagedFiles.delete(previousId||id)}if(mediaSource==="library"){delete item.source_url;delete item.file;}if(selected>=0){assets[selected]=item;if(previousId!==id&&stagedFiles.has(previousId)){const staged=stagedFiles.get(previousId);stagedFiles.delete(previousId);stagedFiles.set(id,staged);item.file=base()+id+extFromName(staged.name)}}else{assets.push(item);selected=assets.length-1}dirty=true;renderList();selectAsset(selected);setStatus("設定已套用，尚未保存至 GitHub")}
+function fileToData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file)})}
+async function stageFiles(files){const replaceSelected=replaceSelectedOnNextUpload;replaceSelectedOnNextUpload=false;for(let index=0;index<files.length;index++){const f=files[index];const isImage=/^image\/(jpeg|png|webp)$/.test(f.type),isVideo=f.type==="video/mp4";if(!isImage&&!isVideo)throw new Error(f.name+" 格式不支援；圖片限 JPG/PNG/WebP，影片限 MP4");const limit=isVideo?25*1024*1024:10*1024*1024;if(f.size>limit)throw new Error(f.name+" 超過 "+(isVideo?"25MB 影片":"10MB 圖片")+" 上限，請先壓縮");const id=f.name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9_-]/g,"_").slice(0,40)||(isVideo?"video":"image");let asset=(replaceSelected&&files.length===1&&selected>=0)?assets[selected]:assets.find(a=>a.id===id);if(!asset){assets.push({id,type:"other",media_type:isVideo?"video":"image",chapter:Number($("chapter").value||0),anchor_text:"",duration_seconds:isVideo&&$("pipeline").value==="book_deep_dive"?3600:8,source_duration_seconds:null,play_full_source:isVideo&&$("pipeline").value==="book_deep_dive",start_seconds:null,source_start_seconds:0,source_end_seconds:null,position:"right",fit:"contain",motion:"evidence"});asset=assets[assets.length-1]}const assetId=asset.id;const data=await fileToData(f);stagedFiles.set(assetId,{name:f.name,base64:data,type:f.type,url:URL.createObjectURL(f)});asset.file=base()+assetId+extFor(f.type);asset.media_type=isVideo?"video":"image";asset.media_source="upload";delete asset.source_url;$("mediaSource").value="upload";$("pixabaySourceFields").classList.add("hidden");$("pixabayUrl").value="";if(isImage){asset.source_start_seconds=0;asset.source_end_seconds=null}asset._url=stagedFiles.get(assetId).url;if(isVideo){const detected=await detectVideoDuration(asset._url);asset.source_duration_seconds=detected;if($("pipeline").value==="book_deep_dive"){asset.duration_seconds=Math.min(3600,detected||3600);asset.play_full_source=true;$("duration").value=String(asset.duration_seconds);$("playFullVideo").checked=true}else{asset.duration_seconds=8;asset.play_full_source=false;$("playFullVideo").checked=false}}else{asset.source_duration_seconds=null;asset.play_full_source=false;$("playFullVideo").checked=false}selected=assets.indexOf(asset);dirty=true}renderList();if(selected>=0)selectAsset(selected);setStatus("圖片／影片已加入暫存；請完成錨點與時間設定後保存")}
+function extFor(t){return t==="image/png"?".png":t==="image/webp"?".webp":t==="video/mp4"?".mp4":".jpg"}
+function extFromName(n){const e=(n.match(/\.[^.]+$/)||[".jpg"])[0].toLowerCase();return [".jpg",".jpeg",".png",".webp",".mp4"].includes(e)?(e===".jpeg"?".jpg":e):".jpg"}
+function newAsset(){selected=-1;$("assetId").value="";$("assetType").value="other";$("anchor").value="";$("mediaSource").value="pixabay";$("pixabayUrl").value="";$("pixabaySourceFields").classList.remove("hidden");$("duration").value=$("pipeline").value==="book_deep_dive"?3600:8;$("playFullVideo").checked=$("pipeline").value==="book_deep_dive";$("start").value="";$("sourceStart").value=0;$("sourceEnd").value="";$("position").value="right";$("fit").value="contain";$("motion").value="evidence";refreshVisualControlHelp();$("useAsThumbnail").checked=false;$("fileName").textContent="尚未設定 Pixabay 網址或上傳檔案";if(chapters.length&&!chapters[Number($("chapter").value)])$("chapter").value=$("pipeline").value==="mini_story"?"0":"1";preview();renderList()}
+async function connect(){token=$("token").value.trim();if(!token)throw new Error("請輸入 GitHub Token");const user=await fetch(API+"/user",{headers:headers()});if(!user.ok){if($("rememberToken").checked)await forgetStoredToken();throw new Error("Token 驗證失敗或已失效；請檢查 Token 權限／到期日並重新輸入")}const repo=await fetch(API+"/repos/"+OWNER+"/"+REPO,{headers:headers()});if(!repo.ok)throw new Error("無法讀取指定 Repository");if($("rememberToken").checked){await rememberToken(token);setStatus("Token 已加密保存；GitHub 已連線。")}else{await forgetStoredToken()}if($("pipeline").value==="book_deep_dive"){await loadBookCatalog();setStatus("GitHub 已連線。請選擇 EP，再按「載入本集」；連線不會自動讀取腳本或素材。");return}await loadScript();if(!chapters.length)throw new Error("找不到 Mini Story 原稿或章節格式不符");await readManifest();await readVisualPlan();try{await loadLibrary()}catch(libraryError){$("libraryStatus").textContent="素材庫暫時無法載入："+libraryError.message}document.body.classList.add("visual-workspace");$("fileName").textContent="已載入 "+scriptPath;populateChapters();renderVisualEpisodeOverview();setStatus("已連線並載入 Mini Story："+ep()+"；"+chapters.length+" 個分鏡、"+assets.length+" 筆既有素材。");wizardGo(1)}
+async function loadSelectedEpisode(){if($("pipeline").value!=="book_deep_dive")throw new Error("Mini Story 不使用 EP01／EP02／EP03 選集；請按「連線並載入 Mini Story」");if(!token)throw new Error("請先連線 GitHub");if(!ep())throw new Error("請先選擇 EP01／EP02／EP03");chapters=[];assets=[];visualPlan=[];selected=-1;selectedParagraphIndex=-1;scriptPath="";$("visualDashboard").style.display="none";$("visualParagraphWorkspace").style.display="none";await loadScript();if(!chapters.length)throw new Error("找不到本集逐字稿或章節格式不符");await readManifest();await readVisualPlan();try{await loadLibrary()}catch(libraryError){$("libraryStatus").textContent="素材庫暫時無法載入："+libraryError.message}$("fileName").textContent="已載入 "+scriptPath;populateChapters();renderVisualEpisodeOverview();setStatus("已手動載入 "+ep()+"："+chapters.length+" 個章節、"+assets.length+" 筆素材、"+visualPlan.length+" 段視覺規劃。");maybeAutoCurateOnLoad();}
+const AUTO_CURATE_ON_LOAD_DEFAULT=true;let autoCurateDispatchedForEpisode="";function maybeAutoCurateOnLoad(){if(!$("autoCurateOnLoad")||!($("autoCurateOnLoad").checked))return;const key=$("pipeline").value+":"+(scriptPath||ep());if(autoCurateDispatchedForEpisode===key)return;autoCurateDispatchedForEpisode=key;dispatchAutoCuration().catch(e=>setStatus("自動補齊未完成："+e.message,true));}
+async function dispatchAutoCuration(){
+ if(!token||!scriptPath||!chapters.length)throw new Error("請先連線並載入目前 Mini Story／Book Deep Dive");
+ const mini=$("pipeline").value==="mini_story",button=$("visualAutoCurate");button.disabled=true;button.textContent="正在分析缺少素材的段落…";
+ try{
+  if(!mini){const response=await fetch(API+"/repos/"+OWNER+"/"+REPO+"/actions/workflows/book_deep_dive_asset_curation.yml/dispatches",{method:"POST",headers:{...headers(),"Content-Type":"application/json"},body:JSON.stringify({ref:"main",inputs:{episode_id:ep(),mode:"missing_only"}})});if(!response.ok){const detail=await response.text();throw new Error("啟動自動補作失敗（"+response.status+"）。請確認 Token 有 Actions: Read and write 權限。"+detail.slice(0,220))}setStatus("已排入 "+ep()+" 的逐段素材補作工作流程。完成後按「重新整理狀態」。");$("libraryStatus").textContent="補作工作流程已啟動；可在 GitHub Actions 查看執行進度。";return}
+  if(!libraryAssets.length)await loadLibrary();
+  if(!libraryAssets.length)throw new Error("共用素材庫目前沒有可用素材；請先執行素材採集工作流程，再按重新整理狀態。");
+  const used=new Set(assets.map(a=>a.library_asset_key).filter(Boolean)),added=[],unmatched=[],seenAnchors=new Set(),licenseOk=new Set(["commercial_allowed_with_restrictions","original"]);
+  chapters.forEach((chapter,ci)=>(chapter.dialogue||[]).forEach((line,pi)=>{
+   const anchorKey=ci+":"+normalizeAnchorText(line);if(visualAssigned(ci,pi).length||seenAnchors.has(anchorKey))return;
+   const terms=suggestedKeywords(line).filter(term=>!/^(cryptocurrency industry|digital finance|technology startup)$/i.test(term));
+   const ranked=libraryAssets.filter(item=>!used.has(item.asset_key)&&licenseOk.has(item.license_status)).map(item=>{const hay=[item.title,item.tags,item.search_query,(item.keywords||[]).join(" "),item.creator].join(" ").toLowerCase();let score=0;for(const term of terms){const q=term.toLowerCase();if(q.length>2&&hay.includes(q))score+=4;for(const word of q.split(/[^a-z0-9\u4e00-\u9fff]+/).filter(w=>w.length>=4))if(hay.includes(word))score+=1}return {item,score}}).sort((a,b)=>b.score-a.score);
+   const best=ranked[0];if(!best||best.score<2){unmatched.push("分鏡 "+(ci+1)+"／段落 "+(pi+1));return}
+   const source=best.item,key=source.asset_key;used.add(key);seenAnchors.add(anchorKey);let id=("mini_auto_c"+(ci+1)+"_p"+(pi+1)).slice(0,60),suffix=2;while(assets.some(item=>item.id===id)||added.some(item=>item.id===id))id=("mini_auto_c"+(ci+1)+"_p"+(pi+1)+"_"+suffix++).slice(0,60);const kind=classifyVisualParagraph(line);
+   const position=kind==="timeline"||kind==="comparison"?"left":"right";
+   added.push({id,type:"other",media_type:source.media_type,media_source:"library",library_asset_key:key,library_metadata:{provider:source.provider,source_id:source.source_id,title:source.title,creator:source.creator,license:source.license,license_url:source.license_url,license_status:source.license_status,search_query:source.search_query,tags:source.tags},chapter:ci,anchor_text:line,duration_seconds:8,source_duration_seconds:Number(source.duration_seconds)||null,play_full_source:false,start_seconds:null,source_start_seconds:0,source_end_seconds:null,position,fit:"contain",motion:visualMotionForType(kind,pi),_url:source._preview_url,_preview_is_image:true});
+  }));
+  if(!added.length){setStatus("沒有找到達到相關性門檻的素材；未修改任何段落。"+(unmatched.length?"待補："+unmatched.join("、"):"目前所有段落已有素材。"));return}
+  const positionByChapter=new Map();for(const item of assets)positionByChapter.set(Number(item.chapter),item.position||"right");
+  for(const item of added){if(positionByChapter.has(item.chapter))item.position=positionByChapter.get(item.chapter);else positionByChapter.set(item.chapter,item.position)}
+  assets.push(...added);dirty=true;selected=-1;renderList();renderVisualEpisodeOverview();await saveAll();
+  if(dirty)setStatus("已將 "+added.length+" 筆合格素材加入暫存，但尚未保存至 GitHub；未找到合格素材 "+unmatched.length+" 段。請按「保存本集全部素材」完成保存。");
+  else setStatus("Mini Story 自動補齊並保存完成：新增 "+added.length+" 筆共用素材；未找到合格素材 "+unmatched.length+" 段。"+(unmatched.length?"待補："+unmatched.join("、"):""));
+ }finally{button.disabled=false;button.textContent="自動補齊缺少素材"}
+}
+
+function classifyVisualParagraph(text){
+ const value=String(text||"");
+ if(/(?:19|20)\d{2}年|\d{1,2}月\d{1,2}日|歷史|演進|歷程|時間線|此前|隨後/.test(value))return "timeline";
+ if(/流程|步驟|如何運作|機制|首先|接著|最後|傳導|資金流向/.test(value))return "process";
+ if(/比較|對比|差異|相較|優劣|另一方面| versus | vs\.?/.test(value))return "comparison";
+ if(/\d+(?:\.\d+)?%|數據|統計|指標|市值|交易量|成長率|下降|上升/.test(value))return "data";
+ if(/研究|報告|來源|證據|根據|公告|文件|調查/.test(value))return "evidence";
+ if(/然而|但是|風險|衝擊|問題|結論|代表|意味/.test(value))return "quote";
+ return "evidence";
+}
+function visualMotionForType(type,index){
+ const choices={timeline:["timeline","evidence"],process:["process","focus"],comparison:["comparison","focus"],data:["data","evidence"],evidence:["evidence","focus"],quote:["focus","evidence"]};
+ const row=choices[type]||choices.evidence;return row[index%row.length];
+}
+async function dispatchAutoLayout(){
+ const mini=$("pipeline").value==="mini_story";
+ if(!token||!ep()||!scriptPath)throw new Error("請先連線 GitHub 並載入目前集數／版本");
+ if(dirty||stagedFiles.size)throw new Error("目前有尚未保存的素材變更；請先保存，再執行自動編排，避免遺失暫存檔案。");
+ if(!assets.length)throw new Error("本集沒有既有素材可供編排；此功能不會搜尋或下載新素材");
+ const button=$("visualAutoLayout");button.disabled=true;button.textContent="正在分析並編排…";
+ try{
+  const original=assets.map(a=>({id:a.id,chapter:a.chapter,anchor_text:a.anchor_text,source_url:a.source_url,library_asset_key:a.library_asset_key,file:a.file,media_source:a.media_source}));
+  const positionByChapter=new Map();
+  const positions=["right","left","right_wide","left_wide"];
+  assets.forEach((asset,index)=>{
+   const chapter=Number(asset.chapter);if(!positionByChapter.has(chapter)){
+    const chapterText=(chapters[chapter]?.dialogue||[]).join(" ");const type=classifyVisualParagraph(chapterText);
+    const preferred=mini?({timeline:"left",process:"right",comparison:"left",data:"right",evidence:"left",quote:"right"}[type]||positions[chapter%2]):({timeline:"left_wide",process:"right_wide",comparison:"left",data:"right",evidence:"left",quote:"right"}[type]||positions[chapter%positions.length]);
+    positionByChapter.set(chapter,preferred);
+   }
+   const line=String(asset.anchor_text||"");const type=classifyVisualParagraph(line||((chapters[chapter]?.dialogue||[]).join(" ")));
+   asset.position=positionByChapter.get(chapter);
+   asset.motion=visualMotionForType(type,index);
+   if(!["contain","cover"].includes(asset.fit))asset.fit="contain";
+  });
+  const after=assets.map(a=>({id:a.id,chapter:a.chapter,anchor_text:a.anchor_text,source_url:a.source_url,library_asset_key:a.library_asset_key,file:a.file,media_source:a.media_source}));
+  if(JSON.stringify(original)!==JSON.stringify(after))throw new Error("安全檢查失敗：編排過程意外改動素材來源或段落指派，已停止保存");
+  const manifestPath=base()+"assets.json";const manifestResponse=await api(manifestPath);const clean=assets.map(({_url,...rest})=>rest);
+  const manifest=JSON.stringify({schema_version:1,pipeline:$("pipeline").value,episode_id:ep(),source_sha256:sourceSha256||null,assets:clean},null,2)+"\n";
+  await api(manifestPath,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Auto-layout existing "+$("pipeline").value+" assets "+ep(),content:btoa(unescape(encodeURIComponent(manifest))),branch:"main",sha:manifestResponse.sha})});
+  assets=clean;dirty=false;renderList();renderVisualEpisodeOverview();
+  const types=[...new Set(assets.map(a=>classifyVisualParagraph(a.anchor_text||"")))];
+  setStatus("自動編排已保存："+ep()+"，更新 "+assets.length+" 筆既有素材的版位／動態；來源網址、素材 ID、檔案與旁白錨點均保持不變。分類："+types.join("、"));
+ }finally{button.disabled=false;button.textContent="自動編排現有素材"}
+}
+
+async function saveAll(){if(selected>=0)applyForm();if(!token)throw new Error("尚未連線");if(!scriptPath)throw new Error("尚未載入逐字稿");if(!assets.length)throw new Error("本集尚無素材");const ids=new Set(),anchors=new Set(),positions=new Map();for(const a of assets){if(ids.has(a.id))throw new Error("素材 ID 重複："+a.id);ids.add(a.id);const scenePosition=positions.get(Number(a.chapter));if(scenePosition&&scenePosition!==(a.position||"right"))throw new Error("同一幕的多筆素材必須使用相同畫面版型");positions.set(Number(a.chapter),a.position||"right");if(a.media_source==="pixabay"){if(!a.source_url)throw new Error("素材 "+a.id+" 缺少 Pixabay 網址");}else if(a.media_source==="library"){if(!/^[a-f0-9]{32}$/.test(String(a.library_asset_key||"")))throw new Error("素材 "+a.id+" 缺少有效 Cache 素材 ID");}else if(!a.file)throw new Error("素材 "+a.id+" 尚未上傳圖片或影片");const speech=(chapters[a.chapter]?.dialogue||[]).join(" ");if(!a.anchor_text&&a.start_seconds==null)throw new Error("素材 "+a.id+" 必須設定旁白錨點或明確起始秒數");if(a.anchor_text&&!speech.includes(a.anchor_text))throw new Error("素材 "+a.id+" 的旁白錨點不在所選章節");if(a.anchor_text&&speech.split(a.anchor_text).length-1!==1)throw new Error("素材 "+a.id+" 的旁白錨點在該幕出現多次");if(a.anchor_text){const anchorKey=String(a.chapter)+":"+String(a.anchor_text).trim();if(anchors.has(anchorKey))throw new Error("同一幕不可重複使用相同旁白錨點："+a.id);anchors.add(anchorKey)}}
+const pixabayCount=assets.filter(a=>a.media_source==="pixabay").length,libraryCount=assets.filter(a=>a.media_source==="library").length;if(!confirm("即將上傳 "+stagedFiles.size+" 個自備圖片／MP4 檔、保存 "+pixabayCount+" 個 Pixabay 網址、引用 "+libraryCount+" 筆加密 Cache 素材及 "+assets.length+" 筆素材設定。Cache 原始素材不會公開或提交 Git。確定繼續？"))return;
+let count=0;for(const [id,f] of stagedFiles){const a=assets.find(x=>x.id===id);let old=null;try{old=await api(a.file)}catch(e){if(!String(e).includes("404"))throw e}const body={message:"Upload visual asset "+$("pipeline").value+" "+ep()+"/"+id,content:f.base64,branch:"main"};if(old)body.sha=old.sha;await api(a.file,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});count++;setStatus("素材上傳 "+count+"/"+stagedFiles.size+"："+id)}
+const clean=assets.map(({_url,...rest})=>{const a={...rest};if(a.media_source==="pixabay")delete a.file;return a});const manifest=JSON.stringify({schema_version:1,pipeline:$("pipeline").value,episode_id:ep(),source_sha256:sourceSha256||null,assets:clean},null,2)+"\n";let old=null;try{old=await api(base()+"assets.json")}catch(e){if(!String(e).includes("404"))throw e}const body={message:"Save visual asset manifest "+$("pipeline").value+" "+ep(),content:btoa(unescape(encodeURIComponent(manifest))),branch:"main"};if(old)body.sha=old.sha;await api(base()+"assets.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});assets=clean;for(const asset of assets){if(asset.library_asset_key){const cached=libraryAssets.find(item=>item.asset_key===asset.library_asset_key);if(cached)asset._url=cached._preview_url;}}stagedFiles.clear();dirty=false;renderList();if(selected>=0)selectAsset(selected);setStatus("保存完成：自備檔案 "+count+" 個、Pixabay 網址 "+pixabayCount+" 筆、Cache 素材引用 "+libraryCount+" 筆、素材設定 "+assets.length+" 筆；請重新執行 Book Deep Dive 製片")}
+function removeAsset(){if(selected<0)return;if(!confirm("從本集設定移除此素材？已上傳的圖片檔不會自動刪除，以免誤刪其他版本。"))return;stagedFiles.delete(assets[selected].id);assets.splice(selected,1);selected=-1;dirty=true;newAsset();setStatus("素材已移除；保存後更新本集設定")}
+$("chapter").onchange=syncChapterSelection;$("pipeline").onchange=()=>{const next=$("pipeline").value;if((dirty||stagedFiles.size)&&!confirm("切換製片類型會清除目前尚未保存的素材變更，確定切換？")){$("pipeline").value=activePipeline;return}for(const staged of stagedFiles.values())if(staged.url)URL.revokeObjectURL(staged.url);stagedFiles.clear();activePipeline=next;syncPipelineEpisodeControls();assets=[];selected=-1;dirty=false;sourceSha256="";$("episode").value=next==="book_deep_dive"?"crypto_king":"";$("episode").readOnly=next==="mini_story";$("assetList").innerHTML="";$("timeline").innerHTML="";$("chapterText").innerHTML="";$("fileName").textContent="請重新連線載入目前腳本／分鏡";$("useAsThumbnail").checked=false;$("useAsThumbnail").disabled=next==="mini_story";$("playFullVideo").checked=false;refreshVisualControlHelp();setStatus("製片類型已切換；請按「連線並載入」")};syncPipelineEpisodeControls();$("useAsThumbnail").disabled=$("pipeline").value==="mini_story";$("mediaSource").onchange=()=>{$("pixabaySourceFields").classList.toggle("hidden",$("mediaSource").value!=="pixabay");if($("mediaSource").value==="pixabay")$("pixabayUrl").focus();else if(selected>=0&&assets[selected].source_url)$("fileName").textContent="請上傳自備 MP4，否則此素材無法保存"};$("connect").onclick=()=>connect().catch(e=>setStatus(e.message,true));$("loadEpisode").onclick=()=>loadSelectedEpisode().catch(e=>setStatus(e.message,true));$("episode").onchange=()=>{chapters=[];assets=[];visualPlan=[];selected=-1;selectedParagraphIndex=-1;scriptPath="";$("loadEpisode").disabled=!token||!ep();$("visualDashboard").style.display="none";$("visualParagraphWorkspace").style.display="none";$("visualEpisodeSummary").textContent="已選擇 "+($("episode").selectedOptions[0]?.textContent||"集數")+"；請按「載入本集」讀取內容。";setStatus("集數已變更，尚未載入。")};$("forgetToken").onclick=async()=>{try{await forgetStoredToken();token="";$("token").value="";setStatus("已清除此瀏覽器記住的 Token")}catch(e){setStatus("清除失敗："+e.message,true)}};$("newAsset").onclick=newAsset;$("uploadFiles").onclick=()=>{replaceSelectedOnNextUpload=false;$("fileInput").click()};$("replaceFile").onclick=()=>{replaceSelectedOnNextUpload=true;$("fileInput").click()};$("fileInput").onchange=e=>{const files=[...e.target.files];e.target.value="";stageFiles(files).catch(x=>setStatus(x.message,true))};$("saveAsset").onclick=()=>{try{applyForm()}catch(e){setStatus(e.message,true)}};$("saveAll").onclick=()=>saveAll().catch(e=>setStatus(e.message,true));$("deleteAsset").onclick=removeAsset;$("openLibrary").onclick=()=>{if(!$("libraryDialog").open)$("libraryDialog").showModal()};$("closeLibrary").onclick=()=>$("libraryDialog").close();$("closeLibraryPreview").onclick=()=>$("libraryPreviewDialog").close();$("libraryDialog").addEventListener("click",event=>{if(event.target===$("libraryDialog"))$("libraryDialog").close()});$("libraryPreviewDialog").addEventListener("click",event=>{if(event.target===$("libraryPreviewDialog"))$("libraryPreviewDialog").close()});$("refreshLibrary").onclick=()=>loadLibrary().catch(e=>{if($("libraryStatus"))$("libraryStatus").textContent="素材庫載入失敗："+e.message});$("librarySearch").oninput=renderLibrary;$("libraryType").onchange=renderLibrary;$("mediaSource").onchange=()=>{$("pixabaySourceFields").classList.toggle("hidden",$("mediaSource").value!=="pixabay");if($("mediaSource").value==="pixabay"&&$("pipeline").value==="book_deep_dive"){$("playFullVideo").checked=true;if(Number($("duration").value)<=8)$("duration").value=3600;}refreshVisualControlHelp()};
+$("drop").ondragover=e=>{e.preventDefault();$("drop").style.borderColor="var(--accent)"};$("drop").ondrop=e=>{e.preventDefault();$("drop").style.borderColor="";stageFiles([...e.dataTransfer.files]).catch(x=>setStatus(x.message,true))};
+document.querySelectorAll("[data-scroll-target]").forEach(button=>button.addEventListener("click",()=>{const target=$(button.dataset.scrollTarget);if(target)target.scrollIntoView({behavior:"smooth",block:"start"})}));
+$("mobileSave").onclick=()=>{$("saveAll").click();$("settingsPanel").scrollIntoView({behavior:"smooth",block:"start"})};
+
+let wizardStep=0;
+const wizardNames=[
+ ["選擇集數","先選擇要編輯的 EP，再連線載入該集腳本與素材。"],
+ ["選擇章節","選擇要處理的章節；章節可隨時切換，不必一次完成全部章節。"],
+ ["挑選素材","從口播段落開始，搜尋共用素材庫，或上傳自己的圖片／影片。"],
+ ["設定素材","確認素材來源、旁白錨點、顯示秒數、位置與動態效果。"],
+ ["預覽與保存","檢查本集素材與畫面預覽，最後一次保存到 GitHub。"]
+];
+function initWizard(){
+ document.body.classList.add("wizard-mode");
+ const intro=$("wizardIntro"),connection=$("connectionStep"),chapter=$("chapterBrowser"),layout=document.querySelector(".layout");
+ const library=layout?.children[0],asset=$("assetPanel"),preview=$("previewPanel"),settings=$("settingsPanel");
+ const steps=[connection,chapter,library,asset,settings,preview];
+ const host=document.createElement("div");host.id="wizardSteps";
+ const containers=steps.map((node,index)=>{const box=document.createElement("section");box.className="wizardStep";box.dataset.step=index===0?0:(index===1?1:(index===2||index===3?2:(index===4?3:4)));if(node)box.append(node);host.append(box);return box});
+ intro.after(host);
+ const saveAll=$("saveAll");if(saveAll){const actions=saveAll.parentElement;preview.append(saveAll);if(actions&&!actions.children.length)actions.remove()}
+ if(layout)layout.remove();
+ $("wizardProgress").querySelectorAll("[data-wizard-step]").forEach(button=>button.addEventListener("click",()=>wizardGo(Number(button.dataset.wizardStep))));
+ wizardGo(0);
+}
+function wizardGo(step){
+ wizardStep=Math.max(0,Math.min(4,step));
+ document.querySelectorAll("#wizardSteps .wizardStep").forEach(box=>box.classList.toggle("active",Number(box.dataset.step)===wizardStep));
+ document.querySelectorAll("#wizardProgress button").forEach(button=>{const n=Number(button.dataset.wizardStep);button.classList.toggle("active",n===wizardStep);button.classList.toggle("done",n<wizardStep)});
+ $("wizardTitle").textContent=wizardNames[wizardStep][0];
+ $("wizardHelp").textContent=wizardNames[wizardStep][1];
+ const labels=["EP："+($("episode").selectedOptions[0]?.textContent||"尚未選擇"),"章節："+(chapters[Number($("chapter").value)]?.title||"尚未載入"),"素材："+assets.length+" 筆","目前編輯："+(selected>=0?assets[selected].id:"尚未選取素材"),"待保存素材："+assets.length+" 筆"];
+ $("wizardSummary").innerHTML="<strong>"+labels[wizardStep]+"</strong>";
+ let actions=$("wizardActions");if(!actions){actions=document.createElement("div");actions.id="wizardActions";actions.className="wizardActions";$("wizardSteps").append(actions)}
+ actions.innerHTML="";
+ const back=document.createElement("button");back.type="button";back.textContent="← 上一步";back.disabled=wizardStep===0;back.onclick=()=>wizardGo(wizardStep-1);
+ const next=document.createElement("button");next.type="button";next.className="primary";
+ if(wizardStep===4){next.textContent="保存本集至 GitHub";next.onclick=()=>saveAll().catch(e=>setStatus(e.message,true))}
+ else{next.textContent=wizardStep===3?"前往預覽 →":"下一步 →";next.onclick=()=>{try{if(wizardStep===0&&!scriptPath)throw new Error("請先選擇 EP 並完成 GitHub 連線載入");if(wizardStep===3&&selected>=0)applyForm();if(wizardStep===2&&selected>=0)applyForm();wizardGo(wizardStep+1)}catch(e){setStatus(e.message,true)}}}
+ actions.append(back,next);
+ if(wizardStep===1||wizardStep===2||wizardStep===3){const skip=document.createElement("button");skip.type="button";skip.textContent=wizardStep===3?"不調整，前往預覽":"暫時略過";skip.onclick=()=>wizardGo(wizardStep+1);actions.insertBefore(skip,next)}
+ if(wizardStep===3&&selected<0){next.textContent="略過素材設定 →"}
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+function detectVideoDuration(url){return new Promise(resolve=>{const video=document.createElement("video");video.preload="metadata";video.onloadedmetadata=()=>{const duration=Number.isFinite(video.duration)&&video.duration>0?video.duration:null;video.removeAttribute("src");video.load();resolve(duration)};video.onerror=()=>resolve(null);video.src=url})}
+function refreshVisualControlHelp(){
+ const positions={right:"文字區較寬，素材固定在右側，適合一般照片、人物與文件。",left:"素材固定在左側，文字在右側，適合先看畫面再讀說明。",left_wide:"左側素材約佔 55%，右側文字較窄，適合主體清楚的大圖或影片。",right_wide:"右側素材約佔 55%，左側文字較窄，適合主體清楚的大圖或影片。",full_background:"素材鋪滿整個畫面作背景；文字卡片會浮在上層，適合氣氛畫面或場景影像。",full_overlay:"素材以半透明方式覆蓋全畫面；文字保留在最上層，適合強調現場感或背景動態。"};
+ const motions={evidence:"證據浮現：素材由淡到清晰，適合文件、歷史照片、來源證據。",focus:"重點聚焦：素材由較小逐漸放大，適合主角、產品或關鍵物件。",timeline:"由左展開：畫面從左向右揭露，適合歷史照片、時間線與前後演變。",process:"由上展開：畫面由上往下揭露，適合流程圖、步驟或操作畫面。",comparison:"中央展開：從中央向兩側展開，適合比較圖、雙方對照。",data:"由下展開：由下往上揭露，適合數據圖表與指標。","":"靜態：不加進場動態，適合需要長時間閱讀的文件、圖表或封面。"};
+ const categories={book_cover:"書籍封面：素材管理分類；另外可勾選用作本集 YouTube 縮圖。渲染畫面不會因此自動變版型。",author:"作者／人物：標記人物照片或肖像，方便搜尋與管理；不改變渲染方式。",historical_photo:"歷史照片：標記歷史影像，方便辨識與管理；不改變渲染方式。",chart:"數據圖表：標記圖表或數據視覺，方便管理；不會自動套用數據動畫。",company:"公司／產品：標記企業、交易所、產品或品牌畫面，方便管理；不改變渲染方式。",document:"文件／截圖：標記報告、新聞、法規或文件畫面，方便管理；不改變渲染方式。",other:"其他：沒有上述用途時使用。分類只供素材管理，不會改變畫面位置或動態。"};
+ const isBookDeepDive=$("pipeline").value==="book_deep_dive";
+ if($("position")){Array.from($("position").options).forEach(option=>{option.hidden=!isBookDeepDive&&!["left","right"].includes(option.value)});if(!isBookDeepDive&&!["left","right"].includes($("position").value))$("position").value="right"}
+ if($("positionHelp"))$("positionHelp").textContent=positions[$("position").value]||positions.right;
+ if($("positionDemo"))$("positionDemo").dataset.layout=$("position").value;
+ if($("motionHelp"))$("motionHelp").textContent=motions[$("motion").value]||motions.evidence;
+ if($("categoryHelp"))$("categoryHelp").textContent=categories[$("assetType").value]||categories.other;
+ if($("motionDemo"))$("motionDemo").dataset.motion=$("motion").value||"static";
+ if($("duration"))$("duration").max=$("pipeline").value==="book_deep_dive"?3600:180;
+ if($("playFullVideo"))$("playFullVideo").disabled=$("pipeline").value!=="book_deep_dive";
+ if($("durationHelp"))$("durationHelp").textContent=$("pipeline").value!=="book_deep_dive"?"Mini Story 保持原本最多 180 秒的手動顯示時間；完整素材播放選項只供 Book Deep Dive 使用。":($("playFullVideo").checked?"完整播放：使用偵測到的素材秒數；若無法讀取秒數，會以章節可用的最長時間安排，影片來源終點留白即播放到片尾。圖片預設 8 秒。":"圖片預設 8 秒；影片可手動輸入顯示秒數。影片來源終點留白代表來源影片播放到片尾。");
+}
+function normalizeAnchorText(value){return String(value||"").normalize("NFKC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,"")}
+function assetMatchesParagraph(asset,line){const anchor=normalizeAnchorText(asset.anchor_text);return Boolean(anchor)&&normalizeAnchorText(line).includes(anchor)}
+function visualAssigned(chapterIndex,paragraphIndex){const line=chapters[chapterIndex]?.dialogue?.[paragraphIndex]||"";return assets.map((a,i)=>({asset:a,index:i})).filter(x=>assetMatchesParagraph(x.asset,line))}
+function visualPlanForParagraph(chapterIndex,paragraphIndex){const line=chapters[chapterIndex]?.dialogue?.[paragraphIndex]||"";const anchor=normalizeAnchorText(line);return visualPlan.find(item=>{const planned=normalizeAnchorText(item.narration_text||item.anchor_text);return Boolean(planned)&&Boolean(anchor)&&(anchor.includes(planned)||planned.includes(anchor))})||null}
+let visualCurrent={chapter:-1,paragraph:-1,keyword:""};
+function renderVisualEpisodeOverview(){
+ document.body.classList.add("visual-workspace");document.body.classList.remove("workspace-open");
+ $("visualDashboard").style.display="block";$("visualParagraphWorkspace").style.display="none";
+ const totalParagraphs=chapters.reduce((sum,chapter)=>sum+(chapter.dialogue||[]).length,0);
+ const coveredParagraphs=chapters.reduce((sum,chapter,ci)=>sum+(chapter.dialogue||[]).filter((line,pi)=>visualAssigned(ci,pi).length>0).length,0);
+ $("visualEpisodeSummary").textContent="EP："+($("episode").selectedOptions[0]?.textContent||ep())+"｜"+chapters.length+" 個章節｜"+coveredParagraphs+"/"+totalParagraphs+" 個口播段落已有素材｜"+assets.length+" 筆素材｜"+visualPlan.length+" 段視覺規劃。綠色代表已有素材，黃色代表已有原創簡報設計但尚無媒體素材，橘色代表尚無配置。";
+ const grid=$("visualChapterGrid");grid.innerHTML="";
+ chapters.forEach((chapter,ci)=>{const card=document.createElement("section");card.className="visualChapter";
+ const title=document.createElement("h3");title.textContent=(ci===0?"書本簡介":"第 "+ci+" 章")+"｜"+chapter.title;
+ const meta=document.createElement("div");meta.className="visualChapterMeta";const count=(chapter.dialogue||[]).reduce((sum,line)=>sum+assets.filter(asset=>assetMatchesParagraph(asset,line)).length,0);meta.textContent=(chapter.dialogue||[]).length+" 個口播段落 · "+count+" 筆素材";
+ const list=document.createElement("div");list.className="visualParagraphList";
+ (chapter.dialogue||[]).forEach((line,pi)=>{const assigned=visualAssigned(ci,pi),plan=visualPlanForParagraph(ci,pi);const btn=document.createElement("button");btn.type="button";btn.className="visualParagraph";const top=document.createElement("div");top.className="visualParagraphTop";const n=document.createElement("strong");n.textContent="段落 "+(pi+1);const status=document.createElement("span");status.className="materialStatus"+(assigned.length?"":(plan?" planned":" empty"));const previewable=assigned.some(({asset})=>asset.thumbnail_url||asset._url||asset.file);status.textContent=assigned.length?(previewable?"已配置 "+assigned.length+" 筆素材":"已有來源候選／待預覽"):(plan?"原創圖卡已規劃／待補媒體":"尚未配置視覺");top.append(n,status);const previews=document.createElement("div");previews.className="visualParagraphPreviews";if(assigned.length){assigned.slice(0,3).forEach(({asset})=>{const src=asset.thumbnail_url||asset._url||(asset.file?"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/"+asset.file:"");if(src){const img=document.createElement("img");img.src=src;img.alt=asset.title||asset.id||"段落素材";img.loading="lazy";previews.append(img)}})}else if(plan){const fallback=document.createElement("div");fallback.className="visualPlanPreview";const heading=document.createElement("strong");heading.textContent=plan.visual_title||plan.chapter_title||"原創視覺圖卡";const detail=document.createElement("span");detail.textContent=(plan.layout||"evidence")+"｜"+(plan.slide_content?.key_terms||[]).slice(0,4).join("、");fallback.append(heading,detail);previews.append(fallback)}if(!previews.children.length&&plan){const fallback=document.createElement("div");fallback.className="visualPlanPreview";const heading=document.createElement("strong");heading.textContent=assigned.length?"來源候選待預覽":(plan.visual_title||plan.chapter_title||"原創視覺圖卡");const detail=document.createElement("span");detail.textContent=assigned.length?"已保留來源，尚無縮圖":((plan.layout||"evidence")+"｜"+(plan.slide_content?.key_terms||[]).slice(0,4).join("、"));fallback.append(heading,detail);previews.append(fallback)}if(previews.children.length)btn.append(previews);const text=document.createElement("div");text.className="visualParagraphText";text.textContent=line;btn.append(top,text);btn.onclick=()=>openVisualParagraph(ci,pi);list.append(btn)});
+ card.append(title,meta,list);grid.append(card)});
+}
+function openVisualParagraph(ci,pi){
+ visualCurrent={chapter:ci,paragraph:pi,keyword:""};document.body.classList.add("workspace-open");
+ // The workspace has an inline display:none attribute; explicitly switch it here.
+ $("visualDashboard").style.display="none";$("visualParagraphWorkspace").style.display="block";
+ const line=chapters[ci]?.dialogue?.[pi]||"";
+ $("visualWorkspaceTitle").textContent=(ci===0?"書本簡介":"第 "+ci+" 章")+"｜"+chapters[ci].title+" · 段落 "+(pi+1);
+ $("visualSpeech").textContent=line;
+ const kw=$("visualKeywordList");kw.innerHTML="";
+ const terms=suggestedKeywords(line);terms.forEach(term=>{const b=document.createElement("button");b.type="button";b.textContent=term;b.onclick=()=>{visualCurrent.keyword=term;kw.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));openLibraryForParagraph(ci,pi,term)};kw.append(b)});
+ renderVisualParagraphMaterials();
+}
+function renderVisualParagraphMaterials(){
+ const planBox=$("visualParagraphPlan");planBox.innerHTML="";const plan=visualPlanForParagraph(visualCurrent.chapter,visualCurrent.paragraph);
+ if(plan){const title=document.createElement("strong");title.textContent=plan.slide_content?.headline||plan.visual_title||"本段視覺規劃";const layout=document.createElement("small");layout.textContent="簡報版型："+(plan.layout||"evidence")+"｜分類："+(plan.visual_category||"general");const points=document.createElement("div");points.textContent=(plan.slide_content?.points||[]).join("、");const keys=document.createElement("small");keys.textContent="關鍵詞："+(plan.slide_content?.key_terms||[]).join("、");const query=document.createElement("small");query.textContent="B-roll 搜尋方向："+(plan.broll_query||"以原創圖卡為主");planBox.append(title,layout,points,keys,query)}else{const emptyPlan=document.createElement("div");emptyPlan.className="hint";emptyPlan.textContent="尚無本段簡報／視覺規劃。";planBox.append(emptyPlan)}
+ const box=$("visualParagraphMaterials");box.innerHTML="";const items=visualAssigned(visualCurrent.chapter,visualCurrent.paragraph);
+ if(!items.length){const empty=document.createElement("div");empty.className="hint";empty.textContent="這個段落目前沒有已選素材。可依上方簡報方向搜尋素材；若找不到合適 B-roll，使用原創圖卡補位。";box.append(empty);return}
+ items.forEach(({asset,index})=>{const card=document.createElement("div");card.className="paragraphMaterial";const src=asset._url||asset.preview_url||asset.thumbnail_url||asset.poster_url||(asset.file?"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/"+asset.file:"");if(src){const previewIsImage=Boolean(asset._preview_is_image||asset.thumbnail_url);const media=document.createElement(asset.media_type==="video"&&!previewIsImage?"video":"img");media.src=src;if(media.tagName==="VIDEO"){media.controls=true;media.muted=true;media.playsInline=true;media.preload="metadata";media.poster=asset.thumbnail_url||asset.poster_url||""}media.alt=asset.title||asset.id||"素材預覽";card.append(media)}else{const missing=document.createElement("div");missing.className="materialPreviewMissing";missing.textContent="尚無可用預覽圖；可開啟素材來源頁確認候選內容。";card.append(missing)}const info=document.createElement("div");const name=document.createElement("strong");name.textContent=asset.id;const detail=document.createElement("small");detail.textContent=(asset.media_type==="video"?"影片":"圖片")+" · "+(asset.duration_seconds||8)+" 秒 · "+(asset.type||"other");info.append(name,detail);if(asset.source_url){const link=document.createElement("a");link.href=asset.source_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="開啟素材來源頁預覽";info.append(link)}const edit=document.createElement("button");edit.type="button";edit.textContent="設定細節";edit.onclick=()=>openVisualAssetDetails(index);info.append(edit);card.append(info);box.append(card)});
+}
+function openVisualAssetDetails(index){
+ selected=index;selectAsset(index);
+ const panel=$("settingsPanel");if(panel.parentElement!==$("detailDialog"))$("detailDialog").append(panel);
+ $("detailDialog").showModal();
+}
+function closeVisualAssetDetails(){
+ if($("detailDialog").open)$("detailDialog").close();
+ renderVisualEpisodeOverview();
+}
+function initVisualWorkspace(){
+ document.body.classList.add("visual-workspace");
+ const panel=$("settingsPanel");$("detailDialog").append(panel);
+ $("visualBackHome").onclick=()=>renderVisualEpisodeOverview();
+ $("visualRefresh").onclick=()=>loadSelectedEpisode().catch(e=>setStatus("重新載入失敗："+e.message,true));
+ $("visualAutoCurate").onclick=()=>dispatchAutoCuration().catch(e=>setStatus(e.message,true));
+ $("visualAutoLayout").onclick=()=>dispatchAutoLayout().catch(e=>setStatus(e.message,true));
+ $("visualSaveAll").onclick=()=>saveAll().then(()=>renderVisualEpisodeOverview()).catch(e=>setStatus(e.message,true));
+ $("visualSearchAll").onclick=()=>{const line=chapters[visualCurrent.chapter]?.dialogue?.[visualCurrent.paragraph]||"";openLibraryForParagraph(visualCurrent.chapter,visualCurrent.paragraph,suggestedKeywords(line).join(" "))};
+ $("visualUploadOwn").onclick=()=>{newAsset();$("chapter").value=String(visualCurrent.chapter);$("anchor").value=chapters[visualCurrent.chapter].dialogue[visualCurrent.paragraph];$("fileInput").click();$("detailDialog").showModal()};
+ $("closeDetailDialog").onclick=closeVisualAssetDetails;
+ $("saveAsset").onclick=()=>{try{applyForm();closeVisualAssetDetails()}catch(error){setStatus(error.message,true)}};
+ $("detailDialog").addEventListener("close",()=>{if(document.body.classList.contains("visual-workspace"))renderVisualEpisodeOverview()});
+ $("position").onchange=()=>{if(["full_background","full_overlay"].includes($("position").value)&&$("fit").value==="contain")$("fit").value="cover";refreshVisualControlHelp()};$("motion").onchange=refreshVisualControlHelp;$("assetType").onchange=refreshVisualControlHelp;$("playFullVideo").onchange=()=>{if($("playFullVideo").checked){const a=selected>=0?assets[selected]:null;$("duration").value=String(Math.min(3600,Number(a?.source_duration_seconds)||3600));$("sourceEnd").value="";}refreshVisualControlHelp()};$("sourceEnd").oninput=()=>{if($("sourceEnd").value!=="")$("playFullVideo").checked=false;refreshVisualControlHelp()};refreshVisualControlHelp();
+ $("pipeline").addEventListener("change",()=>{if($("pipeline").value!=="book_deep_dive"){document.body.classList.remove("visual-workspace","workspace-open")}});
+}
+initVisualWorkspace();
+restoreRememberedToken();
+})();
+</script></body></html>

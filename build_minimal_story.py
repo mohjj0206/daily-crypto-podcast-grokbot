@@ -1,0 +1,3081 @@
+"""深度故事圖解線：保留獨立編輯敘事，媒體執行交由共用 ProductionCore。
+
+設計目標：
+- 深色專業財經數據分析版型：主標題、核心 KPI 卡、數據圖表與口播同步重點。
+- 僅呈現素材中有來源依據的數據；缺少可靠數值時不虛構圖表，改顯示分析重點。
+- 主片採 16:9 資訊圖解，Shorts 維持直式精華版型。
+- 雙人 TTS、旁白時鐘、B-Roll、影音合成與驗收使用共用製片核心。
+
+輸出：story_main.mp4、story_short.mp4、story_thumb.jpg、story_metadata.txt。
+"""
+
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+from contextlib import nullcontext
+from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
+
+import presentation
+import market_data
+import broll_engine
+import media_engine
+from media.tts import CHANNEL_TTS_PROFILE, write_voice_delivery_audit
+from scripts.editorial import sample_host_catchphrases
+from scripts.production import is_test_mode, youtube_upload_enabled
+from scripts.production_rules import mini_story_rules, rule_int
+from scripts.story_preflight import audit_story_preflight, write_story_preflight_report
+from scripts.orchestrator import require_publish_ready
+from scripts.story_schema import (
+    MAX_LINE_CHARS,
+    MAX_LINES_PER_SLIDE,
+    _clean_text,
+    _len_lines,
+    _normalize_chart,
+    _normalize_metrics,
+    _normalize_story,
+)
+from scripts.story_pages import (
+    build_pages as _build_story_pages_impl,
+    split_summary_lines as _split_story_summary_lines_impl,
+    prepare_native_fallback_page as _prepare_native_fallback_page,
+)
+
+from media.story_slides import (
+    _broll_background_html, _slide_html, dedupe_slide_lines, resolve_manual_visual_assets,
+    resolve_story_layout_variant, resolve_story_visual_asset, assign_story_layouts,
+)
+from media.branding import (
+    LONGFORM_INTRO_SECONDS,
+    build_intro_animation_filter,
+    create_intro_frame as create_brand_intro_frame,
+    prepare_intro_audio,
+    probe_video_frame_count,
+    render_intro_with_hook_card,
+    create_short_outro_video,
+    normalize_short_audio_for_concat,
+)
+from media.slide_motion import resolve_slide_motion
+from media.storyboard import normalize_scene
+from media.story_visual_query import (
+    resolve_story_broll_query as _resolve_story_broll_query_impl,
+    story_query_tokens as _story_query_tokens,
+    story_visual_query_is_specific as _story_visual_query_is_specific,
+)
+from media.crypto_visuals import build_coin_badges_html, coin_icon_credit
+from media.story_capture import render_slide_video, _story_frame_count, _story_frame_counts, concat_story_segments
+from media.revideo_renderer import REVIDEO_RENDERER_VERSION
+from media.production_telemetry import record_stage
+from media.avatar_compositor import (mux_speaker_avatars as _mux_speaker_avatars, mux_vertical_speaker_avatars as _mux_vertical_speaker_avatars)
+
+from scripts.content_integrity import build_integrity_report, write_integrity_report, update_integrity_report
+
+from scripts.prebuilt_story import load_prebuilt_story, _mascot_banter_metrics, validate_channel_stance, source_sha256
+from scripts.production_research import run_mini_story_research_assist
+from scripts.notebooklm_studio import write_visual_usage_report
+from scripts.visual_director import apply_visual_direction, write_visual_direction_report
+from scripts.mini_story_checkpoint import StoryCheckpoint
+
+from scripts.story_research import (
+    _custom_target_range,
+    _extract_source_sections,
+    _extract_transcript_act_sections,
+    build_transcript_story_data,
+)
+
+from media.timeline import (NarrationTimeline, append_speaker_interval, rebase_speaker_intervals, distribute_reveal_timestamps as _distribute_reveal_impl)
+from media.audio import bgm_attribution_text, plan_episode_sfx_cues
+from media.production_core import ProductionCore
+from media.production_plan import ProductionPlan
+from media.short_output import finalize_short_output
+from media.browser_capture import BrowserVideoCapture
+from media.episode_assembly import assemble_episode_segments
+from media.broll_policy import format_broll_attribution
+from media.shorts_layout import (
+    SHORTS_SUBTITLE_BASELINE_RATIO,
+    shorts_subtitle_baseline_y,
+    wrap_short_display_lines,
+)
+from media.short_strategy import SHORT_CTA_SECONDS, short_highlight_budget
+from media.story_subtitles import (
+    build_ass as _build_story_ass_impl,
+    clean_subtitle_text as _clean_story_subtitle_impl,
+    fmt_ass as _fmt_story_ass_impl,
+    split_ass_subtitle as _split_story_subtitle_impl,
+    latest_complete_subtitle_end,
+)
+from media.ffmpeg_utils import (
+    escape_filter_path as _escape_filter_path,
+    ensure_nonempty_file as _ensure_nonempty_file_impl,
+    verify_media_output,
+    mux_video_audio,
+)
+from PIL import Image, ImageDraw, ImageFont
+from playwright.sync_api import sync_playwright
+
+
+# ── 常數 ──────────────────────────────────────────────
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TW_TZ = timezone(timedelta(hours=8))
+TODAY_STR = datetime.now(TW_TZ).strftime("%Y年%m月%d日")
+IS_TEST = is_test_mode()
+
+OUTRO_DURATION = 12.0
+OUTRO_PAUSE = 1.5
+OUTRO_TOTAL_DURATION = OUTRO_DURATION
+SHORT_OUTRO_DURATION = 3.0
+MAIN_W, MAIN_H = media_engine.MAIN_VIDEO_WIDTH, media_engine.MAIN_VIDEO_HEIGHT
+FPS = media_engine.VIDEO_FPS
+
+# 單一主題總口播字數目標（含開場；頁數不設硬性限制）。
+TARGET_MIN_CHARS = 2600
+TARGET_MAX_CHARS = 3400
+
+# Mini Story 唯一腳本來源：專案根目錄 CHATGPT.TXT。
+# 保留舊檔名大小寫相容，但正式檔名優先使用 CHATGPT.TXT。
+CHATGPT_FILENAMES = ("CHATGPT.TXT", "CHATGPT.txt")
+# 低於此字數視為腳本未完整，不得退回新聞或其他自動生成來源。
+CHATGPT_MIN_CHARS = 100
+# 男主播唯一名稱為「比特汪」。
+STORY_CATCHPHRASE_CANDIDATES = []
+
+
+def fetch_opening_prices():
+    """沿用 market_data 的報價驗證與備援來源，避免 Mini Story 自行維護一套行情 API。"""
+    prices = {"BTC": None, "ETH": None}
+    try:
+        primary_quotes = market_data.fetch_coingecko_quotes()
+    except Exception as error:
+        print(f"[Minimal] CoinGecko 批次報價不可用，改走行情備援：{error}")
+        primary_quotes = {}
+
+    for name, symbol in (("BTC", "BTCUSDT"), ("ETH", "ETHUSDT")):
+        try:
+            price, change_pct = market_data.fetch_market_quote(symbol, primary_quotes)
+            prices[name] = {"usd": price, "change": change_pct}
+        except Exception as error:
+            print(f"[Minimal] {name} 開場報價不可用，略過報價：{error}")
+    return prices
+
+
+def _chatgpt_path():
+    """回傳實際存在的 CHATGPT 素材檔路徑；找不到時回傳預設檔名（供寫入用）。"""
+    for name in CHATGPT_FILENAMES:
+        candidate = os.path.join(BASE_DIR, name)
+        if os.path.exists(candidate):
+            return candidate
+    return os.path.join(BASE_DIR, CHATGPT_FILENAMES[0])
+
+
+def read_chatgpt_material():
+    """讀取根目錄 CHATGPT.TXT，完整保留研究稿章節、空行與 Markdown 格式。
+
+    Mini Story 僅允許使用這份檔案作為原始腳本；缺檔、讀取失敗或內容過短
+    一律明確中止，不得靜默改用 RSS 新聞或其他生成腳本。
+    回傳 (material_text, used_path)。
+    """
+    path = _chatgpt_path()
+    if not os.path.isfile(path):
+        raise FileNotFoundError(
+            f"Mini Story 必須使用專案根目錄 CHATGPT.TXT，但找不到檔案：{path}"
+        )
+    try:
+        with open(path, encoding="utf-8-sig") as handle:
+            raw = handle.read()
+    except Exception as err:
+        raise RuntimeError(f"Mini Story 無法讀取 CHATGPT.TXT：{err}") from err
+
+    material = raw.strip()
+    min_source_chars = rule_int("MINI_STORY_SOURCE_MIN_CHARS", CHATGPT_MIN_CHARS, 1, 10000)
+    if len(material) < min_source_chars:
+        raise ValueError(
+            f"CHATGPT.TXT 內容不足（{len(material)} 字，至少需要 "
+            f"{min_source_chars} 字）；為避免改用其他腳本，本次停止製片。"
+        )
+    return material, path
+
+
+def _validate_story_video(path, label, production_core=None):
+    """相容入口：使用共用 ffprobe 影音驗收並保留 Minimal QA 訊息。"""
+    duration = (
+        production_core.get_output_validation(path)["duration_seconds"]
+        if production_core is not None else verify_media_output(path, require_audio=True)
+    )
+    size_bytes = os.path.getsize(path)
+    print(
+        f"[Minimal Render QA] {label} 通過：{duration:.2f}s，"
+        f"{size_bytes:,} bytes。"
+    )
+    return {"duration_seconds": round(duration, 3), "size_bytes": size_bytes}
+
+
+def _transcript_section_has_dedicated_narration(title, slides):
+    """Require an exact, single-act slide tag and real narration for verbatim transcripts."""
+    for slide in slides or []:
+        tags = [
+            str(section).strip()
+            for section in (slide.get("source_sections") or [])
+            if str(section).strip()
+        ]
+        if tags == [str(title).strip()]:
+            dialogue = slide.get("dialogue") or []
+            def has_text(item):
+                if isinstance(item, dict):
+                    return bool(str(item.get("text") or "").strip())
+                if isinstance(item, (list, tuple)) and len(item) >= 2:
+                    return bool(str(item[1] or "").strip())
+                return False
+            if any(has_text(item) for item in dialogue):
+                return True
+    return False
+
+
+def _source_sha256_for_material(material):
+    """Prefer the exact source file bytes; fall back to supplied text for isolated tests."""
+    source_path = _chatgpt_path()
+    if os.path.isfile(source_path):
+        return source_sha256(source_path)
+    return hashlib.sha256(str(material or "").encode("utf-8")).hexdigest()
+
+
+def build_custom_story(material, prices):
+    """只接受 ChatGPT 預製片 JSON；完整且未超長的逐字稿可沿用確定性分鏡。
+
+    Mini Story 的 GitHub Actions 不再負責編劇、濃縮、補寫或修復 JSON，
+    避免執行時消耗 Gemini/OpenRouter 額度，也避免不同模型改寫已核准的研究稿。
+    """
+    prebuilt_raw = os.environ.get("MINI_STORY_PREBUILT_FILE", "CHATGPT_MINI_STORY.json").strip()
+    prebuilt_name = os.path.basename(prebuilt_raw)
+    # 允許指定 mini_story_drafts/ 下的草稿相對路徑；否則沿用檔名放專案根目錄的舊行為。
+    prebuilt_path = (
+        os.path.join(BASE_DIR, prebuilt_raw)
+        if ("/" in prebuilt_raw or os.sep in prebuilt_raw)
+        else os.path.join(BASE_DIR, prebuilt_name)
+    )
+    if os.path.isfile(prebuilt_path):
+        # 草稿預覽（測試模式專用）：MINI_STORY_DRAFT_PREVIEW=true 且檔名為
+        # mini_story_draft_*.json 時，直接讀取研究草稿，不做 CHATGPT.TXT 的
+        # SHA-256 綁定。未開啟該變數時，草稿仍走下方核准稿驗證（SHA 不符即失敗），
+        # 核准稿流程與 CHATGPT.TXT 最低字數停工門檻不變。
+        if (
+            os.environ.get("MINI_STORY_DRAFT_PREVIEW", "").strip().lower() == "true"
+            and prebuilt_name.startswith("mini_story_draft_")
+            and prebuilt_name.endswith(".json")
+        ):
+            from scripts.mini_story_topic_pipeline import load_draft_preview_json
+
+            draft = load_draft_preview_json(prebuilt_path)
+            story = _normalize_story(
+                json.dumps(draft["story"], ensure_ascii=False), [], prices, require_source=False
+            )
+            story["_draft_preview"] = True
+            story["_source_sha256"] = str((draft.get("source") or {}).get("sha256") or "")
+            print(
+                "[Minimal] 草稿預覽模式：使用研究草稿 "
+                f"{draft.get('topic_id')}（未核准，僅供測試預覽）。"
+            )
+            return story
+        target_min_chars, target_max_chars = _custom_target_range(material)
+        story, audit = load_prebuilt_story(
+            material=material,
+            source_path=_chatgpt_path(),
+            prebuilt_path=prebuilt_path,
+            prices=prices,
+            required_sections=_extract_source_sections(material),
+            target_min_chars=target_min_chars,
+            target_max_chars=target_max_chars,
+            normalizer=_normalize_story,
+        )
+        story["_source_sha256"] = str(audit.get("source_sha256") or _source_sha256_for_material(material))
+        print(
+            "[Minimal] ChatGPT 預製片 JSON 驗證通過："
+            f"{audit['section_count']} 幕、{audit['slide_count']} 頁、"
+            f"{audit['spoken_chars']:,} 字；來源 SHA-256 已核對。"
+        )
+        return story
+
+    transcript_markers = sum(
+        1 for line in (material or "").splitlines()
+        if line.strip().startswith(("主持人 A：", "主持人 A:", "主持人 B：", "主持人 B:"))
+    )
+    act_markers = len(_extract_transcript_act_sections(material))
+    if act_markers >= 2 and transcript_markers >= 4:
+        data = build_transcript_story_data(material)
+        target_min_chars, target_max_chars = _custom_target_range(material)
+        if data["_transcript_spoken_chars"] > target_max_chars:
+            raise RuntimeError(
+                "CHATGPT.TXT 是超長逐字稿，但缺少 CHATGPT_MINI_STORY.json。"
+                "請由 ChatGPT 預先完成逐幕濃縮與分鏡，並提供與原稿 SHA-256 相符的 JSON；"
+                "本次不會呼叫 Gemini，也不會在 GitHub Actions 內改寫原稿。"
+            )
+        story = _normalize_story(
+            json.dumps(data, ensure_ascii=False), [], prices, require_source=True
+        )
+        stance_metrics = validate_channel_stance(story)
+        story["_source_sha256"] = _source_sha256_for_material(material)
+        print(
+            "[Minimal] 頻道立場檢查："
+            + ("本集涉及比特幣，已自然表達長期立場。" if stance_metrics["channel_stance_required"] else "本集主題不需硬帶入比特幣立場。")
+        )
+        required_sections = _extract_source_sections(material)
+        missing = [
+            section for section in required_sections
+            if not _transcript_section_has_dedicated_narration(section, data["slides"])
+        ]
+        if data["_transcript_spoken_chars"] < target_min_chars or missing:
+            raise ValueError(
+                "完整逐字稿未通過篇幅或章節驗證，請提供 CHATGPT_MINI_STORY.json；"
+                f"口播 {data['_transcript_spoken_chars']:,} 字，"
+                f"最低 {target_min_chars:,} 字，缺漏章節 {missing[:6]}。"
+            )
+        print(
+            "[Minimal] 未提供預製 JSON；完整逐字稿符合篇幅，"
+            "使用確定性分鏡（不呼叫生成式 AI）："
+            f"{data['_transcript_act_count']} 幕、{len(story['slides'])} 頁。"
+        )
+        return story
+
+    raise RuntimeError(
+        "Mini Story 缺少 CHATGPT_MINI_STORY.json。"
+        "請在準備 CHATGPT.TXT 時，同步由 ChatGPT 產生預製片 JSON；"
+        "此流程不再使用 Gemini、OpenRouter 或其他模型代寫。"
+    )
+
+
+# ── 極簡高留白舞台 HTML ──────────────────────────────────
+def synth_dialogues(groups, prefix, production_core=None):
+    """相容入口：單組口播也透過 Daily／Mini Story 共用 ProductionCore 批次服務。"""
+    core = production_core or ProductionCore("minimal_story", broll_engine=broll_engine)
+    results = core.synthesize_segments(
+        enumerate(groups),
+        lambda item: media_engine.synth_audio_segment(
+            item, prefix, voice_profile=CHANNEL_TTS_PROFILE
+        ),
+        max_workers=5,
+        context="Mini Story",
+    )
+    return results
+
+
+def concat_audio(files, out_name, production_core=None):
+    """Backward-compatible wrapper over the shared ordered audio assembler."""
+    core = production_core or ProductionCore("minimal_story")
+    core.assemble_audio_segments(
+        files,
+        f"{out_name}.txt",
+        out_name,
+        absolute_paths=True,
+        context="Mini Story",
+    )
+    return out_name
+
+def distribute_reveal(n_lines, total_dur, dialogue_segments=None):
+    """相容入口：依 TTS 句長與文字長度安排重點揭示時間。"""
+    return _distribute_reveal_impl(n_lines, total_dur, dialogue_segments)
+
+# ── Mini Story ASS 字幕（保留舊入口相容介面） ────────────
+def _fmt_ass(seconds):
+    return _fmt_story_ass_impl(seconds)
+
+
+def _clean_subtitle_text(text):
+    return _clean_story_subtitle_impl(text, presentation)
+
+
+def _split_ass_subtitle(text, max_width, font_size=54):
+    return _split_story_subtitle_impl(
+        text, max_width, media_engine, font_size=font_size
+    )
+
+
+def build_ass(events, out_path, **options):
+    return _build_story_ass_impl(
+        events,
+        out_path,
+        main_width=options.pop('main_width', MAIN_W),
+        main_height=options.pop('main_height', MAIN_H),
+        media_engine=media_engine,
+        presentation=presentation,
+        **options,
+    )
+
+
+# ── 把開場＋各頁整理成統一頁面列表 ────────────────────────
+def _split_summary_lines(summary):
+    return _split_story_summary_lines_impl(summary, presentation.sanitize_text)
+
+
+def _resolve_story_broll_query(page):
+    return _resolve_story_broll_query_impl(page, presentation.assign_broll_query)
+
+
+def build_pages(story):
+    """Compatibility entry point; page transformation lives in scripts.story_pages."""
+    return _build_story_pages_impl(
+        story,
+        sanitize_text=presentation.sanitize_text,
+        assign_story_layouts=assign_story_layouts,
+    )
+
+def _max_story_narration_seconds():
+    """Return the configurable hard safety ceiling for measured Mini Story TTS."""
+    minutes = mini_story_rules()["max_narration_minutes"]
+    return minutes * 60.0 if minutes is not None else None
+
+
+def _story_visual_timeline_origin(page_data):
+    """Use the same absolute clock as TTS, including the intro before narration."""
+    if not page_data:
+        return 0.0
+    return round(float(page_data[0].get("start", 0.0)), 3)
+
+def _story_spoken_char_count(story):
+    """Count narration only; slide copy and metadata do not affect TTS duration."""
+    groups = list(story.get("opening") or [])
+    groups.extend(
+        item for slide in (story.get("slides") or [])
+        for item in (slide.get("dialogue") or [])
+    )
+    groups.extend(story.get("closing") or [])
+    total = 0
+    for item in groups:
+        if isinstance(item, dict):
+            total += len(str(item.get("text") or "").strip())
+        elif isinstance(item, (list, tuple)) and len(item) >= 2:
+            total += len(str(item[1] or "").strip())
+    return total
+
+
+def _max_story_pre_tts_chars():
+    """Configurable pre-TTS character ceiling; measured TTS duration remains authoritative."""
+    return mini_story_rules()["pre_tts_max_chars"]
+
+
+def _ensure_nonempty_file(path, label):
+    return _ensure_nonempty_file_impl(path, label, context="Minimal")
+
+
+# ── 主片合成 ─────────────────────────────────────────────
+def _mux_story_avatars(video_path, audio_path, output_path, subtitle_path, speaker_intervals, speech_start, speech_end, reaction_intervals=None):
+    """Minimal Story 使用共用主片主持人合成器，僅提供自己的字幕與時間軸。"""
+    try:
+        return _mux_speaker_avatars(
+            video_path, audio_path, output_path,
+            speaker_intervals, speech_start, speech_end,
+            create_speaker_avatars=media_engine.create_speaker_avatars,
+            video_fps=FPS,
+            video_crf=media_engine.VIDEO_CRF,
+            subtitle_path=subtitle_path,
+            reaction_intervals=reaction_intervals,
+            audio_bitrate="192k",
+            movflags="+faststart",
+            capture_output=True,
+        )
+    except subprocess.CalledProcessError as error:
+        print("[Minimal] VTuber 雙人動畫合成失敗：")
+        print((error.stderr or "")[-3000:])
+        raise
+
+
+def _write_story_scene_preflight(report, path="story_scene_preflight.json"):
+    """Persist scene-by-scene QA evidence immediately so failed runs remain diagnosable."""
+    report["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+    report["completed_scenes"] = len(report.get("scenes") or [])
+    report["fallback_scene_count"] = sum(
+        1 for item in report.get("scenes") or []
+        if item.get("decision") == "recovered_with_native_fallback"
+    )
+    report["failed_scene_count"] = sum(
+        1 for item in report.get("scenes") or []
+        if item.get("status") == "failed"
+    )
+    report["warning_scene_count"] = sum(
+        1 for item in report.get("scenes") or []
+        if item.get("status") == "warning"
+    )
+    warning_counts = {}
+    for scene in report.get("scenes") or []:
+        for code in scene.get("warning_codes") or []:
+            warning_counts[code] = warning_counts.get(code, 0) + 1
+    report["warning_code_counts"] = dict(sorted(warning_counts.items()))
+    report["scene_pass_rate"] = round(
+        sum(1 for item in report.get("scenes") or [] if item.get("status") == "passed")
+        / max(1, len(report.get("scenes") or [])), 4
+    )
+    temporary = path + ".tmp"
+    with open(temporary, "w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    os.replace(temporary, path)
+
+
+def _story_frame_warning_codes(frame_qa, *, has_broll, broll_window_seconds):
+    """Keep motion warnings scoped to the interval where B-roll is actually displayed."""
+    codes = []
+    expected_static_tail = []
+    for warning in (frame_qa or {}).get("warnings") or []:
+        if not isinstance(warning, dict):
+            continue
+        code = str(warning.get("code") or "unknown")
+        if code in {"sampling_resolution_limited", "no_frames_sampled"}:
+            continue
+        if code == "long_still_run_suspected" and has_broll:
+            try:
+                start = float(warning.get("start_seconds")) if warning.get("start_seconds") is not None else None
+                end = float(warning.get("end_seconds")) if warning.get("end_seconds") is not None else None
+            except (TypeError, ValueError):
+                start = end = None
+            # Full-bleed B-roll is intentionally a short opening insert followed
+            # by the authored information slide. Only the still-run overlap with
+            # the B-roll window is relevant; the static slide tail is expected.
+            if start is not None and end is not None:
+                overlap_seconds = max(
+                    0.0,
+                    min(end, float(broll_window_seconds)) - max(start, 0.0),
+                )
+                try:
+                    still_threshold = max(
+                        12.0, float(warning.get("threshold_seconds") or 0) * 2.0
+                    )
+                except (TypeError, ValueError):
+                    still_threshold = 12.0
+                if overlap_seconds < still_threshold:
+                    expected_static_tail.append({
+                        "code": code,
+                        "start_seconds": start,
+                        "end_seconds": end,
+                        "overlap_seconds": round(overlap_seconds, 3),
+                        "required_still_seconds": round(still_threshold, 3),
+                        "reason": "below_still_threshold_within_broll_window",
+                    })
+                    continue
+        codes.append(code)
+    return list(dict.fromkeys(codes)), expected_static_tail
+
+
+def _audit_story_scene_preflight(video_path, duration, query, composition, *, has_broll):
+    """Fast per-slide gate: validate the encoded segment, detect black frames, and score B-roll."""
+    from media.ffmpeg_utils import verify_media_output
+    from media.visual_qa import analyze_rendered_video, audit_rendered_scene_relevance
+
+    actual_duration = verify_media_output(
+        video_path, expected_duration=duration, tolerance=1.25, require_audio=False
+    )
+    frame_qa = analyze_rendered_video(
+        video_path, actual_duration, pipeline="story", label="short",
+        sample_interval_seconds=1.0, max_samples=96,
+    )
+    # Only confirmed decoded black frames are a visual hard failure.
+    # An unavailable diagnostic sample is not evidence that the rendered scene is broken.
+    hard_frame_warnings = [
+        item for item in (frame_qa.get("warnings") or [])
+        if item.get("code") == "dark_frames_detected"
+    ]
+    broll_window_seconds = (
+        float(actual_duration)
+        if str(composition or "").lower() == "side_panel"
+        else min(float(actual_duration), 4.2, max(1.8, float(duration) * 0.32))
+    ) if has_broll else 0.0
+    frame_warning_codes, expected_static_tail_warnings = _story_frame_warning_codes(
+        frame_qa, has_broll=has_broll,
+        broll_window_seconds=broll_window_seconds,
+    )
+    relevance = {
+        "status": "not_applicable", "attempted": 0, "accepted": 0,
+        "rejected": 0, "unavailable": 0, "scenes": [],
+    }
+    if has_broll and query:
+        relevance = audit_rendered_scene_relevance(
+            video_path,
+            [{
+                "segment": 1,
+                "source": "pixabay",
+                "query": query,
+                "start_seconds": 0.0,
+                "end_seconds": float(actual_duration),
+                "pixabay_seconds": broll_window_seconds,
+                "composition": composition,
+            }],
+            max_scenes=1,
+        )
+    return {
+        "status": "failed" if hard_frame_warnings else (
+            "warning" if (
+                frame_warning_codes
+                or relevance.get("status") in {"warning", "rejected"}
+            ) else "passed"
+        ),
+        "duration_seconds": round(actual_duration, 3),
+        "frame_qa": frame_qa,
+        "frame_warning_codes": frame_warning_codes,
+        "expected_static_tail_warnings": expected_static_tail_warnings,
+        "broll_display_window_seconds": round(broll_window_seconds, 3),
+        "diagnostic_state": (
+            "unverified" if frame_qa.get("status") in {"skipped", "unverified"}
+            or int(frame_qa.get("sample_count") or 0) == 0
+            or relevance.get("status") in {"unavailable", "partial", "skipped"}
+            else "verified"
+        ),
+        "hard_frame_warnings": hard_frame_warnings,
+        "scene_relevance": relevance,
+        "relevance_status": relevance.get("status"),
+    }
+
+
+
+def _story_scene_warning_codes(preflight):
+    """Return confirmed visual-quality defects; keep diagnostic gaps separate."""
+    codes = list(preflight.get("frame_warning_codes") or [])
+    relevance = preflight.get("scene_relevance") or {}
+    if relevance.get("status") == "rejected" or int(relevance.get("rejected") or 0) > 0:
+        codes.append("broll_relevance_rejected")
+    return list(dict.fromkeys(str(code) for code in codes if code))
+
+
+def _story_scene_native_fallback_reasons(preflight, *, has_broll):
+    """Return recoverable B-roll QA failures that should use the native animated slide.
+
+    Only hard faults trigger a remake: confirmed black/undecodable frames
+    or a sustained visual stall. A CLIP relevance rejection stays a
+    warning (see _story_scene_warning_codes): the clip was already
+    accepted by the editor keyword rule at selection time, with CLIP only
+    vetoing the wholly unrelated, so a low rendered-frame CLIP mean must
+    not discard the downloaded footage and rebuild the whole scene.
+    """
+    if not has_broll:
+        return []
+
+    reasons = []
+    hard_codes = {
+        str(item.get("code") or "")
+        for item in (preflight.get("hard_frame_warnings") or [])
+        if isinstance(item, dict)
+    }
+    if hard_codes.intersection({"dark_frames_detected", "no_frames_sampled"}):
+        reasons.append("black_or_undecodable_frames")
+
+    frame_warnings = (
+        (preflight.get("frame_qa") or {}).get("warnings") or []
+    )
+    active_frame_warning_codes = preflight.get("frame_warning_codes")
+    if active_frame_warning_codes is None:
+        active_frame_warning_codes = [
+            str(item.get("code") or "") for item in frame_warnings
+            if isinstance(item, dict)
+        ]
+    for warning in frame_warnings:
+        if not isinstance(warning, dict):
+            continue
+        if (
+            warning.get("code") != "long_still_run_suspected"
+            or "long_still_run_suspected" not in active_frame_warning_codes
+        ):
+            continue
+        try:
+            still_seconds = float(warning.get("duration_seconds") or 0)
+            threshold_seconds = float(warning.get("threshold_seconds") or 0)
+        except (TypeError, ValueError):
+            continue
+        # A long, nearly unchanged shot is unsuitable as the only visual for
+        # a narrated scene. Ignore short/static transitions and sampling limits.
+        if still_seconds >= max(12.0, threshold_seconds * 2.0):
+            reasons.append("sustained_visual_stall")
+            break
+
+    # A rendered-frame CLIP rejection is advisory only: the scene keeps
+    # its editor-accepted footage and the warning code is recorded by
+    # _story_scene_warning_codes. Remaking the scene natively would drop
+    # the downloaded assets from the ledger.
+    if preflight.get("status") == "failed" and not reasons:
+        reasons.append("broll_scene_preflight_failed")
+    return reasons
+
+def _synthesize_story_dialogue_with_checkpoint(production_core, dialogue_groups, checkpoint):
+    """Persist utterance cache files before later audio assembly or scene rendering."""
+    try:
+        grouped_synth = production_core.synthesize_grouped_segments(
+            dialogue_groups,
+            lambda item: media_engine.synth_audio_segment(
+                item, "story_line", voice_profile=CHANNEL_TTS_PROFILE
+            ),
+            max_workers=5,
+            context="Mini Story",
+        )
+    except Exception:
+        try:
+            checkpoint.flush(force=True)
+        except Exception as checkpoint_error:
+            print(
+                "::warning::[Mini Story Checkpoint] TTS 失敗後保存快取也發生錯誤："
+                f"{type(checkpoint_error).__name__}: {checkpoint_error}"
+            )
+        raise
+    # Save all completed TTS before per-page concatenation. A later audio,
+    # layout, browser, or render failure must not discard successfully synthesized
+    # utterances from this run.
+    checkpoint.flush(force=True)
+    flat_dialogues = [dialogue for group in dialogue_groups for dialogue in group]
+    flat_results = [row for group in grouped_synth for row in group]
+    write_voice_delivery_audit(
+        "story_voice_delivery_audit.json",
+        "mini_story",
+        flat_dialogues,
+        flat_results,
+        CHANNEL_TTS_PROFILE,
+        presentation.infer_emotion,
+    )
+    return grouped_synth
+
+
+def render_main_story(story, production_core=None):
+    production_core = production_core or ProductionCore(
+        "minimal_story", broll_engine=broll_engine
+    )
+    # Reject overlength scripts before generating any TTS files. The later measured
+    # duration gate remains authoritative because speaking rate varies by language.
+    spoken_chars = _story_spoken_char_count(story)
+    pre_tts_limit = _max_story_pre_tts_chars()
+    print(f"[Minimal] TTS 前口播字數檢查：{spoken_chars:,}/{pre_tts_limit:,} 字。")
+    if spoken_chars > pre_tts_limit:
+        raise RuntimeError(
+            f"[Minimal] 口播 {spoken_chars:,} 字超過 TTS 前置篇幅上限 "
+            f"{pre_tts_limit:,} 字；尚未產生任何語音檔。"
+            "請先依原稿逐幕濃縮並重新通過章節完整性驗證；不會截斷或跳過章節。"
+        )
+    pages = build_pages(story)
+    checkpoint = StoryCheckpoint(story, enabled=not IS_TEST)
+    checkpoint.restore()
+    os.environ["MINI_STORY_TTS_CACHE_DIR"] = checkpoint.tts_cache_dir
+    print(f"[Mini Story Checkpoint] 主題指紋={checkpoint.story_id}｜已恢復 {checkpoint.restored_scene_count} 幕")
+    production_plan = ProductionPlan.from_story(story, pages)
+    production_core.begin_episode(plan=production_plan)
+    main_broll_scope = production_core.begin_broll_output("main")
+
+    # Mini Story 主片沿用 Daily 共用品牌片頭素材與合成規格。
+    has_intro_video = os.path.isfile("info.mp4") and os.path.isfile("info.mp3")
+    if not has_intro_video:
+        raise RuntimeError(
+            "Mini Story 主片缺少共用品牌片頭素材 info.mp4／info.mp3；"
+            "為避免無品牌影片被當成正式成品，不繼續輸出。"
+        )
+    # 長片片頭總長 8 秒（Hook 3＋品牌閃現 5，導讀卡取消，Mo 2026-12-16）
+    intro_animation_duration = LONGFORM_INTRO_SECONDS
+    topic_bridge_duration = 0.0
+    intro_duration = prepare_intro_audio(
+        "info.mp3", "intro_cut.mp3",
+        target_duration=intro_animation_duration + topic_bridge_duration,
+        fade_duration=0.8,
+        sample_rate=24000, channels=1, bitrate="64k",
+        loop_source=True,
+    )
+    create_brand_intro_frame(
+        MAIN_W, MAIN_H, media_engine.get_system_font_path,
+        title="《幣看深潛》",
+        subtitle="以太喵 × 比特汪｜加密資產深度解析",
+        title_font_size=60, subtitle_font_size=51,
+        title_y=690, subtitle_y=770,
+        inner_frame={"rectangle": (606, 74, 1314, 620), "color": "#fbbf24", "width": 6},
+        accent_lines=(
+            {"coordinates": (60, 60, 270, 60), "color": "#38bdf8", "width": 3},
+            {"coordinates": (1650, 840, 1860, 840), "color": "#38bdf8", "width": 3},
+        ),
+    )
+    source_frame_count = probe_video_frame_count("info.mp4")
+    intro_filter, intro_geometry = build_intro_animation_filter(
+        MAIN_W, MAIN_H, intro_animation_duration - 3.0, FPS, source_frame_count
+    )
+    print(f"[Mini Story Intro] contain safe area: {intro_geometry}")
+    # 開頭 Hook：與每日晨報同一做法，片頭前 3 秒是本集主題鉤子卡，之後才接
+    # 品牌動畫；總片頭長度不變，下游音訊與字幕錨點不用改。鉤子句取自草稿開場
+    # 第一幕的大標（MVRV：先分清楚：MVRV 是溫度計，不是水晶球）。
+    topic_title = (
+        (pages[0].get("big") if pages and isinstance(pages[0], dict) else "")
+        or story.get("topic_title")
+        or story.get("title")
+        or "本集核心議題"
+    )
+    hook_title = (
+        (pages[0].get("big") if pages and isinstance(pages[0], dict) else "")
+        or topic_title
+    )
+    hook_stat = (
+        story.get("topic_title") or story.get("title") or ""
+    )
+    render_intro_with_hook_card(
+        width=MAIN_W, height=MAIN_H,
+        get_system_font_path=media_engine.get_system_font_path,
+        hook_title=hook_title,
+        hook_subtitle=str(story.get("hook_subtitle") or "").strip(),
+        stat_line=hook_stat,
+        intro_input_args=[
+            "-loop", "1", "-framerate", str(FPS),
+            "-i", "intro_frame.png", "-i", "info.mp4",
+        ],
+        intro_filter=intro_filter,
+        duration=intro_animation_duration, fps=FPS,
+        crf=media_engine.VIDEO_CRF, preset="medium",
+        reporting_line="以太喵 × 比特汪｜整理公開研究與數據，不構成投資建議",
+    )
+
+    # 1. 所有頁面的 TTS 一次送入共用 worker pool；完成後再依頁面還原，
+    #    避免舊架構逐頁等待 TTS、讓同一支影片的 TTS 批次彼此序列化。
+    page_data = []
+    subtitle_events = []
+    narration_segments = []
+    narration_timeline = NarrationTimeline(start_time=intro_duration)
+    speaker_intervals = narration_timeline.speaker_intervals
+    all_audio = []
+    dialogue_groups = [list(page.get("dialogue") or []) for page in pages]
+    grouped_synth = _synthesize_story_dialogue_with_checkpoint(
+        production_core, dialogue_groups, checkpoint
+    )
+    # Book Deep Dive sets these optional bounds so an off-target TTS script
+    # fails before expensive Revideo/Playwright scene rendering. Existing
+    # Mini Story runs are unchanged when the variables are absent.
+    if (
+        os.getenv("BOOK_DEEP_DIVE_MIN_SPEECH_SECONDS")
+        or os.getenv("BOOK_DEEP_DIVE_MAX_SPEECH_SECONDS")
+    ):
+        from scripts.book_deep_dive import validate_speech_duration
+
+        measured_speech_seconds = validate_speech_duration(
+            grouped_synth,
+            min_seconds=os.getenv("BOOK_DEEP_DIVE_MIN_SPEECH_SECONDS") or None,
+            max_seconds=os.getenv("BOOK_DEEP_DIVE_MAX_SPEECH_SECONDS") or None,
+        )
+        print(
+            "[Book Deep Dive TTS Gate] 通過："
+            f"實際語音 {measured_speech_seconds / 60:.2f} 分鐘；"
+            f"語音驗收 {float(os.getenv('BOOK_DEEP_DIVE_MIN_SPEECH_SECONDS') or 0) / 60:.2f}～"
+            f"{float(os.getenv('BOOK_DEEP_DIVE_MAX_SPEECH_SECONDS') or 0) / 60:.2f} 分鐘；"
+            f"成片目標 {os.getenv('BOOK_DEEP_DIVE_TARGET_MINUTES', '20')} 分鐘；"
+            "開始 Revideo／Playwright 場景渲染。"
+        )
+    for page_index, (page, groups, synth) in enumerate(
+        zip(pages, dialogue_groups, grouped_synth)
+    ):
+        page_start = narration_timeline.cursor
+        page_audio = []
+        reveal_segments = []
+        for local_index, (global_index, fn, display, dur) in enumerate(synth):
+            role = groups[local_index][0] if local_index < len(groups) else "男"
+            narration_segments.append(
+                production_core.append_narration_segment(
+                    narration_timeline, role, dur, display,
+                    len(narration_segments) + 1,
+                )
+            )
+            segment = narration_segments[-1]
+            segment_end = narration_timeline.cursor
+            segment_start = segment_end - float(dur)
+            subtitle_events.append((segment_start, segment_end, display))
+            page_audio.append(fn)
+            reveal_segments.append(
+                (groups[local_index][1] if local_index < len(groups) else display, dur)
+            )
+        page_dur = narration_timeline.cursor - page_start
+        page_audio_path = concat_audio(page_audio, f"story_page_{page_index}.mp3", production_core)
+        reveal = distribute_reveal(
+            len(page["lines"]), page_dur, reveal_segments
+        )
+        # 逐句口播文字與實際 TTS 秒數（頁內時間）。Revideo 文字疊層用它把
+        # 「投影片重點」對齊到真正講到該重點的時間，並摘錄逐句口播重點；
+        # 只做摘錄與對齊，不會改寫口播內容。
+        from scripts.narration_beats import normalize_segments as _normalize_narration_segments
+        page["_narration_segments"] = _normalize_narration_segments(reveal_segments)
+        page_data.append(
+            {
+                "page": page,
+                "dur": page_dur,
+                "audio": page_audio_path,
+                "reveal": reveal,
+                "start": page_start,
+            }
+        )
+        all_audio.append(page_audio_path)
+
+    dialogue_end = narration_timeline.cursor
+    max_narration_seconds = _max_story_narration_seconds()
+    if max_narration_seconds is not None and dialogue_end > max_narration_seconds:
+        raise RuntimeError(
+            f"[Minimal] TTS 實際旁白 {dialogue_end / 60:.1f} 分鐘，"
+            f"超過安全上限 {max_narration_seconds / 60:.1f} 分鐘；"
+            "停止昂貴的逐頁動畫渲染，請先調整稿件篇幅，不會截斷旁白。"
+        )
+    print(
+        f"[Minimal] TTS 時長閘門通過：{dialogue_end / 60:.1f} 分鐘，"
+        + (f"上限 {max_narration_seconds / 60:.1f} 分鐘。" if max_narration_seconds is not None else "Book Deep Dive 不設 TTS 時長上限。")
+    )
+
+    # Resolve actual TTS durations before B-roll search; reject overlapping manual
+    # visual windows early so a bad schedule never wastes the long render stage.
+    from media.revideo_renderer import _manual_asset_schedule
+    manual_schedule_audit = []
+    for page_index, item in enumerate(page_data, 1):
+        manual_assets = item["page"].get("manual_visual_assets") or []
+        if not manual_assets:
+            continue
+        schedule = _manual_asset_schedule(manual_assets, item["dur"])
+        manual_schedule_audit.append({
+            "page": page_index,
+            "title": str(item["page"].get("big") or ""),
+            "duration_seconds": round(float(item["dur"]), 3),
+            "assets": [{
+                "id": row["asset"].get("id"),
+                "start_seconds": round(row["start"], 3),
+                "end_seconds": round(row["end"], 3),
+                "duration_seconds": round(row["duration"], 3),
+                "position": row["asset"].get("position") or "right",
+            } for row in schedule],
+        })
+        print(
+            f"[Mini Story Manual Visuals] 第 {page_index} 頁已排程 "
+            f"{len(schedule)} 筆人工素材；時間無重疊。"
+        )
+    with open("manual_visual_schedule_audit.json", "w", encoding="utf-8") as schedule_file:
+        json.dump(manual_schedule_audit, schedule_file, ensure_ascii=False, indent=2)
+        schedule_file.write("\n")
+
+    # 輸出口播／畫面時間軸，方便逐頁核對資料卡是否在正確口播進度浮現。
+    visual_timeline = []
+    for page_index, item in enumerate(page_data, 1):
+        reveal = item["reveal"]
+        if any(reveal[i] > reveal[i + 1] for i in range(len(reveal) - 1)):
+            raise RuntimeError(
+                f"[Minimal] 第 {page_index} 頁資料卡時間軸不是遞增順序：{reveal}"
+            )
+        visual_timeline.append({
+            "page": page_index,
+            "visual_type": item["page"].get("visual_type") or "broll",
+            "composition": item["page"].get("composition") or "full_bleed",
+            "start_seconds": round(item["start"], 3),
+            "duration_seconds": round(item["dur"], 3),
+            "insight_reveal_seconds": reveal,
+            "metric_reveal_seconds": [
+                reveal[min(i, len(reveal) - 1)] for i in range(len(item["page"].get("metrics") or []))
+            ] if reveal else [],
+            "chart_reveal_seconds": reveal[0] if reveal else 0.0,
+            "background_video_continues": True,
+        })
+    with open("story_visual_timeline.json", "w", encoding="utf-8") as handle:
+        json.dump(visual_timeline, handle, ensure_ascii=False, indent=2)
+    print(
+        f"[Minimal] 口播畫面時間軸完成：{len(visual_timeline)} 頁；"
+        "資料卡按實際 TTS 句長排程，背景影片不受前景動畫影響。"
+    )
+
+    # 2. 用 Revideo 逐幕產生動態畫面；保存版型、影格與場景契約稽核。
+    story_layout_audit_path = "story_slide_layout_audit.jsonl"
+    with open(story_layout_audit_path, "w", encoding="utf-8"):
+        pass
+    revideo_enabled = os.getenv("REVIDEO_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    playwright_context = nullcontext(None) if revideo_enabled else sync_playwright()
+    with playwright_context as playwright:
+        browser = None if revideo_enabled else playwright.chromium.launch(
+            headless=True,
+            args=[
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--autoplay-policy=no-user-gesture-required",
+            ],
+        )
+        try:
+            if not production_core.has_broll_api_key():
+                print("[Minimal] 未設定 PIXABAY_API_KEY；本集將嘗試使用可用實景素材，失敗時以動態背景備援，不中斷製片。")
+            slide_videos = []
+            broll_manifest = []
+            write_visual_usage_report("mini_story", broll_manifest, status="in_progress")
+            broll_reel_metrics = {}
+            broll_reel_assets = {}
+            # B-roll manifest timestamps must share the narration clock. The first
+            # slide starts after the intro; zero-based B-roll time shifts every
+            # scene early and makes the final narration appear visually uncovered.
+            visual_timeline_cursor = _story_visual_timeline_origin(page_data)
+            scene_preflight = {
+                "schema_version": 1,
+                "pipeline": "minimal_story",
+                "policy": {
+                    "technical_failure": "stop_immediately",
+                    "persistent_black_frames": "stop_immediately",
+                    "broll_relevance_failure": "record_warning_and_keep_selected_visual",
+                    "motion_and_visual_relevance_warnings": "record_and_continue",
+                    "final_full_video_qa": "still_required",
+                },
+                "scene_count": len(page_data),
+                "scenes": [],
+            }
+            _write_story_scene_preflight(scene_preflight)
+            # Allocate frame rounding across the whole narration timeline. Rounding
+            # each slide independently accumulates drift over 40+ slides.
+            story_slide_frame_counts = _story_frame_counts(
+                [item["dur"] for item in page_data], FPS
+            )
+            if len(story_slide_frame_counts) != len(page_data):
+                raise RuntimeError("Mini Story 影格分配數量與簡報頁數不符。")
+            for i, item in enumerate(page_data):
+                broll_manifest_start = len(production_core.get_broll_manifest())
+                label = "開場" if i == 0 else f"{i:02d}"
+                page_broll_query = ""
+                reused = False
+                cached_entry = None
+                cached_broll_record = {}
+                scene_cache_key = None
+                preflight_rejected_assets = []
+                preflight_rejected_reasons = []
+                try:
+                    page_broll_query = _resolve_story_broll_query(item["page"])
+                    page_dialogue = " ".join(
+                        str(group.get("text") or "") if isinstance(group, dict)
+                        else str(group[1]) if isinstance(group, (tuple, list)) and len(group) > 1
+                        else ""
+                        for group in (item["page"].get("dialogue") or [])
+                    )
+                    authored_visual_query = str(
+                        item["page"].get("visual_query") or item["page"].get("broll_query") or ""
+                    ).strip()
+                    print("[Minimal B-roll Query QA] " + json.dumps({
+                        "page": i + 1,
+                        "title": str(item["page"].get("big") or ""),
+                        "narration_excerpt": page_dialogue[:360],
+                        "ai_visual_query": authored_visual_query,
+                        "ai_visual_prompt": str(item["page"].get("visual_prompt") or ""),
+                        "selected_pixabay_query": page_broll_query,
+                        "query_decision": (
+                            "ai_visual_query_consistent"
+                            if page_broll_query == authored_visual_query
+                            else "deterministic_content_fallback"
+                        ),
+                    }, ensure_ascii=False))
+                    scene = normalize_scene(
+                        {
+                            **item["page"],
+                            # Override model-authored visual_query with the validated
+                            # title/narration-derived scene intent before normalization.
+                            "visual_query": page_broll_query,
+                            "visual_type": item["page"].get("visual_type") or (
+                                "chart" if item["page"].get("chart") else "broll"
+                            ),
+                        },
+                        i + 1, fallback_query=page_broll_query,
+                    )
+                    if not _story_visual_query_is_specific(scene.get("visual_query")):
+                        scene["visual_query"] = ""
+                    # Model responses often repeat the default slow_zoom_in on every page.
+                    # Rotate that default deterministically; preserve any deliberately
+                    # requested non-default camera move.
+                    if scene.get("motion") == "slow_zoom_in":
+                        scene["motion"] = resolve_slide_motion(i + 1, None)
+                    item["page"].update(scene)
+                    page_broll_query = scene.get("visual_query") or ""
+                    # Cache identity is based on normalized scene intent before
+                    # runtime B-roll composition is assigned. A completed MP4
+                    # already embeds its visual asset, so reuse must not call Pixabay.
+                    scene_cache_spec = dict(item["page"])
+                    scene_cache_spec.pop("_broll_composition_assigned", None)
+                    scene_cache_spec["_renderer_contract"] = REVIDEO_RENDERER_VERSION
+                    scene_cache_key = checkpoint.scene_key(
+                        scene_cache_spec, item["dur"], item["reveal"],
+                        story_slide_frame_counts[i],
+                    )
+                    cached_entry = checkpoint.load_scene_entry(i + 1, scene_cache_key)
+                    if cached_entry:
+                        cached_scene_record = dict(cached_entry.get("scene_record") or {})
+                        cached_layout_audit = cached_scene_record.get("layout_audit")
+                        if (
+                            not isinstance(cached_layout_audit, dict)
+                            or not isinstance(cached_layout_audit.get("typography"), dict)
+                            or not isinstance(cached_layout_audit.get("occupancy"), dict)
+                            or not isinstance(cached_layout_audit.get("topic_alignment"), dict)
+                            or cached_layout_audit.get("renderer") != "revideo"
+                            or cached_layout_audit.get("renderer_version") != REVIDEO_RENDERER_VERSION
+                        ):
+                            print(
+                                f"[Mini Story Checkpoint] 第 {i + 1} 頁快取缺少實際版面／字級觀察紀錄，"
+                                "重新渲染以補齊品質證據。"
+                            )
+                            cached_entry = None
+                            cached_scene_record = {}
+                        else:
+                            with open(story_layout_audit_path, "a", encoding="utf-8") as audit_file:
+                                audit_file.write(json.dumps(cached_layout_audit, ensure_ascii=False) + "\n")
+                            cached_broll_record = dict(cached_entry.get("broll_record") or {})
+                            page_broll_query = cached_broll_record.get("query") or page_broll_query
+                            saved_composition = cached_broll_record.get("composition")
+                            if saved_composition:
+                                item["page"]["composition"] = saved_composition
+                            if cached_broll_record.get("source") == "Pixabay":
+                                item["page"]["_broll_composition_assigned"] = True
+                            reused = bool(cached_broll_record.get("reused"))
+                            requested_broll = None
+                            print(
+                                f"[Mini Story Checkpoint] 第 {i + 1}/{len(page_data)} 幕命中快取；"
+                                "沿用已燒錄的視覺素材，略過 Pixabay 搜尋與 Revideo 重繪。"
+                            )
+                    if not cached_entry:
+                        cached_broll_record = {}
+                        preferred_image_types = ("photo",)
+                        has_native_chart = bool(item["page"].get("chart"))
+                        has_manual_visuals = bool(item["page"].get("manual_visual_assets"))
+                        if has_manual_visuals:
+                            # Keep user-assigned assets as timed foreground overlays,
+                            # while searching a separate B-roll background for the
+                            # rest of the narration interval. _slide_html preserves
+                            # manual asset priority and places this footage beneath it.
+                            if page_broll_query:
+                                requested_broll = production_core.resolve_scene_asset(
+                                    page_broll_query, item["dur"],
+                                    orientation=broll_engine.HORIZONTAL,
+                                    clip_seconds=5.0, max_clips=3,
+                                    context=f"Mini Story Manual Background S{i + 1}",
+                                    image_types=preferred_image_types,
+                                    motion=scene["motion"],
+                                    cache_success=True,
+                                    explicit_scenes=True,
+                                )
+                                reused = production_core.last_asset_reused
+                                print(
+                                    f"[Mini Story] 第 {i + 1} 幕保留人工素材前景，"
+                                    "另搜尋相關 B-roll 作為未覆蓋時段的背景。"
+                                )
+                            else:
+                                requested_broll = None
+                                print(
+                                    f"[Mini Story] 第 {i + 1} 幕已有人工素材，但缺少具體 B-roll 查詢詞；"
+                                    "保留人工素材，其餘時間使用原生動態背景。"
+                                )
+                        elif scene["visual_type"] in ("chart", "native") and has_native_chart:
+                            requested_broll = None
+                            print(f"[Minimal] 第 {i + 1} 頁使用原生數據圖表作為主視覺，不疊加泛用素材。")
+                        elif not page_broll_query:
+                            requested_broll = None
+                            print(
+                                f"[Minimal] 第 {i + 1} 頁沒有足夠具體的場景搜尋詞，"
+                                "不搜尋泛用加密貨幣素材，改用原生動態背景。"
+                            )
+                        else:
+                            requested_broll = production_core.resolve_scene_asset(
+                                page_broll_query, item["dur"],
+                                orientation=broll_engine.HORIZONTAL,
+                                clip_seconds=5.0, max_clips=3,
+                                context=f"Minimal Main S{i + 1}",
+                                image_types=preferred_image_types,
+                                motion=scene["motion"],
+                                cache_success=True,
+                                explicit_scenes=True,
+                            )
+                            reused = production_core.last_asset_reused
+                except Exception as error:
+                    print(f"[Minimal] 第 {i + 1} 段 Pixabay 素材搜尋／驗證失敗，改用原生動態背景：{error}")
+                    requested_broll = None
+                if scene_cache_key is None:
+                    scene_cache_spec = dict(item["page"])
+                    scene_cache_spec.pop("_broll_composition_assigned", None)
+                    scene_cache_key = checkpoint.scene_key(
+                        scene_cache_spec, item["dur"], item["reveal"],
+                        story_slide_frame_counts[i],
+                    )
+                if cached_entry:
+                    broll_path = None
+                    cached_scene = cached_entry["path"]
+                    has_broll_visual = cached_broll_record.get("source") == "Pixabay"
+                else:
+                    broll_path = requested_broll if requested_broll else None
+                    cached_scene = None
+                    has_broll_visual = bool(broll_path)
+                manual_assets_for_scene = resolve_manual_visual_assets(item["page"])
+                if manual_assets_for_scene:
+                    visual_asset_info = {
+                        "path": manual_assets_for_scene[0].get("path"),
+                        "source": "manual_visual_asset",
+                        "reason": "Explicitly assigned scene assets take priority over automatic retrieval",
+                    }
+                else:
+                    visual_asset_info = resolve_story_visual_asset(
+                        item["page"],
+                        "cached-broll" if has_broll_visual and cached_entry else broll_path,
+                    )
+                # The Revideo adapter consumes the same selected asset as the
+                # legacy HTML renderer; do not merely attach a Studio path and
+                # accidentally let it override a native chart or an ineligible page.
+                item["page"]["_visual_asset_path"] = visual_asset_info.get("path")
+                item["page"]["_visual_asset_source"] = visual_asset_info.get("source")
+                if broll_path and not item["page"].get("chart"):
+                    # Real footage is the scene, not a thumbnail beside another card.
+                    # Split layouts must be deliberately authored for a true comparison.
+                    item["page"]["composition"] = (
+                        "split_panel"
+                        if item["page"].get("layout") in {"comparison", "versus_split"}
+                        and item["page"].get("composition") == "split_panel"
+                        else "full_bleed"
+                    )
+                    item["page"]["_broll_composition_assigned"] = True
+                if not broll_path and not cached_entry and not (
+                    item["page"].get("visual_type") in ("chart", "native")
+                    and bool(item["page"].get("chart"))
+                ):
+                    print(f"[Minimal] 第 {i + 1} 段未取得通過驗證的 Pixabay 素材，改用原生動態背景，不重複舊素材。")
+                try:
+                    if cached_scene:
+                        out = cached_scene
+                    else:
+                        out = production_core.render_scene(
+                            f"story-{i + 1:03d}",
+                            lambda: render_slide_video(
+                                i, item["page"], item["dur"], item["reveal"],
+                                broll_path, browser, label,
+                                coin_context=story.get("topic_title", ""),
+                                frame_count=story_slide_frame_counts[i],
+                                audit_path=story_layout_audit_path,
+                            ),
+                            output_path=f"story_p{i}.mp4",
+                            context="Mini Story Main",
+                        )
+                except RuntimeError as render_error:
+                    # GitHub runner 偶發在連續錄製多頁後讓 Chromium 整個程序提前退出。
+                    # 只在 Playwright 明確回報 target/browser closed 時重啟並重試當頁一次；
+                    # 其他錯誤立即保存失敗幕次與錯誤摘要，避免只剩一段長 traceback。
+                    error_text = str(render_error).lower()
+                    retryable_browser_error = (not revideo_enabled) and any(token in error_text for token in (
+                        "targetclosederror", "target page", "browser has been closed",
+                    ))
+                    if not retryable_browser_error:
+                        scene_preflight["scenes"].append({
+                            "scene": i + 1,
+                            "title": str(item["page"].get("big") or ""),
+                            "stage": "slide_render",
+                            "status": "failed",
+                            "failure_reason": f"{type(render_error).__name__}: {str(render_error)[:1000]}",
+                        })
+                        scene_preflight["status"] = "failed"
+                        scene_preflight["failure_scene"] = i + 1
+                        _write_story_scene_preflight(scene_preflight)
+                        raise
+                    print(
+                        f"[Minimal] 第 {i + 1} 頁偵測到 Chromium 提前關閉，"
+                        "重新啟動瀏覽器並重試當頁一次。"
+                    )
+                    try:
+                        if browser is not None:
+                            browser.close()
+                    except Exception:
+                        pass
+                    browser = playwright.chromium.launch(
+                        headless=True,
+                        args=[
+                            "--no-sandbox",
+                            "--disable-dev-shm-usage",
+                            "--autoplay-policy=no-user-gesture-required",
+                        ],
+                    )
+                    try:
+                        out = production_core.render_scene(
+                            f"story-{i + 1:03d}",
+                            lambda: render_slide_video(
+                                i, item["page"], item["dur"], item["reveal"],
+                                broll_path, browser, label,
+                                coin_context=story.get("topic_title", ""),
+                                frame_count=story_slide_frame_counts[i],
+                                audit_path=story_layout_audit_path,
+                            ),
+                            output_path=f"story_p{i}.mp4",
+                            context="Mini Story Main",
+                        )
+                    except Exception as retry_error:
+                        scene_preflight["scenes"].append({
+                            "scene": i + 1,
+                            "title": str(item["page"].get("big") or ""),
+                            "stage": "slide_render_retry",
+                            "status": "failed",
+                            "failure_reason": f"{type(retry_error).__name__}: {str(retry_error)[:1000]}",
+                        })
+                        scene_preflight["status"] = "failed"
+                        scene_preflight["failure_scene"] = i + 1
+                        _write_story_scene_preflight(scene_preflight)
+                        raise
+                except Exception as render_error:
+                    scene_preflight["scenes"].append({
+                        "scene": i + 1,
+                        "title": str(item["page"].get("big") or ""),
+                        "stage": "slide_render",
+                        "status": "failed",
+                        "failure_reason": f"{type(render_error).__name__}: {str(render_error)[:1000]}",
+                    })
+                    scene_preflight["status"] = "failed"
+                    scene_preflight["failure_scene"] = i + 1
+                    _write_story_scene_preflight(scene_preflight)
+                    raise
+                segment_duration = max(0.0, float(item["dur"]))
+                scene_number = i + 1
+                scene_record = dict(cached_entry.get("scene_record") or {}) if cached_entry else {}
+                if cached_entry:
+                    scene_record["layout_audit"] = cached_layout_audit
+                else:
+                    try:
+                        with open(story_layout_audit_path, "r", encoding="utf-8") as audit_file:
+                            audit_rows = [json.loads(line) for line in audit_file if line.strip()]
+                        matching_audit = next(
+                            (row for row in reversed(audit_rows) if int(row.get("slide", -1)) == i),
+                            None,
+                        )
+                    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+                        matching_audit = None
+                    if not isinstance(matching_audit, dict):
+                        raise RuntimeError(f"[Mini Story] 第 {i + 1} 頁缺少實際 DOM 字級／版面觀察紀錄。")
+                    scene_record["layout_audit"] = matching_audit
+                scene_record.update({
+                    "scene": scene_number,
+                    "title": str(item["page"].get("big") or ""),
+                    "query": page_broll_query,
+                    "asset": (
+                        cached_broll_record.get("asset")
+                        if cached_entry else os.path.basename(broll_path) if broll_path else None
+                    ),
+                    "composition": item["page"].get("composition", "full_bleed"),
+                    "manual_visual_assets": [{
+                        "id": asset.get("id"),
+                        "source_url": asset.get("source_url"),
+                        "media_type": asset.get("media_type"),
+                        "start_seconds": asset.get("start_seconds"),
+                        "start_fraction": asset.get("start_fraction"),
+                        "duration_seconds": asset.get("duration_seconds"),
+                    } for asset in (item["page"].get("manual_visual_assets") or [])],
+                    "status": "checking",
+                    "decision": (
+                        "reuse_cached_scene_with_manual_visuals" if cached_entry and item["page"].get("manual_visual_assets")
+                        else "use_manual_visual_assets" if item["page"].get("manual_visual_assets")
+                        else "reuse_cached_scene" if cached_entry else "keep_selected_visual"
+                    ),
+                })
+                try:
+                    preflight = _audit_story_scene_preflight(
+                        out, segment_duration, page_broll_query,
+                        item["page"].get("composition", "full_bleed"),
+                        has_broll=has_broll_visual,
+                    )
+                    scene_record["initial_check"] = preflight
+                    fallback_reasons = _story_scene_native_fallback_reasons(
+                        preflight, has_broll=has_broll_visual,
+                    )
+                    if fallback_reasons:
+                        print(
+                            f"[Mini Story Scene Preflight] 第 {scene_number}/{len(page_data)} 幕 B-roll "
+                            f"驗收未達標（{','.join(fallback_reasons)}）；"
+                            "立即改用原生動態版重製本幕，不等整片完成。"
+                        )
+                        item["page"] = _prepare_native_fallback_page(item["page"])
+                        fallback_out = render_slide_video(
+                            i, item["page"], item["dur"], item["reveal"],
+                            None, browser, label,
+                            coin_context=story.get("topic_title", ""),
+                            frame_count=story_slide_frame_counts[i],
+                            audit_path=story_layout_audit_path,
+                        )
+                        fallback_check = _audit_story_scene_preflight(
+                            fallback_out, segment_duration, "", "full_bleed",
+                            has_broll=False,
+                        )
+                        scene_record["fallback_check"] = fallback_check
+                        scene_record["decision"] = "recovered_with_native_fallback"
+                        scene_record["asset"] = None
+                        scene_record["composition"] = "full_bleed"
+                        # Keep the downloaded footage in the ledger: it was
+                        # fetched and accepted, then rejected by preflight.
+                        # Without this the assets evaporate (asset_ids=[]).
+                        if cached_entry:
+                            preflight_rejected_assets = [{
+                                "asset_id": source.get("asset_id"),
+                                "provider": None,
+                                "local_file": None,
+                                "asset_type": source.get("asset_type"),
+                                "segment_seconds": source.get("segment_seconds"),
+                                "visual_relevance": None,
+                            } for source in (cached_broll_record.get("source_asset_seconds") or [])]
+                        elif requested_broll:
+                            rejected_reel_key = os.path.abspath(requested_broll)
+                            preflight_rejected_assets = list(broll_reel_assets.get(rejected_reel_key) or [])
+                            if not preflight_rejected_assets:
+                                preflight_rejected_assets = list(
+                                    production_core.get_broll_manifest()[broll_manifest_start:]
+                                )
+                        preflight_rejected_reasons = list(fallback_reasons)
+                        broll_path = None
+                        has_broll_visual = False
+                        cached_entry = None
+                        cached_broll_record = {}
+                        out = fallback_out
+                        preflight = fallback_check
+                    if preflight.get("status") == "failed":
+                        scene_record["status"] = "failed"
+                        scene_record["failure_reason"] = "persistent_black_or_undecodable_frames"
+                        scene_preflight["scenes"].append(scene_record)
+                        scene_preflight["status"] = "failed"
+                        scene_preflight["failure_scene"] = scene_number
+                        _write_story_scene_preflight(scene_preflight)
+                        print(
+                            f"::error::[Mini Story Scene Preflight] 第 {scene_number} 幕未通過技術／黑畫面檢查，"
+                            "已提前停止後續製作。詳見 story_scene_preflight.json。"
+                        )
+                        raise RuntimeError(
+                            f"Mini Story 第 {scene_number} 幕前置驗收失敗；"
+                            "已停止後續場景渲染，請檢查 story_scene_preflight.json。"
+                        )
+                    warning_codes = _story_scene_warning_codes(preflight)
+                    scene_record["warning_codes"] = warning_codes
+                    scene_record["diagnostic_state"] = preflight.get("diagnostic_state", "verified")
+                    scene_record["status"] = "warning" if warning_codes else "passed"
+                    scene_record["final_check"] = preflight
+                    if warning_codes:
+                        print(
+                            f"::warning::[Mini Story Scene Preflight] 第 {scene_number} 幕視覺缺陷："
+                            f"{','.join(warning_codes)}；診斷狀態={scene_record['diagnostic_state']}。"
+                        )
+                    elif scene_record["diagnostic_state"] == "unverified":
+                        print(
+                            f"::notice::[Mini Story Scene Preflight] 第 {scene_number} 幕未取得完整視覺診斷，"
+                            "但技術媒體驗收通過；不將檢查不可用誤報為畫面缺陷。"
+                        )
+                    print(
+                        f"[Mini Story Scene Preflight] 第 {scene_number}/{len(page_data)} 幕 "
+                        f"{scene_record['status']}｜B-roll={bool(broll_path)}｜"
+                        f"決策={scene_record['decision']}"
+                    )
+                except Exception as preflight_error:
+                    if scene_record.get("status") != "failed":
+                        scene_record["status"] = "failed"
+                        scene_record["failure_reason"] = (
+                            f"{type(preflight_error).__name__}: {str(preflight_error)[:500]}"
+                        )
+                        scene_preflight["scenes"].append(scene_record)
+                        _write_story_scene_preflight(scene_preflight)
+                    raise
+                scene_preflight["scenes"].append(scene_record)
+                _write_story_scene_preflight(scene_preflight)
+                slide_videos.append(out)
+                pixabay_video_seconds = 0.0
+                pixabay_image_seconds = 0.0
+                scene_assets = []
+                if cached_entry:
+                    try:
+                        pixabay_video_seconds = max(0.0, float(cached_broll_record.get("pixabay_video_seconds") or 0.0))
+                        pixabay_image_seconds = max(0.0, float(cached_broll_record.get("pixabay_image_seconds") or 0.0))
+                    except (TypeError, ValueError):
+                        pixabay_video_seconds = pixabay_image_seconds = 0.0
+                    # A cached scene already embeds its footage; rebuild the
+                    # ledger rows from the cached record instead of leaving
+                    # scene_assets empty (final_rendered would read False).
+                    scene_assets = [{
+                        "asset_id": source.get("asset_id"),
+                        "provider": None,
+                        "local_file": None,
+                        "asset_type": source.get("asset_type"),
+                        "segment_seconds": source.get("segment_seconds"),
+                        "visual_relevance": source.get("visual_relevance"),
+                    } for source in (cached_broll_record.get("source_asset_seconds") or [])]
+                elif broll_path:
+                    reel_key = os.path.abspath(broll_path)
+                    cached_metrics = broll_reel_metrics.get(reel_key) if reused else None
+                    if cached_metrics:
+                        pixabay_video_seconds = cached_metrics["video_seconds"]
+                        pixabay_image_seconds = cached_metrics["image_seconds"]
+                        scene_assets = list(broll_reel_assets.get(reel_key) or [])
+                    else:
+                        # A production_core cache reuse returns the reel
+                        # without re-downloading, so the manifest slice is
+                        # empty; the reel's assets live in broll_reel_assets.
+                        scene_assets = list(broll_reel_assets.get(reel_key) or [])
+                        if not scene_assets:
+                            scene_assets = production_core.get_broll_manifest()[broll_manifest_start:]
+                        for asset in scene_assets:
+                            try:
+                                asset_seconds = max(0.0, float(asset.get("segment_seconds") or 0.0))
+                            except (TypeError, ValueError):
+                                asset_seconds = 0.0
+                            if asset.get("asset_type") == "image":
+                                pixabay_image_seconds += asset_seconds
+                            else:
+                                pixabay_video_seconds += asset_seconds
+                        broll_reel_metrics[reel_key] = {
+                            "video_seconds": pixabay_video_seconds,
+                            "image_seconds": pixabay_image_seconds,
+                        }
+                        broll_reel_assets[reel_key] = list(scene_assets)
+                # Full-bleed footage now remains on screen for the entire scene.
+                # A short source clip is looped by the renderer; it is not replaced
+                # by a static/native card after the first few seconds.
+                if cached_entry and has_broll_visual:
+                    try:
+                        cached_pixabay_seconds = float(cached_broll_record.get("pixabay_seconds") or 0.0)
+                    except (TypeError, ValueError):
+                        cached_pixabay_seconds = 0.0
+                    pixabay_seconds = (
+                        cached_pixabay_seconds if cached_pixabay_seconds > 0 else segment_duration
+                    )
+                else:
+                    pixabay_seconds = segment_duration if broll_path else 0.0
+                manual_schedule_rows = (
+                    _manual_asset_schedule(manual_assets_for_scene, segment_duration)
+                    if manual_assets_for_scene else []
+                )
+                manual_visual_seconds = sum(row["duration"] for row in manual_schedule_rows)
+                native_fallback_seconds = max(
+                    0.0, segment_duration - pixabay_seconds - manual_visual_seconds
+                )
+                scene_asset_ids = [
+                    str(asset.get("asset_id") or "") for asset in scene_assets
+                    if str(asset.get("asset_id") or "")
+                ]
+                if cached_entry:
+                    scene_asset_ids = list(cached_broll_record.get("asset_ids") or [])
+                preflight_rejected_asset_ids = [
+                    str(asset.get("asset_id") or "") for asset in preflight_rejected_assets
+                    if str(asset.get("asset_id") or "")
+                ]
+                record_stage(
+                    "broll_scene_asset_lifecycle", 0,
+                    slide=scene_number, query=page_broll_query or "",
+                    selected_reel=os.path.basename(broll_path) if broll_path else None,
+                    accepted_downloaded_assets=[{
+                        "asset_id": asset.get("asset_id"),
+                        "provider": asset.get("provider"),
+                        "local_file": asset.get("local_file"),
+                        "asset_type": asset.get("asset_type"),
+                        "segment_seconds": asset.get("segment_seconds"),
+                        "visual_relevance": asset.get("visual_relevance"),
+                    } for asset in list(scene_assets) + list(preflight_rejected_assets)],
+                    asset_ids=scene_asset_ids,
+                    timeline_allocated_seconds=round(pixabay_seconds, 3),
+                    final_rendered=bool(has_broll_visual),
+                    final_rendered_asset=(
+                        os.path.basename(broll_path) if broll_path and has_broll_visual else
+                        cached_broll_record.get("asset") if cached_entry and has_broll_visual else None
+                    ),
+                    manual_visual_asset_count=len(manual_assets_for_scene),
+                    manual_visual_asset_ids=[str(asset.get("id") or "") for asset in manual_assets_for_scene],
+                    manual_visual_seconds=round(manual_visual_seconds, 3),
+                    native_fallback_seconds=round(native_fallback_seconds, 3),
+                    preflight_decision=scene_record.get("decision"),
+                    preflight_rejected_asset_ids=preflight_rejected_asset_ids,
+                    preflight_rejected_reasons=list(preflight_rejected_reasons),
+                )
+                scene_record.update({
+                    "asset_ids": scene_asset_ids or list(cached_broll_record.get("asset_ids") or []),
+                    "source_asset_seconds": (
+                        [{
+                            "asset_id": asset.get("asset_id"),
+                            "segment_seconds": round(float(asset.get("segment_seconds") or 0.0), 3),
+                            "asset_type": asset.get("asset_type"),
+                            "visual_relevance": asset.get("visual_relevance"),
+                        } for asset in scene_assets]
+                        if scene_assets else list(cached_broll_record.get("source_asset_seconds") or [])
+                    ),
+                    "preflight_rejected_asset_ids": preflight_rejected_asset_ids,
+                    "preflight_rejected_reasons": list(preflight_rejected_reasons),
+                })
+                broll_asset_extension = (
+                    os.path.splitext(str(broll_path or ""))[1].lower()
+                )
+                broll_is_video = broll_asset_extension in {".mp4", ".mov", ".m4v", ".webm"}
+                broll_record = dict(cached_broll_record) if cached_entry else {}
+                broll_record.update({
+                    "slide": i + 1,
+                    "start_seconds": round(visual_timeline_cursor, 3),
+                    "end_seconds": round(visual_timeline_cursor + segment_duration, 3),
+                    "duration_seconds": round(segment_duration, 3),
+                    "orientation": "horizontal",
+                    "query": page_broll_query or "",
+                    "title": item["page"].get("big", story.get("topic_title", "")),
+                    "slide_text": " ".join(
+                        [str(item["page"].get("big") or story.get("topic_title", ""))]
+                        + [str(value) for value in (item["page"].get("lines") or [])]
+                        + [str(group[1]) for group in (item["page"].get("dialogue") or []) if len(group) > 1]
+                    ),
+                    # Record the real visual composition used by _slide_html,
+                    # not one constant pipeline label; QA can now measure layout diversity.
+                    "layout": resolve_story_layout_variant(item["page"]),
+                    "visual_type": item["page"].get("visual_type", "broll"),
+                    "composition": item["page"].get("composition", "full_bleed"),
+                    "visual_asset_source": visual_asset_info["source"],
+                    "notebooklm_slide_attached": bool(item["page"].get("notebooklm_slide_path")),
+                    "notebooklm_visual_selected": visual_asset_info["source"] == "notebooklm_studio",
+                    "notebooklm_slide_page": item["page"].get("notebooklm_slide_page"),
+                    "notebooklm_slide_score": item["page"].get("notebooklm_slide_score"),
+                    "notebooklm_slide_sha256": item["page"].get("notebooklm_slide_sha256"),
+                    "notebooklm_not_used_reason": (
+                        visual_asset_info["reason"]
+                        if item["page"].get("notebooklm_slide_path")
+                        and visual_asset_info["source"] != "notebooklm_studio"
+                        else ""
+                    ),
+                    "motion": resolve_slide_motion(i + 1, item["page"].get("motion") or "auto"),
+                    "transition": item["page"].get("transition", "fade"),
+                    "overlay_text": item["page"].get("overlay_text", ""),
+                    "emphasis_words": item["page"].get("emphasis_words", []),
+                    "asset": (
+                        cached_broll_record.get("asset")
+                        if cached_entry else os.path.basename(broll_path) if broll_path else None
+                    ),
+                    "source": (
+                        "manual_visual_asset" if manual_assets_for_scene else
+                        cached_broll_record.get("source") if cached_entry else
+                        "Pixabay" if pixabay_seconds > 0 else "native_fallback"
+                    ),
+                    "manual_visual_asset_ids": [str(asset.get("id") or "") for asset in manual_assets_for_scene],
+                    "manual_visual_asset_seconds": round(manual_visual_seconds, 3),
+                    "pixabay_seconds": round(pixabay_seconds, 3),
+                    "pixabay_video_seconds": round(pixabay_video_seconds, 3),
+                    "pixabay_image_seconds": round(pixabay_image_seconds, 3),
+                    "native_fallback_seconds": round(native_fallback_seconds, 3),
+                    # The ledger joins on these two fields; without them the
+                    # timeline allocation in _build_asset_lifecycle can never
+                    # add up (timeline_allocated_count stayed 0).
+                    "asset_ids": scene_asset_ids,
+                    "source_asset_seconds": (
+                        [{
+                            "asset_id": asset.get("asset_id"),
+                            "segment_seconds": round(float(asset.get("segment_seconds") or 0.0), 3),
+                            "asset_type": asset.get("asset_type"),
+                            "visual_relevance": asset.get("visual_relevance"),
+                        } for asset in scene_assets]
+                        if scene_assets else list(cached_broll_record.get("source_asset_seconds") or [])
+                    ),
+                    "preflight_rejected_asset_ids": preflight_rejected_asset_ids,
+                    "preflight_rejected_reasons": list(preflight_rejected_reasons),
+                    "preflight_status": scene_record.get("status"),
+                    "preflight_decision": scene_record.get("decision"),
+                    "reused": reused,
+                    "playback_seconds": (
+                        cached_broll_record.get("playback_seconds", segment_duration)
+                        if cached_entry else round(segment_duration, 2) if broll_path else 0
+                    ),
+                    "loop": bool(
+                        cached_broll_record.get("loop", broll_is_video)
+                        if cached_entry else broll_is_video
+                    ),
+                })
+                broll_manifest.append(broll_record)
+                write_visual_usage_report("mini_story", broll_manifest, status="in_progress")
+                checkpoint.save_scene(
+                    scene_number, scene_cache_key, out,
+                    scene_record=scene_record, broll_record=broll_record,
+                )
+                checkpoint.flush_if_due()
+                visual_timeline_cursor += segment_duration
+
+            for timeline_index, timeline_item in enumerate(visual_timeline):
+                actual_composition = page_data[timeline_index]["page"].get("composition", "full_bleed")
+                timeline_item["composition"] = actual_composition
+                visual_record = broll_manifest[timeline_index]
+                timeline_item["visual_asset_source"] = visual_record.get("visual_asset_source", "native")
+                timeline_item["asset_ids"] = list(visual_record.get("asset_ids") or [])
+                timeline_item["source_asset_seconds"] = list(
+                    visual_record.get("source_asset_seconds") or []
+                )
+                timeline_item["preflight_rejected_asset_ids"] = list(
+                    visual_record.get("preflight_rejected_asset_ids") or []
+                )
+                timeline_item["preflight_rejected_reasons"] = list(
+                    visual_record.get("preflight_rejected_reasons") or []
+                )
+                # Preserve the actual manual-asset render lifecycle in the final
+                # timeline. Book Deep Dive's publication gate reads these fields;
+                # omitting them makes every editor-selected asset look missing
+                # even though the Revideo scene rendered the manual overlays.
+                timeline_item["manual_visual_asset_ids"] = list(
+                    visual_record.get("manual_visual_asset_ids") or []
+                )
+                timeline_item["manual_visual_asset_seconds"] = round(
+                    float(visual_record.get("manual_visual_asset_seconds") or 0.0), 3
+                )
+                timeline_item["manual_visual_asset_count"] = int(
+                    visual_record.get("manual_visual_asset_count")
+                    or len(timeline_item["manual_visual_asset_ids"])
+                )
+                timeline_item["pixabay_seconds"] = round(
+                    float(visual_record.get("pixabay_seconds") or 0.0), 3
+                )
+                timeline_item["native_fallback_seconds"] = round(
+                    float(visual_record.get("native_fallback_seconds") or 0.0), 3
+                )
+                timeline_item["notebooklm_slide_attached"] = visual_record.get("notebooklm_slide_attached", False)
+                timeline_item["notebooklm_visual_selected"] = visual_record.get("notebooklm_visual_selected", False)
+                timeline_item["notebooklm_slide_page"] = visual_record.get("notebooklm_slide_page")
+                timeline_item["notebooklm_slide_score"] = visual_record.get("notebooklm_slide_score")
+                asset_name = str(broll_manifest[timeline_index].get("asset") or "")
+                asset_extension = os.path.splitext(asset_name)[1].lower()
+                timeline_item["background_video_continues"] = (
+                    asset_extension in {".mp4", ".mov", ".m4v", ".webm"}
+                    and actual_composition in {"full_bleed", "split_panel"}
+                )
+            with open("story_visual_timeline.json", "w", encoding="utf-8") as handle:
+                json.dump(visual_timeline, handle, ensure_ascii=False, indent=2)
+            studio_usage_report = write_visual_usage_report(
+                "mini_story", broll_manifest, status="completed"
+            )
+            print("[NotebookLM Visual Usage] " + json.dumps({
+                "attached": studio_usage_report["attached_scene_count"],
+                "selected": studio_usage_report["selected_scene_count"],
+                "not_selected": len(studio_usage_report["not_selected_scenes"]),
+            }, ensure_ascii=False))
+
+            if len(broll_manifest) != len(page_data):
+                raise RuntimeError("Minimal Story 背景素材時間軸數量不完整。")
+            with open(story_layout_audit_path, "r", encoding="utf-8") as audit_file:
+                story_layout_audits = [
+                    json.loads(line) for line in audit_file if line.strip()
+                ]
+            expected_layout_indices = set(range(len(page_data)))
+            actual_layout_indices = {
+                int(item.get("slide")) for item in story_layout_audits
+                if isinstance(item, dict) and item.get("slide") is not None
+            }
+            if actual_layout_indices != expected_layout_indices:
+                raise RuntimeError(
+                    "Mini Story 逐頁版面觀察紀錄不完整："
+                    f"expected={sorted(expected_layout_indices)}, actual={sorted(actual_layout_indices)}"
+                )
+            story_design_summary = {
+                "schema_version": 1,
+                "pipeline": "minimal_story",
+                "slide_count": len(story_layout_audits),
+                "passed_count": sum(1 for item in story_layout_audits if item.get("passed")),
+                "small_text_element_count": sum(
+                    int((item.get("typography") or {}).get("small_text_count") or 0)
+                    for item in story_layout_audits
+                ),
+                "layout_distribution": {},
+                "slides": [
+                    {
+                        "slide": item.get("slide"),
+                        "title": (item.get("slide_metadata") or {}).get("title", ""),
+                        "layout": (item.get("slide_metadata") or {}).get("effective_layout", ""),
+                        "small_text_count": int((item.get("typography") or {}).get("small_text_count") or 0),
+                        "text_occupied_bbox_ratio": (item.get("occupancy") or {}).get("text_occupied_bbox_ratio"),
+                        "topic_alignment": (item.get("topic_alignment") or {}).get("status", "not_checked"),
+                    }
+                    for item in sorted(story_layout_audits, key=lambda value: int(value.get("slide", -1)))
+                ],
+            }
+            for item in story_design_summary["slides"]:
+                layout_name = str(item.get("layout") or "unknown")
+                story_design_summary["layout_distribution"][layout_name] = (
+                    story_design_summary["layout_distribution"].get(layout_name, 0) + 1
+                )
+            with open("story_design_audit.json", "w", encoding="utf-8") as handle:
+                json.dump(story_design_summary, handle, ensure_ascii=False, indent=2)
+                handle.write("\n")
+            print("[Minimal Design QA] " + json.dumps({
+                "slides": story_design_summary["slide_count"],
+                "passed": story_design_summary["passed_count"],
+                "small_text_elements": story_design_summary["small_text_element_count"],
+                "layout_distribution": story_design_summary["layout_distribution"],
+            }, ensure_ascii=False))
+            scene_preflight["status"] = (
+                "passed_with_warnings"
+                if any(item.get("status") == "warning" for item in scene_preflight["scenes"])
+                else "passed"
+            )
+            scene_preflight["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+            _write_story_scene_preflight(scene_preflight)
+            production_core.write_broll_output_report(
+                "story_broll_manifest.json",
+                scope=main_broll_scope,
+                timeline=broll_manifest,
+                extra={
+                    "applied_slides": len(broll_manifest),
+                    "subtitle_timeline": subtitle_events,
+                    "narration_segments": narration_segments,
+                    "slide_layout_audit": story_layout_audits,
+                    "subtitle_window": {
+                        "start_seconds": 0.0,
+                        "end_seconds": round(float(dialogue_end), 3),
+                    },
+                },
+            )
+            applied_broll = sum(1 for item in broll_manifest if item["source"] == "Pixabay")
+            validated_broll_count = len({
+                item["asset"] for item in broll_manifest
+                if item.get("source") == "Pixabay" and item.get("asset")
+            })
+            print(
+                f"[Minimal] 背景影片／動態備援已就緒：Pixabay {applied_broll}/{len(page_data)} 頁，"
+                f"使用 {validated_broll_count} 支已驗證且實際套用的影片；各頁資訊卡依口播時段顯示。"
+            )
+        finally:
+            try:
+                if browser is not None:
+                    browser.close()
+            except Exception as close_error:
+                print(
+                    "[Minimal] Chromium 結束時已關閉，略過重複 close："
+                    f"{type(close_error).__name__}: {close_error}"
+                )
+            checkpoint.flush(force=True)
+
+    # 3. 拼接語音 + 片尾停頓 + 片尾音樂。
+    # The pause is part of the total 12s outro, not extra time after it.
+    media_engine.create_outro_audio(OUTRO_DURATION - OUTRO_PAUSE, OUTRO_PAUSE)
+    voice = concat_audio(all_audio, "story_voice.mp3", production_core)
+    full_audio = concat_audio(
+        ["intro_cut.mp3", voice, "outro_pause.mp3", "outro_music.mp3"],
+        "story_full_audio.mp3",
+        production_core,
+    )
+
+    # 4. 拼接所有頁面影片 + 片尾影片。
+    media_engine.create_outro_frame()
+    media_engine.create_outro_video(OUTRO_TOTAL_DURATION)
+    concat_list = "story_video_concat.txt"
+    concat_entries = [
+        ("intro.mp4", intro_animation_duration),
+    ] + [
+        (fn, frame_count / FPS)
+        for fn, frame_count in zip(slide_videos, story_slide_frame_counts)
+    ]
+    concat_entries.append(("outro.mp4", OUTRO_DURATION))
+    assembly_result = assemble_episode_segments(
+        concat_entries, concat_list, "story_base.mp4", label="Mini Story Main"
+    )
+    print(
+        f"[Mini Story] 共用主片片段組裝完成：{assembly_result['segment_count']} 段，"
+        f"{assembly_result['output_size_bytes']} bytes"
+    )
+
+    # 5. 字幕 + 雙頭像 + 混音合成：改由 Daily 與 Mini Story 共用的 ProductionCore 統一執行。
+    ass_path = build_ass(
+        subtitle_events,
+        "story_subs.ass",
+        baseline_y=round(int(MAIN_H) * 0.95),
+    )
+    _ensure_nonempty_file("story_base.mp4", "主片底片")
+    _ensure_nonempty_file(ass_path, "字幕檔")
+    # 依換幕敘事角色、頁內重點揭示與主持人情緒反應自動編排分層音效（whoosh／pop／impact／chime／riser）。
+    story_slide_starts = [item["start"] for item in page_data[1:]]
+    story_scene_roles = [
+        (
+            ((item.get("page") or {}).get("visual_direction") or {}).get("narrative_role")
+            or (item.get("page") or {}).get("narrative_role")
+            or ""
+        )
+        for item in page_data[1:]
+    ]
+    story_reveal_cues = [
+        float(item["start"]) + float(offset)
+        for item in page_data
+        for offset in (item.get("reveal") or [])
+        if float(offset) > 0.35
+    ]
+    transition_times = plan_episode_sfx_cues(
+        story_slide_starts,
+        reveal_cues=story_reveal_cues,
+        scene_roles=story_scene_roles,
+    )
+    mixed = "story_mixed.mp3"
+    # Story page clips end at the final TTS boundary; unlike Daily's last slide,
+    # this renderer starts the outro immediately, so the encoded video is speech + outro.
+    expected_duration = dialogue_end + OUTRO_TOTAL_DURATION
+    finalized = production_core.finalize_narrated_output(
+        speech_path=full_audio,
+        mixed_audio_path=mixed,
+        transition_times=transition_times,
+        base_video_path="story_base.mp4",
+        output_video_path="story_main.mp4",
+        subtitle_path=ass_path,
+        speaker_intervals=speaker_intervals,
+        speech_start=intro_duration,
+        speech_end=dialogue_end,
+        expected_duration=expected_duration,
+        mix_audio=media_engine.mix_voice_with_bed,
+        mux_video=lambda **kwargs: _mux_story_avatars(
+            kwargs["base_video_path"], kwargs["audio_path"], kwargs["output_path"],
+            kwargs["subtitle_path"], kwargs["speaker_intervals"],
+            kwargs["speech_start"], kwargs["speech_end"],
+            reaction_intervals=kwargs["reaction_intervals"],
+        ),
+        subtitle_events=subtitle_events,
+        reaction_report_path="story_host_reactions.json",
+        output_label="Mini Story Main",
+        tolerance=1.25,
+        integrity_extra={
+            "intro_duration_seconds": round(intro_duration, 3),
+            "outro_duration_seconds": round(OUTRO_TOTAL_DURATION, 3),
+            "outro_music_duration_seconds": round(OUTRO_DURATION - OUTRO_PAUSE, 3),
+            "outro_audio_lead_in_seconds": round(OUTRO_PAUSE, 3),
+        },
+    )
+    final_duration = finalized["verified_duration"]
+    return {
+        "dialogue_end": dialogue_end,
+        "intro_duration_seconds": round(intro_duration, 3),
+        "pages": page_data,
+        "subtitle_events": subtitle_events,
+        "speaker_intervals": speaker_intervals,
+        "narration_segments": narration_segments,
+    }
+
+
+# ── 縮圖 ─────────────────────────────────────────────────
+def create_thumbnail(story, production_core=None):
+    from media.story_thumbnail import (
+        fit_thumbnail_text, centered_text_position,
+        select_story_thumbnail_image, compose_thumbnail_background,
+    )
+
+    W, H = 1280, 720
+    image = Image.new("RGB", (W, H), "#05070f")
+    photo_path = None
+    if production_core is not None:
+        try:
+            import media_asset_library
+            photo_path = select_story_thumbnail_image(
+                story,
+                production_core.get_broll_manifest(),
+                media_asset_library._read_records(),
+                media_asset_library.ROOT,
+            )
+        except Exception as error:
+            print(
+                "[Minimal Thumbnail] 主題圖片選取失敗，使用品牌背景備援："
+                f"{type(error).__name__}: {error}"
+            )
+    if photo_path:
+        compose_thumbnail_background(image, photo_path, darken=0.38)
+        print(f"[Minimal Thumbnail] 已套用本集主題匹配素材：{os.path.basename(photo_path)}")
+    else:
+        draw = ImageDraw.Draw(image)
+        for y in range(H):
+            ratio = y / H
+            r = max(int(13 - 8 * ratio), 5)
+            g = max(int(24 - 16 * ratio), 7)
+            b = max(int(48 - 33 * ratio), 15)
+            draw.line([(0, y), (W, y)], fill=(r, g, b))
+    draw = ImageDraw.Draw(image)
+    font_path = media_engine.get_system_font_path()
+
+    topic = story["topic_title"]
+    big = story["slides"][0]["big"] if story.get("slides") else topic
+    # Two independent measured text regions: no overlap and a 7.5% side safe area.
+    safe_width = int(W * 0.85)
+    big_font, big_lines = fit_thumbnail_text(
+        big, font_path, draw, max_width=safe_width, max_height=170,
+        preferred_size=96, min_size=42,
+    )
+    big_line_height = max(big_font.size, int(big_font.size * 1.12))
+    big_y = 78
+    for line in big_lines:
+        draw.text(
+            centered_text_position(draw, line, big_font, W, big_y),
+            line, fill="#fbbf24", font=big_font,
+        )
+        big_y += big_line_height
+
+    title_font, title_lines = fit_thumbnail_text(
+        topic, font_path, draw, max_width=safe_width, max_height=max(120, 540 - max(300, big_y + 28)),
+        preferred_size=78, min_size=30,
+    )
+    title_line_height = max(title_font.size, int(title_font.size * 1.16))
+    title_y = max(300, big_y + 28)
+    for line in title_lines:
+        draw.text(
+            centered_text_position(draw, line, title_font, W, title_y),
+            line, fill="#ffffff", font=title_font,
+        )
+        title_y += title_line_height
+    # 封面固定放貓狗主持人頭像（每日封面同一做法）：左右下角圓形頭像，
+    # 標題區已收在 540 上方，不會壓到頭像。
+    from PIL import ImageOps
+    avatar_size = 150
+    avatar_y = H - avatar_size - 24
+    for avatar_path, avatar_x in (
+        ("cat_single.png", 24),
+        ("dog_single.png", W - avatar_size - 24),
+    ):
+        if not os.path.isfile(avatar_path):
+            continue
+        with Image.open(avatar_path) as source:
+            avatar = ImageOps.fit(source.convert("RGBA"), (avatar_size, avatar_size))
+        mask = Image.new("L", (avatar_size, avatar_size), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, avatar_size - 1, avatar_size - 1), fill=255)
+        avatar.putalpha(mask)
+        image.paste(avatar, (avatar_x, avatar_y), avatar)
+        draw.ellipse(
+            (avatar_x, avatar_y, avatar_x + avatar_size - 1, avatar_y + avatar_size - 1),
+            outline="#fbbf24", width=4,
+        )
+    image.save("story_thumb.jpg", "JPEG", quality=92)
+# ── Shorts 直式精華（9:16） ──────────────────────────────
+def _short_display_html(text, max_units, max_lines):
+    """先依專名斷行，再交給瀏覽器；禁止 anywhere 把最後一個字拆出去。"""
+    parts = wrap_short_display_lines(text, max_units, max_lines=max_lines)
+    return "<br>".join(html.escape(part) for part in parts)
+
+
+def _short_html(page, reveal_seconds, broll_path=None, coin_context='', *, is_last=False, cta_delay=0.0):
+    title_lines = wrap_short_display_lines(page.get("big") or "", 7, max_lines=3)
+    title_size = {1: 76, 2: 64, 3: 52}.get(len(title_lines), 52)
+    big = _short_display_html(page.get("big") or "", 7, 3)
+    kicker = html.escape(str(page.get("kicker") or ("接著看正片" if is_last else "本集重點")))
+    coin_context_text = " ".join([str(page.get("big") or ""), " ".join(page.get("lines") or [])])
+    coin_badges = build_coin_badges_html(coin_context_text, fallback_text=coin_context)
+    dialogue = page.get("dialogue") or []
+    spoken_texts = []
+    for item in dialogue:
+        if isinstance(item, dict):
+            spoken_texts.append(str(item.get("text") or ""))
+        elif isinstance(item, (list, tuple)) and len(item) > 1:
+            spoken_texts.append(str(item[1] or ""))
+    spoken_keys = {
+        "".join(ch.casefold() for ch in value if ch.isalnum())
+        for value in spoken_texts if value.strip()
+    }
+    visual_lines = []
+    for line in dedupe_slide_lines(page.get("big"), page.get("lines") or []):
+        key = "".join(ch.casefold() for ch in line if ch.isalnum())
+        # 只拿掉與口播完全相同的卡，避免重點句被字幕整段藏掉。
+        if key and key in spoken_keys:
+            continue
+        visual_lines.append(line)
+    line_markup = "".join(
+        f'<div class="line">{_short_display_html(ln, 12, 3)}</div>' for ln in visual_lines
+    )
+    cta_markup = (
+        f'<div class="short-cta" style="animation-delay:{max(0.0, float(cta_delay)):.2f}s">'
+        '<span>想看完整分析？</span><strong>觀看正片完整版・追蹤訂閱《幣看深潛》</strong></div>'
+        if is_last else ""
+    )
+    reveal_json = json.dumps([round(x, 3) for x in reveal_seconds])
+    SW, SH = media_engine.SHORT_VIDEO_WIDTH, media_engine.SHORT_VIDEO_HEIGHT
+    broll_markup = _broll_background_html(broll_path) if broll_path else ""
+    return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+html,body{{margin:0;width:{SW}px;height:{SH}px;overflow:hidden;background:#05070f;
+font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;}}
+.stage{{position:relative;width:100%;height:100%;
+background:radial-gradient(120% 90% at 50% 18%,#12305a 0%,#0a1122 42%,#05070f 100%);}}
+.stage::before{{content:'';position:absolute;inset:-18%;z-index:1;pointer-events:none;background:radial-gradient(circle at 18% 25%,rgba(56,189,248,.28),transparent 34%),radial-gradient(circle at 82% 76%,rgba(167,139,250,.24),transparent 38%);animation:ambientDrift 7s ease-in-out infinite alternate;}}
+@keyframes ambientDrift{{from{{transform:translate3d(-5%,2%,0) scale(1);}}to{{transform:translate3d(5%,-4%,0) scale(1.12);}}}}
+.coin-dock{{position:absolute;top:48px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:18px;align-items:center;}}
+.coin-badge{{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-size:22px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.95);}}
+.coin-badge img{{width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 3px 12px rgba(0,0,0,.6));}}
+ .broll{{position:absolute;inset:0 0 auto;width:100%;height:72%;object-fit:cover;z-index:2;opacity:1;
+animation:none;}}
+.dark-mask{{display:none;}}
+/* 文字停在上方 70%。下方留給字幕與主持人，避免卡字壓到頭像。 */
+.copy{{position:absolute;left:52px;right:52px;top:220px;bottom:31%;z-index:4;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center;}}
+.stage.has-broll .copy{{animation:none !important;}}
+@keyframes storyShortBroll{{0%,68%,94%,100%{{opacity:0;}}72%,90%{{opacity:1;}}}}
+@keyframes storyShortSlide{{0%,68%,94%,100%{{opacity:1;}}72%,90%{{opacity:0;}}}}
+.broll{{opacity:1;animation:none;transition:opacity .65s ease;}}
+.kicker{{color:#7dd3fc;font-size:28px;font-weight:900;letter-spacing:8px;text-shadow:0 2px 12px rgba(0,0,0,.9);}}
+.big{{color:#fbbf24;font-size:{title_size}px;font-weight:900;line-height:1.18;max-width:100%;word-break:keep-all;overflow-wrap:normal;line-break:strict;white-space:normal;
+text-shadow:0 6px 28px rgba(251,191,36,.55);animation:none !important;opacity:1 !important;transform:none !important;}}
+.lines{{display:flex;flex-direction:column;gap:18px;align-items:stretch;}}
+.line{{font-size:40px;font-weight:800;color:#f8fafc;opacity:0;visibility:hidden;max-width:100%;min-height:112px;box-sizing:border-box;word-break:keep-all;overflow-wrap:normal;line-break:strict;text-align:left;line-height:1.35;padding:22px 26px 22px 28px;border:1px solid rgba(125,211,252,.4);border-left:8px solid #38bdf8;border-radius:18px;background:rgba(4,12,26,.9);box-shadow:0 16px 36px rgba(0,0,0,.35);
+transition:opacity .35s,transform .35s,border-color .35s,box-shadow .35s;}}
+.line.active{{opacity:1;visibility:visible;transform:translateY(0);border-left-color:#fbbf24;border-color:rgba(251,191,36,.85);
+box-shadow:0 0 32px rgba(251,191,36,.28),0 16px 36px rgba(0,0,0,.4);}}
+.line.done{{color:#f8fafc;opacity:1;visibility:visible;transform:none;border-left-color:#38bdf8;}}
+.short-cta{{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 22px;border:2px solid rgba(251,191,36,.9);border-radius:20px;background:rgba(3,10,24,.94);color:#fff;text-align:center;opacity:0;animation:shortCtaIn .45s ease forwards;box-shadow:0 0 36px rgba(251,191,36,.22);}}
+.short-cta span{{font-size:30px;font-weight:800;color:#dbeafe;}}
+.short-cta strong{{font-size:36px;font-weight:900;color:#fbbf24;line-height:1.25;word-break:keep-all;}}
+@keyframes shortCtaIn{{to{{opacity:1;transform:translateY(0);}}}}
+</style></head><body><div class="stage{' has-broll' if broll_path and os.path.exists(broll_path) else ''}" style="--broll-cycle:{min(18.0, max(8.0, float(reveal_seconds[-1] if reveal_seconds else 18.0))):.3f}s;">{broll_markup}{coin_badges}<div class="copy">
+<div class="kicker">{kicker}</div><div class="big">{big}</div><div class="lines">{line_markup}</div>{cta_markup}</div></div>
+<script>(function(){{
+const nodes=[].slice.call(document.querySelectorAll(".line"));const times={reveal_json};
+let start=null;
+const broll=document.querySelector(".broll");
+if(broll){{
+const hideBroll=()=>{{broll.style.opacity="0";window.setTimeout(()=>broll.pause(),700);}};
+broll.addEventListener("ended",hideBroll,{{once:true}});
+}}
+function apply(a){{for(let i=0;i<nodes.length;i++){{nodes[i].classList.remove("active","done");
+if(i<a)nodes[i].classList.add("done");else if(i===a)nodes[i].classList.add("active");}}}}
+function tick(n){{const t=(n-start)/1000;let a=-1;for(let i=0;i<times.length;i++)if(t>=times[i])a=i;
+apply(a);if(a<nodes.length-1)requestAnimationFrame(tick);}}apply(-1);window.startRevealTimeline=()=>{{if(start!==null)return;start=performance.now();requestAnimationFrame(tick);}};}})();
+</script></body></html>"""
+
+
+def _mux_short_story_avatars(video_path, output_path, speaker_intervals, speech_end, subtitle_path=None, reaction_intervals=None):
+    """Minimal Story Short 直式版型交由共用主持人合成器處理。"""
+    try:
+        return _mux_vertical_speaker_avatars(
+            video_path, output_path, speaker_intervals, speech_end,
+            create_speaker_avatars=media_engine.create_speaker_avatars,
+            video_fps=FPS,
+            video_crf=media_engine.VIDEO_CRF,
+            video_width=media_engine.SHORT_VIDEO_WIDTH,
+            video_height=media_engine.SHORT_VIDEO_HEIGHT,
+            subtitle_path=subtitle_path,
+            reaction_intervals=reaction_intervals,
+        )
+    except subprocess.CalledProcessError as error:
+        print("[Minimal Shorts] 雙主持人頭像合成失敗：")
+        print((error.stderr or "")[-3000:])
+        raise
+
+
+def _select_minimal_short_story_pages(all_pages, max_duration=172.0):
+    """Select a continuous, complete-page excerpt that leaves room for branding.
+
+    Shorts are a self-contained excerpt, not a compressed copy of the full episode.
+    Keep the episode opening when it fits, then add consecutive complete pages.
+    The dedicated long-form closing is included only when it fits; otherwise the
+    Short ends with its own on-screen CTA and shared silent brand outro. Never
+    truncate narration or skip over an oversized page after the excerpt begins.
+    """
+    if not all_pages:
+        raise RuntimeError("[Minimal Shorts] 沒有可用的故事頁面。")
+
+    limit = float(max_duration)
+    opening = all_pages[0]
+    closing = all_pages[-1] if len(all_pages) > 1 else None
+    middle_pages = all_pages[1:-1] if closing is not None else all_pages[1:]
+    selected = []
+    selected_duration = 0.0
+    next_middle_index = 0
+
+    opening_duration = float(opening["dur"])
+    if opening_duration <= limit + 0.001:
+        selected.append(opening)
+        selected_duration = opening_duration
+    else:
+        # If the long-form opening is itself too long, start at the first complete
+        # body page that fits. This is still a contiguous excerpt from that point.
+        for index, page in enumerate(middle_pages):
+            duration = float(page["dur"])
+            if duration <= limit + 0.001:
+                selected.append(page)
+                selected_duration = duration
+                next_middle_index = index + 1
+                break
+
+    if not selected:
+        raise RuntimeError(
+            f"[Minimal Shorts] 找不到可完整容納於 {limit:.0f}s 的單一旁白段落；"
+            "Shorts 略過，不截斷語音。"
+        )
+
+    # When the opening was selected, begin with the first body page. When a later
+    # body page was selected as the excerpt start, continue immediately after it.
+    if selected[0] is opening:
+        next_middle_index = 0
+    for page in middle_pages[next_middle_index:]:
+        duration = float(page["dur"])
+        if selected_duration + duration > limit + 0.001:
+            break
+        selected.append(page)
+        selected_duration += duration
+
+    # The full long-form closing is optional; the Shorts CTA/outro remains complete
+    # even when this dedicated closing narration cannot fit.
+    if closing is not None and selected_duration + float(closing["dur"]) <= limit + 0.001:
+        selected.append(closing)
+    return selected
+
+
+def _short_sentence(text, limit=42):
+    """把重點收成一句順口的摘要，不在詞中間硬切。"""
+    cleaned = re.sub(r"\s+", " ", str(text or "")).strip("，。；、 ")
+    if not cleaned:
+        return ""
+    if len(cleaned) > limit:
+        cut = cleaned[:limit]
+        for mark in ("。", "！", "？", "，", "、", "；"):
+            position = cut.rfind(mark)
+            if position >= 12:
+                cut = cut[:position]
+                break
+        cleaned = cut.rstrip("，、；：")
+    if cleaned[-1:] not in "。！？":
+        cleaned += "。"
+    return cleaned
+
+
+def _story_short_claims(story, pages):
+    titles, claims = [], []
+    for slide in list((story or {}).get("slides") or []):
+        big = re.sub(r"\s+", "", str(slide.get("big") or "")).strip()
+        if big and big not in titles:
+            titles.append(big)
+        for line in slide.get("lines") or []:
+            claim = re.sub(r"\s+", " ", str(line or "")).strip()
+            if claim and claim not in claims:
+                claims.append(claim)
+    if not titles or not claims:
+        for page in pages or []:
+            payload = page.get("page") or {}
+            big = re.sub(r"\s+", "", str(payload.get("big") or "")).strip()
+            if big and big not in titles:
+                titles.append(big)
+            for line in payload.get("lines") or []:
+                claim = re.sub(r"\s+", " ", str(line or "")).strip()
+                if claim and claim not in claims:
+                    claims.append(claim)
+    topic = re.sub(r"\s+", "", str((story or {}).get("topic_title") or "")).strip()
+    return topic, titles, claims
+
+
+STORY_SHORT_CTA_DIALOGUE = (
+    ("女", "想看完整推演，請觀看今天這集正片。"),
+    ("男", "證據、限制和後續都在正片。回到頻道，把完整版看完。"),
+)
+
+
+def compose_story_short_dialogue(story, pages, *, char_budget=220):
+    """把整集收成一段順的雙人摘要，而不是從長片中間截一段。"""
+    topic, titles, claims = _story_short_claims(story, pages)
+    hook = titles[0] if titles else (topic or "這集的核心問題")
+    lines = []
+
+    def add(role, text):
+        sentence = _short_sentence(text, 42)
+        if not sentence:
+            return False
+        used = sum(len(item[1]) for item in lines)
+        if used + len(sentence) > int(char_budget):
+            return False
+        lines.append((role, sentence))
+        return True
+
+    add("男", f"今天只記一件事，{hook}")
+    if topic and topic != hook:
+        add("女", f"正片要一起回答的是，{topic}")
+    else:
+        add("女", "先看畫面上的證據，再判斷這件事現在重不重要")
+    role = "男"
+    endings = ("這是要拆開的矛盾", "先別說成已經發生", "還要看證據夠不夠")
+    for index, claim in enumerate(claims):
+        # 口播多一個收束，畫面卡才不會被當成同一句字幕而藏起來。
+        spoken = f"{claim.rstrip('。！？')}，{endings[index % len(endings)]}"
+        if not add(role, spoken):
+            break
+        role = "女" if role == "男" else "男"
+        if len(lines) >= 6:
+            break
+    for filler in (
+        "先把矛盾講清楚，再決定這件事現在要不要行動",
+        "短片只留結論，過程和反證都留在今天的正片",
+        "威脅要看的是準備時間，不是今天已經被破解",
+        "簽章、演算法和量子電腦的門檻要放在一起看",
+    ):
+        if sum(len(item[1]) for item in lines) >= 200:
+            break
+        if not add(role, filler):
+            break
+        role = "女" if role == "男" else "男"
+    roles = {item[0] for item in lines}
+    if "女" not in roles:
+        add("女", "先把證據看完，再決定這件事重不重要")
+    if "男" not in roles:
+        add("男", "今天先記住這個矛盾")
+    return lines
+
+
+def build_story_short_scenes(story, pages, *, char_budget=220):
+    """重點摘要畫面，最後一景固定是約 10 秒的正片引導。"""
+    dialogue = compose_story_short_dialogue(story, pages, char_budget=char_budget)
+    topic, titles, claims = _story_short_claims(story, pages)
+    hook = titles[0] if titles else (topic or "這集重點")
+    source_query = ""
+    if pages:
+        payload = pages[0].get("page") or {}
+        source_query = str(payload.get("visual_query") or payload.get("broll_query") or "")
+    groups = [dialogue[index:index + 2] for index in range(0, len(dialogue), 2)]
+    if not groups:
+        groups = [[("男", "今天先記住這個矛盾。")]]
+    scenes = []
+    for index, group in enumerate(groups):
+        card = claims[index] if index < len(claims) else ""
+        title = hook if index == 0 else (titles[index] if index < len(titles) else hook)
+        scenes.append({
+            "is_cta": False,
+            "dialogue": group,
+            "page": {
+                "big": title,
+                "lines": [card] if card else [],
+                "dialogue": group,
+                "visual_query": source_query,
+                "kicker": "本集重點",
+            },
+        })
+    scenes.append({
+        "is_cta": True,
+        "dialogue": list(STORY_SHORT_CTA_DIALOGUE),
+        "page": {
+            "big": "想看完整分析？",
+            "lines": ["證據、限制與推演都在正片", "回到頻道觀看這集完整版"],
+            "dialogue": list(STORY_SHORT_CTA_DIALOGUE),
+            "visual_query": source_query,
+            "kicker": "接著看正片",
+        },
+    })
+    return scenes
+
+
+def assign_story_short_timing(scenes, segment_durations, *, cta_seconds=SHORT_CTA_SECONDS):
+    """依實際口播秒數排摘要；正片引導不足 10 秒時補靜音，不裁語音。"""
+    durations = [float(item) for item in segment_durations]
+    flat = [line for scene in scenes for line in scene["dialogue"]]
+    if len(durations) != len(flat):
+        raise RuntimeError(
+            f"[Minimal Shorts] 摘要句數 {len(flat)} 與音檔 {len(durations)} 不一致。"
+        )
+    clock = 0.0
+    index = 0
+    pages = []
+    subtitles = []
+    speakers = {"F": [], "M": []}
+    narration = []
+    for scene in scenes:
+        start = clock
+        reveal = []
+        indexes = []
+        for role, text in scene["dialogue"]:
+            dur = durations[index]
+            if dur != dur or dur <= 0:
+                raise RuntimeError(f"[Minimal Shorts] 摘要第 {index + 1} 句沒有有效秒數。")
+            reveal.append(round(clock - start, 3))
+            end = clock + dur
+            subtitles.append((round(clock, 3), round(end, 3), text))
+            append_speaker_interval(speakers, role, clock, end)
+            narration.append({
+                "segment": index + 1,
+                "speaker": role,
+                "start_seconds": round(clock, 3),
+                "end_seconds": round(end, 3),
+                "text": text,
+            })
+            indexes.append(index)
+            clock += dur
+            index += 1
+        scene_dur = clock - start
+        pad = 0.0
+        if scene.get("is_cta"):
+            target = max(scene_dur, float(cta_seconds))
+            pad = target - scene_dur
+            clock += pad
+            scene_dur = target
+        pages.append({
+            "dur": round(scene_dur, 3),
+            "start": round(start, 3),
+            "reveal": reveal or [0.0],
+            "page": scene["page"],
+            "is_cta": bool(scene.get("is_cta")),
+            "segment_indexes": indexes,
+            "pad_seconds": round(pad, 3),
+        })
+    return {
+        "pages": pages,
+        "subtitle_events": subtitles,
+        "speaker_intervals": speakers,
+        "narration_segments": narration,
+        "total": round(clock, 3),
+    }
+
+
+def render_short_story(story, main_result, production_core=None):
+    production_core = production_core or ProductionCore(
+        "minimal_story", broll_engine=broll_engine
+    )
+    short_broll_scope = production_core.begin_broll_output("short")
+    W, H = media_engine.SHORT_VIDEO_WIDTH, media_engine.SHORT_VIDEO_HEIGHT
+    all_pages = main_result["pages"]
+    # 成片約 60 秒：重點摘要 + 最後 10 秒正片引導 + 3 秒無聲品牌片尾。
+    # 不再把長片前段連著截到將近 3 分鐘。
+    content_budget = short_highlight_budget(outro_seconds=SHORT_OUTRO_DURATION)
+    scenes = build_story_short_scenes(story, all_pages, char_budget=220)
+    flat_dialogue = [line for scene in scenes for line in scene["dialogue"]]
+    segments = synth_dialogues(flat_dialogue, "story_short_line", production_core)
+    prepared = assign_story_short_timing(
+        scenes, [float(segment[3]) for segment in segments], cta_seconds=SHORT_CTA_SECONDS,
+    )
+    content_seconds = sum(
+        float(page["dur"]) - float(page.get("pad_seconds") or 0.0)
+        for page in prepared["pages"]
+        if not page.get("is_cta")
+    )
+    if content_seconds > content_budget + 12:
+        raise RuntimeError(
+            f"[Minimal Shorts] 重點摘要口播 {content_seconds:.1f}s，"
+            f"超過約 {content_budget:.0f}s 的精華預算；拒絕截斷語音，也拒絕輸出超時 Shorts。"
+        )
+    short_pages = []
+    for index, page in enumerate(prepared["pages"]):
+        files = [segments[item][1] for item in page["segment_indexes"]]
+        audio_path = f"story_short_scene_{index}.mp3"
+        pad = float(page.get("pad_seconds") or 0.0)
+        if len(files) == 1 and pad <= 0.05:
+            audio_path = files[0]
+        else:
+            concat_audio(files, audio_path, production_core)
+            if pad > 0.05:
+                padded = f"story_short_scene_{index}_padded.mp3"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-i", audio_path,
+                        "-af", f"apad=whole_dur={float(page['dur']):.3f}",
+                        "-t", f"{float(page['dur']):.3f}",
+                        "-c:a", "libmp3lame", "-q:a", "2", padded,
+                    ],
+                    check=True,
+                )
+                audio_path = padded
+        page["audio"] = audio_path
+        short_pages.append(page)
+    short_total = float(prepared["total"])
+    selected_titles = [
+        str(item.get("page", {}).get("big", f"第 {index + 1} 景"))
+        for index, item in enumerate(short_pages)
+    ]
+    print(
+        f"[Minimal Shorts] 重點摘要 {content_seconds:.1f}s，"
+        f"最後 {SHORT_CTA_SECONDS:.0f}s 引導觀看正片，"
+        f"加上 {SHORT_OUTRO_DURATION:.0f}s 品牌片尾後約 {short_total + SHORT_OUTRO_DURATION:.0f}s："
+        f"{selected_titles}"
+    )
+    remaining = short_total
+    clip_durations = []
+    for item in short_pages:
+        clip_duration = min(item["dur"], max(0.0, remaining))
+        clip_durations.append(clip_duration)
+        remaining -= clip_duration
+    # Shorts still use the existing vertical HTML renderer; Revideo currently
+    # replaces the shared 16:9 scene renderer only.
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage",
+                  "--autoplay-policy=no-user-gesture-required"],
+        )
+        try:
+            clips = []
+            rendered_clip_durations = []
+            short_visual_timeline = []
+            short_visual_cursor = 0.0
+            for i, item in enumerate(short_pages):
+                clip_duration = clip_durations[i]
+                if clip_duration <= 0:
+                    continue
+                # 每頁 Shorts 優先使用新直式實景素材；外部素材失敗時改用原生動態底圖。
+                short_broll_query = []
+                short_query_is_authored = False
+                try:
+                    authored_short_query = str(
+                        item["page"].get("visual_query")
+                        or item["page"].get("broll_query") or ""
+                    ).strip()
+                    # Use the same title/narration consistency gate as the horizontal
+                    # Mini Story. A specific-looking but off-topic AI query must not
+                    # bypass the main-video B-roll validation in Shorts.
+                    short_broll_query = _resolve_story_broll_query(item["page"])
+                    short_query_is_authored = bool(
+                        authored_short_query
+                        and short_broll_query == authored_short_query
+                    )
+                    print("[Minimal Shorts B-roll Query QA] " + json.dumps({
+                        "page": i + 1,
+                        "query_origin": "authored_scene" if short_query_is_authored else "deterministic_fallback",
+                        "query": short_broll_query,
+                    }, ensure_ascii=False))
+                    short_broll_path = production_core.resolve_scene_asset(
+                        short_broll_query, clip_duration,
+                        orientation=broll_engine.VERTICAL,
+                        clip_seconds=4.0, max_clips=4,
+                        context=f"Minimal Shorts S{i + 1}",
+                        cache_success=True,
+                        explicit_scenes=short_query_is_authored,
+                    )
+                except Exception as error:
+                    print(f"[Minimal Shorts] 第 {i + 1} 段 Pixabay 搜尋失敗，改用動態背景：{error}")
+                    short_broll_path = None
+                if not short_broll_path:
+                    print(
+                        f"[Minimal Shorts] 第 {i + 1} 段沒有可用直式素材，"
+                        "不使用橫式素材硬裁切，改用原生動態背景。"
+                    )
+                if not short_broll_path or not os.path.isfile(short_broll_path):
+                    short_broll_path = None
+                    print(
+                        f"[Minimal Shorts] 第 {i + 1} 段沒有通過相關性檢查的背景影片，"
+                        "改用原生動態背景；不以無關素材補位，也不因此中止整支 Shorts。"
+                    )
+                page_text = " ".join(
+                    [str(item["page"].get("big") or story.get("topic_title", ""))]
+                    + [str(value) for value in (item["page"].get("lines") or [])]
+                    + [str(group[1]) for group in (item["page"].get("dialogue") or []) if len(group) > 1]
+                )
+                short_visual_timeline.append({
+                    "segment": i + 1,
+                    "start_seconds": round(short_visual_cursor, 3),
+                    "end_seconds": round(short_visual_cursor + clip_duration, 3),
+                    "duration_seconds": round(clip_duration, 3),
+                    "orientation": "vertical",
+                    "source": "Pixabay" if short_broll_path else "native_fallback",
+                    "query": " ".join(short_broll_query) if isinstance(short_broll_query, list) else str(short_broll_query or ""),
+                    "query_origin": "authored_scene" if short_query_is_authored else "deterministic_fallback",
+                    "title": str(item["page"].get("big") or story.get("topic_title", "")),
+                    "slide_text": page_text,
+                    "layout": "short_story",
+                })
+                short_visual_cursor += clip_duration
+                doc = _short_html(item["page"], item["reveal"], short_broll_path, coin_context=story.get("topic_title", ""), is_last=bool(item.get("is_cta")), cta_delay=0.15 if item.get("is_cta") else 0.0)
+                out = f"story_short_p{i}.mp4"
+                rec_sec = clip_duration + 0.4
+                with BrowserVideoCapture(
+                    browser,
+                    viewport={"width": W, "height": H},
+                    device_scale_factor=1,
+                    record_video_size={"width": W, "height": H},
+                    prefix="mini_short_scene_",
+                ) as capture:
+                    page = capture.page
+                    page.set_content(doc, wait_until="load")
+                    page.evaluate("() => document.fonts.ready.then(() => true)")
+                    page.wait_for_function(
+                        "() => { const v = document.querySelector('.broll'); "
+                        "return !v || (v.readyState >= 2 && v.videoWidth > 0); }",
+                        timeout=20000,
+                    )
+                    page.evaluate(
+                        "() => { const v = document.querySelector('.broll'); "
+                        "if (v) v.play(); if (window.startRevealTimeline) window.startRevealTimeline(); }"
+                    )
+                    page.wait_for_timeout(max(1, round(rec_sec * 1000)))
+                    recording_path = capture.close()
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y", "-i", recording_path,
+                            "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos,"
+                                   f"trim=duration={rec_sec:.4f},setpts=PTS-STARTPTS,format=yuv420p",
+                            "-t", f"{clip_duration:.4f}", "-an", "-r", str(FPS),
+                            "-c:v", "libx264", "-preset", "medium",
+                            "-crf", media_engine.VIDEO_CRF, "-pix_fmt", "yuv420p", out,
+                        ],
+                        check=True,
+                    )
+                clips.append(out)
+                rendered_clip_durations.append(float(clip_duration))
+
+            broll_stats = production_core.get_broll_stats(short_broll_scope)[broll_engine.VERTICAL]
+            if os.environ.get("PIXABAY_API_KEY", "").strip():
+                coverage = (
+                    broll_stats["success"] / broll_stats["requested"]
+                    if broll_stats["requested"] else 0.0
+                )
+                print(
+                    f"[Minimal] Shorts Pixabay 覆蓋率：{broll_stats['success']}/"
+                    f"{broll_stats['requested']}（{coverage:.0%}）"
+                )
+                min_coverage = float(os.environ.get("PIXABAY_MIN_COVERAGE", "0.5"))
+                if coverage < min_coverage:
+                    print(
+                        f"[Minimal] Shorts Pixabay 覆蓋率 {coverage:.0%}，"
+                        f"低於參考值 {min_coverage:.0%}；保留已取得素材，其餘使用動態背景，"
+                        "不因可選 B-Roll 覆蓋率中止影片製作。"
+                    )
+            else:
+                print("[Minimal] 未設定 Pixabay API Key，Shorts 將使用預設動態底圖。")
+        finally:
+            browser.close()
+
+    short_audio_full = concat_audio([p["audio"] for p in short_pages], "story_short_audio_full.mp3", production_core)
+    short_audio = "story_short_audio.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", short_audio_full, "-t", f"{short_total:.4f}",
+         "-c:a", "libmp3lame", "-q:a", "2", short_audio],
+        check=True,
+    )
+    list_name = "story_short_concat.txt"
+    short_clip_entries = [
+        (clip_path, clip_duration)
+        for clip_path, clip_duration in zip(clips, rendered_clip_durations)
+    ]
+    assemble_episode_segments(
+        short_clip_entries,
+        list_name,
+        "story_short_base.mp4",
+        label="Mini Story Shorts",
+    )
+    # 字幕與主持人跟著摘要口播，不再把長片其中一段字幕搬過來。
+    short_subtitle_events = list(prepared["subtitle_events"])
+    short_narration_segments = list(prepared["narration_segments"])
+    short_speaker_intervals = prepared["speaker_intervals"]
+    if abs(float(prepared["total"]) - short_total) > 0.05:
+        raise RuntimeError(
+            f"[Minimal Shorts] 時間軸不一致：timeline={float(prepared['total']):.3f}s，"
+            f"expected={short_total:.3f}s"
+        )
+    if not short_subtitle_events:
+        raise RuntimeError("[Minimal Shorts] 沒有可用的旁白字幕事件，停止輸出無字幕短影音。")
+    short_ass_path = build_ass(
+        short_subtitle_events, "story_short_subs.ass",
+        main_width=W, main_height=H, font_size=64,
+        max_width=W - 200, margin_v=18, max_lines=1,
+        baseline_y=shorts_subtitle_baseline_y(H),
+    )
+    _ensure_nonempty_file(short_ass_path, "Shorts 字幕檔")
+    mux_video_audio(
+        "story_short_base.mp4", short_audio, "story_short.mp4",
+        fps=FPS,
+        crf=media_engine.VIDEO_CRF,
+        preset="medium",
+        audio_bitrate="192k",
+        movflags="+faststart",
+        expected_duration=short_total,
+        tolerance=0.5,
+    )
+    print(f"[Minimal Shorts] 已燒錄同步字幕：{len(short_subtitle_events)} 個語音區間。")
+    short_reactions = production_core.schedule_reactions(
+        short_subtitle_events,
+        short_speaker_intervals,
+        "story_short_host_reactions.json",
+        report_pipeline="minimal_story_short",
+    )
+    _mux_short_story_avatars(
+        "story_short.mp4", "story_short_avatars.mp4",
+        short_speaker_intervals, short_total,
+        subtitle_path=short_ass_path,
+        reaction_intervals=short_reactions,
+    )
+    os.replace("story_short_avatars.mp4", "story_short.mp4")
+
+    # 與 Daily Shorts 共用同一個直式輸出驗收、靜音品牌片尾及最終尺寸檢查。
+    short_finalization = finalize_short_output(
+        production_core,
+        narration_video_path="story_short.mp4",
+        output_path="story_short.mp4",
+        normalized_path="story_short_normalized.mp4",
+        outro_path="story_short_outro.mp4",
+        concat_manifest_path="story_short_final_concat.txt",
+        combined_path="story_short_with_outro.mp4",
+        narration_duration=short_total,
+        label="Minimal Story Shorts",
+        get_system_font_path=media_engine.get_system_font_path,
+        width=media_engine.SHORT_VIDEO_WIDTH,
+        height=media_engine.SHORT_VIDEO_HEIGHT,
+        fps=FPS,
+        crf=media_engine.VIDEO_CRF,
+        outro_duration=SHORT_OUTRO_DURATION,
+        narration_tolerance=0.5,
+        final_tolerance=1.25,
+    )
+    short_outro_path = short_finalization["outro_path"]
+    short_final_duration = short_finalization["expected_duration"]
+    verified_short_duration = short_finalization["verified_duration"]
+    print(
+        f"[Minimal] Shorts 完成並通過影音驗收：{verified_short_duration:.2f}s "
+        f"（旁白 {short_total:.2f}s＋無音樂共用片尾 {SHORT_OUTRO_DURATION:.1f}s）"
+    )
+    production_core.write_broll_output_report(
+        "story_short_broll_manifest.json",
+        scope=short_broll_scope,
+        timeline=short_visual_timeline,
+        extra={
+            "output_path": "story_short.mp4",
+            "brand_outro": {
+                "path": short_outro_path,
+                "duration_seconds": SHORT_OUTRO_DURATION,
+                "music": False,
+            },
+            "subtitle_timeline": short_subtitle_events,
+            "narration_segments": short_narration_segments,
+            "subtitle_window": {"start_seconds": 0.0, "end_seconds": round(short_total, 3)},
+            "subtitle_safe_area": {
+                "baseline_y": shorts_subtitle_baseline_y(H),
+                "baseline_ratio": SHORTS_SUBTITLE_BASELINE_RATIO,
+            },
+        },
+    )
+    return short_total
+# ── Metadata ─────────────────────────────────────────────
+def _broll_attribution_text(production_core=None):
+    """相容入口：授權標註仍由共用 ProductionCore 取得素材清單。"""
+    core = production_core or ProductionCore("minimal_story", broll_engine=broll_engine)
+    return format_broll_attribution(core.get_broll_manifest())
+
+
+
+def write_story_editorial_audit(story):
+    """Record mascot catchphrase candidates and actual two-host banter."""
+    dialogue_items = []
+    for role, spoken in (story.get("opening") or []):
+        dialogue_items.append((role, str(spoken)))
+    for slide in (story.get("slides") or []):
+        for role, spoken in (slide.get("dialogue") or []):
+            dialogue_items.append((role, str(spoken)))
+    for role, spoken in (story.get("closing") or []):
+        dialogue_items.append((role, str(spoken)))
+
+    all_spoken = "\n".join(text for _role, text in dialogue_items)
+    used = [phrase for phrase in STORY_CATCHPHRASE_CANDIDATES if phrase in all_spoken]
+    mascot_metrics = _mascot_banter_metrics(story)
+    payload = {
+        "candidate_phrases": STORY_CATCHPHRASE_CANDIDATES,
+        "used_candidate_phrases": used,
+        "dialogue_count": len(dialogue_items),
+        "speaker_dialogue_count": {
+            "以太喵": sum(1 for role, _text in dialogue_items if role == "女"),
+            "比特汪": sum(1 for role, _text in dialogue_items if role == "男"),
+        },
+        "mascot_expression_count": mascot_metrics["mascot_moment_count"],
+        "mascot_moment_count": mascot_metrics["mascot_moment_count"],
+        "banter_exchange_count": mascot_metrics["banter_exchange_count"],
+        "structured_mascot_moment_count": mascot_metrics.get("structured_mascot_moment_count", 0),
+        "structured_banter_exchange_count": mascot_metrics.get("structured_banter_exchange_count", 0),
+        "mascot_banter_lines": mascot_metrics["mascot_banter_lines"],
+        "mascot_editorial_status": (
+            "pass"
+            if mascot_metrics["mascot_moment_count"] >= 3
+            and mascot_metrics["banter_exchange_count"] >= 2
+            else "review_required"
+        ),
+    }
+    with open("story_editorial_audit.json", "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    print("[Minimal] 主持人角色梗驗收：" + json.dumps(payload, ensure_ascii=False))
+    return payload
+
+
+def write_metadata(story, main_result, production_core=None):
+    lines = [f"【極簡故事】{story['yt_title']}\n", "本集核心看點："]
+    for slide in story["slides"][:3]:
+        head = slide["lines"][0] if slide["lines"] else ""
+        lines.append(f"• {slide['big']}｜{head}")
+    lines.append("")
+    lines.append("⏱️ 章節（依實際語音秒數）")
+    cursor = float(main_result.get("intro_duration_seconds", LONGFORM_INTRO_SECONDS))
+    # YouTube chapters must begin at 00:00; the first story page follows the intro.
+    lines.append("00:00 主題動畫片頭")
+    for item in main_result["pages"]:
+        label = item["page"]["big"] or "開場"
+        m, s = divmod(int(cursor), 60)
+        lines.append(f"{m:02d}:{s:02d} {label}")
+        cursor += item["dur"]
+    lines.append("")
+    lines.append("免責聲明：本節目為市場資訊分享，不構成任何投資建議。加密貨幣波動劇烈，請審慎評估風險。")
+    lines.append(coin_icon_credit())
+    credits = _broll_attribution_text(production_core)
+    if credits:
+        lines.append(credits)
+    bgm_credit = bgm_attribution_text()
+    if bgm_credit:
+        lines.append(bgm_credit.strip())
+    with open("story_metadata.txt", "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+    print("[Minimal] Metadata 完成：story_metadata.txt")
+
+
+# ── 主流程 ───────────────────────────────────────────────
+def _materialize_mini_story_pixabay_assets(story, episode_id):
+    """Download only explicitly selected Pixabay clips to an ephemeral runner directory."""
+    import atexit
+    import shutil
+    from pathlib import Path
+    from scripts.pixabay_manual_video import materialize_pixabay_video
+
+    api_key = (os.environ.get("PIXABAY_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("Mini Story 有指定 Pixabay 素材，但缺少 PIXABAY_API_KEY")
+    temp_root = Path(tempfile.gettempdir()) / "mini_story_manual_visuals" / episode_id
+    if temp_root.exists():
+        shutil.rmtree(temp_root)
+    temp_root.mkdir(parents=True, exist_ok=True)
+    atexit.register(shutil.rmtree, temp_root, ignore_errors=True)
+    cache_root = Path(BASE_DIR) / ".cache" / "pixabay_manual_video"
+    downloads = []
+    for slide_index, slide in enumerate((story.get("slides") or [])):
+        for manual in slide.get("manual_visual_assets") or []:
+            if not isinstance(manual, dict) or not manual.get("source_url"):
+                continue
+            relative = str(manual.get("path") or "").replace("\\", "/")
+            expected = f"assets/mini_story/{episode_id}/"
+            if not relative.startswith(expected) or ".." in Path(relative).parts:
+                raise ValueError("Mini Story Pixabay 手動素材暫存路徑不在本集目錄")
+            output_path = (temp_root / relative).resolve()
+            if temp_root.resolve() not in output_path.parents:
+                raise ValueError("Mini Story Pixabay 手動素材暫存路徑越界")
+            metadata = materialize_pixabay_video(
+                manual["source_url"], output_path, api_key, cache_root
+            )
+            manual["path"] = str(output_path)
+            manual["pixabay_metadata"] = {
+                key: metadata.get(key) for key in (
+                    "pixabay_id", "quality", "size_bytes", "title", "creator",
+                    "duration_seconds", "license_name", "license_url",
+                )
+            }
+            downloads.append({
+                "scene": slide_index + 1, "id": manual.get("id"),
+                "source_url": manual.get("source_url"),
+                **manual["pixabay_metadata"],
+                "status": "downloaded_to_temporary_workspace",
+            })
+            print(
+                f"[Mini Story Manual Visuals] Pixabay 素材已暫存："
+                f"{manual.get('id')} ({metadata.get('size_bytes', 0) // 1024} KB)"
+            )
+    story["_manual_pixabay_downloads"] = downloads
+    return downloads
+
+
+def is_draft_preview_story(story) -> bool:
+    """研究草稿預覽是否跳過人工素材綁定。
+
+    草稿預覽用的口播來自 mini_story_drafts/ 的研究草稿，但人工素材清單
+    是按核准稿 CHATGPT.TXT 的 SHA-256 綁定的（上一個已核准故事的素材），
+    其 anchor_text 在草稿的分鏡裡根本找不到，硬綁定會直接報錯中斷製片。
+    草稿預覽只用自動視覺即可，人工素材只屬於已核准稿。
+    """
+    return bool(isinstance(story, dict) and story.get("_draft_preview"))
+
+
+def main():
+    # 正式故事影片完成後預設上傳；測試模式永遠只產生預覽。
+    enable_yt = youtube_upload_enabled(default=True, test_mode=IS_TEST)
+    production_core = ProductionCore("minimal_story", broll_engine=broll_engine)
+    print(f"=== 極簡故事圖解線啟動 [{TODAY_STR}]（測試模式:{IS_TEST}）===")
+    prices = fetch_opening_prices()
+
+    # Mini Story 唯一原稿入口：必須讀取 CHATGPT.TXT，絕不退回 RSS／新聞腳本。
+    material, chatgpt_path = read_chatgpt_material()
+    print(
+        f"[Minimal] 已載入唯一腳本來源：{os.path.basename(chatgpt_path)}"
+        f"（{len(material)} 字）；保留原稿全文與章節格式。"
+    )
+    print("[Minimal 1/4] 依 CHATGPT.TXT 原稿整理雙人旁白與分鏡...")
+    story = build_custom_story(material, prices)
+    # 研究草稿預覽不綁定人工素材：人工素材是按核准稿 CHATGPT.TXT 綁定的，
+    # 其 anchor_text 在草稿分鏡裡找不到，硬綁定會報錯中斷製片。
+    # 草稿預覽只用自動視覺，人工素材只屬於已核准稿。
+    if is_draft_preview_story(story):
+        manual_asset_audit = {
+            "status": "skipped_draft_preview",
+            "asset_count": 0,
+            "assets": [],
+            "reason": "研究草稿預覽不使用核准稿的人工素材，改用自動視覺",
+        }
+        print(
+            "[Mini Story Manual Visuals] "
+            + json.dumps(
+                {
+                    "episode_id": None,
+                    "assigned_assets": 0,
+                    "unassigned_scenes_keep_automatic_visuals": True,
+                    "skipped": "draft_preview",
+                },
+                ensure_ascii=False,
+            )
+        )
+    # Bind optional human-selected visuals to this exact approved Mini Story source.
+    # A changed CHATGPT.TXT produces a different manifest namespace and cannot
+    # accidentally reuse last episode's manually uploaded media.
+    elif os.getenv("MINI_STORY_PREBUILT_FILE", "").strip().upper() == "BOOK_DEEP_DIVE.JSON":
+        manual_asset_audit = {
+            "status": "loaded_by_book_deep_dive_preflight",
+            "asset_count": sum(len(slide.get("manual_visual_assets") or []) for slide in story.get("slides") or []),
+        }
+    else:
+        story_source_hash = str(story.get("_source_sha256") or source_sha256(chatgpt_path))
+        mini_episode_id = "mini_story_" + story_source_hash[:16]
+        from scripts.book_deep_dive_assets import apply_manual_media_assets
+        manual_package = {"episode_id": mini_episode_id, "story": story}
+        manual_asset_audit = apply_manual_media_assets(
+            manual_package,
+            root=Path(BASE_DIR),
+            episode_id=mini_episode_id,
+            pipeline="mini_story",
+            source_sha256=story_source_hash,
+        )
+        story["slides"] = manual_package["story"]["slides"]
+        if manual_asset_audit.get("asset_count"):
+            _materialize_mini_story_pixabay_assets(story, mini_episode_id)
+        with open("mini_story_manual_asset_audit.json", "w", encoding="utf-8") as audit_file:
+            json.dump(manual_asset_audit, audit_file, ensure_ascii=False, indent=2)
+            audit_file.write("\n")
+        print(
+            "[Mini Story Manual Visuals] "
+            + json.dumps({
+                "episode_id": mini_episode_id,
+                "assigned_assets": manual_asset_audit.get("asset_count", 0),
+                "unassigned_scenes_keep_automatic_visuals": True,
+            }, ensure_ascii=False)
+        )
+    story["_manual_asset_audit"] = manual_asset_audit
+    # Run structural/editorial checks before NotebookLM, TTS, browser capture or rendering.
+    # Warnings remain advisory; only missing/invalid narration structure or the
+    # configured pre-TTS character ceiling can stop this episode.
+    story_preflight = audit_story_preflight(
+        story, max_spoken_chars=_max_story_pre_tts_chars()
+    )
+    write_story_preflight_report(story_preflight, "story_content_preflight.json")
+    print("[Mini Story Preflight] " + json.dumps({
+        "status": story_preflight.get("status"),
+        "spoken_chars": (story_preflight.get("summary") or {}).get("spoken_chars"),
+        "slide_count": (story_preflight.get("summary") or {}).get("slide_count"),
+        "blocker_count": len(story_preflight.get("blockers") or []),
+        "warning_count": len(story_preflight.get("warnings") or []),
+    }, ensure_ascii=False))
+    if story_preflight.get("status") != "passed":
+        raise RuntimeError(
+            "Mini Story 內容前置驗證失敗；已在 NotebookLM/TTS/渲染前停止："
+            + "；".join(item.get("message", "unknown") for item in story_preflight.get("blockers") or [])
+        )
+    print("[Minimal 2/4] NotebookLM 來源同步與自動研究核對...")
+    run_mini_story_research_assist(material, story)
+    visual_direction_report = apply_visual_direction(
+        story.get("slides") or [], pipeline="mini_story"
+    )
+    write_visual_direction_report(visual_direction_report, "visual_direction_mini_story.json")
+    print("[Visual Director] Mini Story scene plans: {}".format(
+        visual_direction_report.get("scene_count", 0)
+    ))
+    print("[Visual Director] Mini Story visual diversity: {}".format(
+        json.dumps(visual_direction_report.get("diagnostics") or {}, ensure_ascii=False)
+    ))
+
+    if not STORY_CATCHPHRASE_CANDIDATES:
+        _guidance, picked = sample_host_catchphrases()
+        STORY_CATCHPHRASE_CANDIDATES[:] = picked
+    write_story_editorial_audit(story)
+    print("[Minimal 3/4] 合成完整資訊圖解主片與 Shorts...")
+    main_result = render_main_story(story, production_core=production_core)
+    create_thumbnail(story, production_core=production_core)
+    short_render_validation = {}
+    short_result = production_core.render_optional_output(
+        lambda: render_short_story(story, main_result, production_core=production_core),
+        "story_short.mp4",
+        "Minimal Story Shorts",
+        validate=lambda _result: short_render_validation.update(
+            result=_validate_story_video("story_short.mp4", "極簡故事 Shorts", production_core)
+        ),
+    )
+    short_total = float(short_result or 0.0)
+    short_video_path = "story_short.mp4" if short_result is not None else None
+    if short_video_path:
+        print(f"[Minimal Shorts] 短片渲染完成，長度 {short_total:.1f}s")
+
+    # The main-story manifest is initially written before Shorts rendering.
+    # Refresh it here so the final artifact contains searches and assets from both outputs.
+    manifest_path = "story_broll_manifest.json"
+    if os.path.isfile(manifest_path):
+        with open(manifest_path, "r", encoding="utf-8") as manifest_file:
+            story_manifest = json.load(manifest_file)
+        story_extra = dict(story_manifest.get("extra") or {})
+        story_extra["applied_slides"] = len(story_manifest.get("timeline") or story_manifest.get("slides") or [])
+        story_extra["search_audit_scope"] = "main_and_shorts"
+        # Preserve narration segments and subtitle timing from the first render;
+        # rebuilding the asset inventory must never erase the editorial QA evidence.
+        story_episode_report = production_core.write_broll_episode_report(
+            manifest_path,
+            timeline=story_manifest.get("timeline") or story_manifest.get("slides") or [],
+            extra=story_extra,
+        )
+        production_core.write_broll_audit_report(
+            "story_broll_audit.json", story_episode_report
+        )
+
+    render_validation = {
+        "main": _validate_story_video("story_main.mp4", "極簡故事主片", production_core),
+    }
+    if short_video_path and os.path.isfile(short_video_path):
+        render_validation["short"] = short_render_validation["result"]
+    production_core.audit_outputs(
+        "story_broll_manifest.json",
+        {"main": {"path": "story_main.mp4", "tolerance": 1.25}},
+    )
+    if short_video_path and os.path.isfile("story_short_broll_manifest.json"):
+        production_core.audit_outputs(
+            "story_short_broll_manifest.json",
+            {"short": {"path": "story_short.mp4", "tolerance": 1.25}},
+        )
+    print(f"[Minimal Render QA] 影音檔完整性通過：{render_validation}")
+    require_publish_ready("production_qa_report.json", pipeline="story")
+    # 圖卡意義閘門（Mo 2026-12-18）：story／好書共用引擎 slides
+    # 全查（含引流 Shorts 同批 slides），裸數字擋公開。
+    from media.meaning_gate import (
+        enforce_meaning_gate, env_privacy, slides_to_cards)
+    _meaning_reasons = enforce_meaning_gate(
+        slides_to_cards(story.get("slides")),
+        pipeline="story", privacy=env_privacy())
+    print("[Minimal 4/4] 輸出 metadata...")
+    write_metadata(story, main_result, production_core=production_core)
+    # 版型跨集輪替（Mo 2026-12-18）：主片完成後寫入該線歷史
+    # （story 或 book，依 resolve_story_line），下一集避開近集
+    # combo。好書子程序被強制 TEST_MODE=true，正式/test 由父
+    # 程序以 RECORD_PRESENTATION_HISTORY 傳入；失敗不擋片。
+    from media.presentation_capability import (
+        record_line_episode_best_effort, resolve_story_line)
+    _history_line = resolve_story_line()
+    _episode_key = os.getenv("PRESENTATION_HISTORY_EPISODE_KEY", "").strip() \
+        or f"{_history_line}-{datetime.now(TW_TZ).strftime('%Y-%m-%d')}"
+    record_line_episode_best_effort(
+        _history_line, _episode_key, is_test=IS_TEST,
+        combos=[f"slide-{name}" for name in
+                (story.get("_slide_layout_counts") or {})])
+
+    # 輸出標準化發佈清單，供雲端一鍵發佈腳本（publish_preview_to_youtube.py）使用。
+    import youtube_uploader
+    story_description = (
+        open("story_metadata.txt", encoding="utf-8").read()
+        if os.path.exists("story_metadata.txt") else ""
+    )
+    youtube_uploader.write_publish_bundle(
+        pipeline_type="story",
+        main_video_path="story_main.mp4",
+        short_video_path=short_video_path,
+        thumb_path="story_thumb.jpg",
+        main_title=story["yt_title"],
+        main_description=story_description,
+        short_title=f"{story['yt_title']}｜{int(short_total)} 秒精華 #Shorts" if short_video_path else "",
+        short_description=(
+            "本節目為市場資訊分享，不構成任何投資建議。"
+            + _broll_attribution_text(production_core)
+            + "\n#Shorts #比特幣 #加密貨幣 #幣看深潛"
+        ),
+        tags=["加密貨幣", "比特幣", "以太幣", "區塊鏈", "極簡故事", "幣看深潛"],
+        first_comment=(
+            f"你對「{story['yt_title']}」這集的看法是？留言告訴比特汪與以太喵！👇"
+        ),
+        meaning_gate_reasons=_meaning_reasons,
+    )
+
+    if not enable_yt:
+        print("[ENABLE_YOUTUBE_UPLOAD=false] 跳過 YouTube 上傳，保留 story_main.mp4 等供 Releases 預覽。")
+        return
+    youtube = youtube_uploader.build_youtube_client()
+    if youtube is None:
+        raise RuntimeError("YouTube 用戶端建立失敗；保留 CHATGPT.txt 原始素材，不執行重置。")
+    description = (
+        open("story_metadata.txt", encoding="utf-8").read()
+        if os.path.exists("story_metadata.txt") else ""
+    )
+    upload_result = youtube_uploader.upload_episode_outputs(
+        youtube,
+        main_video_path="story_main.mp4",
+        thumb_path="story_thumb.jpg",
+        main_title=story["yt_title"],
+        main_description=description,
+        tags=["加密貨幣", "比特幣", "以太幣", "區塊鏈", "極簡故事", "幣看深潛"],
+        show_dca=False,
+        cur_p=0,
+        btc_pct=0.0,
+        fng_num=0,
+        is_test=IS_TEST,
+        short_video_path=short_video_path,
+        short_title=f"{story['topic_title']} #Shorts" if short_video_path else "",
+        today_str=TODAY_STR,
+        short_description_suffix=_broll_attribution_text(production_core),
+        short_asset="Mini Story Shorts",
+    )
+    video_id = upload_result["main_video_id"]
+
+
+if __name__ == "__main__":
+    main()
+    print("[Minimal] 縮圖完成：story_thumb.jpg")
