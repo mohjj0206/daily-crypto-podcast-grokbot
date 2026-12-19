@@ -1,0 +1,385 @@
+name: Book Deep Dive
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: '選擇要製作的 Book Deep Dive 集數'
+        required: true
+        default: 'EP01｜加密貨幣之王'
+        type: choice
+        options:
+          - 'EP01｜加密貨幣之王'
+          - 'EP02｜比特幣從頭學'
+          - 'EP03｜下一輪財富浪潮'
+          - 'EP04｜比特幣標準'
+          - 'EP101｜比特幣新手10堂課 第1堂'
+          - 'EP102｜比特幣新手10堂課 第2堂'
+          - 'EP103｜比特幣新手10堂課 第3堂'
+      target_minutes:
+        description: '製作目標片長（分鐘；每集 15–20 分鐘，超過 20 分鐘走拆集邏輯）'
+        required: true
+        default: '20'
+        type: choice
+        options:
+          - '15'
+          - '16'
+          - '20'
+      test_mode:
+        description: '安全測試模式（預設開啟；不更新正式快取、不上傳）'
+        required: true
+        default: true
+        type: boolean
+      enable_youtube_upload:
+        description: '通過影片與視覺 QA 後上傳 YouTube（預設關閉）'
+        required: true
+        default: false
+        type: boolean
+      manual_audio_review_completed:
+        description: '人工試聽已完成（正式渲染上不公開前須已整片看完聽完自檢）'
+        required: true
+        default: false
+        type: boolean
+      privacy_status:
+        description: 'YouTube 上傳隱私狀態'
+        required: true
+        default: unlisted
+        type: choice
+        options:
+          - unlisted
+          - private
+
+concurrency:
+  group: video-production-book-deep-dive
+  cancel-in-progress: false
+
+env:
+  FRESH_RENDER_IN_THIS_RUN: '1'
+jobs:
+  book-deep-dive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 260
+    container:
+      image: ghcr.io/mohjj0206/daily-crypto-podcast:production
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve selected episode from catalog
+        id: resolve_episode
+        env:
+          SELECTED_EPISODE: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          episode_id="$(python - <<'PY'
+          import os
+          from scripts.book_deep_dive import resolve_workflow_episode_label
+          from scripts.book_deep_dive_catalog import load_catalog
+
+          # 集數解析走 catalog 統一入口（episode_id／EP 編號標籤／書名皆可）；
+          # 舊寫法只認 EP01／EP02 的標籤切片格式，EP03 以後選不到。
+          selected = os.environ["SELECTED_EPISODE"]
+          episode = resolve_workflow_episode_label(selected)
+          if episode.get("status") != "ready":
+              raise SystemExit(f"集數尚未 ready，禁止製作：{selected} ({episode.get('status')})")
+          print(episode["episode_id"])
+          PY
+          )"
+          echo "episode_id=$episode_id" >> "$GITHUB_OUTPUT"
+          # 片長驗收下限由每集 editorial_policy 決定；目標片長不等於最低驗收線。
+          SELECTED_EPISODE_ID="$episode_id" python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          episode_id = os.environ["SELECTED_EPISODE_ID"]
+          research = json.loads(
+              (Path("episodes") / episode_id / "BOOK_DEEP_DIVE_RESEARCH.json").read_text(encoding="utf-8")
+          )
+          policy = research.get("editorial_policy") or {}
+          accepted = policy.get("accepted_duration_minutes") or {}
+          minimum_minutes = float(accepted.get("min", 10))
+          branding_seconds = float(policy.get("branding_seconds_reserved", 31.5))
+          minimum_duration_seconds = minimum_minutes * 60
+          minimum_speech_seconds = max(0, minimum_duration_seconds - branding_seconds)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"min_duration_seconds={minimum_duration_seconds:g}\n")
+              output.write(f"min_speech_seconds={minimum_speech_seconds:g}\n")
+          print(
+              f"Duration acceptance: minimum {minimum_minutes:g} minutes; "
+              "no maximum unless explicitly configured."
+          )
+          PY
+          echo "Selected episode: $SELECTED_EPISODE -> $episode_id"
+          test -d "episodes/$episode_id"
+
+      - name: Configure Git safe directory
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel >/dev/null
+
+      - name: Prepare shared production environment
+        uses: ./.github/actions/prepare-production-environment
+        with:
+          asset-library-key: ${{ secrets.ASSET_LIBRARY_KEY }}
+          video-type: book
+          # test 渲染不登記 VID，避免測試污染素材使用帳本
+          test-mode: ${{ inputs.test_mode && 'true' || 'false' }}
+
+      - name: Restore CLIP visual model cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/torch
+            .cache/huggingface
+          key: clip-vit-b32-laion-v1-${{ runner.os }}
+          restore-keys: |
+            clip-vit-b32-laion-v1-
+
+      - name: Restore Pixabay video metadata cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/pixabay_manual_video
+          key: pixabay-manual-video-v1-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            pixabay-manual-video-v1-${{ runner.os }}-
+
+      - name: Verify pinned Revideo runtime
+        run: |
+          set -euo pipefail
+          python scripts/production_runtime_check.py --revideo
+          python scripts/revideo_smoke_test.py
+
+      - name: Validate book research and complete narration before TTS
+        id: preflight
+        env:
+          TEST_MODE: 'true'
+          BOOK_DEEP_DIVE_EPISODE_ID: ${{ steps.resolve_episode.outputs.episode_id }}
+          BOOK_DEEP_DIVE_TARGET_MINUTES: ${{ inputs.target_minutes }}
+          BOOK_DEEP_DIVE_TARGET_DURATION_SECONDS: ${{ inputs.target_minutes == '20' && '1200' || inputs.target_minutes == '16' && '960' || '900' }}
+          BOOK_DEEP_DIVE_MIN_DURATION_SECONDS: ${{ steps.resolve_episode.outputs.min_duration_seconds }}
+          BOOK_DEEP_DIVE_MIN_SPEECH_SECONDS: ${{ steps.resolve_episode.outputs.min_speech_seconds }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -euo pipefail
+          python scripts/book_deep_dive.py --preflight --episode-id "${BOOK_DEEP_DIVE_EPISODE_ID}"
+
+      - name: Render Book Deep Dive with shared Mini Story media engine
+        id: render
+        env:
+          TEST_MODE: ${{ inputs.test_mode && 'true' || 'false' }}
+          MANUAL_AUDIO_REVIEW_COMPLETED: ${{ inputs.manual_audio_review_completed && '1' || '0' }}
+          BOOK_DEEP_DIVE_EPISODE_ID: ${{ steps.resolve_episode.outputs.episode_id }}
+          ENABLE_YOUTUBE_UPLOAD: 'false'
+          BOOK_DEEP_DIVE_TARGET_MINUTES: ${{ inputs.target_minutes }}
+          BOOK_DEEP_DIVE_TARGET_DURATION_SECONDS: ${{ inputs.target_minutes == '20' && '1200' || inputs.target_minutes == '16' && '960' || '900' }}
+          BOOK_DEEP_DIVE_MIN_DURATION_SECONDS: ${{ steps.resolve_episode.outputs.min_duration_seconds }}
+          BOOK_DEEP_DIVE_MIN_SPEECH_SECONDS: ${{ steps.resolve_episode.outputs.min_speech_seconds }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          BOOK_DEEP_DIVE_MIN_BROLL_MATCH_RATIO: '0.30'
+          ASR_AUDIT_ENABLED: 'true'
+          ASR_MODEL: base
+          ASR_SAMPLE_COUNT: '3'
+          REVIDEO_ENABLED: 'true'
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          NOTEBOOKLM_CLIENT_ID: ${{ secrets.NOTEBOOKLM_CLIENT_ID }}
+          NOTEBOOKLM_CLIENT_SECRET: ${{ secrets.NOTEBOOKLM_CLIENT_SECRET }}
+          NOTEBOOKLM_REFRESH_TOKEN: ${{ secrets.NOTEBOOKLM_REFRESH_TOKEN }}
+          NOTEBOOKLM_PROJECT_ID: ${{ secrets.NOTEBOOKLM_PROJECT_ID }}
+          NOTEBOOKLM_NOTEBOOK_ID: ${{ secrets.NOTEBOOKLM_NOTEBOOK_ID }}
+          NOTEBOOKLM_AUTH_JSON: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
+          TORCH_HOME: ${{ github.workspace }}/.cache/torch
+          HF_HOME: ${{ github.workspace }}/.cache/huggingface
+        run: |
+          set -o pipefail
+          python scripts/book_deep_dive.py --render --episode-id "${BOOK_DEEP_DIVE_EPISODE_ID}" 2>&1 | tee book_deep_dive_workflow.log
+
+      - name: Save Pixabay video metadata cache
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/pixabay_manual_video
+          key: pixabay-manual-video-v1-${{ runner.os }}-${{ github.run_id }}
+
+      # 版型/素材跨集歷史保存（Mo 2026-12-18）：prepare 已還原
+      # 全套歷史檔，渲染寫入 book 版型歷史後必須 persist 回
+      # cache，下一集才避得開近集版型。test_mode 不保存。
+      - name: Persist shared production media caches
+        uses: ./.github/actions/persist-production-media
+        with:
+          test-mode: ${{ inputs.test_mode && 'true' || 'false' }}
+          asset-library-key: ${{ secrets.ASSET_LIBRARY_KEY }}
+          skip-empty-media-library: "true"
+
+      - name: Run final Visual Quality 2.0 validation
+        if: ${{ success() }}
+        env:
+          BOOK_DEEP_DIVE_EPISODE_ID: ${{ steps.resolve_episode.outputs.episode_id }}
+        run: |
+          set -euo pipefail
+          qa_status=0
+          output_dir="book_deep_dive_output/${{ steps.resolve_episode.outputs.episode_id }}"
+          # 拆集時每部分各有自己的影片與 QA（part-1／part-2），逐部分驗收；
+          # 單集時維持舊路徑（全集目錄）。
+          part_dirs=()
+          for candidate in "$output_dir"/part-*/; do
+            [ -d "$candidate" ] && part_dirs+=("$candidate")
+          done
+          if [ "${#part_dirs[@]}" -eq 0 ]; then
+            part_dirs=("$output_dir/")
+          fi
+          for part_dir in "${part_dirs[@]}"; do
+            part_dir="${part_dir%/}"
+            echo "Visual Quality 2.0: $part_dir"
+            python -m scripts.visual_quality_2 \
+              --pipeline book_deep_dive \
+              --video "$part_dir/book_deep_dive_main.mp4" \
+              --subtitles "$part_dir/book_deep_dive_subs.ass" \
+              --frames "$part_dir/visual_qa_frames" || qa_status=$?
+            if [ -f visual_quality_2_report.json ]; then
+              cp visual_quality_2_report.json "$part_dir/visual_quality_2_report.json"
+            fi
+          done
+          if [ "$qa_status" -ne 0 ]; then
+            exit "$qa_status"
+          fi
+          for part_dir in "${part_dirs[@]}"; do
+            part_dir="${part_dir%/}"
+            BOOK_DEEP_DIVE_PART_DIR="$part_dir" python - <<'PY'
+          import json, os
+          from pathlib import Path
+          part_dir = Path(os.environ["BOOK_DEEP_DIVE_PART_DIR"])
+          report = json.loads((part_dir / "visual_quality_2_report.json").read_text(encoding="utf-8"))
+          if report.get("status") != "passed":
+              raise SystemExit(f"Visual Quality 2.0 未通過，禁止發布：{part_dir}")
+          book_qa = json.loads((part_dir / "BOOK_DEEP_DIVE_QA.json").read_text(encoding="utf-8"))
+          if book_qa.get("status") != "passed":
+              broll = book_qa.get("broll_quality") or {}
+              raise SystemExit(f"Book Deep Dive B-roll 品質未達標，禁止發布：{part_dir}：{broll}")
+          print(f"Book Deep Dive Visual Quality 2.0 and B-roll match gate: passed ({part_dir})")
+          PY
+          done
+
+      - name: Upload Book Deep Dive preview and QA artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-deep-dive-${{ steps.resolve_episode.outputs.episode_id }}-${{ github.run_number }}
+          path: |
+            BOOK_DEEP_DIVE_SCRIPT.TXT
+            BOOK_DEEP_DIVE_RESEARCH.json
+            BOOK_DEEP_DIVE_ASSETS.json
+            episodes/${{ steps.resolve_episode.outputs.episode_id }}/
+            assets/book_deep_dive/
+            BOOK_DEEP_DIVE.json
+            BOOK_DEEP_DIVE_PRECHECK.json
+            book_deep_dive_publish_log.json
+            book_deep_dive_publish_interval.json
+            book_deep_dive_output/
+            book_deep_dive_workflow.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Check Book Deep Dive publish interval (preview first, one episode per week)
+        id: publish_interval
+        # 做完先存預覽 Release、隔週再發下一集：7 天內已有 Book Deep Dive 發佈時，
+        # 本次只存預覽、不發佈 YouTube。檢查本身不失敗，只輸出 allowed 供下一步判斷。
+        env:
+          BOOK_DEEP_DIVE_EPISODE_ID: ${{ steps.resolve_episode.outputs.episode_id }}
+        run: |
+          set -euo pipefail
+          python scripts/book_deep_dive.py --check-publish-interval --episode-id "${BOOK_DEEP_DIVE_EPISODE_ID}" | tee book_deep_dive_publish_interval.json
+          if grep -q '"allowed": true' book_deep_dive_publish_interval.json; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "發佈間隔未滿 7 天：本次只存預覽，不發佈 YouTube。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish to YouTube after all QA gates pass
+        if: ${{ success() && inputs.test_mode != true && inputs.enable_youtube_upload == true && steps.publish_interval.outputs.allowed == 'true' }}
+        env:
+          TEST_MODE: 'false'
+          ENABLE_YOUTUBE_UPLOAD: 'true'
+          BOOK_DEEP_DIVE_EPISODE_ID: ${{ steps.resolve_episode.outputs.episode_id }}
+          BOOK_DEEP_DIVE_PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/book_deep_dive.py --publish --episode-id "${BOOK_DEEP_DIVE_EPISODE_ID}"
+
+      - name: Explain skipped YouTube upload
+        if: ${{ success() && (inputs.test_mode == true || inputs.enable_youtube_upload != true) }}
+        run: |
+          {
+            echo "### YouTube upload skipped"
+            echo "- TEST_MODE: ${{ inputs.test_mode }}"
+            echo "- enable_youtube_upload: ${{ inputs.enable_youtube_upload }}"
+            echo "- Preview and QA artifacts are available for review."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Explain preview-only publish (interval not met)
+        if: ${{ success() && inputs.test_mode != true && inputs.enable_youtube_upload == true && steps.publish_interval.outputs.allowed != 'true' }}
+        run: |
+          {
+            echo "### YouTube upload deferred to preview only"
+            echo "- 7 天內已有 Book Deep Dive 發佈，本次只存預覽、不發佈 YouTube。"
+            echo "- 預覽標記：book_deep_dive_output/<episode>/BOOK_DEEP_DIVE_PREVIEW_ONLY.json"
+            echo "- 隔週再發下一集；發佈記錄：book_deep_dive_publish_log.json。"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Capture Book Deep Dive failure diagnostics
+        if: ${{ failure() }}
+        continue-on-error: true
+        env:
+          JOB_STATUS: ${{ job.status }}
+          PIPELINE: book_deep_dive
+          BOOK_DEEP_DIVE_EPISODE_ID: ${{ steps.resolve_episode.outputs.episode_id }}
+        run: |
+          python - <<'PY'
+          import json, os, traceback
+          from pathlib import Path
+          episode_id = os.environ.get("BOOK_DEEP_DIVE_EPISODE_ID", "")
+          output_dir = Path("book_deep_dive_output") / episode_id
+          report = {
+              "pipeline": "book_deep_dive",
+              "episode_id": episode_id,
+              "job_status": os.environ.get("JOB_STATUS"),
+              "workflow_log_exists": Path("book_deep_dive_workflow.log").is_file(),
+              "output_files": sorted(p.name for p in output_dir.glob("*")) if output_dir.is_dir() else [],
+          }
+          Path("book_deep_dive_failure_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(json.dumps(report, ensure_ascii=False))
+          PY
+
+      - name: Upload Book Deep Dive failure diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-deep-dive-diagnostics-${{ github.run_number }}
+          path: |
+            book_deep_dive_failure_report.json
+            book_deep_dive_workflow.log
+            book_deep_dive_output/${{ steps.resolve_episode.outputs.episode_id }}/production_render.log
+          if-no-files-found: ignore
+          retention-days: 14

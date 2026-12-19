@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "prepared_by": "ChatGPT",
+  "prepared_at": "2026-12-09T08:20:00+08:00",
+  "source": {
+    "file": "CHATGPT.TXT",
+    "sha256": "938656ada9a0a53e19e43b3d8061db603c327e11f93696be69feb3736ed3cc58"
+  },
+  "story": {
+    "topic_title": "面對比特幣抗量子升級：遺失私鑰與中本聰百萬枚 BTC 的命運",
+    "topic_summary": "以 2026-12-09 可取得的 BIP 草案與鏈上研究，拆解量子公鑰暴露、P2MR、舊簽章遷移、私鑰遺失救援與 Patoshi 約百萬枚 BTC 的歸屬不確定性。",
+    "broll_keywords": "Bitcoin quantum computing laboratory, Bitcoin public key cryptography, Taproot P2MR script tree, Bitcoin protocol developer meeting, early Bitcoin mining history, hardware wallet seed backup",
+    "yt_title": "比特幣抗量子升級：遺失私鑰與中本聰 110 萬 BTC 怎麼辦？BIP-360、BIP-361 一次看懂",
+    "opening": [
+      {
+        "role": "男",
+        "text": "[serious] 如果有一天，量子電腦真的能從公開金鑰推回比特幣私鑰，那些早已遺失私鑰的 BTC，會不會變成任何人都能搶的獎品？甚至包括社群常說、中本聰可能持有的一百多萬枚比特幣？"
+      },
+      {
+        "role": "女",
+        "text": "先別把量子威脅當成明天就會發生的攻擊。真正值得研究的是：哪些比特幣地址已經暴露公鑰、哪些資金有機會遷移、哪些私鑰可能真的遺失，以及協議升級後誰有權決定舊幣的命運。"
+      },
+      {
+        "role": "男",
+        "text": "本汪先問最直接的：BIP-360 和 BIP-361 是不是已經幫比特幣裝好量子防護罩？"
+      },
+      {
+        "role": "女",
+        "text": "不是。本喵先把警報器分級：兩份提案都仍是 Draft，沒有啟用，也沒有形成比特幣共識。BIP-360 主要改變輸出腳本結構；BIP-361 討論遷移時程與舊簽章退場。它們不是已部署的完整抗量子方案。"
+      }
+    ],
+    "closing_title": "BIP-360 降低長期暴露、BIP-361 規劃舊幣遷移；真正難題是遺失私鑰與治理",
+    "closing": [
+      {
+        "role": "男",
+        "text": "[serious] 最後整理：BIP-360 的 P2MR 移除 Taproot Key Path，降低長期公鑰暴露風險；BIP-361 提出先遷移、再逐步限制舊簽章的草案時程。兩者都還沒有啟用，也都不是完整的後量子簽章方案。"
+      },
+      {
+        "role": "女",
+        "text": "真正遺失的私鑰無法由協議憑空找回；沉睡 BTC 也不等於已經遺失。Patoshi Pattern 推估的百萬枚級 BTC，不能直接說成已證實由中本聰持有。這些區分會決定未來救援、凍結與資產權利的討論。"
+      },
+      {
+        "role": "男",
+        "text": "本汪今天最大的收穫，是量子威脅不只是誰能算出私鑰，更是誰有權花費、誰能證明自己，以及比特幣社群要怎麼公平地完成遷移。"
+      },
+      {
+        "role": "女",
+        "text": "我們會持續追蹤 BIP-360、BIP-361、後量子簽章研究與正式啟用進度。請不要因為恐慌而交出助記詞，也不要把 Draft 提案當成已經上線的功能。"
+      },
+      {
+        "role": "男",
+        "text": "如果你喜歡把技術爭議拆成證據、機制和風險，記得訂閱《幣看深潛》。這裡是比特汪與以太喵，我們下集見！"
+      },
+      {
+        "role": "女",
+        "text": "本節目內容僅供教育與研究，不構成投資建議、買賣邀約或報酬保證。任何投資都可能發生重大虧損，請自行評估風險承受度、資金期限與現金流。"
+      }
+    ],
+    "slides": [
+      {
+        "big": "量子威脅瞄準橢圓曲線簽章",
+        "lines": [
+          "Shor 演算法可能威脅 ECDSA／Schnorr",
+          "需要足夠規模與容錯能力的量子電腦",
+          "目前不是已發生的鏈上破解事件"
+        ],
+        "layout": "evidence",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "quantum computer laboratory superconducting quantum processor cryptography research",
+        "visual_prompt": "Photorealistic documentary footage inside a modern quantum computing laboratory, close-up of cryogenic quantum processor and researchers monitoring control systems, serious research atmosphere, no text, no illustration, no vector art",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "Shor 演算法可能威脅 ECDSA／Schnorr",
+          "需要足夠規模與容錯能力的量子電腦"
+        ],
+        "source_sections": [
+          "第一幕：量子威脅真正威脅的是哪一把鑰匙？"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "比特幣現在主要使用橢圓曲線密碼學，包含 ECDSA，Taproot 也使用 Schnorr。量子運算最常被提到的風險，是 Shor 演算法在足夠強大的容錯量子電腦上，可能從公開金鑰推導出對應私鑰。這不是一般電腦單純變快，而是計算模型出現根本差異。"
+          },
+          {
+            "role": "女",
+            "text": "但必須把理論能力和現實能力分開。要攻擊比特幣，量子電腦必須具備足夠多、品質足夠高的邏輯量子位元，還要能長時間執行錯誤校正後的計算。公開資料目前沒有顯示存在一台已能實際從比特幣 secp256k1 公鑰推回私鑰的密碼學相關量子電腦。"
+          },
+          {
+            "role": "男",
+            "text": "所以新聞看到量子電腦又多幾個量子位元，不代表錢包明天就會被搬空。真正的門檻還包含錯誤率、邏輯量子位元、電路深度，以及完成攻擊需要的時間。"
+          },
+          {
+            "role": "女",
+            "text": "風險不是零，但也不能把實驗室的實體量子位元數直接換算成可破解比特幣的能力。比特幣需要提早準備，是因為協議升級、錢包改版、交易所整合和使用者遷移都需要多年；不是因為今天已經有人能破解。"
+          },
+          {
+            "role": "男",
+            "text": "本汪懂了，這不是警報器已經響起，而是要趁還有時間把逃生門、路線和鑰匙都準備好。"
+          },
+          {
+            "role": "女",
+            "text": "本喵提醒：先理解公鑰何時暴露，再談風險。因為量子攻擊的難度，會隨著地址類型和公鑰曝光時間而有很大差異。"
+          }
+        ]
+      },
+      {
+        "big": "公鑰是否曝光，決定風險類型",
+        "lines": [
+          "P2PK、P2TR：公鑰可直接在鏈上看見",
+          "P2PKH、P2WPKH：通常花費時才揭露",
+          "重複使用地址會增加長期暴露"
+        ],
+        "layout": "comparison",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "bitcoin transaction explorer public key script address blockchain analytics monitor",
+        "visual_prompt": "Realistic close-up of a blockchain analyst examining Bitcoin transaction data on multiple monitors, transaction script and public-key fields visible as abstract interface elements, no readable fabricated numbers, no cartoon graphics",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "P2PK、P2TR：公鑰可直接在鏈上看見",
+          "P2PKH、P2WPKH：通常花費時才揭露"
+        ],
+        "source_sections": [
+          "第二幕：不是每一枚 BTC 都有相同的量子暴露程度"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "那一般人要怎麼知道自己的 BTC 有沒有暴露公鑰？是不是所有地址都一樣危險？"
+          },
+          {
+            "role": "女",
+            "text": "不是。早期 P2PK 輸出直接把公鑰放在鏈上；Taproot 的 P2TR 輸出也會在輸出資料中呈現公鑰。相較之下，P2PKH、P2WPKH 這類地址通常先放公鑰雜湊，收款時不直接公開完整公鑰，直到花費交易才揭露。"
+          },
+          {
+            "role": "女",
+            "text": "不過地址重複使用會改變情況。只要曾經花費過，公鑰就可能已經出現在鏈上；後續再把資金留在同一個已曝光公鑰的輸出，就不能再假設仍享有未曝光公鑰的保護。不能只看地址開頭幾個字母，就替所有歷史 UTXO 下結論。"
+          },
+          {
+            "role": "男",
+            "text": "也就是說，地址不是保險箱的外觀貼紙，而是要看裡面到底有沒有把鎖的形狀公開給所有人。重複使用同一個地址，等於把同一把鎖一直掛在門外。"
+          },
+          {
+            "role": "女",
+            "text": "還要補一個時間差。長期暴露攻擊，是攻擊者有較長時間取得公鑰並計算；短期暴露攻擊，則可能發生在交易送進 mempool、尚未確認的窗口。BIP-360 主要針對前者，並沒有單靠自己解決後者。"
+          },
+          {
+            "role": "男",
+            "text": "本汪差點想把所有 BTC 都搬家，現在知道要先確認錢包支援、輸出類型和公鑰是否已公開，不能只因為恐慌就亂按連結。"
+          }
+        ]
+      },
+      {
+        "big": "沒移動不等於私鑰已遺失",
+        "lines": [
+          "休眠 UTXO 只代表沒有被花費",
+          "鏈上無法直接判定私鑰是否存在",
+          "量子破解不等於替原持有人找回"
+        ],
+        "layout": "comparison",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "old bitcoin hardware wallet paper seed backup locked safe dormant digital assets",
+        "visual_prompt": "Photorealistic documentary still life of an old hardware wallet, sealed metal backup plate and archival papers inside a secure safe, moody neutral lighting, no visible seed words or private information",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "休眠 UTXO 只代表沒有被花費",
+          "鏈上無法直接判定私鑰是否存在"
+        ],
+        "source_sections": [
+          "第三幕：沉睡、遺失與無法證明，是三件不同的事"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "社群常把十幾年沒動的地址叫作遺失幣。可是如果持有人只是把硬體錢包收進保險箱，十年不想賣，鏈上看起來也完全一樣吧？"
+          },
+          {
+            "role": "女",
+            "text": "正是如此。區塊鏈能證明某個 UTXO 尚未被花費，卻不能直接證明私鑰是否還存在、持有人是否健在、備份是否可讀，或持有人是否有意選擇長期不動。休眠是鏈上狀態，遺失是人的控制能力，兩者不能畫上等號。"
+          },
+          {
+            "role": "男",
+            "text": "那如果私鑰真的弄丟了，量子電腦是不是反而可以幫忙把它找回來？"
+          },
+          {
+            "role": "女",
+            "text": "要分清楚誰在找回。量子攻擊者若取得足夠強的量子能力，理論上可能利用已公開的公鑰推導私鑰；這不是替原持有人恢復權限，而是任何具備能力的人都可能競爭控制權。若公鑰尚未暴露，雜湊型地址的保護條件又不同，不能把所有舊幣一概而論。"
+          },
+          {
+            "role": "男",
+            "text": "所以私鑰真的遺失，不會因為量子電腦出現就自動回到原主人手上。它只可能讓某些已曝光公鑰的資金，從原本難以攻擊變成有被第三方推導私鑰的風險。"
+          },
+          {
+            "role": "女",
+            "text": "協議也無法憑空知道誰才是真正的主人。若要設計救援機制，就必須有額外的知識或證明，例如持有人還保留某種種子資訊、衍生路徑或其他可驗證的秘密；但這些方法要防偽造、重放和盜用，也要經過嚴格密碼學審查。"
+          },
+          {
+            "role": "男",
+            "text": "本汪今天先把『沉睡』和『遺失』分成兩個資料夾，不再看到十年沒動就直接判定主人忘記密碼。"
+          }
+        ]
+      },
+      {
+        "big": "P2MR：保留腳本樹，移除 Key Path",
+        "lines": [
+          "新輸出類型：Pay-to-Merkle-Root",
+          "不提供 Taproot Key Path 花費",
+          "不是完整後量子簽章方案"
+        ],
+        "layout": "process_flow",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "Bitcoin Taproot script tree merkle root developer code review terminal",
+        "visual_prompt": "Documentary footage of Bitcoin protocol developers reviewing transaction script trees and code on a large monitor in a technical workshop, realistic screen glow and notebook sketches, no infographic or vector art",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "新輸出類型：Pay-to-Merkle-Root",
+          "不提供 Taproot Key Path 花費"
+        ],
+        "source_sections": [
+          "第四幕：BIP-360 是什麼？P2MR 拿掉 Taproot 的哪個弱點？"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "第一個主角是 BIP-360，全名 Pay-to-Merkle-Root，簡稱 P2MR。它到底改了什麼，為什麼常被說成比特幣抗量子升級的重要一步？"
+          },
+          {
+            "role": "女",
+            "text": "P2MR 可以理解成一種新的比特幣輸出類型。它延續 Taproot 的腳本樹和 Tapscript 能力，但移除容易暴露橢圓曲線公鑰的 Key Path 花費路徑。使用者必須透過腳本樹路徑花費，而不是直接走 Taproot 的金鑰路徑。"
+          },
+          {
+            "role": "女",
+            "text": "這樣做的主要價值，是讓資金在尚未花費時，不必把那個可被量子攻擊的輸出公鑰放在鏈上。只要腳本樹的條件設計正確，P2MR 可以降低長期暴露攻擊面，也為未來在腳本路徑加入後量子簽章留下結構空間。"
+          },
+          {
+            "role": "男",
+            "text": "所以 P2MR 不是把現有私鑰換成一種量子永遠破解不了的新簽章，而是先把 Taproot 裡面比較容易暴露公鑰的那條路拿掉。"
+          },
+          {
+            "role": "女",
+            "text": "正確。BIP-360 自己並沒有引入 ML-DSA、SLH-DSA 或其他後量子簽章演算法。它解決的是輸出結構與長期公鑰暴露問題，不等於已經完成整套抗量子交易授權。未來若要有完整防護，仍需要經過審查、標準化和共識啟用的後量子簽章方案。"
+          },
+          {
+            "role": "男",
+            "text": "那短期攻擊呢？如果我花費 P2MR，交易送進 mempool 時，腳本和簽章資料會不會又暴露？"
+          },
+          {
+            "role": "女",
+            "text": "這就是限制。BIP-360 明確指出，P2MR 本身不能防止短期暴露攻擊；未來仍可能需要後量子簽章來補足。它是降低長期暴露風險的結構性墊腳石，不是單獨完成量子安全。"
+          }
+        ]
+      },
+      {
+        "big": "BIP-361：分階段遷移與舊簽章退場",
+        "lines": [
+          "先有後量子輸出類型才有前提",
+          "Phase A：160,000 區塊，約三年",
+          "Phase B：再兩年後限制 ECDSA／Schnorr"
+        ],
+        "layout": "timeline_steps",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "bitcoin core developers protocol upgrade meeting consensus soft fork timeline",
+        "visual_prompt": "Realistic documentary scene of open-source protocol developers in a technical meeting reviewing Bitcoin soft-fork migration notes, laptops and whiteboard with a hand-drawn timeline, no readable invented text",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "先有後量子輸出類型才有前提",
+          "Phase A：160,000 區塊，約三年"
+        ],
+        "source_sections": [
+          "第五幕：BIP-361 想怎麼安排舊地址遷移與簽章退場？"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "BIP-360 處理新的輸出結構，那 BIP-361 就像是舊地址搬家通知嗎？它為什麼會引起社群討論？"
+          },
+          {
+            "role": "女",
+            "text": "BIP-361 的標題是 Post Quantum Migration and Legacy Signature Sunset，重點是分階段遷移，並在預先公告的時間點逐步限制舊有 ECDSA 和 Schnorr 花費。它的前提是必須先有可用的後量子輸出類型，否則要求使用者遷移，卻沒有安全的新目的地。"
+          },
+          {
+            "role": "女",
+            "text": "草案的 Phase A 是啟用後十六萬個區塊，也就是 160,000 blocks，約三年。Phase A 之後，停止把資金送往量子脆弱的舊地址類型，推動錢包、交易所和使用者把資金移到後量子輸出。"
+          },
+          {
+            "role": "男",
+            "text": "然後 Phase B 是再等兩年？"
+          },
+          {
+            "role": "女",
+            "text": "對。草案提出在 Phase A 啟用約兩年後、也就是整體約五年後的預先公告區塊高度，收緊 ECDSA 和 Schnorr 的舊式花費驗證，改由量子安全救援協議處理符合條件的舊幣。這是提案中的時程，不是已經排定的比特幣升級日期。"
+          },
+          {
+            "role": "男",
+            "text": "聽起來很像先給大家三年搬家，再給兩年做最後的舊系統處理。但如果錢包商、交易所或長期持有人來不及呢？"
+          },
+          {
+            "role": "女",
+            "text": "這正是爭議核心。五年只是草案設計的時間框架，真正啟用還需要新輸出類型、救援協議、實作、測試和廣泛共識。硬體錢包、交易所託管、礦工、節點、支付服務和普通使用者都要協調。草案的時間表不能當成今天就要轉幣的倒數計時。"
+          }
+        ]
+      },
+      {
+        "big": "救援機制不能憑空辨認真正主人",
+        "lines": [
+          "持有人需提供額外可驗證知識",
+          "P2PK 缺乏已知知識不對稱救援路徑",
+          "凍結與救援都會帶來權利爭議"
+        ],
+        "layout": "evidence",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "early bitcoin mining archival computer 2009 vintage desktop cryptography keys",
+        "visual_prompt": "Photorealistic archival documentary image of an early 2009-era desktop computer used for Bitcoin mining, old hard drive and paper wallet storage in a research archive, respectful historical atmosphere, no readable private key",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "持有人需提供額外可驗證知識",
+          "P2PK 缺乏已知知識不對稱救援路徑"
+        ],
+        "source_sections": [
+          "第六幕：遺失私鑰與早期 P2PK，救援機制有多難？"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "最難的地方就是那些早期 P2PK 幣。它們可能在比特幣剛誕生時就把公鑰公開了，而且很多年沒有移動。如果持有人還在，可能可以遷移；如果私鑰早就不見了，怎麼辦？"
+          },
+          {
+            "role": "女",
+            "text": "BIP-361 討論的救援概念，可能涉及 BIP-32 hardened derivation、零知識證明，例如 ZK-STARK，或 commit-reveal 等方式，目的是讓真正持有人在不直接暴露秘密的情況下，證明自己掌握某種額外資訊。但這些是可能方向，不代表已經有通用、經過完整審查的救援方案。"
+          },
+          {
+            "role": "女",
+            "text": "P2PK 特別棘手，因為它直接公開公鑰，且對某些早期輸出而言，沒有已知的知識不對稱可以用來區分原持有人和後來推導出私鑰的攻擊者。BIP-361 因此提到 P2PK 可能需要另一種 Hourglass 類型提案；作者也指出，目前沒有已知方法能為這類 UTXO 建立一般性的救援協議。"
+          },
+          {
+            "role": "男",
+            "text": "如果完全不限制舊簽章，未來量子攻擊者可能搶先花掉別人的幣；如果直接凍結，真正還握有私鑰、只是來不及升級的人也可能被鎖在門外。這不是單純寫一段程式就能解決。"
+          },
+          {
+            "role": "女",
+            "text": "BIP-361 自己也把這件事描述成分配正義難題：允許任何人搶先花費，可能讓最早取得量子能力的人獲利；限制搶幣速度，可能造成 RBF 競價與礦工收入扭曲；完全禁止舊幣花費，則可能連真正持有人都無法取回資產。每一種選擇都有人承擔代價。"
+          },
+          {
+            "role": "男",
+            "text": "本汪原本想替沉睡的 BTC 找一個英雄式救援方案，結果發現真正的難題是誰有資格證明自己是主人。"
+          },
+          {
+            "role": "女",
+            "text": "喵，這次本喵也不能變出萬能鑰匙。密碼學能驗證某種證明，但不能替社群決定財產權、時間期限和公平性。協議治理必須公開討論，不能把價值判斷藏在技術名詞後面。"
+          }
+        ]
+      },
+      {
+        "big": "約 110 萬 BTC 是 Patoshi 歸屬估計",
+        "lines": [
+          "Patoshi Pattern 是早期挖礦統計指紋",
+          "礦工歸屬推論不等於身份證明",
+          "沉睡不等於遺失或永久不可花費"
+        ],
+        "layout": "data",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "early bitcoin blockchain genesis block mining history archival data center",
+        "visual_prompt": "Documentary visualization of Bitcoin's early blockchain history, archival computer hardware and a researcher studying old block data on a monitor, restrained historical tone, no fabricated wallet balance overlays",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "Patoshi Pattern 是早期挖礦統計指紋",
+          "礦工歸屬推論不等於身份證明"
+        ],
+        "source_sections": [
+          "第七幕：中本聰疑似持有的一百多萬 BTC，究竟能證明什麼？"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "社群常說中本聰手上有一百萬甚至一百一十萬枚 BTC。若這些幣的私鑰已經遺失，量子時代是不是可能有人把它們全部拿走？"
+          },
+          {
+            "role": "女",
+            "text": "先修正說法。約一百一十萬枚 BTC 的估計，主要來自研究者分析比特幣早期區塊的 Patoshi Pattern，也就是早期挖礦軟體留下的統計特徵。它支持有一個主要礦工在早期挖出大量區塊，但把那個礦工認定為中本聰，仍是強烈但間接的歸屬推論，不是區塊鏈上的身分簽章證明。"
+          },
+          {
+            "role": "女",
+            "text": "不同研究方法會得到不同數量。Bitquery 在二零二六年九月的鏈上稽核，按不同 Patoshi 篩選嚴格程度，估計範圍約八十九萬到一百一十七萬枚 BTC；它也明確說明，礦工指紋與中本聰身份之間仍是間接推論。不能把這個數字寫成已驗證的中本聰現有餘額。"
+          },
+          {
+            "role": "男",
+            "text": "而且鏈上看到沒有移動，只能說這些 UTXO 尚未被花費，不能證明私鑰已經消失。可能是持有人刻意不動、備份妥善保存，也可能真的失去存取能力，鏈上資料無法替我們判斷。"
+          },
+          {
+            "role": "女",
+            "text": "所以「中本聰的一百萬枚 BTC」其實包含三層不確定性：第一，Patoshi 區塊究竟應該算多少；第二，那個礦工是不是中本聰；第三，相關私鑰現在是否仍有人能控制。每一層都不能跳過，否則就把估計當成事實。"
+          },
+          {
+            "role": "男",
+            "text": "本汪現在不敢把一百萬枚 BTC 當成一個確定會被解鎖的巨型錢包。比較負責任的說法，是一批被廣泛歸因於早期主要礦工、但身份與可存取性都未獲完全證實的沉睡幣。"
+          },
+          {
+            "role": "女",
+            "text": "這也是為什麼量子升級不只是技術問題。它會碰到早期資產的權利、比特幣供給預期、社群治理，以及我們是否應該讓未來的攻擊者，因為原持有人沒有辦法證明自己而獲得資產。"
+          }
+        ]
+      },
+      {
+        "big": "先保管好金鑰，等待正式遷移標準",
+        "lines": [
+          "保留多份離線備份並驗證可讀性",
+          "避免地址重複使用與種子外洩",
+          "只採用正式錢包與協議支援"
+        ],
+        "layout": "process_flow",
+        "flow_steps": [],
+        "metrics": [],
+        "chart": null,
+        "visual_type": "broll",
+        "composition": "full_bleed",
+        "visual_query": "hardware wallet secure seed backup metal plate cold storage bitcoin security",
+        "visual_prompt": "Realistic close-up of a person verifying a hardware wallet and sealed metal seed backup in a clean secure home office, screen turned away, no seed words visible, documentary security photography",
+        "motion": "auto",
+        "overlay_text": "",
+        "emphasis_words": [
+          "保留多份離線備份並驗證可讀性",
+          "避免地址重複使用與種子外洩"
+        ],
+        "source_sections": [
+          "第八幕：現在持有 BTC 的人，該做什麼？"
+        ],
+        "dialogue": [
+          {
+            "role": "男",
+            "text": "聽完這些，現在持有 BTC 的一般人要不要立刻搬家？如果沒有量子電腦能破解，為什麼還要做準備？"
+          },
+          {
+            "role": "女",
+            "text": "現在最實際的事情不是追逐還沒啟用的地址格式，而是把基本金鑰管理做好：確認助記詞或私鑰備份能讀取、使用離線且安全的備份方式、避免把種子輸入不明網站、不要把完整備份拍照上傳雲端，也不要把錢包交給自稱能幫你量子遷移的陌生服務。"
+          },
+          {
+            "role": "男",
+            "text": "第二件事是避免重複使用收款地址。這不代表舊地址立刻不能用，而是新收款盡量依錢包建議使用新地址，降低公鑰和交易關聯長期暴露的機會。"
+          },
+          {
+            "role": "女",
+            "text": "第三件事是等待正式標準。BIP-360 和 BIP-361 目前都還是 Draft，沒有在比特幣主網啟用。真正遷移時，必須等 Bitcoin Core、硬體錢包、交易所和你使用的錢包軟體提供一致、可驗證的支援，再依官方文件操作。不要因為社群貼文就把 BTC 轉進陌生的 bc1z 地址或連接不明合約。"
+          },
+          {
+            "role": "男",
+            "text": "本汪想補充一個原則：不要把種子詞交給任何人，也不要相信『輸入助記詞就能自動量子升級』。如果有人用倒數計時、恐嚇帳戶即將失效，通常應該先停下來查證。"
+          },
+          {
+            "role": "女",
+            "text": "頻道支持比特幣長期發展，也相信協議可以透過公開研究與共識持續演進；但長期信念不能取代風險管理。量子威脅值得準備，現在卻沒有理由把尚未啟用的提案包裝成已完成的安全升級。"
+          },
+          {
+            "role": "男",
+            "text": "所以今天的結論不是『比特幣快被破解』，而是『比特幣需要提早把遷移和舊幣治理談清楚』。本汪終於知道，真正的安全不是看到危機才找鑰匙，而是平常就要把備份、標準和共識準備好。"
+          }
+        ]
+      }
+    ]
+  }
+}

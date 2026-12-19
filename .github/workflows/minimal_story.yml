@@ -1,0 +1,361 @@
+name: Minimal Story
+
+# 每週常青主力：每週三排程選題、產研究草稿（不直接渲染成片）。
+# 排程時間：每週三 02:00 UTC = 每週三 10:00 台灣時間（UTC+8）。
+on:
+  schedule:
+    - cron: '0 2 * * 3'
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: '測試模式（預設安全測試；正式製片請明確關閉）'
+        required: false
+        default: true
+        type: boolean
+      enable_youtube_upload:
+        description: '是否上傳至 YouTube（預設關閉；正式發布請明確開啟）'
+        required: false
+        default: false
+        type: boolean
+      long_narration:
+        description: '長篇旁白模式（已關閉：只留一般模式 10–20 分鐘；選 true 會直接拒絕）'
+        required: false
+        default: false
+        type: boolean
+      draft_preview:
+        description: '草稿預覽模式（用 mini_story_drafts/ 下的研究草稿直接試渲染，不覆寫核准稿；正式製片請關閉）'
+        required: false
+        default: false
+        type: boolean
+      prebuilt_file:
+        description: '預製片 JSON（草稿預覽時填 mini_story_drafts/mini_story_draft_<topic>.json；留空用核准稿 CHATGPT_MINI_STORY.json）'
+        required: false
+        default: ''
+        type: string
+
+concurrency:
+  group: video-production-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FRESH_RENDER_IN_THIS_RUN: '1'
+jobs:
+  minimal-story:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: ghcr.io/mohjj0206/daily-crypto-podcast:production
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject long-form narration mode (disabled by default)
+        # 長篇模式已關閉：Mini Story 只留一般模式 10–20 分鐘（3000–10000 字）。
+        # 長篇 20000–22000 字／90 分鐘的程式碼保留，但入口直接拒絕並印出原因。
+        if: ${{ inputs.long_narration == true }}
+        run: |
+          echo "::error::長篇模式已關閉：Mini Story 只留一般模式 10–20 分鐘（3000–10000 字）；長篇 20000–22000 字／90 分鐘不接受。"
+          exit 1
+
+      - name: Check Mini Story topic library before scheduled draft run
+        # 排程觸發時若題目庫無可用題目，明確報錯停下，不要產空片。
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          set -euo pipefail
+          python -m scripts.mini_story_topic_pipeline --check-topics
+
+      - name: Select weekly topic and build research draft (schedule only)
+        # 每週排程只做到選題＋研究草稿＋預製片 JSON 草稿（mini_story_drafts/），
+        # 不直接渲染成片；草稿需人工核對來源、寫成核准稿後，再以手動觸發製片。
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          MINI_STORY_LONG_FORM_ENABLED: 'false'
+        run: |
+          set -euo pipefail
+          python -m scripts.mini_story_topic_pipeline --build-draft --mark-used
+          ls -l mini_story_drafts/
+
+      - name: Commit used-topic update back to the branch (schedule only)
+        # 每週排程選題後，把 mini_story_used_topics.json 的更新自動提交回分支，
+        # 避免下週重複選題。用 Actions 內建 GITHUB_TOKEN（checkout 已帶憑證），
+        # 只提交這一個檔案；沒有變動就不提交、不 push。
+        # CHATGPT.TXT、dca_portfolio.json、evergreen_progress.json、history_db
+        # 不在此提交範圍，絕不自動提交它們。
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge_base/mini_story_used_topics.json
+          if git diff --cached --quiet; then
+            echo "已用題目清單沒有變動，不提交。"
+            exit 0
+          fi
+          git commit -m "chore(mini-story): 自動更新已用題目清單 [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Restore cross-run production learning history
+        id: restore_learning_history
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            history_db
+            cache/mvrv_zscore_cache.json
+            cache/research_source_health.json
+            assets/production_learning_history.json
+            assets/broll_learning_policy.json
+          key: production-learning-v1-${{ runner.os }}-seed
+          restore-keys: |
+            production-learning-v1-${{ runner.os }}-
+
+      - name: Verify pinned Revideo production runtime (no runtime installation)
+        run: |
+          set -euo pipefail
+          python scripts/production_runtime_check.py --revideo
+
+      - name: Smoke-test Revideo before full production render
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python scripts/revideo_smoke_test.py
+
+      - name: Configure Git safe directory for container workspace
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel >/dev/null
+
+      - name: Prepare shared production environment
+        uses: ./.github/actions/prepare-production-environment
+        with:
+          asset-library-key: ${{ secrets.ASSET_LIBRARY_KEY }}
+          video-type: story
+
+      - name: Restore CLIP visual model cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/torch
+            .cache/huggingface
+          key: clip-vit-b32-laion-v1-${{ runner.os }}
+          restore-keys: |
+            clip-vit-b32-laion-v1-
+
+      - name: Restore Pixabay manual video metadata cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/pixabay_manual_video
+          key: pixabay-manual-video-v1-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            pixabay-manual-video-v1-${{ runner.os }}-
+
+      - name: Build minimal story
+        id: build_video
+        # 每週排程只產研究草稿，不渲染成片；成片一律手動觸發。
+        if: ${{ github.event_name != 'schedule' }}
+        env:
+          TEST_MODE: ${{ inputs.test_mode || 'false' }}
+          ASR_AUDIT_ENABLED: 'true'
+          REVIDEO_ENABLED: 'true'
+          ASR_MODEL: base
+          ASR_SAMPLE_COUNT: '3'
+          MINI_STORY_LONG_FORM_ENABLED: 'false'
+          MINI_STORY_TARGET_SMALL_MIN_CHARS: '3000'
+          MINI_STORY_TARGET_SMALL_MAX_CHARS: '10000'
+          MINI_STORY_TARGET_MEDIUM_MIN_CHARS: '3000'
+          MINI_STORY_TARGET_MEDIUM_MAX_CHARS: '10000'
+          MINI_STORY_TARGET_LONG_MIN_CHARS: '3000'
+          MINI_STORY_TARGET_LONG_MAX_CHARS: '10000'
+          MINI_STORY_TARGET_VERY_LONG_MIN_CHARS: '3000'
+          MINI_STORY_TARGET_VERY_LONG_MAX_CHARS: '10000'
+          MINI_STORY_MAX_PRE_TTS_CHARS: '10000'
+          MINI_STORY_MAX_NARRATION_MINUTES: '36.5'
+          MINI_STORY_JOB_TIMEOUT_MINUTES: '120'
+          ENABLE_YOUTUBE_UPLOAD: ${{ inputs.enable_youtube_upload }}
+          MINI_STORY_DRAFT_PREVIEW: ${{ inputs.draft_preview || 'false' }}
+          MINI_STORY_PREBUILT_FILE: ${{ inputs.prebuilt_file != '' && inputs.prebuilt_file || 'CHATGPT_MINI_STORY.json' }}
+          GH_TOKEN: ${{ github.token }}
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          NOTEBOOKLM_CLIENT_ID: ${{ secrets.NOTEBOOKLM_CLIENT_ID }}
+          NOTEBOOKLM_CLIENT_SECRET: ${{ secrets.NOTEBOOKLM_CLIENT_SECRET }}
+          NOTEBOOKLM_REFRESH_TOKEN: ${{ secrets.NOTEBOOKLM_REFRESH_TOKEN }}
+          NOTEBOOKLM_PROJECT_ID: ${{ secrets.NOTEBOOKLM_PROJECT_ID }}
+          NOTEBOOKLM_NOTEBOOK_ID: ${{ secrets.NOTEBOOKLM_NOTEBOOK_ID }}
+          NOTEBOOKLM_AUTH_JSON: ${{ secrets.NOTEBOOKLM_AUTH_JSON }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TORCH_HOME: ${{ github.workspace }}/.cache/torch
+          HF_HOME: ${{ github.workspace }}/.cache/huggingface
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          python build_minimal_story.py 2>&1 | tee production_render.log
+
+
+      - name: Run Visual Quality 2.0 final-output validation
+        if: ${{ success() }}
+        run: |
+          python -m scripts.visual_quality_2 --pipeline mini_story --video story_main.mp4 --subtitles story_subs.ass --frames visual_qa_frames/mini_story
+
+      - name: Persist shared production media caches
+        uses: ./.github/actions/persist-production-media
+        with:
+          test-mode: ${{ inputs.test_mode || 'false' }}
+          asset-library-key: ${{ secrets.ASSET_LIBRARY_KEY }}
+          skip-empty-media-library: "true"
+
+      - name: Check rendered preview file
+        id: preview_file
+        if: ${{ success() && inputs.test_mode != true }}
+        run: |
+          if [ -f story_main.mp4 ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "主片存在，準備發布 GitHub Release 預覽。"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "主片不存在，略過 GitHub Release 預覽。"
+          fi
+
+      - name: Publish preview to GitHub Releases
+        id: publish_preview
+        # 測試模式只保留 5 天 Actions Artifact，不得更新公開 Release。
+        if: ${{ success() && inputs.test_mode != true && steps.preview_file.outputs.exists == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 -m scripts.publish_preview_release story
+          echo "YouTube 發布時，Workflow 選擇 story。" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload preview artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: minimal-story-preview-${{ github.run_number }}
+          path: |
+            story_main.mp4
+            story_short.mp4
+            story_thumb.jpg
+            publish_bundle.json
+            story_metadata.txt
+            CHATGPT_MINI_STORY.json
+            story_broll_manifest.json
+            story_broll_audit.json
+            story_visual_timeline.json
+            story_layout_audit.json
+            story_slide_layout_audit.jsonl
+            story_slide_layout_summary.json
+            slide_layout_cross_scene_summary.json
+            story_design_audit.json
+            story_editorial_audit.json
+            mini_story_research_assist.json
+            mini_story_research_assist.md
+            mini_story_drafts/
+            knowledge_base/mini_story_used_topics.json
+            notebooklm_studio_mini_story_report.json
+            notebooklm_visual_usage_mini_story.json
+            notebooklm_studio/mini_story/
+            visual_direction_mini_story.json
+            content_integrity_report.json
+            production_qa_report.json
+            story_voice_delivery_audit.json
+            production_learning_report.json
+            production_stage_timings.jsonl
+            ai_provider_usage.jsonl
+            production_telemetry_summary.json
+            story_host_reactions.json
+            story_short_host_reactions.json
+            assets/branding/
+            production_failure_report.json
+            visual_quality_2_report.json
+            visual_qa_frames/
+            story_scene_preflight.json
+            mini_story_manual_asset_audit.json
+            manual_visual_schedule_audit.json
+            story_content_preflight.json
+            story_subs.ass
+            story_short_subs.ass
+          retention-days: 5
+
+      - name: Save Pixabay manual video metadata cache
+        if: ${{ always() && hashFiles('.cache/pixabay_manual_video/*.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/pixabay_manual_video
+          key: pixabay-manual-video-v1-${{ runner.os }}-${{ github.run_id }}
+
+      - name: Capture final workflow failure diagnostics
+        id: final_failure_diagnostics
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          JOB_STATUS: ${{ job.status }}
+          BUILD_OUTCOME: ${{ steps.build_video.outcome || 'skipped' }}
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+          TEST_MODE: ${{ inputs.test_mode || 'false' }}
+        run: |
+          python3 -m scripts.production_failure_diagnostics --pipeline story --log production_render.log
+
+      - name: Save cross-run production learning history
+        id: save_learning_history
+        if: ${{ always() && inputs.test_mode != true }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            history_db
+            cache/mvrv_zscore_cache.json
+            cache/research_source_health.json
+            assets/production_learning_history.json
+            assets/broll_learning_policy.json
+          key: production-learning-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Capture cache-save failure if any
+        id: final_failure_snapshot
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          JOB_STATUS: ${{ job.status }}
+          BUILD_OUTCOME: ${{ steps.build_video.outcome || 'skipped' }}
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+          TEST_MODE: ${{ inputs.test_mode || 'false' }}
+        run: |
+          python3 -m scripts.production_failure_diagnostics --pipeline story --log production_render.log
+
+      - name: Summarize production timing and AI provider telemetry
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          python3 -m scripts.production_telemetry_report \
+            --stage-input production_stage_timings.jsonl \
+            --ai-input ai_provider_usage.jsonl \
+            --output production_telemetry_summary.json
+
+      - name: Upload final production diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-diagnostics-${{ github.run_number }}-story
+          path: |
+            production_failure_report.json
+            production_learning_report.json
+            production_qa_report.json
+            production_stage_timings.jsonl
+            ai_provider_usage.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
