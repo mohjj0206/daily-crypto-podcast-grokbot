@@ -27,3 +27,7 @@ python3 -m video_engine_v2.cli \
 Trigger **Daily Crypto Report v2 (30fps VTuber Engine)** (`.github/workflows/daily_report_v2.yml`) via `workflow_dispatch`:
 - `privacy_status`: defaults to `unlisted` (`unlisted | private | public`).
 - `upload_to_youtube`: set `true` to hand the rendered MP4 + thumbnail directly to the repo's existing YouTube OAuth uploader (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`).
+
+## Scriptwriting & Storytelling Standard
+
+- **Scriptwriting & Human-Resonant Storytelling Rules**: See [`docs/STORYTELLING_RESONANCE_RULES.md`](./STORYTELLING_RESONANCE_RULES.md) (10-rule Brain Bro–inspired multi-perspective storytelling standard & 6-point pre-script QA checklist).
