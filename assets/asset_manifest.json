@@ -152,5 +152,22 @@
       "mood": "tech_contrast",
       "description": "Legacy hardware dissolving into futuristic digital network — ideal for TradFi-to-blockchain disruption."
     }
-  ]
+  ],
+  "laomo_v2": {
+    "clip_dir": "assets/laomo_v2/clips",
+    "outfit": "grey",
+    "module": "video_engine_v2/laomo_v2.py",
+    "segment_spec": "episodes/2026-12-20/laomo_segment_2026-12-20.json",
+    "clips": [
+      "count-fingers-grey.mp4",
+      "explain-grey.mp4",
+      "lean-in-grey.mp4",
+      "nod-grey.mp4",
+      "open-hands-grey.mp4",
+      "point-screen-grey.mp4",
+      "settle-camera-grey.mp4",
+      "tap-grey.mp4"
+    ],
+    "placement": "after main show, immediately before fixed channel outro"
+  }
 }

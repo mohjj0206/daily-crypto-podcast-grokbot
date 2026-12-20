@@ -160,3 +160,42 @@ def build_companion_short(
         make_portrait_contact_sheet(out_path, Path(contact_sheet_path), cols=4, rows=2)
         qa["contact_sheet"] = str(contact_sheet_path)
     return qa
+
+
+def main() -> None:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Build 9:16 companion YouTube Shorts from a rendered episode")
+    ap.add_argument("--main-mp4", required=True)
+    ap.add_argument("--timeline", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--episode", default=None, help="Optional episode JSON for hook title/sub/CTA")
+    ap.add_argument("--contact-sheet", default=None)
+    args = ap.parse_args()
+
+    hook_title = "幣圈報報｜今日最強數據反差"
+    hook_sub = "BTC 衝破 $47K・$3.13 億空單血洗！"
+    cta = "完整日報解析請點左下角正片 ▶"
+    preferred = None
+    if args.episode:
+        ep = json.loads(Path(args.episode).read_text(encoding="utf-8"))
+        hook_title = ep.get("shorts_hook_title", hook_title)
+        hook_sub = ep.get("shorts_hook_sub", hook_sub)
+        cta = ep.get("shorts_cta", cta)
+        preferred = ep.get("shorts_preferred_shots")
+
+    qa = build_companion_short(
+        main_mp4=args.main_mp4,
+        timeline_json=args.timeline,
+        out_mp4=args.out,
+        hook_title=hook_title,
+        hook_sub=hook_sub,
+        cta_text=cta,
+        contact_sheet_path=args.contact_sheet,
+        preferred_shots=preferred,
+    )
+    print(json.dumps(qa, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
