@@ -111,14 +111,15 @@ async def _synth_one(sem: asyncio.Semaphore, b: dict[str, Any], tts_dir: Path) -
     if not wav.exists():
         async with sem:
             last_err = None
-            for attempt in range(5):
+            for attempt in range(8):
                 try:
                     comm = edge_tts.Communicate(b["tts_text"], voice, rate=rate, pitch=pitch)
                     await comm.save(str(mp3))
+                    await asyncio.sleep(0.25)
                     break
                 except Exception as exc:
                     last_err = exc
-                    await asyncio.sleep(1.2 * (attempt + 1))
+                    await asyncio.sleep(2.0 * (attempt + 1))
             else:
                 raise RuntimeError(f"TTS failed for {b['id']}: {last_err}")
             subprocess.run(
@@ -135,7 +136,7 @@ async def _synth_one(sem: asyncio.Semaphore, b: dict[str, Any], tts_dir: Path) -
 
 async def synth_all_tts(beats: list[dict[str, Any]], tts_dir: Path) -> list[dict[str, Any]]:
     tts_dir.mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(2)
     tasks = [_synth_one(sem, b, tts_dir) for b in beats]
     return list(await asyncio.gather(*tasks))
 
