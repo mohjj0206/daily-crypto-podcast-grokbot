@@ -262,30 +262,6 @@ function drawPuppetV3(who, cx, cy, size, gt, lt, opts) {
   ctx.restore();
 }
 
-function render_v2_color_bars(t, gt, params) {
-  const cols = ["#e5e7eb", "#facc15", "#22d3ee", "#4ade80", "#e879f9", "#ef4444", "#3b82f6"];
-  const bw = W / cols.length;
-  for (let i = 0; i < cols.length; i++) {
-    ctx.fillStyle = cols[i];
-    ctx.fillRect(i * bw, 0, bw + 1, H);
-  }
-  // Animated CRT scanlines + glitch tear
-  ctx.fillStyle = "rgba(0,0,0,0.22)";
-  for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 2);
-  if (t > 0.15) {
-    const tearY = ((gt * 1400) % H);
-    ctx.fillStyle = "rgba(255,255,255,0.25)";
-    ctx.fillRect(0, tearY, W, 24);
-  }
-  const stamp = (params && params.stamp) || "SIGNAL INTERRUPT // 2026.12.20";
-  ctx.font = "900 64px 'Noto Sans CJK TC'";
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#050812";
-  ctx.fillRect(W/2 - 560, H/2 - 58, 1120, 112);
-  ctx.fillStyle = "#facc15";
-  ctx.fillText(stamp, W/2, H/2 + 22);
-}
-
 function render_v2_studio_banter(t, gt, params) {
   params = params || {};
   const mood = params.mood || "cyber";
@@ -871,7 +847,6 @@ function render_v2_brand_intro(t, gt, params) {
 
 const SCENES = {
   v2_brand_intro: render_v2_brand_intro,
-  v2_color_bars: render_v2_color_bars,
   v2_studio_banter: render_v2_studio_banter,
   v2_ticker_pulse: render_v2_ticker_pulse,
   v2_fear_gauge: render_v2_fear_gauge,

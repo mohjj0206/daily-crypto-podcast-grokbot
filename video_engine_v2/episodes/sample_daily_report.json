@@ -15,7 +15,7 @@
     {
       "id": "s02",
       "kind": "html",
-      "scene": "v2_color_bars",
+      "scene": "v2_studio_banter",
       "sfx": "beep",
       "bgm_drop": true,
       "params": {
