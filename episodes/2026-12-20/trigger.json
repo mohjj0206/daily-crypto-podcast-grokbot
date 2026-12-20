@@ -1,0 +1,10 @@
+{
+  "episode_json": "episodes/2026-12-20/episode_20261220.json",
+  "laomo_json": "episodes/2026-12-20/laomo_segment_2026-12-20.json",
+  "thumb_path": "episodes/2026-12-20/thumb_20261220.jpg",
+  "privacy_status": "unlisted",
+  "upload_youtube": true,
+  "generate_shorts": true,
+  "outro_seconds": 10,
+  "note": "Pushing this file on feat/vtuber-30fps-engine-v2 triggers daily_report_v2.yml and uploads the assembled episode + companion Shorts as unlisted."
+}
