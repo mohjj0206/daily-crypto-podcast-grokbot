@@ -52,8 +52,8 @@ ASSETS_DIR = REPO_ROOT / "assets" / "book_ep03_long"
 SCRIPT_PATH = REPO_ROOT / "video_engine_v2" / "book_ep03_long_script.json"
 
 VOICES = {
-    "cat": ("zh-TW-HsiaoChenNeural", "+18%", "+2Hz"),
-    "dog": ("zh-TW-YunJheNeural", "+18%", "+0Hz"),
+    "cat": ("zh-TW-HsiaoChenNeural", "+0%", "+2Hz"),
+    "dog": ("zh-TW-YunJheNeural", "+0%", "+0Hz"),
 }
 
 
@@ -129,7 +129,7 @@ async def _synth_one(sem: asyncio.Semaphore, b: dict[str, Any], tts_dir: Path) -
     else:
         with wave.open(str(wav), "rb") as w:
             dur = w.getnframes() / w.getframerate()
-    pause = 0.35 if b["shot_type"] == "chapter_divider" else 0.18
+    pause = 0.80 if b["shot_type"] == "chapter_divider" else 0.38
     return {**b, "wav": str(wav), "voice_dur": dur, "shot_dur": dur + pause}
 
 
@@ -466,7 +466,7 @@ def main() -> None:
     print(f"[VIDEO SHOTS DONE] {len(shot_paths)} shots rendered in {time.time()-t1:.1f}s")
 
     concat_txt = work_dir / "concat.txt"
-    concat_txt.write_text("\n".join(f"file '{p}'" for p in shot_paths) + "\n", encoding="utf-8")
+    concat_txt.write_text("\n".join(f"file '{Path(p).resolve()}'" for p in shot_paths) + "\n", encoding="utf-8")
 
     out_mp4 = args.out_dir / "book_ep03_next_wealth_wave_35min.mp4"
     subprocess.run(
