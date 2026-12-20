@@ -86,3 +86,17 @@ def test_shorts_window_selection_skips_intro():
     assert t0 == 10.0
     assert 30.0 <= (t1 - t0) <= 45.0
     assert "s05" in ids and "s06" in ids
+
+
+def test_subtitle_splits_long_broll_beats():
+    from video_engine_v2.subtitles import split_beat_into_cues
+    beat = {
+        "start": 10.0,
+        "end": 22.0,
+        "text": "真正讓以太幣 ETF 總額翻正的原因，是另外十檔基金的流出暴縮，白話講是賣壓突然縮手，不是機構全面搶買。",
+        "sub": "簡短摘要",
+    }
+    cues = split_beat_into_cues(beat)
+    assert len(cues) >= 3
+    assert cues[0][0] == 10.0
+    assert abs(cues[-1][1] - 21.98) < 0.05

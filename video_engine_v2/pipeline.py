@@ -45,6 +45,7 @@ def prep_video_clip(
         "crop=1920:1080",
         "fps=30",
         "setsar=1",
+        "drawbox=x=0:y=920:w=1920:h=160:color=black@0.48:t=fill",
     ]
     if overlay_label:
         safe = overlay_label.replace(":", "\\:").replace("'", "")
@@ -314,8 +315,15 @@ def run_episode(
                 overlay_label=sh.get("overlay_label"),
             )
         elif kind == "brand_intro":
-            src = repo / sh.get("src", "info.mp4")
-            prep_video_clip(src, clip_out, dur=sh["dur"], start_offset=0.0)
+            # Render continuous 30fps animated brand intro (zero static frames!) while keeping info.mp4 jingle audio
+            html_jobs.append({
+                "id": sh["id"],
+                "scene": sh.get("scene", "v2_brand_intro"),
+                "start": sh["start"],
+                "dur": sh["dur"],
+                "params": sh.get("params", {}),
+                "out": str(clip_out),
+            })
         else:
             html_jobs.append({
                 "id": sh["id"],
