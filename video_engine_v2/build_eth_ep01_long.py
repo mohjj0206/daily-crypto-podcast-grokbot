@@ -194,9 +194,150 @@ def master_audio(timeline: list[dict[str, Any]], work_dir: Path) -> Path:
     return norm_wav
 
 
+
+# ---------------------------------------------------------------------------
+# Full-text paged subtitles.
+# The shared wrap_subtitle_lines() keeps at most 2 lines and silently drops the
+# rest (lines[:2]); ETH EP01 beats carry long display_sub lines, so 86/101 beats
+# lost their ending. These helpers wrap the WHOLE text (never breaking a Latin
+# word or number) and split it into sequential 2-line pages shown in turn.
+# ---------------------------------------------------------------------------
+import re as _re
+
+_LATIN = r"[A-Za-z0-9$@#%&+\-]+(?:[.,:/][A-Za-z0-9]+)*%?"
+_TOKEN_RE = _re.compile(_LATIN + r"(?: " + _LATIN + r")*|\s+|.", _re.S)
+_NO_LINE_START = set("，。！？、；：）」』】》,.!?;:%")
+_CLAUSE_END = set("，。！？；：、,!?;:")
+SUB_MAX_LINES = 2
+
+
+def _tokenize_sub(text: str) -> list[str]:
+    return _TOKEN_RE.findall(text)
+
+
+def _clause_break_index(cur: str) -> int | None:
+    """Index just after the last clause punctuation in cur (not at the very end), else None."""
+    body = cur.rstrip()
+    for i in range(len(body) - 2, 0, -1):
+        if body[i] in _CLAUSE_END:
+            # don't break inside quotes right after opening; fine otherwise
+            return i + 1
+    return None
+
+
+def wrap_full_subtitle(text: str, font: Any, max_width: int) -> list[str]:
+    lines: list[str] = []
+    cur = ""
+    for tok in _tokenize_sub(text):
+        cand = cur + tok
+        if font.getlength(cand.strip()) <= max_width or not cur.strip():
+            cur = cand
+            continue
+        back = _clause_break_index(cur)
+        if back is not None and font.getlength(cur[:back].strip()) >= 0.5 * max_width:
+            lines.append(cur[:back].strip())
+            cur = cur[back:].lstrip() + tok
+            continue
+        if tok in _NO_LINE_START and len(cur) > 1:
+            # pull the previous token down with the punctuation
+            prev = _tokenize_sub(cur.rstrip())
+            if len(prev) > 1:
+                lines.append("".join(prev[:-1]).strip())
+                cur = prev[-1] + tok
+                continue
+        lines.append(cur.strip())
+        cur = "" if tok.isspace() else tok
+    if cur.strip():
+        lines.append(cur.strip())
+    return lines
+
+
+def build_subtitle_pages(text: str, font: Any, max_width: int) -> list[list[str]]:
+    lines = wrap_full_subtitle(text, font, max_width)
+    if len(lines) <= SUB_MAX_LINES:
+        return [lines]
+    n_pages = math.ceil(len(lines) / SUB_MAX_LINES)
+    # balance line counts across pages (e.g. 3 lines -> 2 + 1, 5 -> 2+2+1)
+    base, extra = divmod(len(lines), n_pages)
+    pages: list[list[str]] = []
+    i = 0
+    for k in range(n_pages):
+        n = base + (1 if k < extra else 0)
+        pages.append(lines[i : i + n])
+        i += n
+    return pages
+
+
+def build_paged_subtitle_overlay(
+    w: int, h: int, speaker: str, lines: list[str], font_bold_path: str
+) -> Image.Image:
+    """Same visual style as subtitle_bar.build_subtitle_overlay, but draws the given lines verbatim."""
+    from PIL import ImageDraw, ImageFont
+    from video_engine_v2.subtitle_bar import SPEAKER_STYLE
+
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+    st = SPEAKER_STYLE[speaker]  # type: ignore[index]
+    f_pill = ImageFont.truetype(font_bold_path, 28)
+    f_sub = ImageFont.truetype(font_bold_path, 38)
+
+    pill_text = st["label"]
+    p_bb = d.textbbox((0, 0), pill_text, font=f_pill)
+    pill_w = (p_bb[2] - p_bb[0]) + 40
+    pill_h = 48
+
+    line_heights = [d.textbbox((0, 0), ln, font=f_sub)[3] - d.textbbox((0, 0), ln, font=f_sub)[1] for ln in lines]
+    line_widths = [int(f_sub.getlength(ln)) for ln in lines]
+    text_block_w = max(line_widths) if line_widths else 0
+    text_block_h = sum(line_heights) + 10 * max(0, len(lines) - 1)
+
+    pad_x, pad_y, gap = 28, 18, 22
+    box_w = min(w - 110, pad_x * 2 + pill_w + gap + text_block_w)
+    box_h = max(pill_h + 24, text_block_h + pad_y * 2)
+
+    bx1 = (w - box_w) // 2
+    by2 = h - 34
+    by1 = by2 - box_h
+    bx2 = bx1 + box_w
+
+    d.rounded_rectangle([bx1, by1, bx2, by2], radius=18, fill=(10, 14, 26, 224), outline=(*st["pill_bg"][:3], 175), width=2)
+    px1 = bx1 + pad_x
+    py1 = by1 + (box_h - pill_h) // 2
+    d.rounded_rectangle([px1, py1, px1 + pill_w, py1 + pill_h], radius=12, fill=st["pill_bg"], outline=st["pill_border"], width=2)
+    d.text((px1 + 20, py1 + 7), pill_text, font=f_pill, fill=st["pill_fg"])
+
+    tx = px1 + pill_w + gap
+    ty = by1 + (box_h - text_block_h) // 2 - 4
+    for ln, lh in zip(lines, line_heights):
+        d.text((tx + 2, ty + 2), ln, font=f_sub, fill=(0, 0, 0, 180))
+        d.text((tx, ty), ln, font=f_sub, fill=(255, 255, 255, 255))
+        ty += lh + 10
+    return overlay
+
+
+def subtitle_page_schedule(pages: list[list[str]], n_frames: int) -> list[int]:
+    """Frame index at which each page starts; pages share time by character weight."""
+    weights = [max(1, sum(len(ln) for ln in pg)) for pg in pages]
+    total = sum(weights)
+    starts = [0]
+    acc = 0
+    for wgt in weights[:-1]:
+        acc += wgt
+        starts.append(int(round(n_frames * acc / total)))
+    return starts
+
+
+def _page_for_frame(fi: int, starts: list[int]) -> int:
+    idx = 0
+    for k, st in enumerate(starts):
+        if fi >= st:
+            idx = k
+    return idx
+
+
 def _stream_video_clip(
     clip_path: Path, n_frames: int, speaker: str, framing: str | None,
-    fg_pre: np.ndarray, inv_a: np.ndarray, enc_stdin: Any,
+    overlays: list[tuple[np.ndarray, np.ndarray]], page_starts: list[int], enc_stdin: Any,
 ) -> None:
     dec = subprocess.Popen(
         [
@@ -209,13 +350,14 @@ def _stream_video_clip(
     assert dec.stdout is not None
     frame_bytes = W * H * 3
     try:
-        for _ in range(n_frames):
+        for fi in range(n_frames):
             raw = dec.stdout.read(frame_bytes)
             if len(raw) < frame_bytes:
                 break
             arr = np.frombuffer(raw, dtype=np.uint8).reshape((H, W, 3))
             if framing in ("solo", "dual"):
                 arr = apply_focus_np(arr, speaker, framing)  # type: ignore[arg-type]
+            fg_pre, inv_a = overlays[_page_for_frame(fi, page_starts)]
             out = blend_overlay_np(arr, fg_pre, inv_a)
             enc_stdin.write(out.tobytes())
     finally:
@@ -240,9 +382,18 @@ def render_single_beat(args: tuple[dict[str, Any], str]) -> str:
         W, H, b["kicker"], b["headline"], FONT_BOLD,
         speaker=b["speaker"], framing=framing, right_badge=b.get("right_badge"),
     )
-    sub_ov = build_subtitle_overlay(W, H, b["speaker"], b["display_sub"], FONT_BOLD)
-    full_ov = Image.alpha_composite(hdr_ov, sub_ov)
-    fg_pre, inv_a = precompute_overlay_blend(full_ov)
+    from PIL import ImageFont
+
+    f_sub = ImageFont.truetype(FONT_BOLD, 38)
+    pages = build_subtitle_pages(b["display_sub"], f_sub, W - 340)
+    shown = "".join("".join(pg) for pg in pages).replace(" ", "")
+    if shown != b["display_sub"].replace(" ", ""):
+        raise RuntimeError(f"Subtitle paging dropped text on {b['id']}")
+    overlays = []
+    for pg in pages:
+        sub_ov = build_paged_subtitle_overlay(W, H, b["speaker"], pg, FONT_BOLD)
+        overlays.append(precompute_overlay_blend(Image.alpha_composite(hdr_ov, sub_ov)))
+    page_starts = subtitle_page_schedule(pages, n_frames)
 
     enc = subprocess.Popen(
         [
@@ -258,12 +409,12 @@ def render_single_beat(args: tuple[dict[str, Any], str]) -> str:
     if st in ("vtuber_solo", "vtuber_dual"):
         assert framing is not None
         clip_path = resolve_vtuber_clip(b["speaker"], framing, b["emotion"])
-        _stream_video_clip(clip_path, n_frames, b["speaker"], framing, fg_pre, inv_a, enc.stdin)
+        _stream_video_clip(clip_path, n_frames, b["speaker"], framing, overlays, page_starts, enc.stdin)
     elif st == "broll_video":
         clip_path = ASSETS_DIR / b["video"]
         if not clip_path.exists():
             raise FileNotFoundError(f"Missing 3D ETH B-roll: {clip_path}")
-        _stream_video_clip(clip_path, n_frames, b["speaker"], None, fg_pre, inv_a, enc.stdin)
+        _stream_video_clip(clip_path, n_frames, b["speaker"], None, overlays, page_starts, enc.stdin)
     else:
         bg_img = Image.open(ASSETS_DIR / b["image"]).convert("RGB") if st == "broll_photo" else None
         spec = b.get("spec", {})
@@ -295,6 +446,7 @@ def render_single_beat(args: tuple[dict[str, Any], str]) -> str:
                     raise ValueError(f"Unknown chart_kind: {chart_kind}")
             else:
                 raise ValueError(f"Unknown shot_type: {st}")
+            fg_pre, inv_a = overlays[_page_for_frame(fi, page_starts)]
             out = blend_overlay_np(np.asarray(im, dtype=np.uint8), fg_pre, inv_a)
             enc.stdin.write(out.tobytes())
 
