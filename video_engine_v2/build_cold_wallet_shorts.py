@@ -34,8 +34,8 @@ MCI_DIR = ASSETS_ROOT / "mci30_vtuber_clips"
 CW_DIR = ASSETS_ROOT / "cold_wallet_deep_dive"
 
 VOICES = {
-    "cat": ("zh-TW-HsiaoChenNeural", "+9%", "+2Hz"),
-    "dog": ("zh-TW-YunJheNeural", "+9%", "+0Hz"),
+    "cat": ("zh-TW-HsiaoChenNeural", "+12%", "+2Hz"),
+    "dog": ("zh-TW-YunJheNeural", "+12%", "+0Hz"),
 }
 
 SHORTS_BEATS = [
@@ -145,11 +145,16 @@ async def synth_beats(audio_dir: Path) -> dict[str, dict[str, Any]]:
     return info
 
 
+_NO_START = set("，。！？、；：）」』】》,.!?;:%")
+
 def wrap_lines(text: str, font: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
     lines, cur = [], ""
     for ch in text:
         if font.getlength(cur + ch) <= max_w or not cur:
             cur += ch
+        elif ch in _NO_START and len(cur) > 1:
+            lines.append(cur[:-1])
+            cur = cur[-1] + ch
         else:
             lines.append(cur)
             cur = ch

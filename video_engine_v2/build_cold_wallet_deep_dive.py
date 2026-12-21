@@ -267,7 +267,7 @@ def build_master_audio(
     outro_dur = 0.0
     if OUTRO_MP3.exists():
         subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(OUTRO_MP3), "-ar", str(SR), "-ac", "2", str(outro_wav)],
+            ["ffmpeg", "-y", "-v", "error", "-i", str(OUTRO_MP3), "-t", "20", "-af", "afade=t=out:st=18:d=2", "-ar", str(SR), "-ac", "2", str(outro_wav)],
             check=True,
         )
         with wave.open(str(outro_wav), "rb") as wf:
@@ -460,12 +460,16 @@ def _render_beat_worker(args: tuple[dict[str, Any], int, str]) -> str:
     use_header = st in ("vtuber_dual", "vtuber_solo", "broll_video")
     header_img = None
     if use_header:
+        hdr_framing = "dual" if st == "vtuber_dual" else ("solo" if st == "vtuber_solo" else None)
+        hdr_speaker = speaker if speaker in ("cat", "dog") else "cat"
         header_img = build_header_overlay(
-            W, H,
-            b.get("kicker", "幣看深潛"),
-            b.get("headline", ""),
-            b.get("right_badge", ""),
-            FONT_BOLD,
+            w=W, h=H,
+            kicker=b.get("kicker", "幣看深潛"),
+            headline=b.get("headline", ""),
+            speaker=hdr_speaker,
+            framing=hdr_framing,
+            font_bold_path=FONT_BOLD,
+            right_badge=b.get("right_badge", ""),
         )
 
     overlays = []
