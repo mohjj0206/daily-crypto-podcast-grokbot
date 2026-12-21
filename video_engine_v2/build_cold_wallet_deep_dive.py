@@ -56,7 +56,7 @@ OUTRO_IMG = ASSETS_ROOT / "branding" / "short_outro_frame.png"
 VOICES = {
     "cat": ("zh-TW-HsiaoChenNeural", "+6%", "+2Hz"),
     "dog": ("zh-TW-YunJheNeural", "+6%", "+0Hz"),
-    "laomo": ("zh-TW-YunJheNeural", "+2%", "-16Hz"),
+    "laomo": ("zh-TW-YunJheNeural", "+2%", "+0Hz"),
 }
 
 EXT_SPEAKER_STYLE = dict(SPEAKER_STYLE)
@@ -147,21 +147,26 @@ def clean_display_sub(text: str) -> str:
 
 async def _synth_one(text: str, speaker: str, out_mp3: Path) -> None:
     voice, rate, pitch = VOICES[speaker]
-    for attempt in range(4):
+    last_err = None
+    for attempt in range(10):
         try:
-            comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+            use_pitch = pitch if attempt < 4 else "+0Hz"
+            comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=use_pitch)
             await comm.save(str(out_mp3))
             if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                await asyncio.sleep(0.35)
                 return
-        except Exception:
-            if attempt == 3:
-                raise
-            await asyncio.sleep(1.5 * (attempt + 1))
+        except Exception as e:
+            last_err = e
+            wait_s = min(30.0, 2.0 * (1.5 ** attempt))
+            print(f"[TTS retry {attempt+1}/10] {out_mp3.stem}: {type(e).__name__} (wait {wait_s:.1f}s)", flush=True)
+            await asyncio.sleep(wait_s)
+    raise RuntimeError(f"TTS failed on {out_mp3.stem}: {last_err}")
 
 
 async def synth_all_tts(beats: list[dict[str, Any]], audio_dir: Path) -> dict[str, dict[str, Any]]:
     audio_dir.mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(2)
 
     async def _run(b: dict[str, Any]) -> None:
         mp3 = audio_dir / (b["id"] + ".mp3")
@@ -169,11 +174,14 @@ async def synth_all_tts(beats: list[dict[str, Any]], audio_dir: Path) -> dict[st
         if not wav.exists():
             async with sem:
                 await _synth_one(b["tts"], b["speaker"], mp3)
-            # Decode + trim trailing dead silence + add crisp 0.28s breathing pad
+            # Decode + trim leading silence + crisp 0.28s breathing pad (+ warm low-pitch shift for Laomo)
+            af = "silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,apad=pad_dur=0.28"
+            if b["speaker"] == "laomo":
+                af = "asetrate=48000*0.91,aresample=48000,atempo=1.098," + af
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-v", "error", "-i", str(mp3),
-                    "-af", "silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,apad=pad_dur=0.28",
+                    "-af", af,
                     "-ar", str(SR), "-ac", "2", str(wav),
                 ],
                 check=True,

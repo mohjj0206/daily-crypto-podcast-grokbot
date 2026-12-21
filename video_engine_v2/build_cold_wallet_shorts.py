@@ -115,8 +115,22 @@ async def synth_beats(audio_dir: Path) -> dict[str, dict[str, Any]]:
         mp3 = audio_dir / (b["id"] + ".mp3")
         wav = audio_dir / (b["id"] + ".wav")
         voice, rate, pitch = VOICES[b["speaker"]]
-        comm = edge_tts.Communicate(text=b["tts"], voice=voice, rate=rate, pitch=pitch)
-        await comm.save(str(mp3))
+        last_err = None
+        for attempt in range(10):
+            try:
+                use_pitch = pitch if attempt < 4 else "+0Hz"
+                comm = edge_tts.Communicate(text=b["tts"], voice=voice, rate=rate, pitch=use_pitch)
+                await comm.save(str(mp3))
+                if mp3.exists() and mp3.stat().st_size > 1000:
+                    await asyncio.sleep(0.4)
+                    break
+            except Exception as e:
+                last_err = e
+                wait_s = min(30.0, 2.0 * (1.5 ** attempt))
+                print(f"[Shorts TTS retry {attempt+1}/10] {b['id']}: {type(e).__name__} (wait {wait_s:.1f}s)", flush=True)
+                await asyncio.sleep(wait_s)
+        else:
+            raise RuntimeError(f"Shorts TTS failed on {b['id']}: {last_err}")
         subprocess.run(
             [
                 "ffmpeg", "-y", "-v", "error", "-i", str(mp3),
