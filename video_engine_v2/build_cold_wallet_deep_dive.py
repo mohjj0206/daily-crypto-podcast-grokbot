@@ -516,7 +516,7 @@ def _render_beat_worker(args: tuple[dict[str, Any], int, str]) -> str:
                 break
             arr = np.frombuffer(raw, dtype=np.uint8).reshape((H, W, 3)).copy()
             if framing == "dual" and speaker in ("cat", "dog"):
-                arr = apply_focus_np(arr, speaker)  # type: ignore[arg-type]
+                arr = apply_focus_np(arr, speaker, framing)  # type: ignore[arg-type]
             ov_rgb, ov_a = overlays[_page_for_frame(fi, page_starts)]
             out_arr = blend_overlay_np(arr, ov_rgb, ov_a)
             enc.stdin.write(out_arr.tobytes())
