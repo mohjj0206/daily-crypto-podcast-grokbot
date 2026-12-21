@@ -619,3 +619,12 @@ Total files: **463** · Total size: **680.7 MB**
 - `clip06_duo_outro_wave.mp4` (6.98 MB · 1920x1088 · 6.04s · 24.0fps)
 
 Note: gitignored download caches (`assets/media_library/`, `assets/coin_icons/`, `assets/image_cache/`, `assets/broll_cache/`) are excluded.
+
+## sol_ep02_long (EP02 Solana Deep-Dive Reusable Assets)
+
+- `assets/sol_ep02_long/sol_firedancer_engine.jpg` (397,039 bytes)
+- `assets/sol_ep02_long/sol_ftx_phoenix.jpg` (475,140 bytes)
+- `assets/sol_ep02_long/sol_poh_clock.jpg` (319,894 bytes)
+- `assets/sol_ep02_long/sol_sealevel_highway.jpg` (423,485 bytes)
+- `assets/sol_ep02_long/sol_thumb_bg.jpg` (189,312 bytes)
+- `assets/sol_ep02_long/thumb_sol_ep02_long.jpg` (363,778 bytes)
