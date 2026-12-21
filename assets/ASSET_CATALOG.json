@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-21T00:39:43Z",
+  "generated": "2026-12-21T00:52:36Z",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 469,
-  "total_bytes": 682916603,
+  "total_files": 474,
+  "total_bytes": 712531978,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -1643,6 +1643,41 @@
       "height": 672,
       "fps": 24.0,
       "duration_s": 10.0
+    },
+    {
+      "path": "assets/mci30_vtuber_clips/cat_solo_shocked_mci30.mp4",
+      "folder": "mci30_vtuber_clips",
+      "file_type": "mp4",
+      "size_bytes": 6552028,
+      "sha256": "16a68bfdff9ce77dfc424129d188daf0a212f097d70d979f8bb545671897cabf"
+    },
+    {
+      "path": "assets/mci30_vtuber_clips/dog_solo_deadpan_mci30.mp4",
+      "folder": "mci30_vtuber_clips",
+      "file_type": "mp4",
+      "size_bytes": 5919643,
+      "sha256": "6f4767fafd7d7215a20d600f622599fb5107e1baa85985c4b4372659af765562"
+    },
+    {
+      "path": "assets/mci30_vtuber_clips/dual_cat_talks_roast_mci30.mp4",
+      "folder": "mci30_vtuber_clips",
+      "file_type": "mp4",
+      "size_bytes": 6006721,
+      "sha256": "c79c5fa97d00c7e2d0045638779a2ed6324dfff8efbd3ed8b3ec33609eca5ada"
+    },
+    {
+      "path": "assets/mci30_vtuber_clips/dual_dog_talks_excited_mci30.mp4",
+      "folder": "mci30_vtuber_clips",
+      "file_type": "mp4",
+      "size_bytes": 8265713,
+      "sha256": "955f7ff38428de9c4aec65aed0d7f91cd15b7845e4d8eb2621a9a85530828069"
+    },
+    {
+      "path": "assets/mci30_vtuber_clips/explain-grey_mci30.mp4",
+      "folder": "mci30_vtuber_clips",
+      "file_type": "mp4",
+      "size_bytes": 2871270,
+      "sha256": "475db2b76043595905fe0fc53deb46d12081c500e6277cac2a76a386fed807d7"
     },
     {
       "path": "assets/miaodong_solo_clips/cat_couplet_present_raw.mp4",
