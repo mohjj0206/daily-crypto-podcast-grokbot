@@ -1,29 +1,45 @@
 name: Grok Bot — Cold Wallet Deep Dive (15m + Shorts) Render, QA & Unlisted Upload
 
 on:
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Execution mode: render_and_qa (default) or upload_unlisted (uploads verified artifacts from source_run_id)'
-        required: true
-        default: 'render_and_qa'
-        type: choice
-        options:
-          - render_and_qa
-          - upload_unlisted
-      source_run_id:
-        description: 'GitHub Actions Run ID from render_and_qa (required when mode=upload_unlisted)'
-        required: false
-        default: ''
-        type: string
+  push:
+    branches:
+      - feat/vtuber-30fps-engine-v2
+    paths:
+      - 'video_engine_v2/build_cold_wallet_deep_dive.py'
+      - 'video_engine_v2/build_cold_wallet_shorts.py'
+      - 'video_engine_v2/cold_wallet_visuals.py'
+      - 'video_engine_v2/cold_wallet_deep_dive_script.json'
+      - 'video_engine_v2/.cold_wallet_upload_trigger.json'
+      - '.github/workflows/grokbot-cold-wallet-deep-dive.yml'
 
 concurrency:
-  group: grokbot-cold-wallet-deep-dive-${{ inputs.mode || 'render_and_qa' }}
+  group: grokbot-cold-wallet-deep-dive
   cancel-in-progress: false
 
 jobs:
+  detect-mode:
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.check.outputs.mode }}
+      source_run_id: ${{ steps.check.outputs.source_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -f video_engine_v2/.cold_wallet_upload_trigger.json ]; then
+            RID=$(python3 -c "import json; print(json.load(open('video_engine_v2/.cold_wallet_upload_trigger.json')).get('source_run_id',''))")
+            if [ -n "$RID" ]; then
+              echo "mode=upload_unlisted" >> "$GITHUB_OUTPUT"
+              echo "source_run_id=$RID" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "mode=render_and_qa" >> "$GITHUB_OUTPUT"
+          echo "source_run_id=" >> "$GITHUB_OUTPUT"
+
   render-main:
-    if: ${{ (inputs.mode || 'render_and_qa') == 'render_and_qa' }}
+    needs: detect-mode
+    if: ${{ needs.detect-mode.outputs.mode == 'render_and_qa' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -57,7 +73,8 @@ jobs:
           retention-days: 7
 
   render-shorts:
-    if: ${{ (inputs.mode || 'render_and_qa') == 'render_and_qa' }}
+    needs: detect-mode
+    if: ${{ needs.detect-mode.outputs.mode == 'render_and_qa' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -91,7 +108,8 @@ jobs:
           retention-days: 7
 
   upload-unlisted:
-    if: ${{ inputs.mode == 'upload_unlisted' }}
+    needs: detect-mode
+    if: ${{ needs.detect-mode.outputs.mode == 'upload_unlisted' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -109,7 +127,7 @@ jobs:
       - name: Download Verified MP4 Artifacts from source_run_id
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.source_run_id }}
+          RUN_ID: ${{ needs.detect-mode.outputs.source_run_id }}
         run: |
           mkdir -p verified_artifacts
           gh run download "$RUN_ID" -n cold-wallet-main-mp4 -D verified_artifacts/main
