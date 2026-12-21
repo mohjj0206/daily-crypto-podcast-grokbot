@@ -648,3 +648,13 @@ Note: gitignored download caches (`assets/media_library/`, `assets/coin_icons/`,
 - `assets/vtuber_speaker_bound_clips/stabilized/dog_solo_analyze_stab.mp4` (2,631,449 bytes) — 靜物鎖定穩定化：比特汪單人冷靜拆解
 - `assets/vtuber_speaker_bound_clips/stabilized/cat_solo_emphasize_stab.mp4` (3,216,823 bytes) — 靜物鎖定穩定化：以太喵單人強調吐槽
 - `assets/vtuber_speaker_bound_clips/stabilized/dual_dog_talks_warn_stab.mp4` (2,771,664 bytes) — 靜物鎖定穩定化：雙人・比特汪主講提醒
+
+## cold_wallet_deep_dive (2026-12-21)
+- assets/cold_wallet_deep_dive/cw_address_poisoning.jpg (278 KB)
+- assets/cold_wallet_deep_dive/cw_blind_signing.jpg (243 KB)
+- assets/cold_wallet_deep_dive/cw_fake_seed_letter.jpg (353 KB)
+- assets/cold_wallet_deep_dive/cw_multi_wallet_fortress.jpg (221 KB)
+- assets/cold_wallet_deep_dive/cw_myth_vault.jpg (211 KB)
+- assets/cold_wallet_deep_dive/cw_supply_chain_implant.jpg (275 KB)
+- assets/cold_wallet_deep_dive/cw_thumb_bg.jpg (211 KB)
+- assets/cold_wallet_deep_dive/thumb_cold_wallet_deep_dive.jpg (265 KB)
