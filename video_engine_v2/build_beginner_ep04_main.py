@@ -118,30 +118,33 @@ def _resolve_clip(speaker: str, framing: str, emotion: str) -> Path:
         return Path(resolve_vtuber_clip(speaker=speaker, framing=framing, emotion=fb_emo))
 
 
-def _decode_clip_frames(clip_path: Path, n_needed: int) -> list[np.ndarray]:
+def _iter_clip_frames(clip_path: Path, n_needed: int):
+    """Stream 1920x1080 RGB24 frames one at a time (~6 MB RAM instead of multi-GB buffering)."""
     cmd = [
         "ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(clip_path),
         "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
         "-frames:v", str(n_needed),
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
     ]
-    raw = subprocess.check_output(cmd)
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    assert proc.stdout is not None
     frame_bytes = W * H * 3
-    n_got = len(raw) // frame_bytes
-    arr = np.frombuffer(raw[: n_got * frame_bytes], dtype=np.uint8).reshape((n_got, H, W, 3))
-    frames = [arr[i].copy() for i in range(n_got)]
-    while len(frames) < n_needed:
-        frames.append(frames[-1].copy())
-    return frames
+    last_frame: np.ndarray | None = None
+    try:
+        for _ in range(n_needed):
+            buf = proc.stdout.read(frame_bytes)
+            if len(buf) == frame_bytes:
+                last_frame = np.frombuffer(buf, dtype=np.uint8).reshape((H, W, 3)).copy()
+            elif last_frame is None:
+                last_frame = np.zeros((H, W, 3), dtype=np.uint8)
+            yield last_frame
+    finally:
+        proc.stdout.close()
+        proc.wait()
 
 
-def _decode_laomo_frames(n_needed: int) -> list[np.ndarray]:
-    cmd = [
-        "ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(LAOMO_CLIP),
-        "-vf", f"fps={FPS},scale=960:-2",
-        "-frames:v", str(n_needed),
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
-    ]
+def _iter_laomo_frames(n_needed: int):
+    """Stream scaled Laomo RGB24 frames one at a time (~1.5 MB RAM)."""
     probe = subprocess.check_output(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(LAOMO_CLIP)],
         text=True,
@@ -149,14 +152,27 @@ def _decode_laomo_frames(n_needed: int) -> list[np.ndarray]:
     sw, sh = [int(x) for x in probe.split(",")]
     nw = 960
     nh = int(round(sh * (nw / sw) / 2.0)) * 2
-    raw = subprocess.check_output(cmd)
+    cmd = [
+        "ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(LAOMO_CLIP),
+        "-vf", f"fps={FPS},scale=960:-2",
+        "-frames:v", str(n_needed),
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    assert proc.stdout is not None
     fb = nw * nh * 3
-    n_got = len(raw) // fb
-    arr = np.frombuffer(raw[: n_got * fb], dtype=np.uint8).reshape((n_got, nh, nw, 3))
-    frames = [arr[i].copy() for i in range(n_got)]
-    while len(frames) < n_needed:
-        frames.append(frames[-1].copy())
-    return frames
+    last_frame: np.ndarray | None = None
+    try:
+        for _ in range(n_needed):
+            buf = proc.stdout.read(fb)
+            if len(buf) == fb:
+                last_frame = np.frombuffer(buf, dtype=np.uint8).reshape((nh, nw, 3)).copy()
+            elif last_frame is None:
+                last_frame = np.zeros((nh, nw, 3), dtype=np.uint8)
+            yield last_frame
+    finally:
+        proc.stdout.close()
+        proc.wait()
 
 
 FALLBACK_VOICES = {
@@ -531,14 +547,14 @@ def _render_beat_worker(args: tuple[dict[str, Any], int, str]) -> str:
     sub_blends = [precompute_overlay_blend(build_paged_subtitle_overlay(speaker, pg)) for pg in pages]
 
     header_blend = None
-    vt_frames = None
-    laomo_frames = None
+    vt_iter = None
+    laomo_iter = None
     if st == "vtuber":
         clip = _resolve_clip(speaker, b.get("framing", "dual"), b.get("emotion", "explain"))
-        vt_frames = _decode_clip_frames(clip, n_frames)
+        vt_iter = _iter_clip_frames(clip, n_frames)
         header_blend = precompute_overlay_blend(build_header_overlay(W, H, kicker="比特幣新手10堂課 · 第 4 堂", headline=b.get("headline") or "MAX 綁銀行・台幣入金・買 USDT", font_bold_path=FONT_BOLD, speaker=speaker, framing=b.get("framing", "dual"), right_badge="2026 實戰教學"))
     elif st == "laomo_desk":
-        laomo_frames = _decode_laomo_frames(n_frames)
+        laomo_iter = _iter_laomo_frames(n_frames)
 
     proc = subprocess.Popen(
         [
@@ -553,7 +569,7 @@ def _render_beat_worker(args: tuple[dict[str, Any], int, str]) -> str:
     for fi in range(n_frames):
         t = fi / float(FPS)
         if st == "vtuber":
-            frame = vt_frames[fi]
+            frame = next(vt_iter)
             if b.get("framing") == "dual":
                 frame = apply_focus_np(frame, speaker, "dual")
             if header_blend is not None:
@@ -582,7 +598,7 @@ def _render_beat_worker(args: tuple[dict[str, Any], int, str]) -> str:
             img_p = str(ASSETS_ROOT / b["photo"])
             frame = render_bep04_broll_kenburns_frame(img_p, b["badge"], b["headline"], t, dur, FONT_BOLD)
         elif st == "laomo_desk":
-            frame = render_bep04_laomo_desk_frame(laomo_frames[fi], b["card_title"], b["bullets"], t, dur, FONT_BOLD)
+            frame = render_bep04_laomo_desk_frame(next(laomo_iter), b["card_title"], b["bullets"], t, dur, FONT_BOLD)
         else:
             raise ValueError(f"Unknown shot_type: {st}")
 
