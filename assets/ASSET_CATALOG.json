@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-21 23:39 UTC+8",
+  "generated": "2026-12-22 08:23 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 488,
-  "total_bytes": 2111807,
+  "total_files": 493,
+  "total_bytes": 727447085,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4428,6 +4428,51 @@
       "kind": "image",
       "category": "cold_wallet_deep_dive",
       "added": "2026-12-21"
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_2027_thumb_bg.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 225337,
+      "sha256": "a7730f61bf13e7cf50ae871256661b14fcca8fa8eff72d11ed376572a89f7717",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_dca_fortress.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 311581,
+      "sha256": "1836533f646261fca665617560601f5a464a4f93f99fd890c3c96cd072b5496e",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_extreme_fear_dawn.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 231405,
+      "sha256": "26739ddbb6798019c33b1caa6f27657aed461cd5e29495463f979c3a3263c22a",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_glamsterdam_upgrade.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 295436,
+      "sha256": "5691ababfaf5044fdbfd919d39aac260373d328d03850a94ae07381d998b295d",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/thumb_btc_eth_2027_bottom.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 329264,
+      "sha256": "0c4c9fa49d16555c541901f1a616c74847f400e2b05882a531009641fa8aa317",
+      "width": 1280,
+      "height": 720
     }
   ]
 }

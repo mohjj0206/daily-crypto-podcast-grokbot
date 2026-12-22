@@ -658,3 +658,10 @@ Note: gitignored download caches (`assets/media_library/`, `assets/coin_icons/`,
 - assets/cold_wallet_deep_dive/cw_supply_chain_implant.jpg (275 KB)
 - assets/cold_wallet_deep_dive/cw_thumb_bg.jpg (211 KB)
 - assets/cold_wallet_deep_dive/thumb_cold_wallet_deep_dive.jpg (265 KB)
+
+## btc_eth_2027_bottom
+- assets/btc_eth_2027_bottom/btc_eth_2027_thumb_bg.jpg (1280x720, jpg)
+- assets/btc_eth_2027_bottom/btc_eth_dca_fortress.jpg (1280x720, jpg)
+- assets/btc_eth_2027_bottom/btc_eth_extreme_fear_dawn.jpg (1280x720, jpg)
+- assets/btc_eth_2027_bottom/btc_eth_glamsterdam_upgrade.jpg (1280x720, jpg)
+- assets/btc_eth_2027_bottom/thumb_btc_eth_2027_bottom.jpg (1280x720, jpg)
