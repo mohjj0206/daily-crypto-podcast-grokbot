@@ -397,8 +397,7 @@ def render_be_eth_fundamentals_frame(
             0.61,
             "",
             " (4年最低)",
-            "遠低於全市場成本 $2,187 與質押成本 $2,720
-歷史上跌破 0.68 後皆緊接強勢反彈",
+            "遠低於全市場成本 $2,187 與質押成本 $2,720\n歷史上跌破 0.68 後皆緊接強勢反彈",
             GOLD,
             True,
         ),
@@ -407,8 +406,7 @@ def render_be_eth_fundamentals_frame(
             4460,
             "",
             " 萬顆 ETH",
-            "高達 36.5% 流通供給被長期質押鎖定
-持幣地址數年增 22.2%，達 2.13 億個",
+            "高達 36.5% 流通供給被長期質押鎖定\n持幣地址數年增 22.2%，達 2.13 億個",
             EMERALD,
             False,
         ),
@@ -417,8 +415,7 @@ def render_be_eth_fundamentals_frame(
             74,
             "",
             "% 市佔率",
-            "拿下全球 74% 代幣化美債與貨幣基金市佔
-BlackRock 推出可質押 ETHB、摩根大通上鏈",
+            "拿下全球 74% 代幣化美債與貨幣基金市佔\nBlackRock 推出可質押 ETHB、摩根大通上鏈",
             CYAN,
             False,
         ),
@@ -427,8 +424,7 @@ BlackRock 推出可質押 ETHB、摩根大通上鏈",
             3,
             "約 ",
             " 倍吞吐量",
-            "Glamsterdam 主網升級暫定 1 月 26 日啟動
-接續 Hegota 升級，性能與費用全面進化",
+            "Glamsterdam 主網升級暫定 1 月 26 日啟動\n接續 Hegota 升級，性能與費用全面進化",
             PURPLE,
             False,
         ),
@@ -451,8 +447,7 @@ BlackRock 推出可質押 ETHB、摩根大通上鏈",
         vnum = f"{val * p:.2f}" if is_float else f"{int(val * p):,}"
         d.text((x1 + 42, y1 + dy + 78), f"{pre}{vnum}{suf}", font=_font(fb, 60), fill=col)
 
-        lines = desc.split("
-")
+        lines = desc.split("\n")
         for li, ln in enumerate(lines):
             d.text((x1 + 42, y1 + dy + 178 + li * 42), ln, font=_font(fr, 27), fill=MUTED)
 
@@ -479,8 +474,7 @@ def render_be_2027_roadmap_prices_frame(
             "築底清洗 ＋ ETH 升級點火",
             "BTC：$36,000 – $42,000",
             "ETH：$1,200 – $1,600",
-            "最後槓桿清洗區＋1/26 Glamsterdam 升級
-渣打銀行稱 Q1 後將迎絕佳中期買點",
+            "最後槓桿清洗區＋1/26 Glamsterdam 升級\n渣打銀行稱 Q1 後將迎絕佳中期買點",
             CYAN,
         ),
         (
@@ -488,8 +482,7 @@ def render_be_2027_roadmap_prices_frame(
             "站回成本線 ＋ 主升修復",
             "BTC：$75,000 – $95,000",
             "ETH：$2,800 – $3,800",
-            "Bitfinex 模型：4 月中至 7 月底站回成本線
-摩根士丹利樂觀情境上看 $105,000",
+            "Bitfinex 模型：4 月中至 7 月底站回成本線\n摩根士丹利樂觀情境上看 $105,000",
             GOLD,
         ),
         (
@@ -497,8 +490,7 @@ def render_be_2027_roadmap_prices_frame(
             "減半前 12 個月歷史全漲",
             "BTC：$140,000 – $160,000",
             "ETH：$4,500 – $6,000",
-            "ETF 回流＋降息環境＋RWA / 質押 ETF 爆發
-突破前高 $126,000，開啟新一輪主升段",
+            "ETF 回流＋降息環境＋RWA / 質押 ETF 爆發\n突破前高 $126,000，開啟新一輪主升段",
             EMERALD,
         ),
     ]
@@ -534,8 +526,7 @@ def render_be_2027_roadmap_prices_frame(
         d.text((cx + 38, cy + 266), "以太幣推演區間", font=_font(fb, 22), fill=MUTED)
         d.text((cx + 38, cy + 298), eth_r, font=_font(fb, 34), fill=CYAN)
 
-        for li, ln in enumerate(note.split("
-")):
+        for li, ln in enumerate(note.split("\n")):
             d.text((cx + 24, cy + 384 + li * 42), ln, font=_font(fr, 25), fill=MUTED)
 
     # Mandatory clear disclaimer bar
