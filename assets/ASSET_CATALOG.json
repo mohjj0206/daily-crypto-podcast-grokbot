@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-22 08:23 UTC+8",
+  "generated": "2026-12-22 13:44 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 493,
-  "total_bytes": 727447085,
+  "total_files": 502,
+  "total_bytes": 732084096,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -53,6 +53,62 @@
       "file_type": "wav",
       "size_bytes": 30912,
       "sha256": "bf74631dc256b60ef37a7380869f3a724be952af5cdceb769821df2591fa5d2b"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_account_referral.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 294710,
+      "sha256": "900d38d4765b50db5396373c95eb882f70294e59963a7741e53e293b24840e5f"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_deposit_credited_email.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 161475,
+      "sha256": "c018b5fca6558b5ade27c8333ddef78cbb82750ba2b60a55e3b222958073f2c7"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_market_select_pair.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 1124481,
+      "sha256": "0b3f58cd977bdf315bcd8eb795c8d5a9e8ee26dfbf53633e40f7cec051fd8573"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_orderbook_limit_market.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 986192,
+      "sha256": "1d82dffb7475ab7cbdfac300b68243e6f0befca685491e8a8d67205e0370db4a"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_twd_virtual_account.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 524008,
+      "sha256": "57f598aadcd11788c7d8f83799fa44e4d02da659ae9184a6066c8227901b28f9"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_usdt_network_address.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 551399,
+      "sha256": "b456c49b750c0696668b153f45b1a803459ce2eb8f2672fd567a7d0a6a4e8dcc"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_wallet_twd_deposit.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 382931,
+      "sha256": "74a14bebca5da3308e54e576e2454efb3f85c58c25d45a9c2240272a695e7cdd"
+    },
+    {
+      "path": "assets/beginner_ep04/max_ui_wallet_usdt_withdraw.png",
+      "folder": "beginner_ep04",
+      "file_type": "png",
+      "size_bytes": 381347,
+      "sha256": "ce874ddc2350ef1e8a37c5aaaef70d42d0adbae25c6bf8cd5e3edec4eed21b6f"
     },
     {
       "path": "assets/book_deep_dive/README.md",
@@ -763,6 +819,51 @@
       "sha256": "daf97458b8d3d66ff21a42e29d1be64482dc7e81a66b2ba2231394aa1436ebf8"
     },
     {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_2027_thumb_bg.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 225337,
+      "sha256": "a7730f61bf13e7cf50ae871256661b14fcca8fa8eff72d11ed376572a89f7717",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_dca_fortress.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 311581,
+      "sha256": "1836533f646261fca665617560601f5a464a4f93f99fd890c3c96cd072b5496e",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_extreme_fear_dawn.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 231405,
+      "sha256": "26739ddbb6798019c33b1caa6f27657aed461cd5e29495463f979c3a3263c22a",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/btc_eth_glamsterdam_upgrade.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 295436,
+      "sha256": "5691ababfaf5044fdbfd919d39aac260373d328d03850a94ae07381d998b295d",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "assets/btc_eth_2027_bottom/thumb_btc_eth_2027_bottom.jpg",
+      "folder": "btc_eth_2027_bottom",
+      "file_type": "jpg",
+      "size_bytes": 329264,
+      "sha256": "0c4c9fa49d16555c541901f1a616c74847f400e2b05882a531009641fa8aa317",
+      "width": 1280,
+      "height": 720
+    },
+    {
       "path": "assets/channel_character_assets/avatar.png",
       "folder": "channel_character_assets",
       "file_type": "png",
@@ -854,6 +955,62 @@
       "height": 720,
       "fps": 24.0,
       "duration_s": 5.04
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_address_poisoning.jpg",
+      "bytes": 285441,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_blind_signing.jpg",
+      "bytes": 249497,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_fake_seed_letter.jpg",
+      "bytes": 362480,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_multi_wallet_fortress.jpg",
+      "bytes": 227159,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_myth_vault.jpg",
+      "bytes": 216285,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_supply_chain_implant.jpg",
+      "bytes": 282536,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/cw_thumb_bg.jpg",
+      "bytes": 216357,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
+    },
+    {
+      "path": "assets/cold_wallet_deep_dive/thumb_cold_wallet_deep_dive.jpg",
+      "bytes": 272052,
+      "kind": "image",
+      "category": "cold_wallet_deep_dive",
+      "added": "2026-12-21"
     },
     {
       "path": "assets/commons_photo_keywords.json",
@@ -2918,6 +3075,13 @@
       "height": 720
     },
     {
+      "path": "assets/thumbnails/beginner_ep04_thumbnail.jpg",
+      "folder": "thumbnails",
+      "file_type": "jpg",
+      "size_bytes": 230468,
+      "sha256": "f902a81399d6d776c4505c0615781da757a08b78d5278f3e47ff5bc42c260459"
+    },
+    {
       "path": "assets/video_registry.json",
       "folder": "(root)",
       "file_type": "json",
@@ -4372,107 +4536,6 @@
       "height": 1088,
       "fps": 24.0,
       "duration_s": 6.04
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_address_poisoning.jpg",
-      "bytes": 285441,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_blind_signing.jpg",
-      "bytes": 249497,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_fake_seed_letter.jpg",
-      "bytes": 362480,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_multi_wallet_fortress.jpg",
-      "bytes": 227159,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_myth_vault.jpg",
-      "bytes": 216285,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_supply_chain_implant.jpg",
-      "bytes": 282536,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/cw_thumb_bg.jpg",
-      "bytes": 216357,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/cold_wallet_deep_dive/thumb_cold_wallet_deep_dive.jpg",
-      "bytes": 272052,
-      "kind": "image",
-      "category": "cold_wallet_deep_dive",
-      "added": "2026-12-21"
-    },
-    {
-      "path": "assets/btc_eth_2027_bottom/btc_eth_2027_thumb_bg.jpg",
-      "folder": "btc_eth_2027_bottom",
-      "file_type": "jpg",
-      "size_bytes": 225337,
-      "sha256": "a7730f61bf13e7cf50ae871256661b14fcca8fa8eff72d11ed376572a89f7717",
-      "width": 1280,
-      "height": 720
-    },
-    {
-      "path": "assets/btc_eth_2027_bottom/btc_eth_dca_fortress.jpg",
-      "folder": "btc_eth_2027_bottom",
-      "file_type": "jpg",
-      "size_bytes": 311581,
-      "sha256": "1836533f646261fca665617560601f5a464a4f93f99fd890c3c96cd072b5496e",
-      "width": 1280,
-      "height": 720
-    },
-    {
-      "path": "assets/btc_eth_2027_bottom/btc_eth_extreme_fear_dawn.jpg",
-      "folder": "btc_eth_2027_bottom",
-      "file_type": "jpg",
-      "size_bytes": 231405,
-      "sha256": "26739ddbb6798019c33b1caa6f27657aed461cd5e29495463f979c3a3263c22a",
-      "width": 1280,
-      "height": 720
-    },
-    {
-      "path": "assets/btc_eth_2027_bottom/btc_eth_glamsterdam_upgrade.jpg",
-      "folder": "btc_eth_2027_bottom",
-      "file_type": "jpg",
-      "size_bytes": 295436,
-      "sha256": "5691ababfaf5044fdbfd919d39aac260373d328d03850a94ae07381d998b295d",
-      "width": 1280,
-      "height": 720
-    },
-    {
-      "path": "assets/btc_eth_2027_bottom/thumb_btc_eth_2027_bottom.jpg",
-      "folder": "btc_eth_2027_bottom",
-      "file_type": "jpg",
-      "size_bytes": 329264,
-      "sha256": "0c4c9fa49d16555c541901f1a616c74847f400e2b05882a531009641fa8aa317",
-      "width": 1280,
-      "height": 720
     }
   ]
 }
