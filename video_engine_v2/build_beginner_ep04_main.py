@@ -180,14 +180,16 @@ FALLBACK_VOICES = {
     "dog": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
     "laomo": ["zh-CN-YunyangNeural", "zh-CN-YunxiNeural"],
 }
+_DEAD_VOICES: set[str] = set()
 
 
 async def _synth_one(text: str, speaker: str, out_mp3: Path) -> None:
     primary_voice, rate, pitch = VOICES[speaker]
-    candidate_voices = [primary_voice] + FALLBACK_VOICES.get(speaker, [])
+    candidate_voices = [v for v in ([primary_voice] + FALLBACK_VOICES.get(speaker, [])) if v not in _DEAD_VOICES] or ([primary_voice] + FALLBACK_VOICES.get(speaker, []))
     last_err: Exception | None = None
     for v_idx, voice in enumerate(candidate_voices):
-        max_tries = 4 if v_idx == 0 else 4
+        max_tries = 3 if voice == primary_voice else 4
+        voice_failed = True
         for attempt in range(max_tries):
             try:
                 if out_mp3.exists():
@@ -205,6 +207,8 @@ async def _synth_one(text: str, speaker: str, out_mp3: Path) -> None:
                 wait_s = min(12.0, 1.5 * (1.6 ** attempt))
                 print(f"[TTS retry {voice} {attempt+1}/{max_tries}] {out_mp3.stem}: {type(e).__name__} (wait {wait_s:.1f}s)", flush=True)
                 await asyncio.sleep(wait_s)
+        if voice_failed:
+            _DEAD_VOICES.add(voice)
     raise RuntimeError(f"TTS failed on {out_mp3.stem}: {last_err}")
 
 
@@ -274,7 +278,7 @@ def _make_sfx_pulse(kind: str) -> np.ndarray:
         dur = 0.38
         n = int(dur * SR)
         t = np.linspace(0.0, dur, n, dtype=np.float32)
-        env = np.sin(np.pi * t / dur) ** 1.6
+        env = np.maximum(0.0, np.sin(np.pi * t / dur)) ** 1.6
         tone = np.sin(2 * np.pi * (150 + 240 * (t / dur)) * t) * 0.20
         noise = np.random.default_rng(42).normal(0, 0.06, n).astype(np.float32)
         sig = (tone + noise) * env * 0.12
