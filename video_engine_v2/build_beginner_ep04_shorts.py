@@ -83,20 +83,42 @@ def _find_font_bold() -> str:
 FONT_BOLD = _find_font_bold()
 
 
+FALLBACK_VOICES = {
+    "cat": ["zh-TW-HsiaoYuNeural", "zh-CN-XiaoxiaoNeural"],
+    "dog": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
+}
+
+
 async def _synth_all(audio_dir: Path) -> dict[str, dict[str, Any]]:
     audio_dir.mkdir(parents=True, exist_ok=True)
     info = {}
     for b in SHORTS_BEATS:
         mp3 = audio_dir / f"{b['id']}.mp3"
         wav = audio_dir / f"{b['id']}.wav"
-        voice, rate, pitch = VOICES[b["speaker"]]
-        for attempt in range(8):
-            try:
-                await edge_tts.Communicate(text=b["tts"], voice=voice, rate=rate, pitch=pitch).save(str(mp3))
-                if mp3.exists() and mp3.stat().st_size > 1000:
-                    break
-            except Exception:
-                await asyncio.sleep(2.0)
+        primary_voice, rate, pitch = VOICES[b["speaker"]]
+        candidates = [primary_voice] + FALLBACK_VOICES.get(b["speaker"], [])
+        ok = False
+        last_err: Exception | None = None
+        for v_idx, voice in enumerate(candidates):
+            for attempt in range(4):
+                try:
+                    if mp3.exists():
+                        mp3.unlink()
+                    use_pitch = pitch if (v_idx == 0 and attempt < 2) else "+0Hz"
+                    await edge_tts.Communicate(text=b["tts"], voice=voice, rate=rate, pitch=use_pitch).save(str(mp3))
+                    if mp3.exists() and mp3.stat().st_size > 1000:
+                        if v_idx > 0:
+                            print(f"[Shorts TTS fallback OK] {b['id']} -> {voice}", flush=True)
+                        ok = True
+                        break
+                except Exception as e:
+                    last_err = e
+                    print(f"[Shorts TTS retry {voice} {attempt+1}/4] {b['id']}: {type(e).__name__}", flush=True)
+                    await asyncio.sleep(min(10.0, 1.5 * (1.6 ** attempt)))
+            if ok:
+                break
+        if not ok:
+            raise RuntimeError(f"Shorts TTS failed on {b['id']}: {last_err}")
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-i", str(mp3),
              "-af", "silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,apad=pad_dur=0.22",

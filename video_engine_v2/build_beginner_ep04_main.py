@@ -159,22 +159,36 @@ def _decode_laomo_frames(n_needed: int) -> list[np.ndarray]:
     return frames
 
 
+FALLBACK_VOICES = {
+    "cat": ["zh-TW-HsiaoYuNeural", "zh-CN-XiaoxiaoNeural"],
+    "dog": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
+    "laomo": ["zh-CN-YunyangNeural", "zh-CN-YunxiNeural"],
+}
+
+
 async def _synth_one(text: str, speaker: str, out_mp3: Path) -> None:
-    voice, rate, pitch = VOICES[speaker]
+    primary_voice, rate, pitch = VOICES[speaker]
+    candidate_voices = [primary_voice] + FALLBACK_VOICES.get(speaker, [])
     last_err: Exception | None = None
-    for attempt in range(10):
-        try:
-            use_pitch = pitch if attempt < 4 else "+0Hz"
-            comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=use_pitch)
-            await comm.save(str(out_mp3))
-            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
-                await asyncio.sleep(0.30)
-                return
-        except Exception as e:
-            last_err = e
-            wait_s = min(30.0, 2.0 * (1.5 ** attempt))
-            print(f"[TTS retry {attempt+1}/10] {out_mp3.stem}: {type(e).__name__} (wait {wait_s:.1f}s)", flush=True)
-            await asyncio.sleep(wait_s)
+    for v_idx, voice in enumerate(candidate_voices):
+        max_tries = 4 if v_idx == 0 else 4
+        for attempt in range(max_tries):
+            try:
+                if out_mp3.exists():
+                    out_mp3.unlink()
+                use_pitch = pitch if (v_idx == 0 and attempt < 2) else "+0Hz"
+                comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=use_pitch)
+                await comm.save(str(out_mp3))
+                if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                    if v_idx > 0:
+                        print(f"[TTS fallback OK] {out_mp3.stem} -> {voice}", flush=True)
+                    await asyncio.sleep(0.30)
+                    return
+            except Exception as e:
+                last_err = e
+                wait_s = min(12.0, 1.5 * (1.6 ** attempt))
+                print(f"[TTS retry {voice} {attempt+1}/{max_tries}] {out_mp3.stem}: {type(e).__name__} (wait {wait_s:.1f}s)", flush=True)
+                await asyncio.sleep(wait_s)
     raise RuntimeError(f"TTS failed on {out_mp3.stem}: {last_err}")
 
 
