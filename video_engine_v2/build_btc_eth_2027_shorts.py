@@ -312,7 +312,7 @@ def main() -> None:
             dec.terminate()
             dec.wait()
         else:
-            src = Image.open(CW_DIR / b["photo"]).convert("RGB")
+            src = Image.open(ASSETS_ROOT / b["photo"]).convert("RGB")
             sw, sh = src.size
             for fi in range(n_frames):
                 prog = fi / max(1.0, n_frames - 1)
@@ -324,7 +324,7 @@ def main() -> None:
                 py = (sh - ch) // 2
                 card = src.crop((px, py, px + cw, py + ch)).resize((980, 552), Image.Resampling.BILINEAR)
                 d = ImageDraw.Draw(bg)
-                d.rounded_rectangle([44, 464, 1036, 1028], radius=22, fill=(24, 34, 58), outline=(255, 70, 90), width=4)
+                d.rounded_rectangle([44, 464, 1036, 1028], radius=22, fill=(24, 34, 58), outline=(42, 232, 152), width=4)
                 bg.paste(card, (50, 470))
                 im = draw_shorts_hud(bg, b, fi / float(FPS), dur)
                 enc.stdin.write(im.tobytes())
