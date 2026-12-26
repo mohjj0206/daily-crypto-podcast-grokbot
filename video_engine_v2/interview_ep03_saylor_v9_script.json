@@ -1,0 +1,1423 @@
+{
+  "episode_id": "interview_ep03_saylor_v9",
+  "series": "名人訪談 · 喵解讀",
+  "episode_num": "EP03",
+  "title": "【名人訪談·喵解讀 EP03】塞勒為什麼敢把上市公司變成「比特幣金庫」？拆解數位資本、21條比特幣鐵律與華爾街槓桿風險",
+  "shorts_title": "塞勒說「不要賣比特幣」，公司卻在2026年賣了？Strategy 85.5萬顆BTC背後的槓桿真相 #Shorts #比特幣 #幣圈報報",
+  "chapters": [
+    {
+      "id": "cold_open",
+      "title": "開場：塞勒說「不要賣比特幣」，公司卻賣了？",
+      "start_beat": "b01"
+    },
+    {
+      "id": "ch1",
+      "title": "第一章：2020 年，一家軟體公司為什麼把現金換成比特幣？",
+      "start_beat": "b03"
+    },
+    {
+      "id": "ch2",
+      "title": "第二章：塞勒的「數位資本」理論——Lex Fridman 長訪談怎麼說",
+      "start_beat": "b07"
+    },
+    {
+      "id": "ch3",
+      "title": "第三章：把上市公司變成金庫——可轉債、特別股與「數位信用」",
+      "start_beat": "b11"
+    },
+    {
+      "id": "ch4",
+      "title": "第四章：21 條比特幣鐵律，到底在講什麼？",
+      "start_beat": "b16"
+    },
+    {
+      "id": "ch5",
+      "title": "第五章：2026 現實帳本——85.5 萬顆 BTC、賣幣與「我從沒說過公司不能賣」",
+      "start_beat": "b20"
+    },
+    {
+      "id": "ch6",
+      "title": "第六章：批評者怎麼看——mNAV、稀釋與每年 13.4 億美元的帳單",
+      "start_beat": "b25"
+    },
+    {
+      "id": "ch7",
+      "title": "第七章：老莫深度分析——把「信念」和「槓桿」分開看",
+      "start_beat": "b29"
+    },
+    {
+      "id": "ch8",
+      "title": "第八章：三個帶走的重點與結尾",
+      "start_beat": "b33"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "cold_open",
+      "speaker": "cat",
+      "emotion": "shocked_roast",
+      "sfx": "impact",
+      "tts": "先問大家一個問題：如果有人告訴你，一家原本賣企業軟體的上市公司，把帳上的現金大筆換成比特幣，你的第一個念頭，會是「這老闆瘋了」，還是「他看到了別人沒看到的東西」？",
+      "display_sub": "如果一家賣企業軟體的上市公司，把帳上現金大筆換成比特幣，你會覺得老闆瘋了，還是他看到了別人沒看到的東西？",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "michael_saylor_keynote",
+          "headline": "一家軟體公司，為什麼敢把現金換成比特幣？",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "名人訪談 · 喵解讀 EP03",
+          "headline": "這老闆瘋了，還是看到了別人沒看到的東西？"
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "whoosh",
+      "tts": "汪！這位老闆就是麥可・塞勒。更妙的是，他在台上講「你不要賣你的比特幣」，可是到了 2026 年，他的公司 Strategy 真的賣出了比特幣！今天《名人訪談・喵解讀》第三集，我們就來拆他的長篇訪談：數位資本、二十一條比特幣鐵律，還有華爾街槓桿背後的真實風險！",
+      "display_sub": "塞勒在台上講「你不要賣你的比特幣」，2026 年他的公司 Strategy 卻真的賣了！今天拆解數位資本、21 條鐵律與槓桿風險。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "台上說「不要賣」，公司卻賣了？"
+        },
+        {
+          "type": "broll",
+          "asset": "ticker_board",
+          "headline": "《名人訪談・喵解讀 EP03》麥可・塞勒深度解讀",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "chapter": "ch1",
+      "speaker": "cat",
+      "emotion": "excited",
+      "sfx": "chime",
+      "tts": "歡迎回到幣圈報報，我是以太喵！先把時間撥回 2020 年 8 月。當時這家公司還叫 MicroStrategy，本業是商業智慧軟體。《時代》雜誌後來回顧，他們第一次出手，就用大約 2.5 億美元，買進 21,454 顆比特幣，並把比特幣定為公司主要的庫存準備資產。",
+      "display_sub": "歡迎回到幣圈報報！2020 年 8 月，MicroStrategy 首次用約 2.5 億美元買進 21,454 顆比特幣，把它定為主要庫存準備資產。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第一章｜一切從 2020 年開始",
+          "headline": "第一次出手：2.5 億美元、21,454 顆比特幣"
+        },
+        {
+          "type": "broll",
+          "asset": "server_room",
+          "headline": "本業是商業智慧軟體的上市公司，轉身買比特幣",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "tick",
+      "tts": "對！《時代》雜誌也寫到，塞勒把現金形容成 trash，也就是垃圾，還說現金是一塊正在融化的冰塊，melting ice cube。他的理由是：央行大放水，現金的購買力會一年一年被稀釋掉。",
+      "display_sub": "《時代》雜誌寫到，塞勒把現金形容成「垃圾」，是一塊正在融化的冰塊，因為央行放水會稀釋購買力。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "塞勒眼中的現金",
+          "headline": "現金是一塊正在融化的冰塊？"
+        },
+        {
+          "type": "html",
+          "scene": "v9_editorial_quote",
+          "params": {
+            "tag": "TIME MAGAZINE｜2021",
+            "accent": "#38bdf8",
+            "headline": "塞勒為什麼不想把公司現金留在帳上？",
+            "kicker": "《時代》雜誌 2021 年專訪描述",
+            "quote": "「塞勒把現金稱為 trash（垃圾），也稱為 melting ice cube（正在融化的冰塊）。」",
+            "sub": "這是媒體對塞勒說法的描述；現金購買力是否縮水，仍取決於通膨與利率"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b05",
+      "chapter": "ch1",
+      "speaker": "cat",
+      "emotion": "shocked_roast",
+      "sfx": "tick",
+      "tts": "所以他在訪談裡反覆講的核心，不是「明天會漲」，而是「公司帳上的現金，長期其實在縮水」。比特汪，這像不像把冰箱冷凍庫裡的冰塊，當成永遠不會融化的金磚？",
+      "display_sub": "他反覆講的核心不是「明天會漲」，而是「帳上現金長期在縮水」。把冰塊當成永遠不融的金磚？",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "觀點拆解",
+          "headline": "核心不是「明天會漲」，而是「現金長期縮水」"
+        },
+        {
+          "type": "broll",
+          "asset": "us_dollar_banknotes",
+          "headline": "現金的購買力，會不會一年一年被稀釋？",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "whoosh",
+      "tts": "哈哈哈，冰塊不會變金磚，只會變成一灘水啦！不過先講清楚，這是塞勒自己的判斷，不是物理定律。現金會不會縮水，要看通膨、利率，還有你打算放多久。喜歡這種把名人說法拆開來看的朋友，記得先訂閱幣圈報報，我們最怕把一個人的觀點，直接當成市場保證。",
+      "display_sub": "冰塊不會變金磚，只會變成一灘水！這是塞勒自己的判斷，不是物理定律。喜歡把名人說法拆開看，記得訂閱幣圈報報。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "捧哏時間",
+          "headline": "冰塊不會變金磚，只會變成一灘水！"
+        },
+        {
+          "type": "broll",
+          "asset": "federal_reserve_eccles_building",
+          "headline": "現金購買力，取決於通膨、利率與持有時間",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b06b",
+      "chapter": "ch1",
+      "speaker": "cat",
+      "emotion": "excited",
+      "sfx": "tick",
+      "tts": "而且這不是一次性的衝動。接下來幾年，公司一路加碼，甚至把名字從 MicroStrategy 改成 Strategy，市場乾脆給它一個外號，叫「比特幣金庫公司」。比特汪，你說一間軟體公司改名叫 Strategy，是不是有點像貓咪把紙箱當成自己的房子，名字改了，裡面裝的東西也整個換掉？",
+      "display_sub": "公司後來一路加碼，把名字從 MicroStrategy 改成 Strategy，市場稱它為「比特幣金庫公司」。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "從 MicroStrategy 到 Strategy",
+          "headline": "軟體公司改名，裡面裝的東西也換了？"
+        },
+        {
+          "type": "broll",
+          "asset": "wall_street_nyse_street",
+          "headline": "市場給它的外號：比特幣金庫公司",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "chapter": "ch2",
+      "speaker": "cat",
+      "emotion": "excited",
+      "sfx": "chime",
+      "tts": "接著來看塞勒的理論。在 Lex Fridman 的長篇 Podcast 訪談裡，塞勒把錢講成一種能量。他說：money is monetary energy or economic energy，錢是貨幣能量，或者說經濟能量。這種能量可以流進貨幣，也可以流進房子、黃金這種財產。",
+      "display_sub": "在 Lex Fridman 長篇訪談裡，塞勒說錢是「貨幣能量」或「經濟能量」，可以流進貨幣，也可以流進房子、黃金。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第二章｜數位資本理論",
+          "headline": "塞勒：錢是一種「貨幣能量」"
+        },
+        {
+          "type": "html",
+          "scene": "v9_editorial_quote",
+          "params": {
+            "tag": "LEX FRIDMAN PODCAST #276",
+            "accent": "#facc15",
+            "headline": "塞勒怎麼定義「錢」？",
+            "kicker": "MICHAEL SAYLOR 原話",
+            "quote": "“Money is monetary energy or economic energy.”（錢是貨幣能量，或經濟能量。）",
+            "sub": "能量可以流進貨幣，也可以流進房子、黃金這類財產"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b08",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "tick",
+      "tts": "他還舉了一個很狠的對比：如果把十萬美元放進房子，九十二年後可能變成三百多倍；可是如果把同樣的十萬美元鎖進地下室的保險箱，他說會損失百分之九十九點七的財富。這是他在訪談裡的說法，用來說明購買力被通膨吃掉。",
+      "display_sub": "塞勒舉例：十萬美元放進房子，92 年後可能變 300 多倍；鎖在保險箱裡，他說會損失 99.7%。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "訪談裡的經典對比",
+          "headline": "房子 305 倍 vs. 保險箱損失 99.7%"
+        },
+        {
+          "type": "html",
+          "scene": "v9_versus_bars",
+          "params": {
+            "tag": "LEX FRIDMAN｜SAYLOR 舉例",
+            "accent": "#f59e0b",
+            "headline": "同樣十萬美元，放 92 年後差多少？",
+            "bars": [
+              {
+                "label": "放進房子（塞勒說法）",
+                "value": 100,
+                "display": "約 305 倍",
+                "color": "#f59e0b",
+                "note": "財產保存購買力"
+              },
+              {
+                "label": "鎖進保險箱（塞勒說法）",
+                "value": 1,
+                "display": "損失 99.7%",
+                "color": "#f43f5e",
+                "note": "現金被通膨稀釋"
+              }
+            ],
+            "verdict": "這是塞勒在訪談中的舉例，用來說明「貨幣能量」流向哪裡"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b09",
+      "chapter": "ch2",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "tick",
+      "tts": "同一場訪談，他也直接說：Bitcoin is a digital property，比特幣是一種數位財產。他甚至說，以私鑰形式存在的數位財產，是人類財產裡最頂尖的一種，因為現實世界的房子、黃金、股票，都比它更容易被沒收。",
+      "display_sub": "塞勒說「Bitcoin is a digital property」，並認為以私鑰形式存在的數位財產，是人類最頂尖的財產。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "數位財產",
+          "headline": "「Bitcoin is a digital property」"
+        },
+        {
+          "type": "broll",
+          "asset": "physical_bitcoin",
+          "headline": "以私鑰形式存在的數位財產，真的最難被沒收嗎？",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "汪，這句聽起來很帥！但本汪要補一句：私鑰自己保管，才接近他講的那種財產。如果幣放在別人那裡，對手風險還是在。塞勒講的是比特幣本身的性質，不是說買了任何相關股票，就自動等於自己握有私鑰。後來他也把比特幣稱作「數位資本」，這就是整套金庫策略的地基。",
+      "display_sub": "私鑰自己保管，才接近他講的那種財產。買相關股票，不等於自己握有私鑰。後來他把比特幣稱作「數位資本」。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "本汪補一刀",
+          "headline": "買相關股票，不等於自己握有私鑰"
+        },
+        {
+          "type": "broll",
+          "asset": "cold_wallet_trezor",
+          "headline": "自己保管私鑰，才是「真正擁有」",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "chapter": "ch3",
+      "speaker": "cat",
+      "emotion": "excited",
+      "sfx": "chime",
+      "tts": "那他為什麼敢把上市公司變成比特幣金庫？關鍵在資本市場。上市公司可以發行普通股、發行可轉換公司債、發行特別股，把市場上的錢募進來，再拿去買比特幣。等於用華爾街的工具，替比特幣蓋了一座金庫。",
+      "display_sub": "關鍵在資本市場：發行普通股、可轉債、特別股募資，再拿去買比特幣，用華爾街工具蓋一座金庫。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第三章｜上市公司變金庫",
+          "headline": "用華爾街的工具，替比特幣蓋一座金庫"
+        },
+        {
+          "type": "broll",
+          "asset": "wall_street_sign",
+          "headline": "普通股、可轉債、特別股：三種募資工具",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "tick",
+      "tts": "到了 2026 年，塞勒在 9 月 29 日發表的文章裡，把這套講成三句話：Bitcoin is Digital Capital. MSTR is Digital Equity. STRC is Digital Credit. 比特幣是數位資本，MSTR 是數位股權，STRC 是數位信用。",
+      "display_sub": "塞勒 2026 年 9 月 29 日寫道：比特幣是數位資本，MSTR 是數位股權，STRC 是數位信用。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "三句話看懂塞勒架構",
+          "headline": "數位資本、數位股權、數位信用"
+        },
+        {
+          "type": "html",
+          "scene": "v9_funnel_cascade",
+          "params": {
+            "tag": "SAYLOR｜SEP 29, 2026",
+            "accent": "#f59e0b",
+            "headline": "「Bitcoin is Digital Capital. MSTR is Digital Equity. STRC is Digital Credit.」",
+            "stages": [
+              {
+                "title": "Digital Capital 數位資本",
+                "value": "比特幣 BTC",
+                "sub": "整個架構最底層的資本基礎",
+                "color": "#f59e0b",
+                "width_pct": 0.92
+              },
+              {
+                "title": "Digital Equity 數位股權",
+                "value": "MSTR 普通股",
+                "sub": "放大比特幣曝險，也承擔放大的波動",
+                "color": "#38bdf8",
+                "width_pct": 0.72
+              },
+              {
+                "title": "Digital Credit 數位信用",
+                "value": "STRC 特別股",
+                "sub": "設計成降低波動、支付美元收益",
+                "color": "#10b981",
+                "width_pct": 0.52
+              }
+            ],
+            "verdict": "同一塊比特幣資本，被拆成「放大」與「降波動」兩種產品"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "chapter": "ch3",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "tick",
+      "tts": "白話講：比特幣是底下那塊資本；普通股 MSTR 承擔放大後的漲跌；特別股 STRC 則被設計成波動比較低、支付美元收益的信用產品。他自己也寫了一句很重要的話：Amplification works in both directions. 放大是雙向的。漲的時候放大，跌的時候也放大。",
+      "display_sub": "MSTR 承擔放大後的漲跌，STRC 被設計成付美元收益的信用產品。塞勒自己寫：放大是雙向的。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "放大是雙向的",
+          "headline": "「Amplification works in both directions.」"
+        },
+        {
+          "type": "broll",
+          "asset": "wallstreet_3d",
+          "headline": "漲的時候放大，跌的時候也放大",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "而且特別股不是免費的午餐，公司要付股息。Strategy 在 2026 年 12 月把 STRC 的股息率維持在 12%。公司 12 月 6 日的投資人簡報也寫，每年利息加股息大約 13.4 億美元。這筆錢，不會因為比特幣信仰堅定，就自動消失。",
+      "display_sub": "特別股要付股息：STRC 12 月股息率維持 12%，簡報寫每年利息加股息約 13.4 億美元。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "免費的午餐？",
+          "headline": "特別股不是免費午餐：每年約 13.4 億美元"
+        },
+        {
+          "type": "html",
+          "scene": "v9_kpi_slam",
+          "params": {
+            "tag": "STRATEGY INVESTOR BRIEF｜DEC 6, 2026",
+            "accent": "#f43f5e",
+            "headline": "金庫背後的固定帳單：每年利息＋股息",
+            "kpi_top": "Annual Interest + Dividends",
+            "kpi_value": "13.4 億美元",
+            "kpi_num": 1.34,
+            "kpi_decimals": 2,
+            "kpi_suffix": " B",
+            "kpi_sub": "Strategy 投資人簡報揭露的年度利息與股息合計",
+            "kpi_note": "STRC 特別股 2026 年 12 月股息率維持 12%",
+            "points": [
+              {
+                "label": "美元準備金",
+                "val": "36.97 億美元，專用於付股息與利息",
+                "color": "#38bdf8"
+              },
+              {
+                "label": "債務",
+                "val": "名目金額約 67.1 億美元",
+                "color": "#f59e0b"
+              },
+              {
+                "label": "提醒",
+                "val": "股息義務不會因信仰堅定而消失",
+                "color": "#f43f5e"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "chapter": "ch3",
+      "speaker": "cat",
+      "emotion": "excited",
+      "sfx": "whoosh",
+      "tts": "所以你看，塞勒的金庫不是單純「買了就放著」。它是一台靠資本市場一直運轉的機器。機器轉得順的時候很漂亮，可是一旦市場不買單，帳單還是每一年都要付。",
+      "display_sub": "塞勒的金庫不是單純「買了就放著」，而是一台靠資本市場運轉的機器；市場不買單，帳單仍要付。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "機器的本質",
+          "headline": "不是「買了就放著」，而是一台資本市場機器"
+        },
+        {
+          "type": "broll",
+          "asset": "nyse_columns",
+          "headline": "資本市場願意買單時很漂亮，不買單時呢？",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b15b",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "tick",
+      "tts": "那可轉債又是什麼？簡單講，就是公司先跟投資人借錢，約定到期還本，但如果股價漲到約定的轉換價，投資人可以選擇把債券換成股票。好處是利息通常比較低；風險是，如果到期時股價不夠高，公司還是得面對還錢或再融資的壓力。汪，借來的錢買幣，漲的時候很香，跌的時候就要看現金夠不夠。",
+      "display_sub": "可轉債：公司先借錢，股價漲到轉換價時投資人可換成股票；到期若股價不夠高，仍有還款或再融資壓力。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "可轉債怎麼運作",
+          "headline": "借來的錢買幣，漲時很香，跌時看現金"
+        },
+        {
+          "type": "html",
+          "scene": "v9_split_compare",
+          "params": {
+            "tag": "CONVERTIBLE NOTES｜可轉換公司債",
+            "accent": "#38bdf8",
+            "headline": "可轉債：便宜的資金，也是到期的約定",
+            "left_color": "#10b981",
+            "left_icon": "★",
+            "left_title": "對公司的好處",
+            "left_kpi": "資金成本較低",
+            "left_items": [
+              "利息通常比一般公司債低",
+              "募到的錢可以拿去買比特幣",
+              "股價大漲時，投資人可能選擇轉成股票"
+            ],
+            "right_color": "#f43f5e",
+            "right_icon": "!",
+            "right_title": "藏在背後的風險",
+            "right_kpi": "到期壓力",
+            "right_items": [
+              "到期時股價不夠高，就要還錢或再融資",
+              "市場不願意再借錢時，壓力會放大",
+              "債務順位排在普通股股東之前"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "chime",
+      "tts": "接下來是很多幣圈人都聽過的「二十一條比特幣鐵律」。2024 年 BTC Prague 大會上，塞勒做了一場主題演講，整理出這二十一套說法。開場三句是：比特幣是科學撞上經濟學的奇點；比特幣是第一種完美貨幣；比特幣是典範轉移。",
+      "display_sub": "2024 年 BTC Prague，塞勒整理出「21 條比特幣鐵律」：奇點、第一種完美貨幣、典範轉移。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第四章｜21 條比特幣鐵律",
+          "headline": "2024 BTC Prague：塞勒的 21 條比特幣規則"
+        },
+        {
+          "type": "broll",
+          "asset": "manhattan_aerial",
+          "headline": "從大會舞台，看塞勒怎麼對群眾講比特幣",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "chapter": "ch4",
+      "speaker": "cat",
+      "emotion": "shocked_roast",
+      "sfx": "tick",
+      "tts": "裡面有幾條特別適合拿來講相聲。第八條：Everyone gets Bitcoin at the price they deserve. 每個人都會用自己應得的價格，買到比特幣。第九條更有趣，原文是 Only buy Bitcoin with the money you can't afford to lose. 只拿你承受不起損失的錢去買比特幣。",
+      "display_sub": "第八條：每個人都會用自己應得的價格買到比特幣。第九條原文：只拿你「承受不起損失」的錢買比特幣。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "鐵律裡的金句",
+          "headline": "第八條：用自己應得的價格買到比特幣"
+        },
+        {
+          "type": "html",
+          "scene": "v9_checklist_cards",
+          "params": {
+            "tag": "21 RULES OF BITCOIN｜BTC PRAGUE 2024",
+            "accent": "#f59e0b",
+            "headline": "塞勒 21 條鐵律中，最常被引用的幾條",
+            "cards": [
+              {
+                "num": "08",
+                "title": "應得的價格",
+                "desc": "Everyone gets Bitcoin at the price they deserve.",
+                "badge": "每個人都用應得的價格買到",
+                "color": "#f59e0b"
+              },
+              {
+                "num": "09",
+                "title": "承受不起損失的錢",
+                "desc": "Only buy Bitcoin with the money you can't afford to lose.",
+                "badge": "原文是 can't，不是 can",
+                "color": "#f43f5e"
+              },
+              {
+                "num": "20",
+                "title": "你不要賣比特幣",
+                "desc": "You do not sell your Bitcoin.",
+                "badge": "講給個人的信念",
+                "color": "#38bdf8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "whoosh",
+      "tts": "等等，這跟一般人講的「只拿賠得起的錢」剛好反過來？他喵的，本汪第一次看到還以為是印刷錯誤！",
+      "display_sub": "這跟一般人講的「只拿賠得起的錢」剛好反過來？本汪還以為是印刷錯誤！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "捧哏吐槽",
+          "headline": "「承受不起損失」？本汪以為是印刷錯誤！"
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "chapter": "ch4",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "tick",
+      "tts": "不是印刷錯誤。他的意思比較像：這筆錢重要到你不能讓它被通膨吃掉。但我們還是要提醒，這是他的修辭，不是叫大家借錢梭哈。最關鍵的是第二十條：You do not sell your Bitcoin. 你不要賣你的比特幣。請記住，這是講給個人聽的信念清單，不是公司財報上的法律承諾。",
+      "display_sub": "他的意思比較像：這筆錢重要到不能讓通膨吃掉，但不是叫人借錢梭哈。第二十條「你不要賣你的比特幣」，是給個人的信念。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "喵解讀",
+          "headline": "第二十條「你不要賣你的比特幣」，是給個人的信念"
+        },
+        {
+          "type": "broll",
+          "asset": "gold_bar",
+          "headline": "信念清單，不等於公司財報上的法律承諾",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b19b",
+      "chapter": "ch4",
+      "speaker": "cat",
+      "emotion": "excited",
+      "sfx": "chime",
+      "tts": "其他幾條也很有味道。第十四條：Be for Bitcoin, not against Fiat. 要支持比特幣，而不是反對法幣。第十六條：Learn to think in Bitcoin. 學會用比特幣思考。第十七條更妙：You don't change Bitcoin, it changes you. 你改變不了比特幣，是比特幣改變你。比特汪，這句聽起來很像養貓，你以為你在養貓，其實是貓在訓練你。",
+      "display_sub": "第十四條：支持比特幣，而不是反對法幣。第十六條：學會用比特幣思考。第十七條：你改變不了比特幣，是比特幣改變你。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "更多鐵律",
+          "headline": "你改變不了比特幣，是比特幣改變你"
+        },
+        {
+          "type": "html",
+          "scene": "v9_checklist_cards",
+          "params": {
+            "tag": "21 RULES OF BITCOIN｜更多金句",
+            "accent": "#38bdf8",
+            "headline": "塞勒 21 條鐵律：另外三條值得記住的話",
+            "cards": [
+              {
+                "num": "14",
+                "title": "支持比特幣",
+                "desc": "Be for Bitcoin, not against Fiat.",
+                "badge": "而不是反對法幣",
+                "color": "#f59e0b"
+              },
+              {
+                "num": "16",
+                "title": "用比特幣思考",
+                "desc": "Learn to think in Bitcoin.",
+                "badge": "換一把尺看財富",
+                "color": "#38bdf8"
+              },
+              {
+                "num": "17",
+                "title": "它改變你",
+                "desc": "You don't change Bitcoin, it changes you.",
+                "badge": "你改變不了比特幣",
+                "color": "#10b981"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b20",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "chime",
+      "tts": "現在把鏡頭切到 2026 年的真實帳本。Strategy 官方比特幣帳本顯示，截至 2026 年 12 月 21 日，公司持有 855,000 顆比特幣，平均成本每顆 75,340 美元，總取得成本大約 644 億美元。",
+      "display_sub": "Strategy 官方帳本：截至 2026 年 12 月 21 日持有 855,000 顆 BTC，平均成本 75,340 美元，總成本約 644 億美元。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第五章｜2026 真實帳本",
+          "headline": "855,000 顆 BTC，平均成本 75,340 美元"
+        },
+        {
+          "type": "html",
+          "scene": "v9_kpi_slam",
+          "params": {
+            "tag": "STRATEGY BITCOIN LEDGER｜DEC 21, 2026",
+            "accent": "#f59e0b",
+            "headline": "Strategy 官方帳本：比特幣金庫有多大？",
+            "kpi_top": "BTC Holdings",
+            "kpi_value": "855,000",
+            "kpi_num": 855000,
+            "kpi_decimals": 0,
+            "kpi_suffix": " BTC",
+            "kpi_sub": "平均取得成本每顆 75,340 美元",
+            "kpi_note": "總取得成本約 644.2 億美元（含費用）",
+            "points": [
+              {
+                "label": "最近一次買入",
+                "val": "12/14–12/20 買進 1,500 顆，均價 45,551 美元",
+                "color": "#10b981"
+              },
+              {
+                "label": "連續買入",
+                "val": "已連續八週買進比特幣",
+                "color": "#38bdf8"
+              },
+              {
+                "label": "資料來源",
+                "val": "Strategy 官方帳本與 12/21 Form 8-K",
+                "color": "#f59e0b"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "chapter": "ch5",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "tick",
+      "tts": "可是價格沒有停在成本上面。根據 12 月 26 日的市場整理，當天比特幣大約 49,351 美元，這批幣市值大約 422 億美元，比成本低了大約 222 億美元，幅度大約 34.5%。注意，這是未實現的帳面差距，不是公司已經把幣賣掉認賠。",
+      "display_sub": "12 月 26 日比特幣約 49,351 美元，持倉市值約 422 億美元，比成本低約 222 億美元。這是未實現的帳面差距。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "帳面差距",
+          "headline": "市值比成本低約 222 億美元，但這是未實現"
+        },
+        {
+          "type": "html",
+          "scene": "v9_versus_bars",
+          "params": {
+            "tag": "MARKET SNAPSHOT｜DEC 26, 2026",
+            "accent": "#f43f5e",
+            "headline": "855,000 顆比特幣：成本 vs. 市值",
+            "bars": [
+              {
+                "label": "總取得成本",
+                "value": 64.42,
+                "display": "644.2 億美元",
+                "color": "#f59e0b",
+                "note": "平均每顆 75,340 美元"
+              },
+              {
+                "label": "12/26 市值（BTC 約 49,351 美元）",
+                "value": 42.19,
+                "display": "421.9 億美元",
+                "color": "#38bdf8",
+                "note": "帳面低於成本約 222 億美元（約 34.5%）"
+              }
+            ],
+            "verdict": "未實現差距不等於已實現虧損，也不代表立即的現金支付義務"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "更讓市場震動的是，2026 年公司真的賣過比特幣。6 月 1 日的申報顯示，他們賣了 32 顆，大約 250 萬美元，用來支應特別股股息。數量很小，但象徵意義很大，因為這打破了多年來只買不賣的形象。",
+      "display_sub": "2026 年 6 月 1 日申報：Strategy 賣出 32 顆 BTC，約 250 萬美元，用來支應特別股股息。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第一次賣幣",
+          "headline": "6 月 1 日：賣出 32 顆 BTC，約 250 萬美元"
+        },
+        {
+          "type": "broll",
+          "asset": "broll1_shatter",
+          "headline": "只買不賣的形象，出現了第一道裂縫",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b23",
+      "chapter": "ch5",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "tick",
+      "tts": "後來賣得更多。8 月初，公司表示前一週賣了 1,638 顆，大約 1.05 億美元，用於特別股股息和股份回購。6 月底通過的資本框架，正式授權管理層在需要時賣幣，上限 12.5 億美元，用來補準備金、支付股息和利息，或買回股份。",
+      "display_sub": "8 月初公司表示賣出 1,638 顆、約 1.05 億美元；6 月底資本框架授權賣幣上限 12.5 億美元。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "從象徵到框架",
+          "headline": "賣出 1,638 顆、約 1.05 億美元"
+        },
+        {
+          "type": "html",
+          "scene": "v9_checklist_cards",
+          "params": {
+            "tag": "2026｜BITCOIN SALES",
+            "accent": "#f43f5e",
+            "headline": "Strategy 2026 年的賣幣與資本框架",
+            "cards": [
+              {
+                "num": "01",
+                "title": "6 月 1 日",
+                "desc": "賣出 32 顆 BTC，約 250 萬美元，支應特別股股息",
+                "badge": "多年來首次賣幣",
+                "color": "#f59e0b"
+              },
+              {
+                "num": "02",
+                "title": "6 月底",
+                "desc": "新資本框架授權賣幣上限 12.5 億美元",
+                "badge": "補準備金、付息、回購",
+                "color": "#38bdf8"
+              },
+              {
+                "num": "03",
+                "title": "8 月初",
+                "desc": "前一週賣出 1,638 顆 BTC，約 1.05 億美元",
+                "badge": "股息與股份回購",
+                "color": "#f43f5e"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b24",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "whoosh",
+      "tts": "那塞勒怎麼回應？2026 年 6 月 11 日 BTC Prague 大會上，Bitcoin.com 報導他說：I never said the company could not sell bitcoin. 我從來沒說過公司不能賣比特幣。他的解釋是，不要賣，是給個人投資人的建議，不是公司永遠不能動用資產的誓言。汪，這句話一出來，本汪的狗耳朵直接豎起來！",
+      "display_sub": "2026 年 6 月 11 日，塞勒說：「我從來沒說過公司不能賣比特幣。」他解釋「不要賣」是給個人的建議。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "塞勒的回應",
+          "headline": "「I never said the company could not sell bitcoin.」"
+        },
+        {
+          "type": "html",
+          "scene": "v9_editorial_quote",
+          "params": {
+            "tag": "BTC PRAGUE｜JUN 11, 2026",
+            "accent": "#facc15",
+            "headline": "塞勒如何回應「永遠不賣」的質疑？",
+            "kicker": "BITCOIN.COM 報導引述",
+            "quote": "“I never said the company could not sell bitcoin.”（我從來沒說過公司不能賣比特幣。）",
+            "sub": "他把「不要賣」定位為給個人投資人的建議，而不是公司的承諾"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "chapter": "ch6",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "chime",
+      "tts": "批評者看的不是這一句解釋漂不漂亮，而是結構。Strategy 自己的簡報寫得很白：MSTR 是普通股，順位在所有債務和特別股之後。它不是現貨比特幣 ETF，股東對特定的比特幣沒有直接請求權。",
+      "display_sub": "批評者看的是結構：MSTR 普通股順位在債務和特別股之後，不是現貨 ETF，股東對特定比特幣沒有直接請求權。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第六章｜批評者的視角",
+          "headline": "MSTR 不是現貨 ETF，股東排在債務與特別股之後"
+        },
+        {
+          "type": "broll",
+          "asset": "sec_headquarters",
+          "headline": "普通股股東，對特定比特幣沒有直接請求權",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "同一份 12 月 6 日簡報：債務名目金額大約 67.1 億美元，特別股相關的價外名目金額大約 119.4 億美元，美元準備金 36.97 億美元，專門用來支付特別股股息和債務利息。mNAV 大約 1.03 倍，代表股價相對每股淨比特幣價值，只剩很薄的溢價。",
+      "display_sub": "簡報：債務約 67.1 億美元、特別股價外名目約 119.4 億美元、美元準備金 36.97 億美元，mNAV 約 1.03 倍。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "資產負債表",
+          "headline": "債務、特別股、美元準備金與 1.03 倍 mNAV"
+        },
+        {
+          "type": "html",
+          "scene": "v9_ledger_breakdown",
+          "params": {
+            "tag": "STRATEGY INVESTOR BRIEF｜DEC 6, 2026",
+            "accent": "#38bdf8",
+            "headline": "拆開 Strategy 的資本結構",
+            "center_val": "1.03x",
+            "center_label": "mNAV",
+            "slices": [
+              {
+                "label": "債務（名目）",
+                "pct": 25,
+                "color": "#f59e0b"
+              },
+              {
+                "label": "特別股（價外名目）",
+                "pct": 45,
+                "color": "#f43f5e"
+              },
+              {
+                "label": "美元準備金",
+                "pct": 30,
+                "color": "#38bdf8"
+              }
+            ],
+            "rows": [
+              {
+                "label": "債務名目金額",
+                "value": "約 67.1 億美元",
+                "desc": "排在普通股之前的債權",
+                "color": "#f59e0b"
+              },
+              {
+                "label": "特別股價外名目金額",
+                "value": "約 119.4 億美元",
+                "desc": "同樣優先於普通股",
+                "color": "#f43f5e"
+              },
+              {
+                "label": "美元準備金",
+                "value": "36.97 億美元",
+                "desc": "專用於特別股股息與債務利息",
+                "color": "#38bdf8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b27",
+      "chapter": "ch6",
+      "speaker": "cat",
+      "emotion": "shocked_roast",
+      "sfx": "tick",
+      "tts": "CoinDesk 在 2026 年 6 月就寫過，企業 mNAV 跌破 1 之後，Strategy 的比特幣溢價消失了。市場開始把它想成比較像封閉式基金：熱的時候溢價很高，冷的時候可能折價，而且不一定有贖回機制把折價抹平。",
+      "display_sub": "CoinDesk 2026 年 6 月指出，mNAV 跌破 1 後溢價消失；市場開始把它想成類似封閉式基金。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "溢價消失",
+          "headline": "mNAV 跌破 1，市場把它想成封閉式基金？"
+        },
+        {
+          "type": "broll",
+          "asset": "trading_screens_heatmap",
+          "headline": "熱的時候溢價高，冷的時候可能折價",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b27b",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "還有一個常被忽略的細節：美元準備金。公司特別準備一筆美元，用來支付特別股股息和債務利息，這樣就不必每次都賣比特幣。可是準備金也會用完，所以市場會盯著它還能撐多久。這就像家裡準備的急用金，平常看不到它的重要，真的遇到下雨天才知道傘夠不夠大。",
+      "display_sub": "美元準備金專門用來支付特別股股息和債務利息，但準備金也會用完，市場會盯著它能撐多久。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "美元準備金",
+          "headline": "急用金平常看不到重要，下雨天才知道傘夠不夠大"
+        },
+        {
+          "type": "broll",
+          "asset": "us_treasury_building",
+          "headline": "美元準備金：不必每次都賣比特幣，但也會用完",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b28",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "還有稀釋。如果股價溢價不夠，卻繼續發普通股去買幣、回購特別股或累積現金，每一股背後分到的比特幣不一定增加。所以「公司持有的比特幣變多」，不等於「你手上那一股變得更值錢」。聽到這裡，如果你開始覺得名人訪談不只是聽金句，記得訂閱幣圈報報，後面老莫會幫大家把風險排整齊。",
+      "display_sub": "「公司持有的比特幣變多」，不等於「你手上那一股更值錢」。覺得名人訪談不只是聽金句，記得訂閱幣圈報報。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "稀釋問題",
+          "headline": "公司幣變多，不等於你那一股更值錢"
+        },
+        {
+          "type": "broll",
+          "asset": "nasdaq_marketsite",
+          "headline": "每股背後分到的比特幣，才是股東該看的數字",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b29",
+      "chapter": "ch7",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "chime",
+      "tts": "大家好，我是老莫。前面以太喵和比特汪，把塞勒訪談裡的主張，和 2026 年的帳本分開講了。我想請大家放慢一點，只問一個問題：一個人說服你相信比特幣，和一家公司用槓桿持有比特幣，是不是同一件事？",
+      "display_sub": "【老莫分析】一個人說服你相信比特幣，和一家公司用槓桿持有比特幣，是不是同一件事？",
+      "shots": [
+        {
+          "type": "laomo",
+          "kicker": "老莫深度分析",
+          "headline": "相信比特幣，和用槓桿持有比特幣，是同一件事嗎？"
+        },
+        {
+          "type": "broll",
+          "asset": "charging_bull",
+          "headline": "先把「信念」和「工具」分開來看",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b30",
+      "chapter": "ch7",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "第一，把觀點和工具分開。塞勒說比特幣是數位財產、是數位資本，這是他對資產本身的看法。MSTR 和特別股，則是包在公司資本結構外面的證券。你買到的權利、順位、波動，都不一樣。",
+      "display_sub": "【老莫分析】第一，把觀點和工具分開：比特幣本身，和 MSTR、特別股這些證券，權利與順位都不同。",
+      "shots": [
+        {
+          "type": "laomo",
+          "kicker": "老莫分析｜第一點",
+          "headline": "把觀點和工具分開"
+        },
+        {
+          "type": "html",
+          "scene": "v9_split_compare",
+          "params": {
+            "tag": "LAOMO｜觀點 vs. 工具",
+            "accent": "#38bdf8",
+            "headline": "比特幣本身，和包在公司外面的證券",
+            "left_color": "#f59e0b",
+            "left_icon": "★",
+            "left_title": "比特幣 BTC",
+            "left_kpi": "資產本身",
+            "left_items": [
+              "塞勒稱它為數位財產、數位資本",
+              "自己保管私鑰，才接近「真正擁有」",
+              "價格波動直接反映在持有人身上"
+            ],
+            "right_color": "#38bdf8",
+            "right_icon": "!",
+            "right_title": "MSTR 普通股與特別股",
+            "right_kpi": "公司證券",
+            "right_items": [
+              "普通股排在債務與特別股之後",
+              "報酬會被資本結構放大",
+              "還受稀釋、融資與 mNAV 影響"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "chapter": "ch7",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "第二，看現金流義務。每年大約 13.4 億美元的利息和股息，不會因為長期看好就暫停。當募資窗口變窄，公司就可能賣幣、賣股票，或調整股息。2026 年的賣幣，就是這個壓力浮上檯面的例子。",
+      "display_sub": "【老莫分析】第二，看現金流義務：每年約 13.4 億美元的利息和股息，不會因為長期看好就暫停。",
+      "shots": [
+        {
+          "type": "laomo",
+          "kicker": "老莫分析｜第二點",
+          "headline": "看現金流義務：每年約 13.4 億美元"
+        },
+        {
+          "type": "broll",
+          "asset": "goldman_sachs_200_west_street",
+          "headline": "募資窗口變窄時，公司可能賣幣、賣股或調整股息",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b32",
+      "chapter": "ch7",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "第三，放大是雙向的。塞勒自己寫過，amplification works in both directions。如果比特幣上漲，槓桿結構可能讓股權漲得更多；如果下跌，普通股股東排在債權和特別股後面，承受的也可能更重。睡得著的部位，才是適合自己的部位。",
+      "display_sub": "【老莫分析】第三，放大是雙向的。下跌時，排在債權和特別股後面的普通股，承受的可能更重。",
+      "shots": [
+        {
+          "type": "laomo",
+          "kicker": "老莫分析｜第三點",
+          "headline": "放大是雙向的，睡得著的部位才適合自己"
+        },
+        {
+          "type": "html",
+          "scene": "v9_checklist_cards",
+          "params": {
+            "tag": "LAOMO｜三個檢查點",
+            "accent": "#10b981",
+            "headline": "老莫建議：看懂塞勒策略的三個檢查點",
+            "cards": [
+              {
+                "num": "01",
+                "title": "分清資產與證券",
+                "desc": "比特幣本身，和 MSTR、特別股，是不同的權利",
+                "badge": "先看你買到什麼",
+                "color": "#f59e0b"
+              },
+              {
+                "num": "02",
+                "title": "看固定帳單",
+                "desc": "利息與股息每年約 13.4 億美元，壓力大時可能賣幣",
+                "badge": "現金流義務",
+                "color": "#f43f5e"
+              },
+              {
+                "num": "03",
+                "title": "記得雙向放大",
+                "desc": "上漲放大，下跌也放大，部位要讓自己睡得著",
+                "badge": "風險承受度",
+                "color": "#10b981"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b33",
+      "chapter": "ch8",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "chime",
+      "tts": "所以今天的結論，不是「塞勒對」或「塞勒錯」，而是聽懂他在訪談裡到底主張什麼，再看公司帳上到底承擔什麼。他把比特幣講成數位資本，這是他的信念；公司用股票、債券和特別股去買，這是槓桿。兩件事要分開看。",
+      "display_sub": "結論不是「塞勒對或錯」，而是聽懂他主張什麼，再看公司承擔什麼。信念和槓桿，要分開看。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第八章｜帶走的重點",
+          "headline": "信念和槓桿，要分開看"
+        },
+        {
+          "type": "broll",
+          "asset": "broll3_vault",
+          "headline": "金庫很大，但金庫背後也有帳單",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b34",
+      "chapter": "ch8",
+      "speaker": "cat",
+      "emotion": "warm_cta",
+      "sfx": "chime",
+      "tts": "如果你喜歡這種把名人訪談拆開、把觀點和風險分開講的方式，記得訂閱幣圈報報，開啟小鈴鐺。我是以太喵，",
+      "display_sub": "喜歡把名人訪談拆開、把觀點和風險分開講，記得訂閱幣圈報報，開啟小鈴鐺。我是以太喵，",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "訂閱幣圈報報",
+          "headline": "把觀點和風險分開講，記得訂閱並開啟小鈴鐺"
+        }
+      ]
+    },
+    {
+      "id": "b35",
+      "chapter": "ch8",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "whoosh",
+      "tts": "我是比特汪。我們下集見，汪！",
+      "display_sub": "我是比特汪。我們下集見，汪！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "下集見",
+          "headline": "以太喵 × 比特汪｜名人訪談・喵解讀"
+        }
+      ]
+    }
+  ],
+  "shorts_beats": [
+    {
+      "id": "sh01",
+      "speaker": "cat",
+      "emotion": "shocked_roast",
+      "sfx": "impact",
+      "tts": "塞勒說「你不要賣你的比特幣」，可是 2026 年，他的公司真的賣了！",
+      "display_sub": "塞勒說「你不要賣你的比特幣」，可是 2026 年，他的公司真的賣了！",
+      "visual": {
+        "type": "vtuber",
+        "top_tag": "名人訪談 · 喵解讀 EP03｜塞勒"
+      }
+    },
+    {
+      "id": "sh02",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "whoosh",
+      "tts": "Strategy 官方帳本顯示，截至 2026 年 12 月 21 日，公司持有 855,000 顆比特幣，平均成本 75,340 美元！",
+      "display_sub": "Strategy 官方帳本顯示，截至 2026 年 12 月 21 日，公司持有 855,000 顆比特幣，平均成本 75,340 美元！",
+      "visual": {
+        "type": "html",
+        "scene": "v9_shorts_card",
+        "params": {
+          "accent": "#f59e0b",
+          "tag": "名人訪談 · 喵解讀 EP03｜STRATEGY",
+          "top_label": "Strategy 官方比特幣帳本",
+          "kpi_value": "855,000 BTC",
+          "headline": "平均成本 75,340 美元",
+          "sub": "截至 2026 年 12 月 21 日｜總取得成本約 644 億美元",
+          "bars": [
+            {
+              "label": "總取得成本",
+              "display": "644 億美元",
+              "pct": 0.95,
+              "color": "#f59e0b"
+            },
+            {
+              "label": "12/26 市值（BTC 約 49,351 美元）",
+              "display": "422 億美元",
+              "pct": 0.62,
+              "color": "#38bdf8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sh03",
+      "speaker": "cat",
+      "emotion": "serious_warning",
+      "sfx": "tick",
+      "tts": "但 2026 年 6 月，公司賣了 32 顆比特幣，8 月又賣了 1,638 顆，用來支付特別股股息！",
+      "display_sub": "但 2026 年 6 月，公司賣了 32 顆比特幣，8 月又賣了 1,638 顆，用來支付特別股股息！",
+      "visual": {
+        "type": "vtuber",
+        "top_tag": "2026 年，公司真的賣了比特幣"
+      }
+    },
+    {
+      "id": "sh04",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "whoosh",
+      "tts": "塞勒回應：我從來沒說過公司不能賣比特幣。他說不要賣，是給個人的建議！",
+      "display_sub": "塞勒回應：我從來沒說過公司不能賣比特幣。他說不要賣，是給個人的建議！",
+      "visual": {
+        "type": "html",
+        "scene": "v9_shorts_card",
+        "params": {
+          "accent": "#38bdf8",
+          "tag": "BTC PRAGUE｜2026 年 6 月 11 日",
+          "top_label": "塞勒如何回應賣幣質疑？",
+          "kpi_value": "Never said",
+          "headline": "「我從來沒說過公司不能賣比特幣」",
+          "sub": "他把「不要賣」定位為給個人投資人的建議",
+          "bars": [
+            {
+              "label": "每年利息＋股息（12/6 簡報）",
+              "display": "約 13.4 億美元",
+              "pct": 0.8,
+              "color": "#f43f5e"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sh05",
+      "speaker": "cat",
+      "emotion": "warm_cta",
+      "sfx": "chime",
+      "tts": "信念和槓桿要分開看！點擊下方關聯影片，看完整的塞勒喵解讀！",
+      "display_sub": "信念和槓桿要分開看！點擊下方關聯影片，看完整的塞勒喵解讀！",
+      "visual": {
+        "type": "html",
+        "scene": "v9_shorts_card",
+        "params": {
+          "accent": "#f59e0b",
+          "tag": "幣圈報報｜名人訪談 · 喵解讀 EP03",
+          "top_label": "點擊下方關聯影片觀看完整版",
+          "kpi_value": "EP03",
+          "headline": "塞勒的比特幣金庫深度解讀",
+          "sub": "數位資本 × 21 條鐵律 × 華爾街槓桿風險",
+          "bars": [
+            {
+              "label": "完整正片＋老莫風險分析",
+              "display": "完整正片",
+              "pct": 1,
+              "color": "#f59e0b"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
