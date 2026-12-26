@@ -95,7 +95,7 @@
     "file_upload_under_900mb": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_main_upload.mp4",
     "recommended_upload_file": "out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_main_upload.mp4",
     "size_mb": 1169.0,
-    "upload_copy_size_mb": 735.6,
+    "upload_copy_size_mb": 739.4,
     "upload_copy_note": "CRF 20 copy is 1169 MB (>900 MB); CRF 24 upload copy is 734 MB, same 1920x1080 30fps CFR, SAR 1:1, -15.1 LUFS. Use the upload copy for YouTube Studio."
   },
   "shorts": {
@@ -117,7 +117,7 @@
     "lufs": -14.8,
     "playlist": "好書深潛",
     "visibility": "unlisted",
-    "size_mb": 24.1
+    "size_mb": 24.2
   },
   "timing": {
     "intro_start_s": 48.13,
