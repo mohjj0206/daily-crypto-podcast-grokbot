@@ -956,8 +956,9 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
             sub_dur = beat_dur / 2.0
             for k in range(2):
                 if b["id"] == "sh05":
-                    # Strictly active-talking, forward-only clips through final word ("2027 年 10 月 31 日！")
-                    clip_p = REPO / ("assets/vtuber_v3/woof_v3_talk_confident.mp4" if k == 0 else "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4")
+                    # First half: old forward-only dog_solo_analyze (no pointing-paw ping-pong).
+                    # Second half: shocked_drama stays talking through "2027 年 10 月 31 日！".
+                    clip_p = REPO / ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4" if k == 0 else "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4")
                     safe_max = forward_safe_max_dur(clip_p)
                 else:
                     clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx, explicit=b.get("emotion"), repo_root=REPO)
