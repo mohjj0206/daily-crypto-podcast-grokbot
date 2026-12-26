@@ -6,29 +6,32 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Noto Sans CJK TC,62,&H00FFFFFF,&H0000FFFF,&H00120B06,&H96000000,-1,0,0,0,100,100,1.2,0,1,4.2,2.0,2,54,54,270,1
+Style: Default,Noto Sans CJK TC,62,&H00FFFFFF,&H0000FFFF,&H00120B06,&H96000000,-1,0,0,0,100,100,1.2,0,1,4.2,2.0,2,54,54,400,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:02.61,Default,,0,0,0,,你以為銀行存款都是
-Dialogue: 0,0:00:02.61,0:00:05.51,Default,,0,0,0,,你實打實的錢嗎？錯！
-Dialogue: 0,0:00:05.63,0:00:07.83,Default,,0,0,0,,《分層貨幣》揭開真相：
-Dialogue: 0,0:00:07.83,0:00:09.24,Default,,0,0,0,,網銀裡的數字，
-Dialogue: 0,0:00:09.24,0:00:10.77,Default,,0,0,0,,只是金融金字塔
-Dialogue: 0,0:00:10.77,0:00:12.45,Default,,0,0,0,,「第二層的欠條」！
-Dialogue: 0,0:00:12.57,0:00:15.19,Default,,0,0,0,,1971 年黃金退場後，
-Dialogue: 0,0:00:15.19,0:00:17.38,Default,,0,0,0,,美債坐上第一層寶座，
-Dialogue: 0,0:00:17.38,0:00:19.35,Default,,0,0,0,,銀行拿你的錢放貸，
-Dialogue: 0,0:00:19.35,0:00:21.32,Default,,0,0,0,,一遇擠兌就會卡關！
-Dialogue: 0,0:00:21.44,0:00:23.20,Default,,0,0,0,,2026 的今天：
-Dialogue: 0,0:00:23.20,0:00:24.82,Default,,0,0,0,,USDT 狂買逾
-Dialogue: 0,0:00:24.82,0:00:27.30,Default,,0,0,0,,1,410 億美元美債，
-Dialogue: 0,0:00:27.30,0:00:29.45,Default,,0,0,0,,成了鏈上超級數位美元！
-Dialogue: 0,0:00:29.57,0:00:31.95,Default,,0,0,0,,貝萊德 IBIT 囤了逾
-Dialogue: 0,0:00:31.95,0:00:33.45,Default,,0,0,0,,77萬顆 BTC，
-Dialogue: 0,0:00:33.45,0:00:34.54,Default,,0,0,0,,把第一層包成
-Dialogue: 0,0:00:34.54,0:00:36.09,Default,,0,0,0,,華爾街第二層憑證！
-Dialogue: 0,0:00:36.21,0:00:38.21,Default,,0,0,0,,你的錢落在哪一層？
-Dialogue: 0,0:00:38.21,0:00:39.99,Default,,0,0,0,,點下方關聯影片，
-Dialogue: 0,0:00:39.99,0:00:41.41,Default,,0,0,0,,30 分鐘完整
-Dialogue: 0,0:00:41.41,0:00:43.54,Default,,0,0,0,,拆解《分層貨幣》！
+Dialogue: 0,0:00:00.00,0:00:02.20,Default,,0,0,0,,你以為銀行帳戶裡的存款
+Dialogue: 0,0:00:02.35,0:00:04.75,Default,,0,0,0,,都是你口袋裡實打實的錢嗎？
+Dialogue: 0,0:00:04.84,0:00:05.51,Default,,0,0,0,,錯！
+Dialogue: 0,0:00:05.63,0:00:06.60,Default,,0,0,0,,華爾街神書
+Dialogue: 0,0:00:06.69,0:00:07.50,Default,,0,0,0,,《分層貨幣》
+Dialogue: 0,0:00:07.55,0:00:08.30,Default,,0,0,0,,揭開真相
+Dialogue: 0,0:00:08.46,0:00:09.70,Default,,0,0,0,,你網銀裡的數字
+Dialogue: 0,0:00:09.84,0:00:11.18,Default,,0,0,0,,其實只是金融金字塔
+Dialogue: 0,0:00:11.24,0:00:12.45,Default,,0,0,0,,「第二層的欠條」！
+Dialogue: 0,0:00:12.57,0:00:14.60,Default,,0,0,0,,1971 年黃金退場後
+Dialogue: 0,0:00:14.74,0:00:16.95,Default,,0,0,0,,美國國債坐上第一層寶座
+Dialogue: 0,0:00:17.06,0:00:18.90,Default,,0,0,0,,銀行拿你的錢去放貸
+Dialogue: 0,0:00:19.02,0:00:21.33,Default,,0,0,0,,一遇擠兌就會瞬間卡關！
+Dialogue: 0,0:00:21.45,0:00:23.05,Default,,0,0,0,,2026 年的今天
+Dialogue: 0,0:00:23.18,0:00:26.65,Default,,0,0,0,,USDT 狂買逾 1,410 億美元美債
+Dialogue: 0,0:00:26.76,0:00:29.45,Default,,0,0,0,,直接成了鏈上超級數位美元！
+Dialogue: 0,0:00:29.57,0:00:30.08,Default,,0,0,0,,而
+Dialogue: 0,0:00:30.29,0:00:31.40,Default,,0,0,0,,貝萊德 IBIT
+Dialogue: 0,0:00:31.47,0:00:33.05,Default,,0,0,0,,囤了逾 77 萬顆比特幣
+Dialogue: 0,0:00:33.17,0:00:35.05,Default,,0,0,0,,把第一層重新包成了
+Dialogue: 0,0:00:35.10,0:00:36.09,Default,,0,0,0,,華爾街第二層憑證！
+Dialogue: 0,0:00:36.21,0:00:38.30,Default,,0,0,0,,你的錢到底落在哪一層？
+Dialogue: 0,0:00:38.41,0:00:40.25,Default,,0,0,0,,點擊下方關聯影片
+Dialogue: 0,0:00:40.37,0:00:42.25,Default,,0,0,0,,三十分鐘完整拆解
+Dialogue: 0,0:00:42.39,0:00:43.54,Default,,0,0,0,,《分層貨幣》！

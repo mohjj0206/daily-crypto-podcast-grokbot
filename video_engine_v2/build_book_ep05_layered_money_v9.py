@@ -107,14 +107,17 @@ BROLL_ASSETS: dict[str, Path] = {
 
 LAOMO_30FPS_DIR = REPO / "assets/laomo_v2/clips"
 LAOMO_30FPS_CLIPS = [
-    "count-fingers-grey.mp4",
     "lean-in-grey.mp4",
-    "settle-camera-grey.mp4",
+    "point-screen-grey.mp4",
+    "lean-in-grey.mp4",
+    "explain-grey.mp4",
 ]
+# Forward-holding sources only. count-fingers / settle-camera retract the hands
+# and read as a boomerang, so they are not used. Never reverse Laomo playback.
 LAOMO_FORWARD_SAFE_MAX: dict[str, float] = {
-    "count-fingers-grey.mp4": 3.55,
-    "lean-in-grey.mp4": 3.65,
-    "settle-camera-grey.mp4": 3.55,
+    "lean-in-grey.mp4": 4.8,
+    "point-screen-grey.mp4": 3.6,
+    "explain-grey.mp4": 4.2,
 }
 
 
@@ -1172,7 +1175,7 @@ def build_shorts_video(
     # ASS subtitles (kept cleanly in bottom band y~1520-1680, >340px below v9_shorts_card bars y<=1160!)
     cues = build_subtitle_cues(sbeats, placements, max_units=13.5)
     ass_path = WORK_DIR / "shorts_subtitles.ass"
-    write_ass_file(cues, ass_path, 1080, 1920, font_size=62, margin_v=270)
+    write_ass_file(cues, ass_path, 1080, 1920, font_size=62, margin_v=400)
 
     shorts_mp4 = OUT_DIR / "book_ep05_layered_money_v9_shorts.mp4"
     ass_esc = str(ass_path).replace(":", "\\:")

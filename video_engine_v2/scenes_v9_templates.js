@@ -1413,8 +1413,13 @@ function render_v9_native_16x9_outro(t, gt, params) {
   ctx.beginPath(); ctx.roundRect(96, 680, 480, 270, 18); ctx.stroke();
   ctx.beginPath(); ctx.roundRect(W - 576, 680, 480, 270, 18); ctx.stroke();
   ctx.textAlign = "center";
-  ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
-  ctx.font = "700 22px 'Noto Sans CJK TC', sans-serif";
+  // Brighter, larger recommendation labels so they read crisply on the dark grid
+  ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(96, 680, 480, 270, 18); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(W - 576, 680, 480, 270, 18); ctx.stroke();
+  ctx.fillStyle = "rgba(254, 243, 199, 0.96)";
+  ctx.font = "800 28px 'Noto Sans CJK TC', sans-serif";
   ctx.fillText(params.left_label || "推薦觀看｜下一集精彩內容", 96 + 240, 825);
   ctx.fillText("推薦清單｜幣圈報報精選", W - 576 + 240, 825);
 
