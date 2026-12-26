@@ -2,6 +2,20 @@
 
 本專案以 GitHub Actions 自動製作加密貨幣市場節目，包含每日市場晨報、Mini Story 深度專題、好書深潛、單幣／常青教學專題，以及獨立的 YouTube 預覽發布流程。
 
+## 七大核心主題與發布節奏（Engine v2.9 · 30fps 以太喵 × 比特汪）
+
+完整製片規範見 [`docs/SEVEN_SERIES_PRODUCTION_GUIDE.md`](docs/SEVEN_SERIES_PRODUCTION_GUIDE.md) 與排程設定檔 [`config/series_publishing_schedule.json`](config/series_publishing_schedule.json)（全部預設 `unlisted`，皆附 9:16 引流 Shorts 與固定 16:9 片頭片尾）：
+
+| 主題 | Series ID | 發布節奏（UTC+8） | 30fps VTuber 主播配置 | Workflow |
+|---|---|---|---|---|
+| 每日晨報 | `daily_morning` | 週二至週日 08:00 | 以太喵 × 比特汪 雙主播＋條件老莫慢速分析 | `.github/workflows/daily_report_v2.yml` |
+| 幣圈週報 | `crypto_weekly` | 每週一 08:00（約 20 分鐘） | 以太喵 × 比特汪 雙主播＋老莫慢速分析 | `.github/workflows/series_unified_v2.yml` |
+| 喵懂幣圈 | `miaodong_crypto` | 每週三 10:00（每週一集） | 以太喵 單人喜劇棚拍（左右主題對聯、腳本絕不唸出） | `.github/workflows/series_unified_v2.yml` |
+| 好書深潛 | `book_deep_dive` | 每兩週 週六 09:00（30–40 分鐘） | 以太喵 × 比特汪 雙主播＋老莫慢速分析 | `.github/workflows/grokbot-book-ep03-long.yml` |
+| 比特幣新手10堂課 | `bitcoin_beginner_10` | 每週六 09:00（EP01–EP10） | 以太喵 × 比特汪 雙主播＋老莫慢速分析 | `.github/workflows/grokbot_beginner_btc_ep04.yml` |
+| 名人訪談 · 喵解讀 | `celebrity_interview_meow` | 每日一篇 18:00 | 以太喵 最右欄解說＋雙語真實訪談（≥50%） | `.github/workflows/series_unified_v2.yml` |
+| 比特汪開講 | `bitdog_talks` | 每週日 12:00（15–20 分鐘） | 比特汪 單人主講（`dog_solo_*.mp4`）＋可選以太喵客串 | `.github/workflows/bitdog.yml` |
+
 ## 自動化流程
 
 | Workflow | 用途 | 入口程式 |
