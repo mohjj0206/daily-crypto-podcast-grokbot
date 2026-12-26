@@ -1541,7 +1541,38 @@ def build_shorts_video(
         if b.get("sfx"):
             sfx_events.append((cur_t, b["sfx"]))
         vis = b["visual"]
-        if vis["type"] == "vtuber":
+        if b["speaker"] == "dog" and vis["type"] == "html" and b["id"] in ("sh02", "sh04"):
+            # videoReview fix: live 30fps 比特汪 (vtuber_v3) alternating with the HTML5 Canvas infographic
+            if b["id"] == "sh02":
+                plan = [
+                    ("vtuber", 2.9, REPO / "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4"),
+                    ("html", None, None),
+                    ("vtuber", 2.9, REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"),
+                ]
+            else:
+                plan = [
+                    ("vtuber", 2.8, REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"),
+                    ("html", None, None),
+                ]
+            fixed = sum(d for _, d, _ in plan if d is not None)
+            html_d = beat_dur - fixed
+            t = cur_t
+            for k, (kind, d, clip_p) in enumerate(plan):
+                dd = html_d if kind == "html" else d
+                if kind == "vtuber":
+                    lim = min(forward_safe_max_dur(clip_p), probe_duration(clip_p) - 0.25)
+                    if dd + E.XFADE_DUR > lim:
+                        raise RuntimeError(f"dog shorts shot too long {dd:.2f} > {lim:.2f}")
+                    shots.append({"id": f"sh{idx:02d}_{k}_vt", "kind": "vtuber", "clip": clip_p,
+                                  "top_tag": vis["params"].get("tag", "名人訪談 · 喵解讀 EP03"),
+                                  "start": t, "end": t + dd, "dur": dd + E.XFADE_DUR, "xfade": "fade"})
+                else:
+                    shots.append({"id": f"sh{idx:02d}_html", "kind": "html", "scene": "v9_shorts_card",
+                                  "params": vis["params"], "start": t, "end": t + dd,
+                                  "dur": dd + E.XFADE_DUR, "xfade": "fade"})
+                t += dd
+            cur_t += beat_dur
+        elif vis["type"] == "vtuber":
             n_sub = max(1, int(math.ceil(beat_dur / 4.0)))
             sub_d = beat_dur / n_sub
             for k in range(n_sub):
@@ -1554,6 +1585,15 @@ def build_shorts_video(
                     clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx_dog, explicit=b.get("emotion"), repo_root=REPO)
                     vt_idx_dog += 1
                     fb = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
+                if b["speaker"] == "cat":
+                    v3_pool = [REPO / "assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4",
+                               REPO / "assets/vtuber_v3/meow_v3_talk_excited.mp4",
+                               REPO / "assets/vtuber_v3/meow_v3_talk_serious_warning.mp4",
+                               REPO / "assets/vtuber_v3/meow_v3_talk_warm_cta.mp4"]
+                    if b.get("emotion") == "serious_warning":
+                        v3_pool = [v3_pool[2], v3_pool[1], v3_pool[0], v3_pool[3]]
+                    clip_p = v3_pool[vt_idx_cat % len(v3_pool)]
+                    safe_max = forward_safe_max_dur(clip_p)
                 lim_clip = min(safe_max, probe_duration(clip_p) - 0.25)
                 if sub_d + E.XFADE_DUR > lim_clip:
                     clip_p = fb
@@ -1639,8 +1679,31 @@ def build_shorts_video(
 
     # ASS subtitles (kept cleanly in bottom band y~1520-1680, >340px below v9_shorts_card bars y<=1160!)
     cues = build_shorts_verbatim_cues(sbeats, placements, TTS_SHORTS, max_units=10.5)
+    # videoReview fixes: natural break "Strategy 官方帳本顯示" / "截至 2026 年 12 月 21 日";
+    # MarginV 430 safe zone; no burned subtitles on the final end-card.
+    fixed_cues: list[tuple[float, float, str]] = []
+    ci = 0
+    while ci < len(cues):
+        a, b_, txt = cues[ci]
+        if txt == "Strategy" and ci + 1 < len(cues) and cues[ci + 1][2].startswith("官方帳本顯示"):
+            fixed_cues.append((a, cues[ci + 1][1], "Strategy 官方帳本顯示"))
+            if ci + 2 < len(cues) and cues[ci + 2][2].startswith("2026 年 12 月 21 日"):
+                fixed_cues.append((cues[ci + 2][0], cues[ci + 2][1], "截至 " + cues[ci + 2][2]))
+                ci += 3
+            else:
+                ci += 2
+            continue
+        if txt == "截至" and ci + 1 < len(cues):
+            fixed_cues.append((a, cues[ci + 1][1], "截至 " + cues[ci + 1][2]))
+            ci += 2
+            continue
+        fixed_cues.append((a, b_, txt))
+        ci += 1
+    endcard_start = placements[sbeats[-1]["id"]][0]
+    cues = [(a, min(b_, endcard_start), t) for a, b_, t in fixed_cues if a < endcard_start - 0.05]
+    print(f"[SHORTS] end-card starts at {endcard_start:.2f}s; subtitles hidden from there", flush=True)
     ass_path = WORK_DIR / "shorts_subtitles.ass"
-    write_ass_file(cues, ass_path, 1080, 1920, font_size=72, margin_v=400, box=True)
+    write_ass_file(cues, ass_path, 1080, 1920, font_size=72, margin_v=430, box=True)
 
     shorts_mp4 = OUT_DIR / "interview_ep03_saylor_v9_shorts.mp4"
     ass_esc = str(ass_path).replace(":", "\\:")
