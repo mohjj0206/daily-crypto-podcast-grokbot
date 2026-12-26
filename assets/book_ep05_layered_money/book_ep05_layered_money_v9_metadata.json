@@ -1,0 +1,127 @@
+{
+  "episode_id": "book_ep05_layered_money_v9",
+  "playlist": "好書深潛",
+  "visibility": "unlisted",
+  "main": {
+    "title": "【好書深潛 EP05】你的存款只是銀行欠條？《分層貨幣 Layered Money》深度拆解：從1252佛羅倫斯金幣到2026穩定幣美債與比特幣現貨ETF真相！",
+    "description": "你以為存在銀行帳戶裡的台幣或美金，都是你口袋裡實打實的錢嗎？\n今天《好書深潛 EP05》，以太喵 × 比特汪帶你一口氣深度拆解前華爾街美債交易員 Nik Bhatia（尼克・巴提亞）的金融經典神書——《分層貨幣 Layered Money：從黃金和美元到比特幣和央行數位貨幣》！\n\n我們不只完整剖析原著 10 章的「貨幣金字塔」架構，更把【2021 年書中預言】與【2025–2026 真實金融現況】清楚區分、直球對決：\n✅ 1252 年佛羅倫斯金弗羅林為何成為歐洲第一代 Layer 1？\n✅ 1609 年阿姆斯特丹銀行怎麼從 100% 儲備走向秘密挪用破產（四百年前的 FTX）？\n✅ 1971 年尼克森關閉黃金窗口後，美國國債如何篡位坐上 Layer 1 寶座？\n✅ 【2026 現實大反轉】美國禁發 CBDC、簽署《GENIUS Act》，Tether 美債曝險衝破 1,410 億美元！\n✅ 【2026 現實大反轉】貝萊德 IBIT 囤逾 77 萬顆 BTC，現貨 ETF 成了華爾街版「比特幣 Layer 2」？\n✅ 老莫深度剖析：普通投資人必學的「跨層級」資產配置與風控座標！\n\n📌 本集章節時間軸：\n00:00 開場：你的銀行存款，其實只是第二層欠條？\n00:53 第一章：1252 佛羅倫斯金弗羅林——什麼是 Layer 1 第一層貨幣？\n03:55 第二章：匯票、安特衛普貼現與 1609 阿姆斯特丹銀行破產啟示\n07:12 第三章：英格蘭銀行到 1913 聯準會——Fedwire 與四層貨幣金字塔\n10:13 第四章：1933 沒收黃金到 1971 尼克森衝擊——美債如何篡位當上 Layer 1？\n13:48 第五章：失修的美元大廈——歐洲美元、2008 海嘯與 2019 回購市場驚魂\n16:18 第六章：貨幣文藝復興——書中如何把比特幣定位為新世代 Layer 1？\n19:35 第七章：【2021書中 vs. 2026現實】美國禁 CBDC、GENIUS Act 與 USDT 狂買 1,410 億美債\n23:13 第八章：【2021書中 vs. 2026現實】貝萊德 IBIT 現貨 ETF、閃電網路與 2026 雙金字塔\n27:17 第九章：老莫深度剖析——普通投資人的「跨層級」風控與三尺配置法\n30:50 第十章：全書濃縮三大實戰檢核清單與結尾\n\n━━━━━━━━━━━━━━━━━━━━━━\n🔥 幣圈報報專屬安全開戶連結（支援繁體中文）\n👉 台灣合法合規台幣入金首選｜MAX 交易所（推薦碼 31497255）：\nhttps://max.maicoin.com/signup?r=31497255\n👉 全球頂級流動性交易所｜OKX 歐易（推薦碼 56XJG5YH）：\nhttps://www.okx.com/join/56XJG5YH\n━━━━━━━━━━━━━━━━━━━━━━\n\n⚠️ 免責聲明：本頻道所有內容皆為書籍導讀、歷史研究與金融科普分享，不構成任何投資建議。加密貨幣與金融市場波動劇烈，投資前請務必獨立思考並評估自身風險承受能力。\n\n#好書深潛 #分層貨幣 #LayeredMoney #比特幣 #穩定幣 #USDT #美國國債 #現貨ETF #IBIT #幣圈報報 #以太喵 #比特汪 #老莫分析",
+    "tags": [
+      "好書深潛",
+      "分層貨幣",
+      "Layered Money",
+      "Nik Bhatia",
+      "比特幣",
+      "Bitcoin",
+      "穩定幣",
+      "USDT",
+      "USDC",
+      "GENIUS Act",
+      "美國國債",
+      "貝萊德",
+      "IBIT",
+      "比特幣現貨ETF",
+      "閃電網路",
+      "CBDC",
+      "貨幣金字塔",
+      "聯準會",
+      "幣圈報報",
+      "以太喵",
+      "比特汪",
+      "老莫分析",
+      "加密貨幣說書"
+    ],
+    "file_master": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_main.mp4 (TRUNCATED partial from interrupted run, 741s - do not upload)",
+    "file_upload_crf20": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_main_crf20.mp4",
+    "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_thumbnail.jpg",
+    "duration_s": 1939.73,
+    "lufs": -15.08,
+    "chapters": [
+      {
+        "id": "cold_open",
+        "timestamp": "00:00",
+        "title": "開場：你的銀行存款，其實只是第二層欠條？"
+      },
+      {
+        "id": "ch1",
+        "timestamp": "00:53",
+        "title": "第一章：1252 佛羅倫斯金弗羅林——什麼是 Layer 1 第一層貨幣？"
+      },
+      {
+        "id": "ch2",
+        "timestamp": "03:55",
+        "title": "第二章：匯票、安特衛普貼現與 1609 阿姆斯特丹銀行破產啟示"
+      },
+      {
+        "id": "ch3",
+        "timestamp": "07:12",
+        "title": "第三章：英格蘭銀行到 1913 聯準會——Fedwire 與四層貨幣金字塔"
+      },
+      {
+        "id": "ch4",
+        "timestamp": "10:13",
+        "title": "第四章：1933 沒收黃金到 1971 尼克森衝擊——美債如何篡位當上 Layer 1？"
+      },
+      {
+        "id": "ch5",
+        "timestamp": "13:48",
+        "title": "第五章：失修的美元大廈——歐洲美元、2008 海嘯與 2019 回購市場驚魂"
+      },
+      {
+        "id": "ch6",
+        "timestamp": "16:18",
+        "title": "第六章：貨幣文藝復興——書中如何把比特幣定位為新世代 Layer 1？"
+      },
+      {
+        "id": "ch7",
+        "timestamp": "19:35",
+        "title": "第七章：【2021書中 vs. 2026現實】美國禁 CBDC、GENIUS Act 與 USDT 狂買 1,410 億美債"
+      },
+      {
+        "id": "ch8",
+        "timestamp": "23:13",
+        "title": "第八章：【2021書中 vs. 2026現實】貝萊德 IBIT 現貨 ETF、閃電網路與 2026 雙金字塔"
+      },
+      {
+        "id": "ch9",
+        "timestamp": "27:17",
+        "title": "第九章：老莫深度剖析——普通投資人的「跨層級」風控與三尺配置法"
+      },
+      {
+        "id": "ch10",
+        "timestamp": "30:50",
+        "title": "第十章：全書濃縮三大實戰檢核清單與結尾"
+      }
+    ],
+    "file_upload_under_900mb": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_main_upload.mp4",
+    "recommended_upload_file": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_main_upload.mp4",
+    "size_mb": 1169.0,
+    "upload_copy_size_mb": 734.2,
+    "upload_copy_note": "CRF 20 copy is 1169 MB (>900 MB); CRF 24 upload copy is 734 MB, same 1920x1080 30fps CFR, SAR 1:1, -15.1 LUFS. Use the upload copy for YouTube Studio."
+  },
+  "shorts": {
+    "title": "你的銀行存款其實只是「第二層欠條」？《分層貨幣》揭開美債、USDT與比特幣ETF真相！｜好書深潛 EP05 #Shorts #比特幣 #幣圈報報",
+    "description": "你以為銀行帳戶裡的存款，都是你口袋裡實打實的錢嗎？\n《分層貨幣 Layered Money》揭開最扎心真相：你網銀看到的餘額，其實只是金融金字塔的「第二層欠條」！\n👉 點擊下方關聯影片，收看 30 分鐘完整深度拆解（含 2026 穩定幣美債＋貝萊德 IBIT 現貨 ETF 真相＋老莫風控指南）！\n\n🔥 台灣合法台幣入金首選 MAX（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n🔥 全球頂級交易所 OKX（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#Shorts #分層貨幣 #好書深潛 #比特幣 #穩定幣 #美債 #幣圈報報",
+    "tags": [
+      "Shorts",
+      "分層貨幣",
+      "好書深潛",
+      "比特幣",
+      "穩定幣",
+      "USDT",
+      "美債",
+      "IBIT",
+      "幣圈報報"
+    ],
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_book_ep05_layered_money_v9/book_ep05_layered_money_v9_shorts.mp4",
+    "duration_s": 43.66,
+    "lufs": -14.83,
+    "playlist": "好書深潛",
+    "visibility": "unlisted",
+    "size_mb": 23.3
+  },
+  "timing": {
+    "intro_start_s": 48.13,
+    "outro_start_s": 1926.18,
+    "laomo_start_s": 1636.88
+  }
+}
