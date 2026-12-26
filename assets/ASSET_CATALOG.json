@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-22 13:44 UTC+8",
+  "generated": "2026-12-26 20:45 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 502,
-  "total_bytes": 732084096,
+  "total_files": 504,
+  "total_bytes": 732450125,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -635,7 +635,7 @@
       "sha256": "862b84c89858950fb4df817f641a7b9ab7caadadd797da6e43f0c1c1f32addd7",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -646,7 +646,7 @@
       "sha256": "8bfea45788416bf1e0c8ff432253be2bdc7708e220edd52fcd9a28728c9cc92e",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 7.03
     },
     {
@@ -657,7 +657,7 @@
       "sha256": "3036d9f0f61b02bfeaf07a22db2137a9744f1e99c523b87ef28f5e15918e1778",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -668,7 +668,7 @@
       "sha256": "b672c0764661c869b12245c31cc70b4f2c3c53f55a2daa15123cea6245cd0a3b",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -679,7 +679,7 @@
       "sha256": "7afedabaf481ef17050fa8f044f0830b41a6d55da8f2693869b4ca46af6b3122",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -690,7 +690,7 @@
       "sha256": "bd2a7a8842ebb6531310ac86273f33488933966a9dedcfe838cbfc3f3f2e7e26",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -710,7 +710,7 @@
       "sha256": "79932d86992e2ea6fd2a09d7648ca153f8e91a39c4a5f1135b9593346e8a8f9e",
       "width": 1920,
       "height": 1056,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -721,7 +721,7 @@
       "sha256": "cf3f54087017867de9b02f744d4ef66ae531f69cca11aa1434a062c945a41c68",
       "width": 1920,
       "height": 1056,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 7.04
     },
     {
@@ -732,7 +732,7 @@
       "sha256": "75dfeed38ce04889c23e05f788a7ed822c168def82f0a2e173cd73c60206f585",
       "width": 1920,
       "height": 1056,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -761,7 +761,7 @@
       "sha256": "dbaab95473c887c4d0ecf94ffac7956aa65ae104916aa929112fde752eade7d0",
       "width": 1280,
       "height": 704,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -772,7 +772,7 @@
       "sha256": "4a28954800b124231b7e951186ec117e45c439835b111931f45c4e24920f246a",
       "width": 1280,
       "height": 704,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -783,7 +783,7 @@
       "sha256": "1c43fa89bc57528313b2c6cd94e21fae1cb65a64e785ef4091d5483687e20f9f",
       "width": 1280,
       "height": 704,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -880,7 +880,7 @@
       "sha256": "b77af8d72cc36114bebce2f9b727e5ce079af4487fa3b4e09983c35eee183028",
       "width": 960,
       "height": 960,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -900,7 +900,7 @@
       "sha256": "6f226a62246e634918625a6568ad484f1cd2e0d57a9ad287c5033749324c1d0c",
       "width": 960,
       "height": 960,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 3.04
     },
     {
@@ -911,7 +911,7 @@
       "sha256": "b633e441d61b9d84782c7a446c6d37e8f248f53af051463fb61dd72d383b1236",
       "width": 1920,
       "height": 1080,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -922,7 +922,7 @@
       "sha256": "55aa64cf634b39a9e47d61f49a9d00681328138b0f290a4801b9109d013c97ae",
       "width": 960,
       "height": 960,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -942,7 +942,7 @@
       "sha256": "5905b4ab6912f09a73d8e3de18d8fa9d7d45b4652c8527d53f2a9e541aaebf6d",
       "width": 1440,
       "height": 1440,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.08
     },
     {
@@ -953,7 +953,7 @@
       "sha256": "1c39bf27cec4924ebe5df07f5aec401c6c3e1d5c44559c8a37567669fa5a7ddc",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -1027,8 +1027,8 @@
       "sha256": "5eda076876e7b35e8c1f025b012022d916285bd4c1861d146f56960180544254",
       "width": 1280,
       "height": 720,
-      "fps": 30.0,
-      "duration_s": 16.0
+      "fps": 30,
+      "duration_s": 16
     },
     {
       "path": "assets/eth_ep01_long/bank_of_england.jpg",
@@ -1092,7 +1092,7 @@
       "sha256": "2800562757febcc83dfd8b23fd7546a373a7c09445dce5d0b15467a5b3045a98",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1103,7 +1103,7 @@
       "sha256": "a0949e3f3b71a80afcd1c70d9bb31e574161794af34ba9f75cf512a8f49abd4e",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1114,7 +1114,7 @@
       "sha256": "862b84c89858950fb4df817f641a7b9ab7caadadd797da6e43f0c1c1f32addd7",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1125,7 +1125,7 @@
       "sha256": "c87b8d2d603276dc2201270558547826b14ae6e26a7609b0bd5d38442a368571",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1136,7 +1136,7 @@
       "sha256": "c22d60f3e2a6a2fce822187a5b082071165fb8929d9c7e690bdef61e5a0dc275",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1228,7 +1228,7 @@
       "sha256": "b672c0764661c869b12245c31cc70b4f2c3c53f55a2daa15123cea6245cd0a3b",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1239,7 +1239,7 @@
       "sha256": "7afedabaf481ef17050fa8f044f0830b41a6d55da8f2693869b4ca46af6b3122",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -1304,8 +1304,8 @@
       "sha256": "afceae0479efa840fb0b73a7a598889d0e2db9c8303f2321c97ac0deeeff6e43",
       "width": 1280,
       "height": 720,
-      "fps": 25.0,
-      "duration_s": 18.0
+      "fps": 25,
+      "duration_s": 18
     },
     {
       "path": "assets/eth_ep01_long/stablecoin_rails.jpg",
@@ -1672,8 +1672,8 @@
       "sha256": "63ac36d391b92327722b7232bfdf5207d83c5c1b4e29de73e2b5d597fb07ad94",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo/clips/explain-hoodie.mp4",
@@ -1683,8 +1683,8 @@
       "sha256": "cc215ee819337bd1f296c82eebf7241f657f3b455679adb63c87c9527c6cce1c",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo/clips/nod-grey.mp4",
@@ -1694,8 +1694,8 @@
       "sha256": "f3ba87e1cbaef3ea52aacab1d2899862a598490a36c0b04660f1671202828194",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo/clips/tap-grey.mp4",
@@ -1705,8 +1705,8 @@
       "sha256": "77be6e5dff889ea916c0212e867480e9e763f4d6367a2b50853afa0b906312b4",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo/laomo_segment_2026-12-16.json",
@@ -1739,7 +1739,7 @@
       "sha256": "98889564a6824408c8a7c222ff73aa686d111687f40054e81a5904927fe36e45",
       "width": 1216,
       "height": 672,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.03
     },
     {
@@ -1750,8 +1750,8 @@
       "sha256": "63ac36d391b92327722b7232bfdf5207d83c5c1b4e29de73e2b5d597fb07ad94",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo_v2/clips/lean-in-grey.mp4",
@@ -1761,7 +1761,7 @@
       "sha256": "0be82348f4bb7d0ce422d4589f513dceb2ece4e27d606222a82fdef5d9402fb7",
       "width": 1216,
       "height": 672,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.03
     },
     {
@@ -1772,8 +1772,8 @@
       "sha256": "f3ba87e1cbaef3ea52aacab1d2899862a598490a36c0b04660f1671202828194",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo_v2/clips/open-hands-grey.mp4",
@@ -1783,7 +1783,7 @@
       "sha256": "d1e475c19f72f78ab9f1ba89ded9a312fc0c854c5c3238f7d00691ff7f96dcc0",
       "width": 1216,
       "height": 672,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.03
     },
     {
@@ -1794,7 +1794,7 @@
       "sha256": "4df10ae9b49829c8e383c746c6b86d368cf9c47a81d0cd331078d98165867a0d",
       "width": 1216,
       "height": 672,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.03
     },
     {
@@ -1805,7 +1805,7 @@
       "sha256": "62418e4651e07664323d115b53c6eb25b4ed5619552e45d3d2eb348383892c6f",
       "width": 1216,
       "height": 672,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.03
     },
     {
@@ -1816,8 +1816,8 @@
       "sha256": "77be6e5dff889ea916c0212e867480e9e763f4d6367a2b50853afa0b906312b4",
       "width": 1216,
       "height": 672,
-      "fps": 24.0,
-      "duration_s": 10.0
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/mci30_vtuber_clips/cat_solo_shocked_mci30.mp4",
@@ -1862,7 +1862,7 @@
       "sha256": "c5df797160031a6a8ba0b7329b8e2eb511e28df99f1af016067e559266bd2360",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1873,7 +1873,7 @@
       "sha256": "52cf875c57530f10657beb8c21d76d18e9b029b72cd58611bcecaa41615d3dc0",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1884,7 +1884,7 @@
       "sha256": "940190c445161f66afea41fb3207ec1f6b92e7d7eb1b8e43d4f356c9d2136b0b",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1895,7 +1895,7 @@
       "sha256": "35135768bff4b71224304241718da3c81a0927775db657cb38036505dce35031",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1906,7 +1906,7 @@
       "sha256": "e035ba67eb806bf0ba6b41e086d76f76d536e3dfb5c777c7682d94f452ca6b12",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1917,7 +1917,7 @@
       "sha256": "ea4ba5df212e022b60ae8293069e854eb94bd39eb4de1829d5d7ddd5180a0564",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1928,7 +1928,7 @@
       "sha256": "b5949e3d96c414a3732eeef96a777f3329c46669002c5eaf3547dc5b0a234ebe",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -1939,7 +1939,7 @@
       "sha256": "4e1f2277708fd1aa0d6a8b28549c41abb19b173b55ff198379cb3531b86f6cae",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 10.04
     },
     {
@@ -1950,7 +1950,7 @@
       "sha256": "fbd7b3abb1b34b3be0fc1e16cfb779a67841085a987c6c94838a50e40e065015",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -1961,7 +1961,7 @@
       "sha256": "0bf95004b9da761c624ad1b7209c21d4e35ccd64a64398a1f707b332146684c9",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 9.97
     },
     {
@@ -1972,7 +1972,7 @@
       "sha256": "1aa1551e55819de5387e6f48f5d9bc0d2d8432b3f88f3a512d6c138c942c6825",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -1983,7 +1983,7 @@
       "sha256": "82750eb643689795d2f04ac414e868bb6043ef76119d77c9228d295a274beab6",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -1994,7 +1994,7 @@
       "sha256": "aa248f294d01d3d045488b1df50aa6c4a71ca9430ff5f69ddb09ee324f1e60cd",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -2005,7 +2005,7 @@
       "sha256": "a9dac6ea2ced3556075e52b8739f1b95ed22c2340031fb2cc0e25a8d144300f7",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -2016,7 +2016,7 @@
       "sha256": "8fd78983d45f114057fe50ee1e88cb3592408afc8c1c5f2888f0a1e6a00a37a0",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -2027,7 +2027,7 @@
       "sha256": "a3faa21f0c1bd9016f7b0905e922939075e19968a1449e80d4d274f8eb5fefcb",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 5.97
     },
     {
@@ -2789,8 +2789,8 @@
       "sha256": "5eda076876e7b35e8c1f025b012022d916285bd4c1861d146f56960180544254",
       "width": 1280,
       "height": 720,
-      "fps": 30.0,
-      "duration_s": 16.0
+      "fps": 30,
+      "duration_s": 16
     },
     {
       "path": "assets/scene_library/videos/federal_reserve_dallas.mp4",
@@ -2833,8 +2833,8 @@
       "sha256": "6bf53935d64a21cbe4660f6f8640e2a586a11547a22b9931cbd7cc519b12e79d",
       "width": 1280,
       "height": 720,
-      "fps": 25.0,
-      "duration_s": 15.0
+      "fps": 25,
+      "duration_s": 15
     },
     {
       "path": "assets/scene_library/videos/server_room.mp4",
@@ -2844,8 +2844,8 @@
       "sha256": "afceae0479efa840fb0b73a7a598889d0e2db9c8303f2321c97ac0deeeff6e43",
       "width": 1280,
       "height": 720,
-      "fps": 25.0,
-      "duration_s": 18.0
+      "fps": 25,
+      "duration_s": 18
     },
     {
       "path": "assets/scene_library/videos/ticker_board.mp4",
@@ -2855,8 +2855,8 @@
       "sha256": "d056cb84729cf43c4e56af45908d1a65473165708853dc9d1b2c504028192a98",
       "width": 1280,
       "height": 720,
-      "fps": 25.0,
-      "duration_s": 16.0
+      "fps": 25,
+      "duration_s": 16
     },
     {
       "path": "assets/scene_library/videos/trading_screens_heatmap.mp4",
@@ -2866,8 +2866,8 @@
       "sha256": "1c6f0ecdd61d3d987bc5510d7439effb94a2312d0f67ba4edebc22c8debb7535",
       "width": 1280,
       "height": 720,
-      "fps": 50.0,
-      "duration_s": 20.0
+      "fps": 50,
+      "duration_s": 20
     },
     {
       "path": "assets/scene_library/videos/us_capitol_dome.mp4",
@@ -2877,8 +2877,8 @@
       "sha256": "a73b2fcf7c27ea00018d0f7bb2e06f9c237faf8e7f998e2a4c9a85f423bcdbb2",
       "width": 1280,
       "height": 720,
-      "fps": 30.0,
-      "duration_s": 18.0
+      "fps": 30,
+      "duration_s": 18
     },
     {
       "path": "assets/scene_library/videos/wall_street_nyse_street.mp4",
@@ -2910,8 +2910,8 @@
       "sha256": "574c14117448105481a3031253f46d97f8074656a0ac9e5203305c8e9abf08ef",
       "width": 1280,
       "height": 720,
-      "fps": 30.0,
-      "duration_s": 11.0
+      "fps": 30,
+      "duration_s": 11
     },
     {
       "path": "assets/scene_library/videos/white_house.mp4",
@@ -2921,8 +2921,8 @@
       "sha256": "c164a93f2596974f7c3e0b36714e98590fdb3d9cfffc6542454e687727b5a732",
       "width": 1280,
       "height": 720,
-      "fps": 30.0,
-      "duration_s": 18.0
+      "fps": 30,
+      "duration_s": 18
     },
     {
       "path": "assets/sol_ep02_long/sol_firedancer_engine.jpg",
@@ -3240,7 +3240,7 @@
       "sha256": "b3e33015e46f70dc42e99021a6e49133b788e6276e56249e678258548a2a6665",
       "width": 720,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -3251,7 +3251,7 @@
       "sha256": "7c6847aa4361b31794483ef4426bc060b31f304d4230a9a65975b105c0aaf757",
       "width": 720,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -3262,7 +3262,7 @@
       "sha256": "bf31862a7aadd8c342ef28fcce84b34b986fdc6ee2ab0943069f4f85059fffc2",
       "width": 720,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -3273,7 +3273,7 @@
       "sha256": "310237080c687beeefdc5a6302ccce19fc3989c08d7a0fe8ff8e29274368b1ec",
       "width": 720,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -3284,7 +3284,7 @@
       "sha256": "70196eb26bbf9bea541a65459ca29f35c688491a661cd45a3b69a1688433efcb",
       "width": 720,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -3295,7 +3295,7 @@
       "sha256": "1f3752371f2e14416d1ecf2856b69be8def09bc6c625220d3e1b61032c25e59f",
       "width": 720,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 5.04
     },
     {
@@ -3531,7 +3531,7 @@
       "sha256": "b42ef968d583d4af4f21c2eb3155586712ec08bfbf7bd58edbbd6d06a0840eb8",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -3542,7 +3542,7 @@
       "sha256": "9ac4527e40b31820b3a7592fdfb760a1edd9b49a0c21f43d1595cc44e3b3e031",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -3553,7 +3553,7 @@
       "sha256": "64040c8a36940eedd56cae4e3b316ad3118a3e1762ee75c65eb9958ec72b33aa",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -3564,7 +3564,7 @@
       "sha256": "2b85ba920f1808378f02e3bbe5339ffca6b6d7ea4f9a19d4428f64619e7d5d6d",
       "width": 1280,
       "height": 720,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -3593,7 +3593,7 @@
       "sha256": "66ef9224c335844b2761494072b519a29d116bc0728d6b2428d55a65886c74b1",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3604,7 +3604,7 @@
       "sha256": "eb6334c551f432df74119b91e7b06ad6bde57396e69fa0c72c557cb94b8f2f97",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3615,7 +3615,7 @@
       "sha256": "a415a62b7ce5f0c109ab880c97db9020cb56cbddd7c4931a456bb178ad63904d",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3626,7 +3626,7 @@
       "sha256": "c55c63c5931cb0c31c799b2603a970c865f6d7f76090bf457192024c5ec0f8dd",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3637,7 +3637,7 @@
       "sha256": "da6c43bf11fede696da1364b18a5bd6ba716221a6780bb4ddc2607391ebddc52",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3648,7 +3648,7 @@
       "sha256": "4488ff7f24d72e3cace5d1c893d4ccd10ed20496d8741465aecb5bf8ef4ad0e4",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3659,7 +3659,7 @@
       "sha256": "0399dbd97a827d4728f6774f14a964be470dab68c82162cb54a116a02561e6b2",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3670,7 +3670,7 @@
       "sha256": "e11300994ec4e92105b9c477f27251ba2856abf4789edf1a9f20548e34138b23",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3681,7 +3681,7 @@
       "sha256": "af39ec1fc3564573867262017d840ae126faf97fb92b135dfbae0b629959bb66",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3692,7 +3692,7 @@
       "sha256": "fbf5b0281d997906b7930e2b2908b663c6be1e0c95b520b6268ba42a6c18b5fc",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3703,7 +3703,7 @@
       "sha256": "93b2b8fff5f4dbce84e3d639d32a27037565fee8e55d64552a4fc56ca9acbd4c",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3714,7 +3714,7 @@
       "sha256": "01636498dba395cb649c65882df27c64e2be08ff57045ea9b6766bc9755a4cf6",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3725,7 +3725,7 @@
       "sha256": "215262b8df11c442ddb623d7f60878544fdc9ee6069a06bd2d0ab84d65fbf17f",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3736,7 +3736,7 @@
       "sha256": "ad945e77b98aa9c01310a1d714aa9198b0e55cb3ce93bae52f6314e1f7bd132e",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3747,7 +3747,7 @@
       "sha256": "bbd8d09a55937fd78918d1c29ad16114d21ad8d6f383b81d7d9f688bd60eb763",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3758,7 +3758,7 @@
       "sha256": "1f559b92773fc479b436ea4065535e507a8ad3647df74bf85877201967ae81a7",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3769,7 +3769,7 @@
       "sha256": "835414bf7b3cf985f40c8f6fc880fe05a1d841ee2960973d6fce58f5b646e69e",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3780,7 +3780,7 @@
       "sha256": "642bfd4afa72c9570a6da24b4b51e8c0e0c36cea8f6e266c8496746530857f53",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3791,7 +3791,7 @@
       "sha256": "c5a9e27790b6aead85199099963c782af4fdb91b6a9ab81ae2d41622a1073dc1",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3802,7 +3802,7 @@
       "sha256": "4431fc5d6fbac637e0a4d282320ab8a8a42abb69b130b21beff33ff3783f07b4",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -3813,7 +3813,7 @@
       "sha256": "cee7a9e22bddf03db86e15862c75994ae304ece5883f99ff9117eb8ac127873f",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3824,7 +3824,7 @@
       "sha256": "53a34a4b817ca47ceecb1d3224cd8a8d4ec6b3fa9daeef73a6f3ef72d756e937",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3835,7 +3835,7 @@
       "sha256": "cf6e4f786f129d01f9c2377b237c5d92b867248dfd6649fccac3765a8fb1d45b",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3846,7 +3846,7 @@
       "sha256": "f0108da0c1fb47d61893b8f4cbd2483c0ab9d7d06f09081c7b2143358b371cb6",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3857,7 +3857,7 @@
       "sha256": "49ebf77a39b086fc2803e3ecda1c66f225e496345e3a6884167f98c20198090c",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3868,7 +3868,7 @@
       "sha256": "e4c53c0764ad62065e1054084062edb5b25861abbe3ffc1b52944eeb9c7d803e",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3879,7 +3879,7 @@
       "sha256": "afce0ec8627a018edddc251aa55735ab38b8a34fe696fa5aca148a28b6d53763",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3890,7 +3890,7 @@
       "sha256": "5d15a1e6986f4ca4c9089fd2844cc93eed2068820c7afafee8a4334f915beebe",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3901,7 +3901,7 @@
       "sha256": "8d86f860edd6ab57331d5790c3a134a705f0ed3b552061d407a4c12f11d48ebe",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3912,7 +3912,7 @@
       "sha256": "af367f844aed831ba6381e0498e18561eff70058a0ce9adaf59289009abb0a2d",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3923,7 +3923,7 @@
       "sha256": "7cee5598c382395c3295f0664d1e2e6ec041fc71051f652865a6f2418292c4c2",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3934,7 +3934,7 @@
       "sha256": "62b807424568447b0644f37e0d8b16a866e36f1449d2af6cb3f44c3923f9d25c",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3945,7 +3945,7 @@
       "sha256": "ad8cf619d89e4a9ac6d6fa814eec2696e62750ad5773ba9f552587b5595b788e",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3956,7 +3956,7 @@
       "sha256": "34b422b2200a0e1799046d159d076a76bdf74bef885d8016782f8292ec057537",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3967,7 +3967,7 @@
       "sha256": "90e118818166f8d939705e7b726a9965c95568283aa3a7eee96ce6b0df3a2e4d",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3978,7 +3978,7 @@
       "sha256": "88e1eae882607db08ca870eef8895eb2eda10e7cf464bc9490da883f09027df4",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -3989,7 +3989,7 @@
       "sha256": "3706e21b19a4bbfdb86909e8a384a1012f6aaa29d17da99001804356a833c491",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -4000,7 +4000,7 @@
       "sha256": "31e013d503ce3b239019ad25483ba751698698793563580b9ad97bac854385e1",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -4011,7 +4011,7 @@
       "sha256": "065f80b0344254977caa3aa23edd06a614870a94322f8c5d4c62285e26ae4e1f",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -4022,7 +4022,7 @@
       "sha256": "0605f2c54259c83445faa947af7b69a30d7144d4fc59cb49616f6e8ef24d4adb",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -4033,7 +4033,7 @@
       "sha256": "9f58b71d228c056002a8c59fec207a6a4ff8efa5ba415daadb6c1fcdbdff4a68",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -4044,7 +4044,7 @@
       "sha256": "1b7dbbe30512e9cd77a5497792c69a1bf241e3f0566394a61a3473c1b4535738",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 8.04
     },
     {
@@ -4397,7 +4397,7 @@
       "sha256": "6e74d6db89af2eec8a83fb127f999c030c47f10ea97ae2070ded8dc47d03a3ec",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -4408,7 +4408,7 @@
       "sha256": "097d590b96cf061c594a2e7e8b48e5e7b6fdcdc819e1cd1488e242a122730f66",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -4419,7 +4419,7 @@
       "sha256": "cc1b64223fbb7bf6b13e54263db27d3875578fb63a3c236ede6c874da3beaebc",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -4430,7 +4430,7 @@
       "sha256": "623b6eaaee0273a736d8db8ab0e6d8d93a2a4609e89dea3ca55a3b59662726f5",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -4441,7 +4441,7 @@
       "sha256": "295d9b741aeafe0d3266c780f976d565f69634bc99dc8757421bb1d21bb6c820",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -4452,7 +4452,7 @@
       "sha256": "35310bfa9f4feacead7eca0a76379d438a7127e5d11f578865ab9656d8af2e1f",
       "width": 1920,
       "height": 1080,
-      "fps": 30.0,
+      "fps": 30,
       "duration_s": 6.03
     },
     {
@@ -4479,7 +4479,7 @@
       "sha256": "4220bb0d0a8cceaf1ba65bb488db4c3851fd0b1475ea02f3e9060d12118e9dfa",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -4490,7 +4490,7 @@
       "sha256": "55ccde7028dc022b5c02873d54a01652e8c9e93be249af9e8757d0ac3c8f4533",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -4501,7 +4501,7 @@
       "sha256": "54c81ea0ba5f8fdf56ec4431d544ec9f4759f2590f4c5388355541e386bcaf36",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -4512,7 +4512,7 @@
       "sha256": "e6703c9b4a98bca67145cb3dd89aa6713e74a81dfb8390428259faccddd35986",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -4523,7 +4523,7 @@
       "sha256": "5090b1f5288932160dbd8ff44372823e28e985b99039e080ea80d8be1540f7fe",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
     },
     {
@@ -4534,8 +4534,26 @@
       "sha256": "f7677a1e4fc346ebc7ec6de8e6d80fe32d816cbc7f39a13e59af8ced0e651761",
       "width": 1920,
       "height": 1088,
-      "fps": 24.0,
+      "fps": 24,
       "duration_s": 6.04
+    },
+    {
+      "path": "assets/evolution_c9/c9_wallstreet_etf_tides_3d.jpg",
+      "folder": "evolution_c9",
+      "file_type": "jpg",
+      "size_bytes": 248918,
+      "sha256": "5799a0e5f5bf8f1af98319d38e93549c531293248d2abe8f4f350e03b5c82b4e",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "assets/evolution_c9/c9_zoom_lens_macro_desk_3d.jpg",
+      "folder": "evolution_c9",
+      "file_type": "jpg",
+      "size_bytes": 117111,
+      "sha256": "da0ad88ce833ac12f080fe64fd266b828893b928314b990639695c7dc66d2004",
+      "width": 1920,
+      "height": 1080
     }
   ]
 }

@@ -2,9 +2,9 @@
 
 > **生成新素材前，請先查這份目錄（assets/ASSET_CATALOG.json / ASSET_CATALOG.md）與 GitHub `assets/`，確認沒有可直接使用、且本集尚未用過的素材，才自行生成。所有生成或收集的素材都要存回 GitHub；同一部影片中每個 B-roll／照片／插播素材最多只能出現一次。**
 
-Branch: `feat/vtuber-30fps-engine-v2` · Generated: 2026-12-21 (Asia/Taipei)
+Branch: `feat/vtuber-30fps-engine-v2` · Generated: 2026-12-26 (Asia/Taipei)
 
-Total files: **480** · Total size: **692.4 MB** (JSON catalog: 480 files / 726,054,062 bytes, incl. Cycle 6 archive)
+Total files: **504** · Total size: **698.5 MB** (JSON catalog: 504 files / 732,450,125 bytes, incl. Cycle 6 & Cycle 9 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -665,3 +665,8 @@ Note: gitignored download caches (`assets/media_library/`, `assets/coin_icons/`,
 - assets/btc_eth_2027_bottom/btc_eth_extreme_fear_dawn.jpg (1280x720, jpg)
 - assets/btc_eth_2027_bottom/btc_eth_glamsterdam_upgrade.jpg (1280x720, jpg)
 - assets/btc_eth_2027_bottom/thumb_btc_eth_2027_bottom.jpg (1280x720, jpg)
+
+## evolution_c9 (Cycle 9 Self-Learning 3D Visuals, 2026-12-26)
+
+- `assets/evolution_c9/c9_wallstreet_etf_tides_3d.jpg` (248,918 bytes, 1920×1080) — 3D 電影感華爾街資本暗色建築 × 綠進紅出光流（ETF 籌碼分歧 B-roll）
+- `assets/evolution_c9/c9_zoom_lens_macro_desk_3d.jpg` (117,111 bytes, 1920×1080) — 3D 光學放大鏡局部綠柱 × 宏觀紅海隱喻（Zoom-Out Reveal 開場 B-roll）
