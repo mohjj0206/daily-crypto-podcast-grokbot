@@ -20,6 +20,10 @@ from .series_registry import (
     validate_laomo_pacing,
     validate_script_rules,
 )
+from .series_video_builder import (
+    build_series_companion_shorts_mp4,
+    build_series_main_mp4,
+)
 from .series_studio_renderers import (
     render_bitdog_talks_stage_frame,
     render_celebrity_interview_frame,
@@ -120,6 +124,9 @@ def main() -> None:
     ap.add_argument("--series", choices=sorted(SEVEN_SERIES), help="Target series ID")
     ap.add_argument("--validate", type=Path, default=None, help="Optional episode JSON to validate")
     ap.add_argument("--smoke-render", type=Path, default=None, help="Output directory for 1920x1080 smoke PNG")
+    ap.add_argument("--build-mp4", type=Path, default=None, help="Output path for real 1920x1080@30fps branded MP4")
+    ap.add_argument("--shorts-out", type=Path, default=None, help="Output path for real 1080x1920@30fps 9:16 Shorts MP4")
+    ap.add_argument("--fast-smoke", action="store_true", help="Short fast-smoke duration for CI/verification builds")
     args = ap.parse_args()
 
     if args.export_schedule:
@@ -138,6 +145,13 @@ def main() -> None:
         if args.smoke_render:
             png = smoke_render_series(args.series, args.smoke_render)
             print(f"Smoke rendered: {png}")
+        if args.build_mp4:
+            ep_data = json.loads(args.validate.read_text(encoding="utf-8")) if (args.validate and args.validate.exists()) else None
+            mp4_rep = build_series_main_mp4(args.series, args.build_mp4, episode_data=ep_data, fast_smoke=args.fast_smoke)
+            print(json.dumps(mp4_rep, ensure_ascii=False, indent=2))
+        if args.shorts_out:
+            sh_rep = build_series_companion_shorts_mp4(args.series, args.shorts_out, fast_smoke=args.fast_smoke)
+            print(json.dumps(sh_rep, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

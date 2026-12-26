@@ -32,7 +32,7 @@ class TestEp09(unittest.TestCase):
         self.assertIn("beginner_course_branding",src)
         self.assertIn('build_narration_subtitle_pages(b["tts"]',src)
         # uniform rate all speakers
-        self.assertEqual(src.count('"+8%"'),3)
+        self.assertEqual(src.count('"+8%"'),2); self.assertIn('"-10%"', src)
     def test_claim_gate_ep09(self):
         import subprocess, sys
         r=subprocess.run([sys.executable,"scripts/claim_screenshot_gate.py","beginner_btc_09"],capture_output=True,text=True)

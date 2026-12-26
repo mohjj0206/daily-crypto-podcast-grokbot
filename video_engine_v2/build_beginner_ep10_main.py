@@ -54,7 +54,7 @@ OUTRO_MP3 = REPO_ROOT / "outro.mp3"
 VOICES = {
     "cat": ("zh-TW-HsiaoChenNeural", "+8%", "+0Hz"),
     "dog": ("zh-TW-YunJheNeural", "+8%", "+0Hz"),
-    "laomo": ("zh-TW-YunJheNeural", "+8%", "+0Hz"),
+    "laomo": ("zh-TW-YunJheNeural", "-10%", "+0Hz"),
 }
 
 EXT_SPEAKER_STYLE = dict(SPEAKER_STYLE)

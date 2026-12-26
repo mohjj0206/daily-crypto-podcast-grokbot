@@ -167,5 +167,32 @@ class TestSevenSeriesV2(unittest.TestCase):
             self.assertEqual(arr_p.shape, (1080, 1920, 3))
 
 
+    def test_laomo_v2_and_beginner_ep09_ep10_use_slow_calm_rate(self):
+        from video_engine_v2 import laomo_v2
+        self.assertEqual(validate_laomo_pacing(laomo_v2.DEFAULT_RATE), [])
+        for ep in ("05", "06", "07", "08", "09", "10"):
+            src = Path(f"video_engine_v2/build_beginner_ep{ep}_main.py").read_text(encoding="utf-8")
+            self.assertIn('"laomo": ("zh-TW-YunJheNeural", "-10%", "+0Hz")', src, f"EP{ep} Laomo must be -10%")
+
+    def test_real_end_to_end_mp4_and_companion_shorts_build(self):
+        from video_engine_v2.series_video_builder import (
+            build_series_companion_shorts_mp4,
+            build_series_main_mp4,
+            ensure_natural_subscribe_cta,
+        )
+        injected = ensure_natural_subscribe_cta([{"title": "T", "subtitle": "純數據拆解"}], "bitdog_talks")
+        self.assertIn("訂閱", injected[0]["subtitle"])
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            main_rep = build_series_main_mp4("miaodong_crypto", td_p / "main.mp4", fast_smoke=True)
+            self.assertEqual(main_rep["probe"]["width"], 1920)
+            self.assertEqual(main_rep["probe"]["height"], 1080)
+            self.assertTrue(main_rep["probe"]["has_audio"])
+            sh_rep = build_series_companion_shorts_mp4("bitdog_talks", td_p / "shorts.mp4", fast_smoke=True)
+            self.assertEqual(sh_rep["probe"]["width"], 1080)
+            self.assertEqual(sh_rep["probe"]["height"], 1920)
+            self.assertTrue(sh_rep["probe"]["has_audio"])
+
+
 if __name__ == "__main__":
     unittest.main()

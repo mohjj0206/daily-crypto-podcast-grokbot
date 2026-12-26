@@ -44,6 +44,7 @@ SCREEN_QUAD = [(1087, 186), (1870, 58), (1862, 812), (1091, 738)]
 SCREEN_BBOX = (1050, 40, 1900, 830)
 
 DEFAULT_VOICE = "zh-TW-YunJheNeural"
+DEFAULT_RATE = "-8%"
 DEFAULT_PITCH = 0.68
 DEFAULT_PAUSE = 0.35
 MAX_PAUSE = 0.60
@@ -484,9 +485,10 @@ def azure_tts(text: str, voice: str, out_mp3: Path) -> bool:
     region = os.environ.get("AZURE_SPEECH_REGION", "").strip()
     if not key or not region:
         return False
+    from xml.sax.saxutils import escape as _xml_escape
     ssml = (
         f"<speak version='1.0' xml:lang='zh-TW'>"
-        f"<voice name='{voice}'>{text}</voice></speak>"
+        f"<voice name='{voice}'><prosody rate='{DEFAULT_RATE}'>{_xml_escape(text)}</prosody></voice></speak>"
     ).encode("utf-8")
     url = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
     req = urllib.request.Request(
@@ -514,7 +516,7 @@ def edge_tts_synth(text: str, voice: str, out_mp3: Path, retries: int = 4) -> bo
     import edge_tts
 
     async def _go() -> None:
-        comm = edge_tts.Communicate(text=text, voice=voice, rate="+0%")
+        comm = edge_tts.Communicate(text=text, voice=voice, rate=DEFAULT_RATE)
         await comm.save(str(out_mp3))
 
     last_err: Exception | None = None

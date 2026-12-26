@@ -39,7 +39,7 @@ class TestEp10(unittest.TestCase):
         self.assertIn("AZURE_SPEECH_KEY",src); self.assertNotIn("zh-CN-",src)
         self.assertIn("beginner_course_branding",src)
         self.assertIn('build_narration_subtitle_pages(b["tts"]',src)
-        self.assertEqual(src.count('"+8%"'),3)
+        self.assertEqual(src.count('"+8%"'),2); self.assertIn('"-10%"', src)
         self.assertIn("zh-TW-HsiaoChenNeural",src); self.assertIn("zh-TW-YunJheNeural",src)
     def test_claim_gate_ep10(self):
         import subprocess, sys
