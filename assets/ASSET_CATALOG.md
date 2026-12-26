@@ -670,3 +670,20 @@ Note: gitignored download caches (`assets/media_library/`, `assets/coin_icons/`,
 
 - `assets/evolution_c9/c9_wallstreet_etf_tides_3d.jpg` (248,918 bytes, 1920×1080) — 3D 電影感華爾街資本暗色建築 × 綠進紅出光流（ETF 籌碼分歧 B-roll）
 - `assets/evolution_c9/c9_zoom_lens_macro_desk_3d.jpg` (117,111 bytes, 1920×1080) — 3D 光學放大鏡局部綠柱 × 宏觀紅海隱喻（Zoom-Out Reveal 開場 B-roll）
+
+## vtuber_v3 (以太喵 × 比特汪 expressive 30fps pack, 2026-12-27)
+
+Reusable emotion clips generated from the channel originals cat_single.png and dog_single.png. Router: video_engine_v2/vtuber_emotion_router.py.
+
+- assets/vtuber_v3/manifest.json (4,897 bytes)
+- assets/vtuber_v3/meow_v3_listen_nod.mp4 (1,348,745 bytes, 1280x720, 30fps, 4.867s)
+- assets/vtuber_v3/meow_v3_talk_excited.mp4 (2,683,835 bytes, 1280x720, 30fps, 5.7s)
+- assets/vtuber_v3/meow_v3_talk_serious_warning.mp4 (1,729,234 bytes, 1280x720, 30fps, 5.967s)
+- assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4 (4,792,057 bytes, 1280x720, 30fps, 11.333s)
+- assets/vtuber_v3/meow_v3_talk_warm_cta.mp4 (3,579,367 bytes, 1280x720, 30fps, 10.433s)
+- assets/vtuber_v3/vtuber_v3_showcase.mp4 (32,065,535 bytes, 1280x720, 30fps, 89.467s)
+- assets/vtuber_v3/woof_v3_listen_nod.mp4 (4,113,559 bytes, 1280x720, 30fps, 11.1s)
+- assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4 (4,576,086 bytes, 1280x720, 30fps, 11.933s)
+- assets/vtuber_v3/woof_v3_talk_confident.mp4 (5,319,669 bytes, 1280x720, 30fps, 11.933s)
+- assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4 (3,969,476 bytes, 1280x720, 30fps, 11.333s)
+- assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4 (2,728,849 bytes, 1280x720, 30fps, 4.867s)

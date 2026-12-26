@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-26 20:45 UTC+8",
+  "generated": "2026-12-27 01:43 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 504,
-  "total_bytes": 732450125,
+  "total_files": 516,
+  "total_bytes": 799361434,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4554,6 +4554,134 @@
       "sha256": "da0ad88ce833ac12f080fe64fd266b828893b928314b990639695c7dc66d2004",
       "width": 1920,
       "height": 1080
+    },
+    {
+      "path": "assets/vtuber_v3/manifest.json",
+      "folder": "vtuber_v3",
+      "file_type": "json",
+      "size_bytes": 4897,
+      "sha256": "23bb16de497e6b42eef4bd3c28d9129846bbd798a30354dbc77a1eddb8fafd2d"
+    },
+    {
+      "path": "assets/vtuber_v3/meow_v3_listen_nod.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 1348745,
+      "sha256": "809b298c2f21af7885ca90932eeb86fd2eb56cb13785016a630b66a40b250d60",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 4.867
+    },
+    {
+      "path": "assets/vtuber_v3/meow_v3_talk_excited.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 2683835,
+      "sha256": "5be33870cffbae81610c38c2c44171a96441f210dcd2bc1f9aaea2a88af4701f",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 5.7
+    },
+    {
+      "path": "assets/vtuber_v3/meow_v3_talk_serious_warning.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 1729234,
+      "sha256": "5e001fe01b340e572e61af43d48a8374a748ccc6c15da7f770af512825b7d6b7",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 5.967
+    },
+    {
+      "path": "assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 4792057,
+      "sha256": "9b75b37442d917ce9452a6acb1045ae49bdefdadabb62e9e72611d401944e588",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 11.333
+    },
+    {
+      "path": "assets/vtuber_v3/meow_v3_talk_warm_cta.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 3579367,
+      "sha256": "206b80a2bc59ceb437d7c1e51df5ee961e231efa0cda3b504c730d8ecc5be08c",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 10.433
+    },
+    {
+      "path": "assets/vtuber_v3/vtuber_v3_showcase.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 32065535,
+      "sha256": "c2dc7e975ac08643befc5d555103efdc282a3319898abbc81f00cabae8167c22",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 89.467
+    },
+    {
+      "path": "assets/vtuber_v3/woof_v3_listen_nod.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 4113559,
+      "sha256": "c1bcb90bb7035cef6f51fa644a98eed8cd168b084c928811a41771c1fd2143a2",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 11.1
+    },
+    {
+      "path": "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 4576086,
+      "sha256": "cedfdc32b87a43b10f9ba7fa03f69ae59c4e2c9dc95e5e423594082eeec471b9",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 11.933
+    },
+    {
+      "path": "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 5319669,
+      "sha256": "aa8a9f8d68cc11e1b897744b41e4196794bba125e7cfdfe60225f5199f861a57",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 11.933
+    },
+    {
+      "path": "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 3969476,
+      "sha256": "7ed5a4d0d6f4113fdaeefdb5245455335a1e3ded74d5c56a03db4f7ee3c14f80",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 11.333
+    },
+    {
+      "path": "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+      "folder": "vtuber_v3",
+      "file_type": "mp4",
+      "size_bytes": 2728849,
+      "sha256": "266600c3f7ab45a3d87a5c414c97f3406a120ba2c1d4f5d19bfc946d4c2916a7",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration_s": 4.867
     }
   ]
 }
