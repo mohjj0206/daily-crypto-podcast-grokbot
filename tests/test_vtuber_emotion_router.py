@@ -113,5 +113,27 @@ class SpeechAndSpeakerSwitchTests(unittest.TestCase):
         self.assertEqual(routed["meow"][1]["state"], "talk")
 
 
+
+
+class Mixed30FpsAndForwardSliceTests(unittest.TestCase):
+    def test_forward_safe_max_dur_enforces_first_half(self):
+        from video_engine_v2.vtuber_emotion_router import forward_safe_max_dur
+        self.assertLessEqual(forward_safe_max_dur("woof_v3_talk_confident.mp4"), 5.5)
+        self.assertLessEqual(forward_safe_max_dur("woof_v3_talk_shocked_drama.mp4"), 4.7)
+        self.assertLessEqual(forward_safe_max_dur("woof_v3_listen_nod.mp4"), 5.3)
+
+    def test_select_mixed_30fps_clip_rotates_old_and_new(self):
+        from video_engine_v2.vtuber_emotion_router import select_mixed_30fps_clip
+        c0, d0, e0 = select_mixed_30fps_clip("woof", "這裡要提醒風險，分析數據", shot_index=0)
+        c1, d1, e1 = select_mixed_30fps_clip("woof", "這裡要提醒風險，分析數據", shot_index=1)
+        self.assertEqual(e0, "serious_analysis")
+        self.assertEqual(e1, "serious_analysis")
+        self.assertIn("vtuber_v3", str(c0))
+        self.assertNotEqual(c0, c1)
+        self.assertTrue(c0.exists() and c1.exists())
+        self.assertLessEqual(d0, 5.5)
+        self.assertLessEqual(d1, 5.5)
+
+
 if __name__ == "__main__":
     unittest.main()

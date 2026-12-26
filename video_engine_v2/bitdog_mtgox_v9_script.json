@@ -1,0 +1,1612 @@
+{
+  "episode_id": "bitdog_ep06_mtgox_v9",
+  "series": "比特汪開講",
+  "title": "【比特汪開講 EP06】85萬顆比特幣一夜蒸發！門頭溝 Mt. Gox 世紀懸案：被迫鎖倉十年反賺20倍？",
+  "shorts_title": "被偷85萬顆比特幣，十年後受害者卻哭著感謝駭客？！門頭溝世紀懸案｜比特汪開講 EP06 #Shorts #比特幣 #幣圈報報",
+  "chapters": [
+    {
+      "id": "cold_open",
+      "title": "開場：85 萬顆比特幣一夜蒸發的魔幻反轉",
+      "start_beat": "b01"
+    },
+    {
+      "id": "ch1",
+      "title": "第一章：從魔法風雲會卡片站，變身全球 70% 幣圈央行",
+      "start_beat": "b05"
+    },
+    {
+      "id": "ch2",
+      "title": "第二章：東京澀谷的草台班子——PHP 線上直改與幽靈機器人",
+      "start_beat": "b13"
+    },
+    {
+      "id": "ch3",
+      "title": "第三章：2014 黑色二月與「舊硬碟撿回 20 萬顆」名場面",
+      "start_beat": "b22"
+    },
+    {
+      "id": "ch4",
+      "title": "第四章：十年鏈上追兇——俄羅斯駭客與 BTC-e 洗錢網",
+      "start_beat": "b31"
+    },
+    {
+      "id": "ch5",
+      "title": "第五章：被迫鑽石手反賺 20 倍！2026 最新延至 2027 還款進度",
+      "start_beat": "b38"
+    },
+    {
+      "id": "ch6",
+      "title": "第六章：老莫深度剖析與幣圈人必守的三條保命鐵律",
+      "start_beat": "b44"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "想像一下，有一天早上你睡眼惺忪打開手機，發現全球最大的比特幣交易所網頁變成一片全白，裡面八十五萬顆比特幣憑空蒸發，你的全部身家一秒歸零！",
+      "display_sub": "想像一下，有一天早上打開手機，全球最大的比特幣交易所變成一片全白，85 萬顆比特幣憑空蒸發，你的身家一秒歸零！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "shatter",
+          "headline": "85 萬顆比特幣一夜蒸發",
+          "accent": [
+            244,
+            63,
+            94
+          ]
+        },
+        {
+          "type": "html",
+          "scene": "v9_kpi_slam",
+          "params": {
+            "tag": "CASE #06｜MT. GOX",
+            "accent": "#f43f5e",
+            "headline": "2014.02 幣圈史上最慘烈災難",
+            "kpi_top": "帳面失蹤比特幣總量",
+            "kpi_value": "850,000 BTC",
+            "kpi_num": 850000,
+            "kpi_suffix": " BTC",
+            "kpi_sub": "佔當時全球流通量約 7%",
+            "kpi_note": "當時市值約 4.5–4.7 億美元",
+            "points": [
+              {
+                "label": "客戶資產",
+                "value": "750,000 BTC",
+                "desc": "全球數十萬投資人血本無歸"
+              },
+              {
+                "label": "公司資產",
+                "value": "100,000 BTC",
+                "desc": "交易所自身儲備同步蒸發"
+              },
+              {
+                "label": "市場地位",
+                "value": "市佔 > 70%",
+                "desc": "昔日全球最大比特幣霸主一夜倒下"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "whoosh",
+      "tts": "但更荒謬的劇情還在後面：當年氣到想把老闆送進牢裡的受害者，因為被迫鎖倉整整十年，最後拿回來的美元價值，竟然反過來暴漲超過二十倍！",
+      "display_sub": "更荒謬的是：當年氣到想把老闆送進牢裡的受害者，因為被迫鎖倉整整十年，最後拿回來的美元價值，竟然暴漲超過 20 倍！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "CASE #06｜比特汪開講",
+          "headline": "最荒謬的歷史反轉：被偷反而賺翻？"
+        },
+        {
+          "type": "html",
+          "scene": "v9_versus_bars",
+          "params": {
+            "tag": "FORCED HODL",
+            "accent": "#10b981",
+            "headline": "被迫鎖倉十年：破產清算 vs 民事再生",
+            "bars": [
+              {
+                "label": "2014 破產日折算價",
+                "value": 480,
+                "display": "$480 / BTC",
+                "color": "#94a3b8",
+                "note": "若當年直接法幣清算，債權人虧爆"
+              },
+              {
+                "label": "2024–2026 還款期市值",
+                "value": 9500,
+                "display": "美元價值暴漲 20x+",
+                "color": "#10b981",
+                "note": "雖只領回原幣數約 15%–23%，卻因幣價狂飆反賺"
+              }
+            ],
+            "verdict": "網友封為：史上最強「強制防手癢十年定存」"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "chime",
+      "tts": "這不是電影劇本，而是改寫整個加密貨幣歷史的「門頭溝 Mt. Gox 世紀懸案」。我是比特汪，今天我們就把這份塵封十多年的檔案，一頁一頁翻開來！",
+      "display_sub": "這不是電影劇本，而是改寫加密貨幣歷史的「門頭溝 Mt. Gox 世紀懸案」。我是比特汪，今天就來翻開這份世紀檔案！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪開講｜幣圈頭號懸案",
+          "headline": "塵封十年的門頭溝檔案，正式開箱！"
+        }
+      ]
+    },
+    {
+      "id": "b05",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "pop",
+      "tts": "歡迎回到比特汪開講！很多人第一次聽到「門頭溝」，還以為這家交易所開在北京門頭溝區，甚至懷疑老闆是不是在山溝裡面挖礦。其實完全不是喔！",
+      "display_sub": "歡迎回到比特汪開講！很多人第一次聽到「門頭溝」，還以為交易所開在山溝裡挖礦，其實完全不是喔！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第一章｜離奇起源",
+          "headline": "「門頭溝」根本不是地名！"
+        },
+        {
+          "type": "html",
+          "scene": "v9_editorial_quote",
+          "params": {
+            "tag": "ORIGIN STORY",
+            "accent": "#f59e0b",
+            "headline": "Mt. Gox 這個怪名字，到底是怎麼來的？",
+            "kicker": "🃏 2007–2010 域名真相",
+            "quote": "Magic: The Gathering Online eXchange",
+            "sub": "縮寫成 MTGOX → 中文幣圈直接音譯成「門頭溝」！"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "whoosh",
+      "tts": "它的英文全名叫做 Magic: The Gathering Online eXchange，原本是程式設計師傑德麥卡勒布，在二零零七年註冊來賣「魔法風雲會」集換式卡片的域名。中文幣圈直接音譯成「門頭溝」，結果幾年之後，它真的讓全球幾十萬投資人「頭殼摸著掉進溝裡」，這個諧音梗根本神預言！",
+      "display_sub": "原本是賣《魔法風雲會》卡片的網站，中文音譯「門頭溝」——結果最後真的讓全球投資人「頭殼摸著掉進溝裡」！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "asic_miner",
+          "headline": "2010 年：比特幣誕生隔年的荒野時代",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "幣圈神預言諧音梗",
+          "headline": "從「賣遊戲卡片」到「頭殼摸著掉進溝裡」"
+        },
+        {
+          "type": "html",
+          "scene": "v9_funnel_cascade",
+          "params": {
+            "tag": "2010 → 2013 霸主崛起",
+            "accent": "#38bdf8",
+            "headline": "一個卡片網站，如何三年稱霸全球幣圈？",
+            "stages": [
+              {
+                "title": "2010 年 7 月",
+                "value": "創站上線",
+                "sub": "Jed McCaleb 順手把卡片網改成比特幣交易所",
+                "color": "#38bdf8",
+                "width_pct": 0.92
+              },
+              {
+                "title": "2011 年 3 月",
+                "value": "法胖接手",
+                "sub": "Mark Karpelès 買下並移師日本東京澀谷",
+                "color": "#f59e0b",
+                "width_pct": 0.76
+              },
+              {
+                "title": "2013 年巔峰",
+                "value": "市佔 > 70%",
+                "sub": "全球每十筆比特幣交易，就有七筆在門頭溝成交",
+                "color": "#10b981",
+                "width_pct": 0.62
+              }
+            ],
+            "verdict": "當時買比特幣，幾乎沒有第二個選擇"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "chime",
+      "tts": "看到這裡，如果你自己也曾經把大半身家全部放在交易所裡從沒提過，先順手按下訂閱跟小鈴鐺，今天比特汪幫你把這場血淚史拆透，以後絕對少踩九成大坑！",
+      "display_sub": "如果你也曾把資產全放在交易所從沒提過，先順手按下訂閱跟小鈴鐺，今天比特汪帶你一次拆透這場血淚史！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "幣圈報報｜訂閱提醒",
+          "headline": "先把訂閱按起來，跟著比特汪一起避大坑！"
+        }
+      ]
+    },
+    {
+      "id": "b08",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "whoosh",
+      "tts": "話說二零一零年七月，創辦人傑德讀到一篇比特幣介紹，發現大家買賣比特幣竟然還要到論壇私訊面交，超不方便！他心想：反正我手上閒著一個賣卡片的網域，不如寫幾行程式拿來撮合比特幣吧！",
+      "display_sub": "2010 年 7 月，Jed McCaleb 發現買賣比特幣還要去論壇面交，順手就把閒置的卡片域名改成比特幣交易所！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "physical_bitcoin",
+          "headline": "2010 年早期比特幣：幾乎沒有像樣的交易所",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "第一章｜無心插柳",
+          "headline": "閒置網域隨手一改，竟變成幣圈唯一入口"
+        }
+      ]
+    },
+    {
+      "id": "b09",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "沒想到這個半玩票性質的網站一上線就爆紅！但傑德這個人天生喜歡開新副本，覺得管交易所客服太煩，於是在二零一一年三月，他把門頭溝賣給了一位住在日本東京澀谷的法國工程師——馬克卡佩萊斯，也就是後來幣圈無人不知的「法胖」。",
+      "display_sub": "2011 年 3 月，Jed 嫌客服太煩，把 Mt. Gox 賣給住在東京澀谷的法國工程師 Mark Karpelès（幣圈人稱「法胖」）。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_split_compare",
+          "params": {
+            "tag": "OWNERSHIP TRANSFER",
+            "accent": "#f59e0b",
+            "headline": "2011.03 關鍵交接：創辦人退場，法胖登場",
+            "left_title": "創辦人 Jed McCaleb",
+            "left_kpi": "轉身離開",
+            "left_color": "#38bdf8",
+            "left_icon": "•",
+            "left_items": [
+              "2010 年隨手創辦 Mt. Gox",
+              "覺得客服與金流管理太瑣碎",
+              "後來去創立了 Ripple 與 Stellar"
+            ],
+            "right_title": "接盤手 Mark Karpelès",
+            "right_kpi": "東京澀谷",
+            "right_color": "#f59e0b",
+            "right_icon": "!",
+            "right_items": [
+              "旅日法國工程師，愛喝咖啡愛寫 PHP",
+              "2011 年 3 月接手門頭溝 88% 股權",
+              "卻完全沒準備好應付上億美元資安戰"
+            ]
+          }
+        },
+        {
+          "type": "vtuber",
+          "kicker": "靈魂人物登場",
+          "headline": "法胖 Mark Karpelès：愛喝精品咖啡的孤獨碼農"
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "excited",
+      "sfx": "whoosh",
+      "tts": "當時正好碰上比特幣第一波破百美元、再衝上一千美元的大牛市。門頭溝幾乎壟斷了全球超過百分之七十的比特幣交易量！用今天的尺度來比喻，它就像把幣安、Coinbase 跟那斯達克三家合在一起，獨霸整個加密世界。",
+      "display_sub": "2013 年大牛市，Mt. Gox 壟斷全球超過 70% 比特幣交易量，簡直是當時幣圈的「唯一央行」！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "ticker_board",
+          "headline": "2013 大牛市：BTC 首度衝破 1,000 美元大關",
+          "accent": [
+            16,
+            185,
+            129
+          ]
+        },
+        {
+          "type": "html",
+          "scene": "v9_ledger_breakdown",
+          "params": {
+            "tag": "MARKET DOMINANCE",
+            "accent": "#10b981",
+            "headline": "2013 全球比特幣交易量市佔分布",
+            "center_val": "70%+",
+            "center_label": "Mt. Gox 市佔",
+            "slices": [
+              {
+                "label": "Mt. Gox 門頭溝",
+                "pct": 0.72,
+                "color": "#f43f5e"
+              },
+              {
+                "label": "Bitstamp",
+                "pct": 0.14,
+                "color": "#38bdf8"
+              },
+              {
+                "label": "BTC-e",
+                "pct": 0.09,
+                "color": "#f59e0b"
+              },
+              {
+                "label": "其他小型平台",
+                "pct": 0.05,
+                "color": "#64748b"
+              }
+            ],
+            "rows": [
+              {
+                "label": "Mt. Gox 門頭溝",
+                "val": "~70%+",
+                "desc": "全球定價中心，流動性一枝獨秀",
+                "color": "#f43f5e"
+              },
+              {
+                "label": "其他所有交易所加總",
+                "val": "< 30%",
+                "desc": "單一平台系統性風險已悄悄爆表",
+                "color": "#38bdf8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b10b",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "pop",
+      "tts": "想像一下二零一三年那種瘋狂氛圍：全世界的散戶看到比特幣從十幾塊飆到幾百塊，每個人都像搶周杰倫演唱會門票一樣，拼命把美金國際電匯到日本銀行，只求能在門頭溝開到一個帳號！當全市場只有這一個最大售票口，根本沒人會去懷疑售票亭裡面的保險箱是不是早就破了個大洞。",
+      "display_sub": "2013 年全球散戶像搶演唱會門票一樣把美金電匯到日本開戶——當市場只有唯一大門，沒人懷疑保險箱早已破洞。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "nyse_cols",
+          "headline": "2013 狂熱潮：全球資金爭相電匯日本搶進門頭溝",
+          "accent": [
+            16,
+            185,
+            129
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "散戶心理學",
+          "headline": "當全市場只有一個售票口，大家就忘了檢查後台安不安全"
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "所有人都以為，這座日進斗金的超級帝國背後，一定有一支像華爾街銀行一樣嚴密的頂尖資安團隊。但殘酷的真相是——門頭溝的底層架構，其實荒唐到讓現代工程師看了會集體昏倒！",
+      "display_sub": "所有人都以為它背後有銀行級資安團隊，真相卻荒唐到讓現代工程師看了會集體昏倒！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "風暴前夕",
+          "headline": "表面是全球霸主，裡面卻是超級草台班子！"
+        },
+        {
+          "type": "broll",
+          "asset": "server_room",
+          "headline": "東京澀谷機房裡，一場長達三年的失血正在發生",
+          "accent": [
+            244,
+            63,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "進到第二章，我們來看看東京澀谷辦公室裡到底有多離譜。根據後來流出的內部紀錄跟法庭文件，門頭溝管理著上億美元的用戶資產，竟然長期沒有正規的程式碼版本控制系統！",
+      "display_sub": "第二章：管理上億美元資產的門頭溝，竟然長期沒有正規程式碼版本控制系統！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_checklist_cards",
+          "params": {
+            "tag": "CHAPTER 02｜資安災難",
+            "accent": "#f43f5e",
+            "headline": "門頭溝內部四大離譜黑歷史",
+            "cards": [
+              {
+                "num": "01",
+                "title": "沒有版本控制",
+                "desc": "程式碼直接覆蓋，誰改壞了都查不出來",
+                "color": "#f43f5e"
+              },
+              {
+                "num": "02",
+                "title": "PHP 線上直改",
+                "desc": "不經測試環境，法胖半夜直接改正式機",
+                "color": "#f59e0b"
+              },
+              {
+                "num": "03",
+                "title": "熱錢包裸奔",
+                "desc": "私鑰未加密備份外洩，竟整整兩年沒發現",
+                "color": "#a855f7"
+              },
+              {
+                "num": "04",
+                "title": "帳目完全沒對",
+                "desc": "資料庫數字跟鏈上真實餘額早已嚴重脫鉤",
+                "color": "#38bdf8"
+              }
+            ]
+          }
+        },
+        {
+          "type": "vtuber",
+          "kicker": "第二章｜草台班子實錄",
+          "headline": "沒有測試機、沒有 Git，直接改線上！"
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "pop",
+      "tts": "沒錯，法胖常常半夜在線上直接改 PHP 程式碼，連測試環境都省了！各位，這就像什麼？這就像你開著一台載滿黃金的法拉利在高速公路飆到時速兩百，然後你突然探出頭說：「欸，我一邊開一邊自己換輪胎喔！」不出車禍才有鬼！",
+      "display_sub": "法胖常常直接改正式機 PHP 程式碼——這就像開法拉利在高速公路時速 200，邊開邊換輪胎！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪吐槽時間",
+          "headline": "時速 200 邊開邊換輪胎：最狂 PHP 維運術"
+        },
+        {
+          "type": "broll",
+          "asset": "phone_btc",
+          "headline": "數十萬用戶把身家交給了一套沒對帳的系統",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "更致命的是，二零一一年六月門頭溝就已經遭遇過一次重大入侵，比特幣在平台上的報價一度被砸到零點零一美元！但這還只是開胃菜——真正的世紀大失血，是從二零一一年九月悄悄開始的。",
+      "display_sub": "2011 年 6 月首次遇駭價格閃崩至 $0.01，但真正的世紀大失血，是從 2011 年 9 月悄悄開始的！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_kpi_slam",
+          "params": {
+            "tag": "SILENT DRAIN｜2011–2014",
+            "accent": "#f43f5e",
+            "headline": "駭客偷走私鑰後，整整「無痛提款」兩年多！",
+            "kpi_top": "私鑰外洩潛伏期",
+            "kpi_value": "29 個月",
+            "kpi_num": 29,
+            "kpi_suffix": " 個月",
+            "kpi_sub": "2011 年 9 月 → 2014 年 2 月",
+            "kpi_note": "不是一天被搶完，而是每天像水龍頭漏水一樣被抽乾",
+            "points": [
+              {
+                "label": "致命破口",
+                "value": "wallet.dat 外洩",
+                "desc": "未加密熱錢包私鑰備份落入駭客手中"
+              },
+              {
+                "label": "荒謬盲區",
+                "value": "系統把盜領當存款",
+                "desc": "門頭溝後台把被偷走的地址誤算成有效餘額"
+              },
+              {
+                "label": "結果",
+                "value": "2013 中已掏空",
+                "desc": "早在崩盤前半年，金庫其實幾乎已經見底"
+              }
+            ]
+          }
+        },
+        {
+          "type": "broll",
+          "asset": "burn_furnace",
+          "headline": "整整兩年多，金庫裡的比特幣每天都在無聲蒸發",
+          "accent": [
+            244,
+            63,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "根據後來安全團隊 WizSec 的鏈上鑑識，駭客早在二零一一年九月就複製了門頭溝未加密的熱錢包私鑰檔案。從那天起，每當有新用戶把比特幣存進門頭溝，駭客就在暗中把幣悄悄轉走。最誇張的是，門頭溝的後台程式竟然沒發現金庫空了，還繼續在網頁上顯示用戶帳戶「餘額充足」！",
+      "display_sub": "駭客早在 2011 年 9 月就偷走私鑰，新用戶一存幣就被抽走，門頭溝後台竟完全沒發現金庫早已見底！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "溫水煮青蛙式掏空",
+          "headline": "用戶存多少，駭客暗中提多少，後台卻全無警覺"
+        },
+        {
+          "type": "html",
+          "scene": "v9_split_compare",
+          "params": {
+            "tag": "ILLUSION VS REALITY",
+            "accent": "#a855f7",
+            "headline": "門頭溝後台帳本 vs 區塊鏈真實金庫",
+            "left_title": "用戶網頁看到的",
+            "left_kpi": "85 萬 BTC",
+            "left_color": "#10b981",
+            "left_icon": "✓",
+            "left_items": [
+              "登入帳號數字一切正常",
+              "帳面顯示資產每天創新高",
+              "所有人都以為幣乖乖鎖在東京"
+            ],
+            "right_title": "區塊鏈真實餘額",
+            "right_kpi": "幾乎歸零",
+            "right_color": "#f43f5e",
+            "right_icon": "✕",
+            "right_items": [
+              "私鑰早被複製，幣持續流向外部",
+              "每筆新入金立刻補洞或被抽走",
+              "只靠龐大新客入金撐住提領假象"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "tick",
+      "tts": "如果只是被偷也就算了，二零一三年門頭溝內部還出現了兩個神秘幽靈交易帳號，分別被研究人員取名為 Markus 跟 Willy Bot。這兩個機器人根本不需要真錢，就能在盤面上憑空印出數億美元的假法幣，瘋狂掃貨買入比特幣！",
+      "display_sub": "2013 年更出現神秘幽靈機器人 Markus 與 Willy Bot，憑空印假美元在盤面上瘋狂掃貨拉盤！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "heatmap",
+          "headline": "神秘幽靈買盤：Markus 與 Willy Bot 瘋狂掃貨",
+          "accent": [
+            168,
+            85,
+            247
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "世紀謎團｜幽靈機器人",
+          "headline": "不花一毛真錢，每 5–10 分鐘自動掃貨 10–20 顆 BTC！"
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "有學術論文甚至指出，Willy Bot 每五到十分鐘就自動買進十到二十顆比特幣，把二零一三年底的比特幣價格一路從一百多美元推上超過一千一百美元！外表看起來牛氣沖天、人聲鼎沸，其實整個交易所早就是一棟被白蟻蛀空的危樓，只差最後一根稻草。",
+      "display_sub": "Willy Bot 把 2013 年 BTC 從 100 多美元一路推破 1,100 美元——外表牛氣沖天，裡面早就被蛀空！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_curve_trajectory",
+          "params": {
+            "tag": "2013–2014 PRICE & DRAIN",
+            "accent": "#f59e0b",
+            "headline": "2013 狂飆破 $1,100 背後，竟是空殼危樓的最後煙火",
+            "points": [
+              {
+                "label": "2013.01",
+                "val": 15,
+                "note": "$15"
+              },
+              {
+                "label": "2013.04",
+                "val": 230,
+                "note": "$230"
+              },
+              {
+                "label": "2013.10",
+                "val": 200,
+                "note": "Willy 啟動"
+              },
+              {
+                "label": "2013.11",
+                "val": 1150,
+                "note": "高點 $1,150+"
+              },
+              {
+                "label": "2014.02",
+                "val": 480,
+                "note": "崩盤破產"
+              }
+            ]
+          }
+        },
+        {
+          "type": "broll",
+          "asset": "bull_bear",
+          "headline": "繁華泡沫底下，最後一根稻草終於落下",
+          "accent": [
+            244,
+            63,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "二零一四年二月七日，紙終於包不住火了！門頭溝突然宣布「暫停所有比特幣提領」，一開始還發公告把鍋全甩給比特幣底層協議的「交易延展性漏洞」，想裝成只是技術小維修。",
+      "display_sub": "2014 年 2 月 7 日，門頭溝突然宣布暫停提領，還把鍋甩給「交易延展性漏洞」想裝作只是小維修！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_funnel_cascade",
+          "params": {
+            "tag": "CHAPTER 03｜黑色二月",
+            "accent": "#f43f5e",
+            "headline": "2014 年 2 月：門頭溝 21 天極速崩盤時間軸",
+            "stages": [
+              {
+                "title": "2014.02.07",
+                "value": "全面凍結提領",
+                "sub": "甩鍋比特幣「交易延展性」漏洞，用戶陷入恐慌",
+                "color": "#f59e0b",
+                "width_pct": 0.92
+              },
+              {
+                "title": "2014.02.24",
+                "value": "網站一片空白",
+                "sub": "清空官方推特、關閉所有交易，東京總部遭抗議包圍",
+                "color": "#f43f5e",
+                "width_pct": 0.72
+              },
+              {
+                "title": "2014.02.28",
+                "value": "東京地院破產",
+                "sub": "承認遺失約 85 萬顆 BTC，法胖鞠躬道歉震撼全球",
+                "color": "#991b1b",
+                "width_pct": 0.54
+              }
+            ],
+            "verdict": "幣圈第一次大型交易所雷曼時刻，正式引爆！"
+          }
+        },
+        {
+          "type": "vtuber",
+          "kicker": "第三章｜2014 黑色二月",
+          "headline": "甩鍋失敗！短短 21 天，全球霸主徹底蒸發"
+        }
+      ]
+    },
+    {
+      "id": "b23",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "結果短短十七天後，二月二十四日，門頭溝官網直接變成一片空白，推特貼文全數刪光！四天後的二月二十八日，法胖穿著西裝出現在東京記者會上深鞠躬，正式向東京地方法院聲請破產保護，親口承認：大約八十五萬顆比特幣，不見了！",
+      "display_sub": "2 月 24 日網站一片空白，2 月 28 日法胖在東京記者會鞠躬宣布破產：大約 85 萬顆比特幣不見了！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "manhattan",
+          "headline": "全球幣圈瞬間墜入長達兩年的漫長寒冬",
+          "accent": [
+            244,
+            63,
+            94
+          ]
+        },
+        {
+          "type": "html",
+          "scene": "v9_editorial_quote",
+          "params": {
+            "tag": "FEB 28, 2014｜TOKYO",
+            "accent": "#f43f5e",
+            "headline": "「系統存在弱點，比特幣已經消失了。」",
+            "kicker": "📉 東京地方法院破產保護聲請",
+            "quote": "750,000 客戶 BTC ＋ 100,000 公司 BTC ＝ 850,000 BTC 蒸發",
+            "sub": "當時佔全球所有已挖出比特幣的將近 7%，市場信心瞬間崩塌！"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b23b",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "tick",
+      "tts": "當時東京澀谷門頭溝總部樓下，還出現一個讓幣圈永生難忘的畫面：一位遠從英國飛到東京的投資人，寒風中站在大樓門口高舉紙板抗議，上面寫著「門頭溝，我們的錢去哪了？」結果法胖從旁邊走過去，手上竟然還悠哉拿著一杯星巴克冰咖啡！那一幕的照片瞬間傳遍全球，徹底引爆散戶怒火。",
+      "display_sub": "英國受害者飛到東京澀谷大樓前舉牌抗議「我們的錢去哪了？」，法胖走過卻手拿冰咖啡——照片瞬間引爆全球怒火！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "taipei_101_skyline",
+          "headline": "澀谷大樓前的抗議紙板，成為幣圈史上最諷刺的一幕",
+          "accent": [
+            244,
+            63,
+            94
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "歷史名場面",
+          "headline": "苦主寒風中舉牌討錢，老闆手拿冰咖啡路過！"
+        }
+      ]
+    },
+    {
+      "id": "b24",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "pop",
+      "tts": "各位，就在全世界投資人痛哭流涕、以為一顆都拿不回來的三個禮拜後，二零一四年三月二十日，幣圈史上最魔幻、最荒唐的名場面出現了！法胖突然發公告說：「欸不好意思，我們在一個二零一一年格式的舊錢包裡，奇蹟『撿回』了二十萬顆比特幣！」",
+      "display_sub": "3 月 20 日史上最荒唐名場面：法胖突然公告，在一個 2011 年舊錢包裡「奇蹟撿回」20 萬顆比特幣！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "幣圈最魔幻名場面",
+          "headline": "「欸不好意思，我在舊錢包撿到 20 萬顆比特幣！」"
+        },
+        {
+          "type": "broll",
+          "asset": "vault_3d",
+          "headline": "2014.03.20：塵封的舊格式錢包，意外現身 20 萬顆 BTC",
+          "accent": [
+            16,
+            185,
+            129
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "chime",
+      "tts": "拜託！我們普通人冬天翻舊外套口袋，摸到一張忘記花掉的五百塊台幣就已經開心到飛上天了；這位老兄是在舊硬碟角落裡，隨手摸出二十萬顆比特幣！這也直接證明一件事——門頭溝的帳務混亂到，連老闆自己都不知道公司到底還有多少錢！",
+      "display_sub": "我們冬天翻外套摸到 500 塊就開心上天，他在舊硬碟隨手摸出 20 萬顆 BTC——足見帳務有多混亂！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_ledger_breakdown",
+          "params": {
+            "tag": "850K BTC BREAKDOWN",
+            "accent": "#38bdf8",
+            "headline": "85 萬顆比特幣的最終盤點去向",
+            "center_val": "850,000",
+            "center_label": "帳面總缺口 BTC",
+            "slices": [
+              {
+                "label": "永久失竊淨損失",
+                "pct": 0.765,
+                "color": "#f43f5e"
+              },
+              {
+                "label": "舊錢包尋回資產",
+                "pct": 0.235,
+                "color": "#10b981"
+              }
+            ],
+            "rows": [
+              {
+                "label": "淨失竊比特幣",
+                "val": "~650,000 BTC",
+                "desc": "歷經兩年多被駭客陸續抽乾並洗錢",
+                "color": "#f43f5e"
+              },
+              {
+                "label": "舊錢包奇蹟尋回",
+                "val": "~200,000 BTC",
+                "desc": "成為後來十年民事再生還款的救命火種",
+                "color": "#10b981"
+              }
+            ]
+          }
+        },
+        {
+          "type": "vtuber",
+          "kicker": "冷笑話時間",
+          "headline": "從舊硬碟摸出 20 萬顆 BTC，卻成了債權人的救命稻草"
+        }
+      ]
+    },
+    {
+      "id": "b26",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "但也正是這意外撿回來的二十萬顆比特幣，把門頭溝的淨損失從八十五萬顆降到六十五萬顆，而且陰錯陽差成了十年後所有受害者逆天翻盤的關鍵火種！至於消失的那六十五萬顆到底跑去哪裡了？接下來就是堪比好萊塢偵探片的鏈上追兇！",
+      "display_sub": "正是這意外尋回的 20 萬顆 BTC，成了十年後受害者逆天翻盤的火種！那消失的 65 萬顆到底流向哪裡？",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "gold_vault_nara",
+          "headline": "尋回的 20 萬顆 BTC 進入法院監管，靜待十年漫長審理",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "whoosh",
+      "tts": "第四章：六十五萬顆比特幣不可能人間蒸發，因為區塊鏈最大的特性就是「凡走過必留下痕跡」！門頭溝倒閉後，一群同樣是受害者的東京安全研究員組成了 WizSec 團隊，自掏腰包在鏈上追查了整整好幾年。",
+      "display_sub": "第四章：區塊鏈凡走過必留下痕跡！受害者組成的東京安全團隊 WizSec，自掏腰包在鏈上追查數年！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第四章｜世紀鏈上追兇",
+          "headline": "區塊鏈不會說謊：WizSec 展開跨國金流大追蹤"
+        },
+        {
+          "type": "broll",
+          "asset": "crypto_king_broll",
+          "headline": "順著成千上萬筆鏈上交易，抽絲剝繭鎖定黑手",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b32",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "他們一筆一筆比對上百萬筆鏈上交易，終於發現一個驚人規律：從門頭溝熱錢包流出去的巨額比特幣，有超過三十萬顆最後全都流進了同一家神秘的暗網風格交易所——那就是惡名昭彰的俄羅斯背景平台 BTC-e！",
+      "display_sub": "WizSec 比對上百萬筆交易，發現超過 30 萬顆贓幣全流向俄羅斯背景的神秘交易所 BTC-e！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_funnel_cascade",
+          "params": {
+            "tag": "ON-CHAIN FORENSICS",
+            "accent": "#a855f7",
+            "headline": "WizSec × 美國司法部：贓幣洗錢路徑完全曝光",
+            "stages": [
+              {
+                "title": "第一步：長期抽血",
+                "value": "65 萬 BTC",
+                "sub": "駭客持外洩私鑰自 2011 年起分批盜領",
+                "color": "#f43f5e",
+                "width_pct": 0.92
+              },
+              {
+                "title": "第二步：流入洗錢池",
+                "value": "BTC-e 交易所",
+                "sub": "免 KYC 暗網風格交易所成最大贓幣銷贓中心",
+                "color": "#a855f7",
+                "width_pct": 0.72
+              },
+              {
+                "title": "第三步：跨國收網",
+                "value": "2017–2023 起訴",
+                "sub": "Vinnik 希臘落網，兩名俄籍駭客遭美國司法部起訴",
+                "color": "#38bdf8",
+                "width_pct": 0.56
+              }
+            ],
+            "verdict": "你以為匿名就抓不到？鏈上帳本記你一輩子！"
+          }
+        },
+        {
+          "type": "broll",
+          "asset": "us_capitol_dome",
+          "headline": "美國司法部與國際執法單位正式跨國收網",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b32b",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "這場跨國追兇也幫全世界打破了一個大迷思：很多人總以為比特幣是完全匿名的犯罪天堂，其實大錯特錯！比特幣只是「假匿名」，每一筆轉帳都永遠刻在公開帳本上。只要髒錢最後想換回法幣花掉，在進出交易所的節點上，照樣會被鏈上偵探一網打盡！",
+      "display_sub": "這場追兇打破了「比特幣完全匿名」的迷思：它是假匿名，每筆轉帳永遠刻在公開帳本，最後一樣被一網打盡！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_versus_bars",
+          "params": {
+            "tag": "MYTH BUSTED",
+            "accent": "#38bdf8",
+            "headline": "打破迷思：比特幣不是匿名，而是「公開透明帳本」",
+            "bars": [
+              {
+                "label": "現金犯罪追蹤難度",
+                "value": 92,
+                "display": "極難追蹤",
+                "color": "#94a3b8",
+                "note": "實體紙鈔轉手多次後幾乎斷鏈"
+              },
+              {
+                "label": "比特幣鏈上留痕率",
+                "value": 100,
+                "display": "100% 永久記錄",
+                "color": "#38bdf8",
+                "note": "每一筆 UTXO 流向永遠可回溯十年以上"
+              }
+            ],
+            "verdict": "門頭溝贓幣隔了近十年，依然靠鏈上鑑識把真兇揪出來！"
+          }
+        },
+        {
+          "type": "vtuber",
+          "kicker": "鏈上科普",
+          "headline": "比特幣是假匿名不是真隱身，鏈上帳本記仇一輩子！"
+        }
+      ]
+    },
+    {
+      "id": "b33",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "二零一七年七月，BTC-e 的核心營運者亞歷山大維尼克在希臘度假時當場被捕！更震撼的是二零二三年六月，美國司法部紐約南區檢察官正式起訴兩名俄羅斯籍駭客——比柳琴科跟維爾納，直接點名他們就是二零一一年入侵門頭溝伺服器、聯手掏空數十萬顆比特幣並透過 BTC-e 洗錢的幕後真兇！",
+      "display_sub": "2017 年 BTC-e 營運者 Vinnik 在希臘被捕；2023 年 6 月美國司法部正式起訴兩名俄籍主謀駭客！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "真相大白｜2023 DOJ 起訴書",
+          "headline": "十年懸案破局：兩名俄籍駭客遭美國司法部正式起訴！"
+        },
+        {
+          "type": "html",
+          "scene": "v9_split_compare",
+          "params": {
+            "tag": "LEGAL OUTCOME",
+            "accent": "#38bdf8",
+            "headline": "門頭溝案相關人物的最終命運",
+            "left_title": "創辦接盤手 Mark Karpelès",
+            "left_kpi": "緩刑定讞",
+            "left_color": "#f59e0b",
+            "left_icon": "•",
+            "left_items": [
+              "日本法院認定未侵占用戶比特幣",
+              "因竄改電子紀錄罪判處 2.5 年徒刑、緩刑 4 年",
+              "從幣圈巨頭回歸一般工程師生活"
+            ],
+            "right_title": "俄籍駭客與 BTC-e 洗錢網",
+            "right_kpi": "聯邦起訴",
+            "right_color": "#f43f5e",
+            "right_icon": "!",
+            "right_items": [
+              "Alexander Vinnik 2017 希臘被捕引渡受審",
+              "2023.06 美國 DOJ 起訴 Bilyuchenko 與 Verner",
+              "洗錢帝國 BTC-e 徹底遭查封瓦解"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b34",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "whoosh",
+      "tts": "至於原本背了最大黑鍋的法胖呢？日本法院經過多年審理，認為沒有證據顯示法胖自己偷走了用戶的比特幣，最後只針對他竄改電子財務紀錄判處兩年半徒刑、緩刑四年。說穿了，他與其說是冷血大盜，更像是一個能力完全配不上野心、把百億金庫當成個人玩具在管的災難級 CEO。",
+      "display_sub": "日本法院認定法胖未私吞用戶 BTC，僅因竄改紀錄判緩刑——他更像是能力配不上百億金庫的災難級 CEO。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "sec_headquarters",
+          "headline": "法律還原真相：失職與無能，有時比惡意更致命",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "歷史定論",
+          "headline": "不是每個暴雷都是蓄意詐騙，但無能一樣能讓你歸零"
+        }
+      ]
+    },
+    {
+      "id": "b38",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "chime",
+      "tts": "接下來第五章，是整個門頭溝故事裡最戲劇化、連編劇都不敢這樣寫的「逆轉奇蹟」！當年撿回來的約二十萬顆比特幣，交給了東京律師小林信明擔任破產受託人。一開始依照日本破產法，債權人本來只能拿回二零一四年破產當天一顆約四百八十美元的法幣折算價！",
+      "display_sub": "第五章：破產受託人小林信明接手 20 萬顆 BTC，原本依破產法只能按 2014 年約 $480 美元法幣折算！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第五章｜十年逆轉奇蹟",
+          "headline": "如果當年直接法幣清算，債權人就真的哭死了！"
+        },
+        {
+          "type": "html",
+          "scene": "v9_kpi_slam",
+          "params": {
+            "tag": "CIVIL REHABILITATION",
+            "accent": "#10b981",
+            "headline": "2018 關鍵轉折：從「破產清算」改走「民事再生」！",
+            "kpi_top": "剩餘可分配儲備",
+            "kpi_value": "~14.2 萬 BTC",
+            "kpi_num": 142000,
+            "kpi_suffix": " BTC",
+            "kpi_sub": "外加同等數量 BCH 與法幣資產",
+            "kpi_note": "改以「比特幣本位」直接發還給受害債權人！",
+            "points": [
+              {
+                "label": "舊方案：破產法",
+                "value": "$480 / BTC",
+                "desc": "多出來的幣價漲幅全歸法胖股東，債權人氣炸"
+              },
+              {
+                "label": "新方案：民事再生",
+                "value": "直接還 BTC",
+                "desc": "債權人聯手打贏官司，直接拿回比特幣現貨"
+              },
+              {
+                "label": "結果",
+                "value": "被迫變鑽石手",
+                "desc": "整整十年不能賣，完美躲過無數次洗盤下車！"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b39",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "excited",
+      "sfx": "whoosh",
+      "tts": "好在債權人們團結打了一場超漂亮的法律戰，成功把程序從「破產清算」改成了「民事再生」，讓大家可以直接拿回真金白銀的比特幣！終於在二零二四年七月，小林信明正式透過 Kraken、Bitstamp 等合作交易所啟動還款！",
+      "display_sub": "債權人成功爭取「民事再生」直接領回 BTC！2024 年 7 月起透過 Kraken、Bitstamp 等交易所正式啟動還款！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "wallstreet_3d",
+          "headline": "2024 年 7 月：歷經整整十年，門頭溝正式開始發還比特幣",
+          "accent": [
+            16,
+            185,
+            129
+          ]
+        },
+        {
+          "type": "html",
+          "scene": "v9_curve_trajectory",
+          "params": {
+            "tag": "10-YEAR FORCED HODL",
+            "accent": "#10b981",
+            "headline": "被迫鎖倉十年，比特幣價格走出史詩級長牛！",
+            "points": [
+              {
+                "label": "2014 破產",
+                "val": 480,
+                "note": "$480"
+              },
+              {
+                "label": "2017 牛市",
+                "val": 19000,
+                "note": "$19K"
+              },
+              {
+                "label": "2021 高點",
+                "val": 69000,
+                "note": "$69K"
+              },
+              {
+                "label": "2024.07 還款",
+                "val": 65000,
+                "note": "$65K+"
+              },
+              {
+                "label": "2025–2026",
+                "val": 95000,
+                "note": "美元價值 20x+"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b40",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "pop",
+      "tts": "算筆帳你就知道有多扯：雖然債權人最後只拿回原本幣數的大約百分之十五到二十三，但因為當年被偷時一顆才四五百美元，十年後早就漲了超過一百倍！扣掉比例一算，他們拿回來的美元總價值，反而比當年暴漲超過二十倍！難怪網友笑說，這根本是被迫參加了「十年期強制防手癢高息定存」，自己拿在手上說不定漲到一千塊就早早賣飛了！",
+      "display_sub": "雖只拿回原幣數約 15%–23%，但十年後幣價翻逾百倍，折合美元反賺超過 20 倍——自己拿著說不定早賣飛了！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "幣圈最玄黑色幽默",
+          "headline": "自己拿著漲一倍就賣飛，被門頭溝鎖十年反賺 20 倍！"
+        },
+        {
+          "type": "broll",
+          "asset": "us_dollar_banknotes",
+          "headline": "一場悲劇，竟意外成了人類史上最狂強制存幣實驗",
+          "accent": [
+            16,
+            185,
+            129
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b41",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "而且這齣長壽劇還沒完全大結局喔！根據小林信明受託人在二零二六年十月十六日發布的最新官方公告，雖然大多數完成手續的債權人都已經陸續收到款項，但仍有相當多債權人因為資料還沒填完或流程卡關還沒領到，所以經東京法院核准，還款期限已經從二零二六年十月三十一日，再度延長一年到二零二七年十月三十一日！",
+      "display_sub": "最新進度（2026.10.16 公告）：仍有大量債權人未完成領取手續，還款期限再延一年至 2027 年 10 月 31 日！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "v9_editorial_quote",
+          "params": {
+            "tag": "LATEST UPDATE｜2026.10.16",
+            "accent": "#f59e0b",
+            "headline": "小林信明受託人最新官方公告：還款期限再度順延！",
+            "kicker": "📜 Tokyo Court Approved Extension",
+            "quote": "2026 年 10 月 31 日 ➔ 延長至 2027 年 10 月 31 日（JST）",
+            "sub": "已完成手續者多數已領取，剩餘未完成資料債權人再獲一年緩衝期"
+          }
+        },
+        {
+          "type": "vtuber",
+          "kicker": "冷笑話補刀",
+          "headline": "從 2014 演到 2027，比台灣鄉土劇還不會完結篇！"
+        }
+      ]
+    },
+    {
+      "id": "b42",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "whoosh",
+      "tts": "從二零一四演到二零二七，整整十三年，比台灣八點檔鄉土劇還不會完結篇！不過市場經過二零二四年以來的分批消化，門頭溝賣壓的威懾力也已經大幅減輕，不再像以前那樣動不動就嚇崩大盤了。",
+      "display_sub": "從 2014 演到 2027 整整十三年！不過經過分批消化，門頭溝賣壓對大盤的威懾力已大幅降低。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "wallst_street",
+          "headline": "華爾街 ETF 與機構深度，已大幅吸收剩餘歷史籌碼",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b44",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "chime",
+      "tts": "故事講完笑過之後，最重要的還是要帶走能保護自己血汗錢的真功夫！這一段，我們請出最冷靜的老莫，來幫我們從結構與人性角度，拆解門頭溝事件留給每一位幣圈投資人的核心啟示。",
+      "display_sub": "第六章：故事笑過之後，請出老莫從結構與人性角度，拆解門頭溝留給每一位投資人的核心啟示！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "第六章｜老莫深度分析",
+          "headline": "有請老莫登場：十年輪迴背後，投資人真正該學的事"
+        }
+      ]
+    },
+    {
+      "id": "b45",
+      "chapter": "ch6",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "很多人看門頭溝的故事，只看到法胖的粗心，卻忽略了背後一個反覆重演的結構陷阱。二零一四年的門頭溝市佔超過七成，八年後的二零二二年，FTX 也是全球頂尖巨頭，兩家公司倒閉前，所有人都覺得它們大到不能倒。",
+      "display_sub": "【老莫分析】2014 年門頭溝市佔逾七成，八年後 FTX 也是頂尖巨頭——倒閉前，所有人都覺得它們大到不能倒。",
+      "shots": [
+        {
+          "type": "laomo",
+          "clip": "count-fingers-grey.mp4",
+          "kicker": "老莫分析｜歷史的押韻",
+          "headline": "從 2014 門頭溝到 2022 FTX：同一個劇本演兩次"
+        },
+        {
+          "type": "html",
+          "scene": "v9_split_compare",
+          "params": {
+            "tag": "HISTORY RHYMES",
+            "accent": "#f43f5e",
+            "headline": "相隔八年的兩次巨頭倒塌，劇本竟高度重疊",
+            "left_title": "2014｜Mt. Gox 門頭溝",
+            "left_kpi": "85 萬 BTC",
+            "left_color": "#f59e0b",
+            "left_icon": "!",
+            "left_items": [
+              "掌握全球 70%+ 比特幣交易量",
+              "缺乏獨立審計與真實儲備隔離",
+              "用戶資產與平台漏洞混為一談"
+            ],
+            "right_title": "2022｜FTX 交易所",
+            "right_kpi": "$80 億缺口",
+            "right_color": "#f43f5e",
+            "right_icon": "!",
+            "right_items": [
+              "曾是全球前三大明星交易所",
+              "挪用客戶資產填補關聯機構虧損",
+              "一旦爆發擠兌，48 小時內全面崩盤"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b46",
+      "chapter": "ch6",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "所以第一條鐵律非常簡單：交易所是讓你換幣的菜市場，絕對不是幫你守財十年的保險箱。只要私鑰不在你自己手裡，帳面上的數字就只是一張隨時可能跳票的欠條。真正要長期持有的核心倉位，一定要學會轉進自己掌控助記詞的冷錢包。",
+      "display_sub": "【老莫分析】交易所只是換幣的「菜市場」，絕不是守財十年的「保險箱」——核心倉位務必放進冷錢包！",
+      "shots": [
+        {
+          "type": "laomo",
+          "clip": "lean-in-grey.mp4",
+          "kicker": "老莫分析｜第一條鐵律",
+          "headline": "Not Your Keys, Not Your Coins"
+        },
+        {
+          "type": "broll",
+          "asset": "cold_wallet_trezor",
+          "headline": "長期核心部位轉入冷錢包，私鑰自己掌握才安心",
+          "accent": [
+            16,
+            185,
+            129
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b47",
+      "chapter": "ch6",
+      "speaker": "laomo",
+      "emotion": "serious_analysis",
+      "sfx": "chime",
+      "tts": "第二點更值得深思。門頭溝受害者之所以最後美元價值反漲二十倍，不是因為他們眼光多準，而是因為法院替他們關掉了賣出鍵整整十年。真正成熟的投資人，不需要靠交易所破產來逼自己拿住好資產；用閒錢配置、做好倉位分散、少盯短線噪音，時間自然會站在你這邊。",
+      "display_sub": "【老莫分析】受害者反賺 20 倍是因為法院關掉了賣出鍵十年——成熟投資人應靠紀律與閒錢配置，而非靠破產鎖倉。",
+      "shots": [
+        {
+          "type": "laomo",
+          "clip": "open-hands-grey.mp4",
+          "kicker": "老莫分析｜紀律的力量",
+          "headline": "別靠交易所破產幫你鎖倉，用紀律拿住長期趨勢"
+        }
+      ]
+    },
+    {
+      "id": "b48",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "confident",
+      "sfx": "pop",
+      "tts": "老莫這段真的太透徹了！比特汪幫大家把今天這集濃縮成三條隨身保命鐵律，直接截圖存起來：",
+      "display_sub": "比特汪幫大家濃縮成「三條隨身保命鐵律」，建議直接記下來！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪總整理",
+          "headline": "門頭溝血淚換來的三條保命鐵律！"
+        },
+        {
+          "type": "html",
+          "scene": "v9_checklist_cards",
+          "params": {
+            "tag": "3 EVERGREEN RULES",
+            "accent": "#10b981",
+            "headline": "從門頭溝到今天，幣圈人必守的三條保命鐵律",
+            "cards": [
+              {
+                "num": "01",
+                "title": "私鑰歸己才是真資產",
+                "desc": "交易用交易所，長期囤幣放冷錢包，落實 Not your keys, not your coins",
+                "color": "#10b981"
+              },
+              {
+                "num": "02",
+                "title": "拒絕盲信大到不能倒",
+                "desc": "只選合規透明、有儲備證明（PoR）的主流平台，且絕不把全部雞蛋放同一籃",
+                "color": "#38bdf8"
+              },
+              {
+                "num": "03",
+                "title": "主動建立長期鎖倉紀律",
+                "desc": "用閒錢分批配置、拉長週期，別等被盜或破產才體會複利的威力",
+                "color": "#f59e0b"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b49",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "第一，Not your keys, not your coins，交易放交易所，長期囤幣一定要學會用冷錢包；第二，別迷信大到不能倒，挑平台一定要看儲備證明跟合規透明度，而且資產要適度分散；第三，用自己的紀律取代「被迫鎖倉」，把時間變成你的朋友，而不是情緒的敵人！",
+      "display_sub": "① 冷錢包守核心倉 ② 查儲備證明、分散風險 ③ 用紀律取代「被迫鎖倉」，讓時間站你這邊！",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "bitcoin_atm",
+          "headline": "從 2014 荒野走到今天，工具更成熟、警覺不能少",
+          "accent": [
+            56,
+            189,
+            248
+          ]
+        },
+        {
+          "type": "vtuber",
+          "kicker": "長青心法",
+          "headline": "市場永遠不缺暴富神話，活下來才是最大贏家"
+        }
+      ]
+    },
+    {
+      "id": "b50",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "chime",
+      "tts": "聽完門頭溝的故事，換我問問大家：如果當年你也是苦主之一，被迫鎖倉整整十年後反賺二十倍，你會哭著感謝法胖，還是照樣氣到中風？歡迎在底下留言跟我聊！喜歡這集比特汪開講的話，記得按讚、訂閱「幣圈報報」並開啟小鈴鐺，我們下集繼續挖更多幣圈精彩懸案，掰掰！",
+      "display_sub": "如果當年被迫鎖倉十年反賺 20 倍，你會感謝法胖還是氣到中風？留言告訴我，記得按讚訂閱開啟小鈴鐺，下集見！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "互動時間｜留言聊聊",
+          "headline": "被迫鎖倉十年反賺 20 倍，你會感謝還是氣炸？"
+        },
+        {
+          "type": "vtuber",
+          "kicker": "感謝收看｜幣圈報報",
+          "headline": "按讚、訂閱、開鈴鐺，下集比特汪開講見！"
+        }
+      ]
+    }
+  ],
+  "shorts_beats": [
+    {
+      "id": "sh01",
+      "speaker": "dog",
+      "emotion": "shocked_drama",
+      "sfx": "impact",
+      "tts": "曾經有一家交易所被偷走八十五萬顆比特幣，十年後受害者卻反過來哭著感謝駭客？！",
+      "display_sub": "曾經有人被偷走 85 萬顆比特幣，十年後受害者卻哭著感謝駭客？！",
+      "visual": {
+        "type": "vtuber",
+        "top_tag": "幣圈最荒謬世紀懸案"
+      }
+    },
+    {
+      "id": "sh02",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "whoosh",
+      "tts": "二零一四年，佔全球七成交易量的日本門頭溝突然破產，八十五萬顆比特幣一夜蒸發！",
+      "display_sub": "2014 年掌控全球 70% 交易量的門頭溝突然破產，85 萬顆 BTC 一夜蒸發！",
+      "visual": {
+        "type": "html",
+        "params": {
+          "tag": "2014.02｜MT. GOX 崩盤",
+          "accent": "#f43f5e",
+          "top_label": "全球最大交易所一夜倒塌",
+          "kpi_value": "850,000 BTC",
+          "headline": "佔當時全球流通量 7% 憑空消失",
+          "sub": "市佔超過 70% 的霸主直接網頁全白下線！",
+          "bars": [
+            {
+              "label": "Mt. Gox 當時市佔",
+              "display": "70%+",
+              "pct": 0.9,
+              "color": "#f43f5e"
+            },
+            {
+              "label": "舊錢包奇蹟尋回",
+              "display": "20 萬顆",
+              "pct": 0.3,
+              "color": "#10b981"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sh03",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "pop",
+      "tts": "結果老闆竟然在舊硬碟裡「撿回」二十萬顆，還整整打了十年官司才開始還幣！",
+      "display_sub": "結果老闆在舊硬碟「撿回」20 萬顆，打官司整整鎖了十年才開始還幣！",
+      "visual": {
+        "type": "broll",
+        "asset": "vault_3d",
+        "top_tag": "舊硬碟摸出 20 萬顆 BTC？！"
+      }
+    },
+    {
+      "id": "sh04",
+      "speaker": "dog",
+      "emotion": "excited",
+      "sfx": "chime",
+      "tts": "十年後幣價翻逾百倍，苦主就算只領回兩成幣數，折合美元反而大賺超過二十倍！",
+      "display_sub": "十年後幣價翻逾百倍，苦主雖只領回約兩成幣數，折合美元竟反賺超過 20 倍！",
+      "visual": {
+        "type": "html",
+        "params": {
+          "tag": "被迫鎖倉十年奇蹟",
+          "accent": "#10b981",
+          "top_label": "史上最強強制防手癢定存",
+          "kpi_value": "20x+",
+          "headline": "受害者美元總價值反暴漲逾 20 倍！",
+          "sub": "從 2014 破產價 $480 一路鎖到 2024–2026 還款期",
+          "bars": [
+            {
+              "label": "2014 破產折算",
+              "display": "$480/顆",
+              "pct": 0.12,
+              "color": "#94a3b8"
+            },
+            {
+              "label": "十年後還款價值",
+              "display": "暴漲 20x+",
+              "pct": 0.95,
+              "color": "#10b981"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sh05",
+      "speaker": "dog",
+      "emotion": "serious_analysis",
+      "sfx": "tick",
+      "tts": "更扯的是，受託人最新公告，還款期限又延到二零二七年十月！",
+      "display_sub": "更扯的是，官方最新公告：還款期限再度延到 2027 年 10 月 31 日！",
+      "visual": {
+        "type": "vtuber",
+        "top_tag": "2026.10 最新公告再延一年！"
+      }
+    },
+    {
+      "id": "sh06",
+      "speaker": "dog",
+      "emotion": "cheerful_laugh",
+      "sfx": "whoosh",
+      "tts": "想看怎麼抓出俄籍真兇和三條保命鐵律？點下方相關影片看完整版，記得訂閱幣圈報報！",
+      "display_sub": "想看怎麼抓出俄籍真兇、三招保護資產？點下方相關影片看完整版，記得訂閱幣圈報報！",
+      "visual": {
+        "type": "html",
+        "params": {
+          "tag": "完整版深度拆解",
+          "accent": "#f59e0b",
+          "top_label": "比特汪開講｜門頭溝世紀懸案",
+          "kpi_value": "完整 13 分鐘",
+          "headline": "點擊下方相關影片立即收看！",
+          "sub": "鏈上追兇 × 十年還款 × 老莫三條保命鐵律",
+          "bars": [
+            {
+              "label": "記得按讚訂閱",
+              "display": "幣圈報報",
+              "pct": 0.92,
+              "color": "#f59e0b"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "episode_number": "EP06"
+}

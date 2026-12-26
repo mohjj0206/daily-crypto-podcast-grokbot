@@ -443,3 +443,123 @@ def crossfade_filter(events: Sequence[TimelineEvent | dict], fps: int = 30) -> s
             f"{d['start']:.2f}-{d['end']:.2f}:{Path(str(d['clip'])).name}:{d['state']}:xfade={d['crossfade_s']:.2f}"
         )
     return " | ".join(parts)
+
+
+# Safe forward-only maximum slice durations (seconds) to avoid reverse-motion
+# artifacts on ping-pong looped v3 clips and seam jumps on 6s legacy 30fps clips.
+FORWARD_SAFE_MAX_DUR: dict[str, float] = {
+    # New v3 30fps clips (ping-pong clips strictly capped inside forward first half)
+    "woof_v3_talk_confident.mp4": 5.5,
+    "woof_v3_talk_shocked_drama.mp4": 4.7,
+    "woof_v3_talk_serious_analysis.mp4": 5.4,
+    "woof_v3_talk_cheerful_laugh.mp4": 5.5,
+    "woof_v3_listen_nod.mp4": 5.3,
+    "meow_v3_talk_excited.mp4": 5.3,
+    "meow_v3_talk_shocked_roast.mp4": 4.7,
+    "meow_v3_talk_serious_warning.mp4": 4.7,
+    "meow_v3_talk_warm_cta.mp4": 5.3,
+    "meow_v3_listen_nod.mp4": 5.3,
+    # Existing fluid 30fps clips (forward-only 6.0s clips)
+    "dog_solo_excited.mp4": 5.5,
+    "dog_solo_analyze.mp4": 5.5,
+    "dog_solo_deadpan.mp4": 5.5,
+    "dog_solo_summarize.mp4": 5.5,
+    "dog_solo_warn.mp4": 5.5,
+    "dog_solo_deadpan_mci30.mp4": 5.5,
+    "cat_solo_explain.mp4": 5.5,
+    "cat_solo_roast.mp4": 5.5,
+    "cat_solo_shocked.mp4": 5.5,
+    "cat_solo_emphasize.mp4": 5.5,
+    "cat_solo_curious.mp4": 5.5,
+}
+
+# Fluid 30fps mixed pools combining BOTH new v3 clips AND existing 30fps clips
+# for richer visual variety. Never includes static PNGs or drawn-mouth patches.
+MIXED_30FPS_POOLS: dict[str, dict[str, tuple[str, ...]]] = {
+    "woof": {
+        "excited": (
+            "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+        ),
+        "confident": (
+            "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+        ),
+        "shocked_drama": (
+            "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+            "assets/mci30_vtuber_clips/dog_solo_deadpan_mci30.mp4",
+        ),
+        "serious_analysis": (
+            "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4",
+        ),
+        "cheerful_laugh": (
+            "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+        ),
+        "listen_nod": (
+            "assets/vtuber_v3/woof_v3_listen_nod.mp4",
+        ),
+    },
+    "meow": {
+        "excited": (
+            "assets/vtuber_v3/meow_v3_talk_excited.mp4",
+            "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+            "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+        ),
+        "shocked_roast": (
+            "assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4",
+            "assets/vtuber_speaker_bound_clips/cat_solo_shocked.mp4",
+            "assets/vtuber_speaker_bound_clips/cat_solo_roast.mp4",
+        ),
+        "serious_warning": (
+            "assets/vtuber_v3/meow_v3_talk_serious_warning.mp4",
+            "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
+        ),
+        "warm_cta": (
+            "assets/vtuber_v3/meow_v3_talk_warm_cta.mp4",
+            "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+        ),
+        "listen_nod": (
+            "assets/vtuber_v3/meow_v3_listen_nod.mp4",
+        ),
+    },
+}
+
+
+def forward_safe_max_dur(clip_path: str | Path, default: float = 5.3) -> float:
+    """Return the maximum safe forward-only slice duration (seconds) for a clip."""
+    name = Path(clip_path).name
+    return float(FORWARD_SAFE_MAX_DUR.get(name, default))
+
+
+def select_mixed_30fps_clip(
+    character: str,
+    text: str = "",
+    state: str = "talk",
+    shot_index: int = 0,
+    explicit: str | None = None,
+    repo_root: str | Path | None = None,
+) -> tuple[Path, float, str]:
+    """Select a fluid 30fps clip mixing new v3 and existing 30fps clips.
+
+    Returns (resolved_clip_path, forward_safe_max_duration_sec, canonical_emotion).
+    """
+    ch = normalize_character(character)
+    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent
+    if state == "listen":
+        emo = "listen_nod"
+    else:
+        emo = classify_emotion(text, character=ch, explicit=explicit)
+    pool = MIXED_30FPS_POOLS[ch].get(emo) or MIXED_30FPS_POOLS[ch]["excited"]
+    existing = [root / rel for rel in pool if (root / rel).exists()]
+    if not existing:
+        fallback = root / "assets" / "vtuber_v3" / lookup_clip(ch, emo, state=state)
+        return fallback, forward_safe_max_dur(fallback), emo
+    chosen = existing[int(shot_index) % len(existing)]
+    return chosen, forward_safe_max_dur(chosen), emo

@@ -36,7 +36,7 @@ async function waitForChrome(port) {
     try {
       const r = await fetch("http://127.0.0.1:" + port + "/json/list");
       const tabs = await r.json();
-      const page = tabs.find(t => t.type === "page" && t.webSocketDebuggerUrl);
+      const page = tabs.find(t => t.type === "page" && t.webSocketDebuggerUrl && String(t.url || "").startsWith("file://")) || tabs.find(t => t.type === "page" && t.webSocketDebuggerUrl);
       if (page) return page.webSocketDebuggerUrl;
     } catch {}
     await new Promise(r => setTimeout(r, 150));
@@ -77,7 +77,7 @@ async function runWorker(workerIdx, items) {
   const chrome = spawn(CHROME_BIN, [
     "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
     `--window-size=${WIDTH},${HEIGHT}`, "--allow-file-access-from-files",
-    "--user-data-dir=/tmp/chrome_cdp_" + port, "--remote-debugging-port=" + port, "file://" + htmlPath,
+    "--user-data-dir=/tmp/chrome_cdp_" + process.pid + "_" + workerIdx + "_" + port, "--remote-debugging-port=" + port, "file://" + htmlPath,
   ], { stdio: "ignore" });
 
   try {
@@ -85,7 +85,7 @@ async function runWorker(workerIdx, items) {
     const cdp = new CDP(wsUrl);
     await cdp.ready;
     await cdp.send("Runtime.enable");
-    for (let w = 0; w < 60; w++) {
+    for (let w = 0; w < 150; w++) {
       const chk = await cdp.send("Runtime.evaluate", { expression: "typeof window.renderFrameJpeg === 'function'", returnByValue: true });
       if (chk?.result?.value === true) break;
       await new Promise(r => setTimeout(r, 100));

@@ -1,0 +1,1097 @@
+#!/usr/bin/env python3
+"""Official Evolution v9 30fps HTML5 Canvas + Mixed Old/New 30fps VTuber Builder
+for 《比特汪開講 EP06》: Mt. Gox 門頭溝 85 萬顆比特幣失竊案 (Main 16:9 + Shorts 9:16 + Thumbnail).
+
+Outputs under out_bitdog_ep06_mtgox_v9/:
+  - bitdog_ep06_mtgox_v9_main.mp4      (1920x1080 @ 30fps CFR, -14 LUFS)
+  - bitdog_ep06_mtgox_v9_shorts.mp4    (1080x1920 @ 30fps CFR, -14 LUFS)
+  - bitdog_ep06_mtgox_v9_thumbnail.jpg (1280x720 high-CTR thumbnail)
+  - bitdog_ep06_mtgox_v9_metadata.json (ready-to-paste YouTube Studio metadata + chapters)
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import re
+import subprocess
+import sys
+import time
+import wave
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+import edge_tts
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+REPO = Path("/workspace/daily-crypto-podcast-grokbot")
+sys.path.insert(0, str(REPO))
+
+from video_engine_v2 import v9_canvas_engine as E
+from video_engine_v2.vtuber_emotion_router import (
+    forward_safe_max_dur,
+    select_mixed_30fps_clip,
+)
+
+SCRIPT_PATH = REPO / "video_engine_v2" / "bitdog_mtgox_v9_script.json"
+OUT_DIR = REPO / "out_bitdog_ep06_mtgox_v9"
+WORK_DIR = OUT_DIR / "work"
+TTS_MAIN = WORK_DIR / "tts_main"
+TTS_SHORTS = WORK_DIR / "tts_shorts"
+CLIPS_MAIN = WORK_DIR / "clips_main"
+CHUNKS_MAIN = WORK_DIR / "chunks_main"
+OVERLAYS_MAIN = WORK_DIR / "overlays_main"
+CLIPS_SHORTS = WORK_DIR / "clips_shorts"
+OVERLAYS_SHORTS = WORK_DIR / "overlays_shorts"
+
+for d in (OUT_DIR, WORK_DIR, TTS_MAIN, TTS_SHORTS, CLIPS_MAIN, CHUNKS_MAIN, OVERLAYS_MAIN, CLIPS_SHORTS, OVERLAYS_SHORTS):
+    d.mkdir(parents=True, exist_ok=True)
+
+VOICES = {
+    "dog": ("zh-CN-YunxiNeural", "+5%", "+0Hz"),
+    "laomo": ("zh-CN-YunjianNeural", "-9%", "-2Hz"),
+}
+
+BROLL_ASSETS: dict[str, Path] = {
+    "shatter": REPO / "assets/broll_3d/broll1_shatter.mp4",
+    "wallstreet_3d": REPO / "assets/broll_3d/broll2_wallstreet.mp4",
+    "vault_3d": REPO / "assets/broll_3d/broll3_vault.mp4",
+    "bull_bear": REPO / "assets/broll_3d/metaphor_bull_vs_bear.mp4",
+    "burn_furnace": REPO / "assets/eth_ep01_long/eth_burn_furnace.mp4",
+    "asic_miner": REPO / "assets/scene_library/videos/asic_miner.mp4",
+    "server_room": REPO / "assets/scene_library/videos/server_room.mp4",
+    "phone_btc": REPO / "assets/scene_library/videos/phone_trading_btc.mp4",
+    "heatmap": REPO / "assets/scene_library/videos/trading_screens_heatmap.mp4",
+    "ticker_board": REPO / "assets/scene_library/videos/ticker_board.mp4",
+    "manhattan": REPO / "assets/scene_library/videos/manhattan_aerial.mp4",
+    "nyse_cols": REPO / "assets/scene_library/videos/nyse_columns.mp4",
+    "wallst_street": REPO / "assets/scene_library/videos/wall_street_nyse_street.mp4",
+    "us_capitol_dome": REPO / "assets/scene_library/videos/us_capitol_dome.mp4",
+    "crypto_king_broll": REPO / "assets/book_deep_dive/crypto_king/122230-724743694_medium.mp4",
+    # High-res photos (smooth 30fps Ken Burns motion)
+    "physical_bitcoin": REPO / "assets/scene_library/photos/physical_bitcoin.jpg",
+    "cold_wallet_trezor": REPO / "assets/scene_library/photos/cold_wallet_trezor.jpg",
+    "gold_vault_nara": REPO / "assets/scene_library/photos/gold_vault_nara.jpg",
+    "bitcoin_atm": REPO / "assets/scene_library/photos/bitcoin_atm.jpg",
+    "sec_headquarters": REPO / "assets/scene_library/photos/sec_headquarters.jpg",
+    "us_dollar_banknotes": REPO / "assets/scene_library/photos/us_dollar_banknotes.jpg",
+    "taipei_101_skyline": REPO / "assets/scene_library/photos/taipei_101_skyline.jpg",
+}
+
+LAOMO_30FPS_DIR = REPO / "assets/laomo_v2/clips"
+LAOMO_30FPS_CLIPS = [
+    "count-fingers-grey.mp4",
+    "lean-in-grey.mp4",
+    "open-hands-grey.mp4",
+    "point-screen-grey.mp4",
+    "settle-camera-grey.mp4",
+]
+
+
+def probe_duration(path: Path) -> float:
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+        text=True,
+    ).strip()
+    return float(out)
+
+
+async def synth_one_tts(text: str, speaker: str, out_mp3: Path, retries: int = 4) -> Path:
+    if out_mp3.exists() and out_mp3.stat().st_size > 2000:
+        return out_mp3
+    voice, rate, pitch = VOICES.get(speaker, VOICES["dog"])
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+            await comm.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 1500:
+                return out_mp3
+        except Exception as exc:
+            last_err = exc
+            await asyncio.sleep(1.2 * (attempt + 1))
+    raise RuntimeError(f"TTS failed for {out_mp3.name} ({voice}): {last_err}")
+
+
+async def generate_all_tts(beats: list[dict[str, Any]], out_dir: Path) -> dict[str, tuple[Path, float]]:
+    sem = asyncio.Semaphore(4)
+    results: dict[str, tuple[Path, float]] = {}
+
+    async def _run(b: dict[str, Any]) -> None:
+        async with sem:
+            p = out_dir / f"{b['id']}.mp3"
+            await synth_one_tts(b["tts"], b.get("speaker", "dog"), p)
+            results[b["id"]] = (p, probe_duration(p))
+
+    await asyncio.gather(*[_run(b) for b in beats])
+    return results
+
+
+def build_bitdog_studio_overlay_png(
+    out_png: Path,
+    kicker: str,
+    headline: str,
+    is_laomo: bool = False,
+    width: int = 1920,
+    height: int = 1080,
+) -> Path:
+    """Clean investigative dossier studio framing for 比特汪開講 / 老莫分析 (no couplets)."""
+    ov = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    # Top cinematic vignette
+    for y in range(160):
+        a = int(215 * (1.0 - y / 160.0) ** 1.3)
+        d.line([(0, y), (width, y)], fill=(8, 12, 24, a))
+    # Bottom subtitle safe-zone gradient
+    for y in range(860, height):
+        a = int(220 * ((y - 860) / float(height - 860)) ** 1.2)
+        d.line([(0, y), (width, y)], fill=(6, 9, 18, a))
+
+    accent = (56, 189, 248) if is_laomo else (245, 158, 11)
+    bar_accent = (14, 165, 233) if is_laomo else (244, 63, 94)
+
+    # Top accent line
+    d.rectangle([0, 0, width, 6], fill=(*bar_accent, 245))
+
+    # Episode / Speaker badge (top-left)
+    f_badge = ImageFont.truetype(E.FONT_BOLD, 26)
+    badge_txt = f"老莫深度分析｜EP06" if is_laomo else f"比特汪開講 EP06｜{kicker}"
+    bb = d.textbbox((0, 0), badge_txt, font=f_badge)
+    bw = (bb[2] - bb[0]) + 40
+    d.rounded_rectangle([48, 24, 48 + bw, 68], radius=12, fill=(15, 23, 42, 232), outline=(*accent, 245), width=2)
+    d.text((68, 30), badge_txt, font=f_badge, fill=(254, 243, 199, 255) if not is_laomo else (224, 242, 254, 255))
+
+    # Crisp headline below badge (auto-fit font size so ZERO clipping)
+    f_size = 38
+    while f_size >= 26:
+        f_h = ImageFont.truetype(E.FONT_BOLD, f_size)
+        hb = d.textbbox((0, 0), headline, font=f_h)
+        if (hb[2] - hb[0]) <= width - 160:
+            break
+        f_size -= 2
+    d.text((52, 82), headline, font=f_h, fill=(0, 0, 0, 195))
+    d.text((50, 80), headline, font=f_h, fill=(248, 250, 252, 255))
+
+    # Corner channel watermark (top-right, subtle)
+    wm = "幣圈報報"
+    f_wm = ImageFont.truetype(E.FONT_BOLD, 24)
+    wb = d.textbbox((0, 0), wm, font=f_wm)
+    ww = wb[2] - wb[0]
+    d.rounded_rectangle([width - ww - 84, 24, width - 48, 64], radius=10, fill=(15, 23, 42, 195), outline=(255, 255, 255, 65), width=1)
+    d.text((width - ww - 66, 30), wm, font=f_wm, fill=(226, 232, 240, 230))
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    ov.save(out_png)
+    return out_png
+
+
+def render_studio_shot_ffmpeg(
+    clip_path: Path,
+    out_mp4: Path,
+    dur: float,
+    kicker: str,
+    headline: str,
+    overlay_dir: Path,
+    is_laomo: bool = False,
+    width: int = 1920,
+    height: int = 1080,
+    fps: int = E.FPS,
+) -> Path:
+    """Render 30fps VTuber/Laomo studio shot strictly within forward-safe duration (ZERO loop jumps)."""
+    safe_max = 4.9 if is_laomo else forward_safe_max_dur(clip_path)
+    if dur > safe_max + 0.05:
+        raise ValueError(f"Shot dur {dur:.3f}s exceeds forward-safe max {safe_max:.3f}s for {clip_path.name}")
+    ov_png = overlay_dir / f"ov_{out_mp4.stem}.png"
+    build_bitdog_studio_overlay_png(ov_png, kicker, headline, is_laomo=is_laomo, width=width, height=height)
+    n_frames = max(1, int(round(dur * fps)))
+    sw, sh = int(round(width * 1.05)), int(round(height * 1.05))
+    fc = (
+        f"[0:v]trim=start=0:duration={dur + 0.15:.4f},setpts=PTS-STARTPTS,fps={fps},"
+        f"tpad=stop_mode=clone:stop_duration=0.35,"
+        f"scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh},"
+        f"crop=w='round({sw}/(1+0.04*min(1,n/{max(1, n_frames - 1)})))':"
+        f"h='round({sh}/(1+0.04*min(1,n/{max(1, n_frames - 1)})))':"
+        f"x='(iw-ow)/2':y='(ih-oh)/2',scale={width}:{height}:flags=bilinear,setsar=1[bg];"
+        f"[1:v]format=rgba[ov];"
+        f"[bg][ov]overlay=0:0:shortest=0,scale=out_range=tv,format=yuv420p[v]"
+    )
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(clip_path),
+            "-i", str(ov_png),
+            "-filter_complex", fc, "-map", "[v]",
+            "-t", f"{dur:.4f}", "-r", str(fps), "-fps_mode", "cfr", "-an",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+            str(out_mp4),
+        ],
+        check=True,
+    )
+    return out_mp4
+
+
+def render_broll_shot_ffmpeg(
+    asset_path: Path,
+    out_mp4: Path,
+    dur: float,
+    headline: str,
+    accent_rgb: list[int] | tuple[int, int, int],
+    overlay_dir: Path,
+    width: int = 1920,
+    height: int = 1080,
+    fps: int = E.FPS,
+) -> Path:
+    """Render 30fps B-roll (video or Ken Burns photo) with crisp top headline banner."""
+    ov_png = overlay_dir / f"ov_{out_mp4.stem}.png"
+    E.build_broll_overlay_png(ov_png, headline, accent_rgb, width=width, height=height)
+    is_img = asset_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+    n_frames = max(1, int(round(dur * fps)))
+    sw, sh = int(round(width * 1.12)), int(round(height * 1.12))
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if is_img:
+        fc = (
+            f"[0:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh},"
+            f"crop=w='round({sw}/(1+0.08*min(1,n/{max(1, n_frames - 1)})))':"
+            f"h='round({sh}/(1+0.08*min(1,n/{max(1, n_frames - 1)})))':"
+            f"x='(iw-ow)/2':y='(ih-oh)/2',scale={width}:{height}:flags=bilinear,setsar=1[bg];"
+            f"[1:v]format=rgba[ov];"
+            f"[bg][ov]overlay=0:0:shortest=0,scale=out_range=tv,format=yuv420p[v]"
+        )
+        cmd = [
+            "ffmpeg", "-y", "-v", "error",
+            "-loop", "1", "-framerate", str(fps), "-i", str(asset_path),
+            "-i", str(ov_png),
+            "-filter_complex", fc, "-map", "[v]",
+            "-t", f"{dur:.4f}", "-r", str(fps), "-fps_mode", "cfr", "-an",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+            str(out_mp4),
+        ]
+    else:
+        fc = (
+            f"[0:v]fps={fps},tpad=stop_mode=clone:stop_duration=1.0,"
+            f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1[bg];"
+            f"[1:v]format=rgba[ov];"
+            f"[bg][ov]overlay=0:0:shortest=0,scale=out_range=tv,format=yuv420p[v]"
+        )
+        cmd = [
+            "ffmpeg", "-y", "-v", "error",
+            "-stream_loop", "-1", "-i", str(asset_path),
+            "-i", str(ov_png),
+            "-filter_complex", fc, "-map", "[v]",
+            "-t", f"{dur:.4f}", "-r", str(fps), "-fps_mode", "cfr", "-an",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+            str(out_mp4),
+        ]
+    subprocess.run(cmd, check=True)
+    return out_mp4
+
+
+def render_vertical_shorts_clip(
+    src: Path,
+    out_mp4: Path,
+    dur: float,
+    top_tag: str,
+    overlay_dir: Path,
+    is_broll: bool = False,
+) -> Path:
+    """Render 1080x1920 @ 30fps vertical clip (forward-half safe for VTuber!) with safe-zone header."""
+    W, H = 1080, 1920
+    if not is_broll:
+        safe_max = forward_safe_max_dur(src)
+        if dur > safe_max + 0.05:
+            raise ValueError(f"Shorts VTuber dur {dur:.2f}s > safe max {safe_max:.2f}s for {src.name}")
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    for y in range(290):
+        a = int(215 * (1.0 - y / 290.0) ** 1.3)
+        d.line([(0, y), (W, y)], fill=(6, 10, 22, a))
+    for y in range(1340, H):
+        a = int(225 * ((y - 1340) / float(H - 1340)) ** 1.2)
+        d.line([(0, y), (W, y)], fill=(4, 7, 16, a))
+
+    # Top pill banner
+    d.rounded_rectangle([64, 98, W - 64, 188], radius=22, fill=(15, 23, 42, 236), outline=(245, 158, 11, 245), width=3)
+    f = ImageFont.truetype(E.FONT_BOLD, 34)
+    label = f"比特汪開講 EP06｜{top_tag}"
+    tb = d.textbbox((0, 0), label, font=f)
+    tw = tb[2] - tb[0]
+    if tw > W - 180:
+        f = ImageFont.truetype(E.FONT_BOLD, 28)
+        tb = d.textbbox((0, 0), label, font=f)
+        tw = tb[2] - tb[0]
+    d.text(((W - tw) // 2, 124), label, font=f, fill=(254, 243, 199, 255))
+
+    ov_png = overlay_dir / f"ov_{out_mp4.stem}.png"
+    ov.save(ov_png)
+
+    n_frames = max(1, int(round(dur * E.FPS)))
+    sw, sh = int(round(W * 1.06)), int(round(H * 1.06))
+    fc = (
+        f"[0:v]trim=start=0:duration={dur + 0.2:.4f},setpts=PTS-STARTPTS,fps={E.FPS},"
+        f"tpad=stop_mode=clone:stop_duration=0.4,"
+        f"scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh},"
+        f"crop=w='round({sw}/(1+0.04*min(1,n/{max(1, n_frames - 1)})))':"
+        f"h='round({sh}/(1+0.04*min(1,n/{max(1, n_frames - 1)})))':"
+        f"x='(iw-ow)/2':y='(ih-oh)/2',scale={W}:{H}:flags=bilinear,setsar=1[bg];"
+        f"[1:v]format=rgba[ov];"
+        f"[bg][ov]overlay=0:0:shortest=0,scale=out_range=tv,format=yuv420p[v]"
+    )
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            *(["-stream_loop", "-1"] if is_broll else []), "-i", str(src), "-i", str(ov_png),
+            "-filter_complex", fc, "-map", "[v]",
+            "-t", f"{dur:.4f}", "-r", str(E.FPS), "-fps_mode", "cfr", "-an",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+            str(out_mp4),
+        ],
+        check=True,
+    )
+    return out_mp4
+
+
+def split_cjk_subtitle_lines(text: str, max_units: float = 17.5) -> list[str]:
+    """Split Traditional Chinese subtitle text into clean, readable lines with zero orphan chars."""
+    text = re.sub(r"\s+", " ", text.strip())
+    if not text:
+        return []
+    # Split first by strong/medium punctuation while keeping punctuation attached
+    clauses = [c.strip() for c in re.split(r"(?<=[，。！？；：、—])", text) if c.strip()]
+
+    def units(s: str) -> float:
+        return sum(0.55 if ord(ch) < 128 else 1.0 for ch in s)
+
+    tokens_re = re.compile(r"[A-Za-z0-9.,%$+#/-]+|.")
+    lines: list[str] = []
+    cur = ""
+    for clause in clauses:
+        if cur and units(cur + clause) <= max_units:
+            cur += clause
+        elif units(clause) <= max_units:
+            if cur:
+                lines.append(cur)
+            cur = clause
+        else:
+            if cur:
+                lines.append(cur)
+                cur = ""
+            for tok in tokens_re.findall(clause):
+                if cur and units(cur + tok) > max_units:
+                    lines.append(cur.strip())
+                    cur = tok.lstrip()
+                else:
+                    cur += tok
+    if cur:
+        lines.append(cur.strip())
+
+    # Prevent tiny 1-3 char orphan last line
+    if len(lines) >= 2 and units(lines[-1]) <= 3.2:
+        lines[-2] = lines[-2] + lines[-1]
+        lines.pop()
+    return [ln for ln in lines if ln]
+
+
+def build_subtitle_cues(
+    beats: list[dict[str, Any]],
+    placements: dict[str, tuple[float, float]],
+    max_units: float = 17.5,
+) -> list[tuple[float, float, str]]:
+    cues: list[tuple[float, float, str]] = []
+    for b in beats:
+        if b["id"] not in placements:
+            continue
+        t0, dur = placements[b["id"]]
+        lines = split_cjk_subtitle_lines(b["display_sub"], max_units=max_units)
+        if not lines:
+            continue
+        weights = [max(1.0, len(ln)) for ln in lines]
+        total_w = sum(weights)
+        cur = t0 + 0.04
+        avail = max(0.4, dur - 0.08)
+        for ln, w in zip(lines, weights):
+            seg = avail * (w / total_w)
+            cues.append((cur, cur + max(0.35, seg - 0.03), ln))
+            cur += seg
+    return cues
+
+
+def synth_suspense_bgm(total_dur: float, sr: int = E.SR) -> np.ndarray:
+    """Subtle dark investigative ambient storytelling BGM (cleanly ducked under voice)."""
+    n = int(round(total_dur * sr))
+    t = np.arange(n, dtype=np.float32) / sr
+    # Warm low drone + gentle pulsing fifths (D minor / A minor storytelling feel)
+    bar_idx = ((t / 4.0).astype(np.int32)) % 4
+    roots = np.array([73.42, 65.41, 87.31, 82.41], dtype=np.float32)  # D2, C2, F2, E2
+    f0 = roots[bar_idx]
+    phase0 = 2.0 * np.pi * np.cumsum(f0) / sr
+    phase1 = 2.0 * np.pi * np.cumsum(f0 * 1.5) / sr
+    phase2 = 2.0 * np.pi * np.cumsum(f0 * 2.0) / sr
+    pulse = 0.55 + 0.45 * np.sin(2.0 * np.pi * 0.5 * t)
+    pad = (0.45 * np.sin(phase0) + 0.25 * np.sin(phase1) + 0.12 * np.sin(phase2)) * pulse
+    # Soft rhythmic tick every 0.5s
+    sub_beat = np.mod(t, 0.5)
+    tick = np.exp(-sub_beat * 45.0) * np.sin(2.0 * np.pi * 440.0 * sub_beat) * 0.06
+    sig = (pad + tick) * 0.16
+    return np.nan_to_num(sig.astype(np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+
+
+def write_wav_mono(path: Path, samples: np.ndarray, sr: int = E.SR) -> Path:
+    clipped = np.clip(samples, -0.98, 0.98)
+    pcm = (clipped * 32767.0).astype(np.int16)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())
+    return path
+
+
+def loudnorm_two_pass(in_wav: Path, out_wav: Path, target_lufs: float = -14.0, sr: int = E.SR) -> Path:
+    """Two-pass EBU R128 loudnorm to -14.0 LUFS, true peak <= -1.0 dBTP."""
+    p1 = subprocess.run(
+        [
+            "ffmpeg", "-v", "info", "-i", str(in_wav),
+            "-af", f"loudnorm=I={target_lufs}:TP=-1.2:LRA=11:print_format=json",
+            "-f", "null", "-",
+        ],
+        capture_output=True, text=True, check=True,
+    )
+    m = re.search(r'\{[\s\S]*?"input_i"[\s\S]*?\}', p1.stderr)
+    if m:
+        stats = json.loads(m.group(0))
+        af = (
+            f"loudnorm=I={target_lufs}:TP=-1.2:LRA=11:"
+            f"measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:"
+            f"measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:"
+            f"offset={stats['target_offset']}:linear=true"
+        )
+    else:
+        af = f"loudnorm=I={target_lufs}:TP=-1.2:LRA=11"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(in_wav), "-af", af, "-ar", str(sr), "-ac", "2", str(out_wav)],
+        check=True,
+    )
+    return out_wav
+
+
+def build_thumbnail(out_jpg: Path) -> Path:
+    """High-CTR 1280x720 YouTube thumbnail for 《比特汪開講 EP06》."""
+    W, H = 1280, 720
+    # Extract crisp expressive frame from new v3 shocked drama 比特汪 clip
+    dog_frame = WORK_DIR / "thumb_dog_raw.png"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss", "1.4", "-i", str(REPO / "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4"), "-vframes", "1", str(dog_frame)],
+        check=True,
+    )
+    dog = Image.open(dog_frame).convert("RGBA")
+    # Dark crimson-gold dramatic background
+    bg = Image.new("RGBA", (W, H), (10, 12, 22, 255))
+    draw = ImageDraw.Draw(bg)
+    for y in range(H):
+        r = int(14 + 34 * (1 - y / H))
+        g = int(12 + 12 * (1 - y / H))
+        b = int(28 + 18 * (y / H))
+        draw.line([(0, y), (W, y)], fill=(r, g, b, 255))
+
+    # Place 比特汪 large on the right half, slightly zoomed & brightened
+    dog_h = int(H * 1.08)
+    dog_w = int(dog.width * (dog_h / dog.height))
+    dog_r = dog.resize((dog_w, dog_h), Image.Resampling.LANCZOS)
+    dog_r = ImageEnhance.Contrast(dog_r).enhance(1.12)
+    dog_r = ImageEnhance.Color(dog_r).enhance(1.15)
+    # Soft left-edge fade mask on dog so it blends seamlessly into the dark left typography side
+    mask = Image.new("L", (dog_w, dog_h), 255)
+    md = ImageDraw.Draw(mask)
+    fade_w = int(dog_w * 0.34)
+    for x in range(fade_w):
+        md.line([(x, 0), (x, dog_h)], fill=int(255 * (x / fade_w) ** 1.4))
+    bg.paste(dog_r, (W - int(dog_w * 0.72), -20), mask)
+
+    # Subtle red glow on left + crisp dark readability scrim
+    scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(scrim)
+    for x in range(int(W * 0.68)):
+        a = int(215 * (1 - x / (W * 0.68)) ** 0.9)
+        sd.line([(x, 0), (x, H)], fill=(8, 10, 20, a))
+    bg = Image.alpha_composite(bg, scrim)
+    d = ImageDraw.Draw(bg)
+
+    # Top crimson accent bar
+    d.rectangle([0, 0, W, 10], fill=(244, 63, 94, 255))
+
+    # EP06 Badge
+    f_badge = ImageFont.truetype(E.FONT_BOLD, 38)
+    badge = "比特汪開講 EP06"
+    bb = d.textbbox((0, 0), badge, font=f_badge)
+    d.rounded_rectangle([46, 42, 46 + (bb[2] - bb[0]) + 44, 104], radius=14, fill=(245, 158, 11, 255))
+    d.text((68, 48), badge, font=f_badge, fill=(15, 23, 42, 255))
+
+    # Giant High-CTR Headline (2 lines, huge contrast, mobile-readable!)
+    f_big1 = ImageFont.truetype(E.FONT_BOLD, 108)
+    f_big2 = ImageFont.truetype(E.FONT_BOLD, 96)
+    line1 = "85萬顆BTC"
+    line2 = "一夜蒸發!"
+    for dx, dy in [(-4, 4), (4, 4), (0, 6)]:
+        d.text((48 + dx, 134 + dy), line1, font=f_big1, fill=(0, 0, 0, 240))
+        d.text((48 + dx, 256 + dy), line2, font=f_big2, fill=(0, 0, 0, 240))
+    d.text((48, 134), line1, font=f_big1, fill=(254, 240, 138, 255))
+    d.text((48, 256), line2, font=f_big2, fill=(244, 63, 94, 255))
+
+    # Sub-headline pill
+    f_sub = ImageFont.truetype(E.FONT_BOLD, 46)
+    sub1 = "門頭溝世紀懸案"
+    d.text((52, 392), sub1, font=f_sub, fill=(0, 0, 0, 220))
+    d.text((50, 390), sub1, font=f_sub, fill=(248, 250, 252, 255))
+
+    # Green twist callout pill at bottom-left
+    f_twist = ImageFont.truetype(E.FONT_BOLD, 44)
+    twist = "被迫鎖倉10年反賺20倍?!"
+    tb = d.textbbox((0, 0), twist, font=f_twist)
+    d.rounded_rectangle([46, 476, 46 + (tb[2] - tb[0]) + 44, 554], radius=16, fill=(16, 185, 129, 245), outline=(255, 255, 255, 210), width=3)
+    d.text((68, 488), twist, font=f_twist, fill=(6, 18, 14, 255))
+
+    # Bottom channel footer
+    f_ft = ImageFont.truetype(E.FONT_BOLD, 28)
+    d.text((52, 622), "幣圈報報｜2026 最新延至 2027 還款追蹤", font=f_ft, fill=(203, 213, 225, 240))
+
+    bg.convert("RGB").save(out_jpg, quality=93, optimize=True)
+    return out_jpg
+
+
+def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float]], scenes_html: Path) -> dict[str, Any]:
+    t0 = time.time()
+    beats = script["beats"]
+    info_mp3 = REPO / "info.mp3"
+    outro_mp3 = REPO / "outro.mp3"
+    intro_dur = min(6.5, probe_duration(REPO / "info.mp4"))
+    outro_dur = 15.0
+
+    broll_guard = E.BrollUniquenessGuard()
+    shots: list[dict[str, Any]] = []
+    voice_placements: dict[str, tuple[float, float]] = {}
+    sfx_events: list[tuple[float, str]] = []
+    chapter_starts: dict[str, float] = {}
+    used_vtuber_clips: list[str] = []
+
+    cur_t = 0.0
+    vtuber_idx = 0
+    laomo_idx = 0
+    shot_seq = 0
+    intro_inserted = False
+    intro_start = 0.0
+
+    def next_shot_id(tag: str) -> str:
+        nonlocal shot_seq
+        shot_seq += 1
+        return f"s{shot_seq:03d}_{tag}"
+
+    for b in beats:
+        # Insert fixed brand intro right after cold_open beats!
+        if not intro_inserted and b["chapter"] != "cold_open":
+            intro_inserted = True
+            intro_start = cur_t
+            shots.append({
+                "id": next_shot_id("fixed_intro"),
+                "kind": "intro",
+                "start": cur_t,
+                "end": cur_t + intro_dur,
+                "dur": intro_dur,
+                "xfade": "fade",
+            })
+            cur_t += intro_dur + 0.15
+
+        if b["chapter"] not in chapter_starts:
+            chapter_starts[b["chapter"]] = cur_t
+
+        wav_path, tts_dur = tts_map[b["id"]]
+        beat_dur = tts_dur + 0.28
+        voice_placements[b["id"]] = (cur_t, tts_dur)
+        if b.get("sfx"):
+            sfx_events.append((cur_t, b["sfx"]))
+
+        final_slots: list[dict[str, Any]] = [dict(rs) for rs in b["shots"]]
+        # Keep splitting any vtuber/laomo shot until render_dur (slot + xfade) <= 4.65s (strictly forward-half safe!)
+        while True:
+            slot_dur = beat_dur / max(1, len(final_slots))
+            if slot_dur + E.XFADE_DUR <= 4.65:
+                break
+            nxt: list[dict[str, Any]] = []
+            did_split = False
+            for rs in final_slots:
+                if rs["type"] in ("vtuber", "laomo") and not did_split:
+                    nxt.append(dict(rs))
+                    nxt.append(dict(rs))
+                    did_split = True
+                else:
+                    nxt.append(rs)
+            if not did_split:
+                break
+            final_slots = nxt
+
+        slot_dur = beat_dur / max(1, len(final_slots))
+        for rs in final_slots:
+            s_start = cur_t
+            s_end = cur_t + slot_dur
+            render_dur = slot_dur + E.XFADE_DUR
+            if rs["type"] == "vtuber":
+                clip_p, safe_max, emo = select_mixed_30fps_clip(
+                    "woof", b["tts"], state="talk", shot_index=vtuber_idx, explicit=b.get("emotion"), repo_root=REPO
+                )
+                vtuber_idx += 1
+                # Guarantee render_dur <= safe_max
+                if render_dur > safe_max:
+                    # Fallback to a longer safe clip (5.5s) if shocked_drama (4.7s) is slightly tight
+                    clip_p = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
+                used_vtuber_clips.append(clip_p.name)
+                shots.append({
+                    "id": next_shot_id("vtuber"),
+                    "kind": "vtuber",
+                    "clip": clip_p,
+                    "kicker": rs.get("kicker", "比特汪開講"),
+                    "headline": rs.get("headline", ""),
+                    "start": s_start,
+                    "end": s_end,
+                    "dur": render_dur,
+                    "xfade": "fade",
+                })
+            elif rs["type"] == "laomo":
+                clip_name = rs.get("clip") or LAOMO_30FPS_CLIPS[laomo_idx % len(LAOMO_30FPS_CLIPS)]
+                if laomo_idx > 0 and clip_name == rs.get("clip"):
+                    clip_name = LAOMO_30FPS_CLIPS[laomo_idx % len(LAOMO_30FPS_CLIPS)]
+                laomo_idx += 1
+                clip_p = LAOMO_30FPS_DIR / clip_name
+                shots.append({
+                    "id": next_shot_id("laomo"),
+                    "kind": "laomo",
+                    "clip": clip_p,
+                    "kicker": rs.get("kicker", "老莫分析"),
+                    "headline": rs.get("headline", ""),
+                    "start": s_start,
+                    "end": s_end,
+                    "dur": render_dur,
+                    "xfade": "fade",
+                })
+            elif rs["type"] == "broll":
+                asset_p = broll_guard.register(BROLL_ASSETS[rs["asset"]])
+                shots.append({
+                    "id": next_shot_id("broll"),
+                    "kind": "broll",
+                    "asset": asset_p,
+                    "headline": rs.get("headline", ""),
+                    "accent": rs.get("accent", [245, 158, 11]),
+                    "start": s_start,
+                    "end": s_end,
+                    "dur": render_dur,
+                    "xfade": "fade",
+                })
+            elif rs["type"] == "html":
+                params = dict(rs["params"])
+                params["shot_dur"] = round(render_dur, 3)
+                shots.append({
+                    "id": next_shot_id("html"),
+                    "kind": "html",
+                    "scene": rs["scene"],
+                    "params": params,
+                    "start": s_start,
+                    "end": s_end,
+                    "dur": render_dur,
+                    "xfade": "fade",
+                })
+            cur_t = s_end
+
+    # Append Native 16:9 Fixed Outro
+    outro_start = cur_t
+    shots.append({
+        "id": next_shot_id("fixed_outro"),
+        "kind": "html",
+        "scene": "v9_native_16x9_outro",
+        "params": {
+            "headline": "喜歡這集《比特汪開講 EP06》嗎？記得訂閱「幣圈報報」並開啟小鈴鐺！",
+            "sub": "以太喵 × 比特汪｜每週帶你拆解幣圈歷史懸案與真實投資邏輯",
+        },
+        "start": outro_start,
+        "end": outro_start + outro_dur,
+        "dur": outro_dur,
+        "xfade": "fade",
+    })
+    total_dur = outro_start + outro_dur
+
+    print(f"[MAIN] Planned {len(shots)} shots, total={total_dur:.1f}s, unique B-roll={broll_guard.count}", flush=True)
+    print(f"[MAIN] Mixed VTuber clips used ({len(used_vtuber_clips)} shots): {sorted(set(used_vtuber_clips))}", flush=True)
+
+    # 1. Render all HTML5 Canvas scenes in parallel via Chrome CDP
+    html_manifest = []
+    html_timeline = []
+    for sh in shots:
+        if sh["kind"] == "html":
+            out_p = CLIPS_MAIN / f"{sh['id']}.mp4"
+            html_manifest.append({
+                "id": sh["id"],
+                "scene": sh["scene"],
+                "start": round(sh["start"], 4),
+                "dur": round(sh["dur"], 4),
+                "params": sh["params"],
+                "out": str(out_p),
+            })
+            html_timeline.append({"id": sh["id"], "start": round(sh["start"], 4), "dur": round(sh["dur"], 4)})
+
+    print(f"[MAIN] Rendering {len(html_manifest)} HTML5 Canvas 30fps scenes...", flush=True)
+    html_timeline_obj = {"total_dur": round(total_dur, 3), "chapters": [{"title": c["title"], "start": round(0.0 if c["id"] == "cold_open" else chapter_starts.get(c["id"], 0.0), 2)} for c in script["chapters"]]}
+    E.render_html_scenes_parallel(html_manifest, html_timeline_obj, scenes_html, WORK_DIR, workers=3, width=1920, height=1080)
+
+    # 2. Render Intro + Studio VTuber/Laomo + B-roll in parallel
+    mask_path = WORK_DIR / "intro_foreground_mask.png"
+
+    def _render_non_html(sh: dict[str, Any]) -> str:
+        out_p = CLIPS_MAIN / f"{sh['id']}.mp4"
+        if sh["kind"] == "intro":
+            E.render_blurred_ambient_intro(out_p, sh["dur"] + E.XFADE_DUR, mask_path)
+        elif sh["kind"] == "vtuber":
+            render_studio_shot_ffmpeg(sh["clip"], out_p, sh["dur"], sh["kicker"], sh["headline"], OVERLAYS_MAIN, is_laomo=False)
+        elif sh["kind"] == "laomo":
+            render_studio_shot_ffmpeg(sh["clip"], out_p, sh["dur"], sh["kicker"], sh["headline"], OVERLAYS_MAIN, is_laomo=True)
+        elif sh["kind"] == "broll":
+            render_broll_shot_ffmpeg(sh["asset"], out_p, sh["dur"], sh["headline"], sh["accent"], OVERLAYS_MAIN)
+        return sh["id"]
+
+    non_html = [sh for sh in shots if sh["kind"] != "html"]
+    print(f"[MAIN] Rendering {len(non_html)} studio/broll/intro shots...", flush=True)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(_render_non_html, sh) for sh in non_html]
+        for f in as_completed(futs):
+            f.result()
+
+    # 3. Stitch chapters with chunked xfade
+    stitched_mp4 = WORK_DIR / "main_video_xfade.mp4"
+    print("[MAIN] Stitching xfade video...", flush=True)
+    E.stitch_chapters_xfade(shots, CLIPS_MAIN, CHUNKS_MAIN, stitched_mp4, total_dur, chunk_size=12, workers=4)
+
+    # 4. Mix audio: Voice + SFX + Ducked BGM + info.mp3 + outro.mp3 -> Two-pass -14 LUFS
+    print("[MAIN] Mixing & mastering audio (-14 LUFS)...", flush=True)
+    n_samples = int(round(total_dur * E.SR))
+    voice_bus = np.zeros(n_samples, dtype=np.float32)
+    voice_mask = np.zeros(n_samples, dtype=np.float32)
+    for bid, (t_start, _dur) in voice_placements.items():
+        arr = E.load_audio_mono(tts_map[bid][0])
+        i0 = int(round(t_start * E.SR))
+        i1 = min(n_samples, i0 + len(arr))
+        if i1 > i0:
+            voice_bus[i0:i1] += arr[: i1 - i0] * 1.15
+            voice_mask[i0:i1] = 1.0
+
+    # SFX bus
+    sfx_bus = np.zeros(n_samples, dtype=np.float32)
+    for t_sfx, kind in sfx_events:
+        s_arr = E.synth_sfx(kind)
+        i0 = int(round(t_sfx * E.SR))
+        i1 = min(n_samples, i0 + len(s_arr))
+        if i1 > i0:
+            sfx_bus[i0:i1] += s_arr[: i1 - i0] * 0.28
+
+    # Ducked BGM (ducked during narration, muted during fixed intro & outro)
+    bgm = synth_suspense_bgm(total_dur)
+    duck = np.where(voice_mask > 0.5, 0.24, 0.65).astype(np.float32)
+    # Mute BGM during fixed intro & outro
+    i_in0, i_in1 = int(round(intro_start * E.SR)), int(round((intro_start + intro_dur) * E.SR))
+    duck[max(0, i_in0):min(n_samples, i_in1)] = 0.0
+    i_out0 = int(round(outro_start * E.SR))
+    duck[max(0, i_out0):] = 0.0
+    mix = voice_bus + sfx_bus + bgm * duck
+
+    # Overlay signature info.mp3 at fixed intro
+    info_arr = E.load_audio_mono(info_mp3, max_dur=intro_dur)
+    i1 = min(n_samples, i_in0 + len(info_arr))
+    if i1 > i_in0:
+        mix[i_in0:i1] += info_arr[: i1 - i_in0] * 0.85
+
+    # Overlay signature outro.mp3 at fixed outro
+    outro_arr = E.load_audio_mono(outro_mp3, max_dur=outro_dur)
+    fade_out_n = min(len(outro_arr), int(1.8 * E.SR))
+    if fade_out_n > 1:
+        outro_arr[-fade_out_n:] *= np.linspace(1.0, 0.0, fade_out_n, dtype=np.float32)
+    i_out1 = min(n_samples, i_out0 + len(outro_arr))
+    if i_out1 > i_out0:
+        mix[i_out0:i_out1] += outro_arr[: i_out1 - i_out0] * 0.85
+
+    raw_wav = WORK_DIR / "main_master_raw.wav"
+    norm_wav = WORK_DIR / "main_master_norm.wav"
+    write_wav_mono(raw_wav, mix)
+    loudnorm_two_pass(raw_wav, norm_wav, target_lufs=-14.0)
+
+    # 5. Burn clean Traditional Chinese ASS subtitles & mux final MP4
+    ass_path = WORK_DIR / "main_subtitles.ass"
+    cues = build_subtitle_cues(beats, voice_placements, max_units=17.5)
+    E.build_ass_subtitles(cues, ass_path, width=1920, height=1080, font_size=56, margin_v=46)
+    ass_esc = str(ass_path).replace(":", r"\:")
+
+    final_mp4 = OUT_DIR / "bitdog_ep06_mtgox_v9_main.mp4"
+    print("[MAIN] Burning subtitles & muxing final 1080p30 MP4...", flush=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(stitched_mp4),
+            "-i", str(norm_wav),
+            "-vf", f"ass='{ass_esc}'",
+            "-r", str(E.FPS), "-fps_mode", "cfr",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-color_range", "tv", "-movflags", "+faststart",
+            "-c:a", "aac", "-b:a", "192k", "-ar", str(E.SR), "-ac", "2",
+            "-shortest",
+            str(final_mp4),
+        ],
+        check=True,
+    )
+
+    # Format exact MM:SS chapter timestamps
+    def fmt_ts(sec: float) -> str:
+        s = max(0, int(round(sec)))
+        return f"{s // 60:02d}:{s % 60:02d}"
+
+    chapters_out = []
+    for ch in script["chapters"]:
+        ts = 0.0 if ch["id"] == "cold_open" else chapter_starts.get(ch["id"], 0.0)
+        chapters_out.append({"id": ch["id"], "timestamp": fmt_ts(ts), "title": ch["title"]})
+
+    print(f"[MAIN] DONE -> {final_mp4} ({total_dur:.1f}s) in {time.time() - t0:.1f}s", flush=True)
+    return {
+        "main_mp4": str(final_mp4),
+        "total_dur": round(total_dur, 2),
+        "shots_count": len(shots),
+        "unique_broll_count": broll_guard.count,
+        "mixed_vtuber_clips": sorted(set(used_vtuber_clips)),
+        "chapters": chapters_out,
+    }
+
+
+def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float]], scenes_html: Path) -> dict[str, Any]:
+    t0 = time.time()
+    sbeats = script["shorts_beats"]
+    shots: list[dict[str, Any]] = []
+    placements: dict[str, tuple[float, float]] = {}
+    sfx_events: list[tuple[float, str]] = []
+    used_clips: list[str] = []
+
+    cur_t = 0.0
+    vt_idx = 0
+    for idx, b in enumerate(sbeats):
+        _, tts_dur = tts_map[b["id"]]
+        beat_dur = tts_dur + 0.16
+        placements[b["id"]] = (cur_t, tts_dur)
+        if b.get("sfx"):
+            sfx_events.append((cur_t, b["sfx"]))
+
+        vis = b["visual"]
+        # Split long VTuber beat (>4.5s) into 2 mixed old+new 30fps shots!
+        if vis["type"] == "vtuber" and beat_dur > 4.5:
+            sub_dur = beat_dur / 2.0
+            for k in range(2):
+                clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx, explicit=b.get("emotion"), repo_root=REPO)
+                vt_idx += 1
+                if sub_dur + E.XFADE_DUR > safe_max:
+                    clip_p = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
+                used_clips.append(clip_p.name)
+                shots.append({
+                    "id": f"sh{idx:02d}_{k}_vt",
+                    "kind": "vtuber",
+                    "clip": clip_p,
+                    "top_tag": vis.get("top_tag", "門頭溝世紀懸案"),
+                    "start": cur_t,
+                    "end": cur_t + sub_dur,
+                    "dur": sub_dur + E.XFADE_DUR,
+                    "xfade": "fade",
+                })
+                cur_t += sub_dur
+        elif vis["type"] == "vtuber":
+            clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx, explicit=b.get("emotion"), repo_root=REPO)
+            vt_idx += 1
+            if beat_dur + E.XFADE_DUR > safe_max:
+                clip_p = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
+            used_clips.append(clip_p.name)
+            shots.append({
+                "id": f"sh{idx:02d}_vt",
+                "kind": "vtuber",
+                "clip": clip_p,
+                "top_tag": vis.get("top_tag", "門頭溝世紀懸案"),
+                "start": cur_t,
+                "end": cur_t + beat_dur,
+                "dur": beat_dur + E.XFADE_DUR,
+                "xfade": "fade",
+            })
+            cur_t += beat_dur
+        elif vis["type"] == "broll":
+            shots.append({
+                "id": f"sh{idx:02d}_br",
+                "kind": "broll",
+                "asset": BROLL_ASSETS[vis["asset"]],
+                "top_tag": vis.get("top_tag", "門頭溝世紀懸案"),
+                "start": cur_t,
+                "end": cur_t + beat_dur,
+                "dur": beat_dur + E.XFADE_DUR,
+                "xfade": "fade",
+            })
+            cur_t += beat_dur
+        elif vis["type"] == "html":
+            shots.append({
+                "id": f"sh{idx:02d}_html",
+                "kind": "html",
+                "scene": "v9_shorts_card",
+                "params": vis["params"],
+                "start": cur_t,
+                "end": cur_t + beat_dur,
+                "dur": beat_dur + E.XFADE_DUR,
+                "xfade": "fade",
+            })
+            cur_t += beat_dur
+
+    total_dur = cur_t
+    # Render 9:16 HTML5 Canvas scenes
+    html_manifest = []
+    html_timeline = []
+    for sh in shots:
+        if sh["kind"] == "html":
+            out_p = CLIPS_SHORTS / f"{sh['id']}.mp4"
+            html_manifest.append({
+                "id": sh["id"],
+                "scene": sh["scene"],
+                "start": round(sh["start"], 4),
+                "dur": round(sh["dur"], 4),
+                "params": sh["params"],
+                "out": str(out_p),
+            })
+            html_timeline.append({"id": sh["id"], "start": round(sh["start"], 4), "dur": round(sh["dur"], 4)})
+
+    print(f"[SHORTS] Rendering {len(html_manifest)} 9:16 HTML5 Canvas scenes...", flush=True)
+    E.render_html_scenes_parallel(html_manifest, {"total_dur": round(total_dur, 3), "chapters": []}, scenes_html, WORK_DIR, workers=2, width=1080, height=1920)
+
+    for sh in shots:
+        out_p = CLIPS_SHORTS / f"{sh['id']}.mp4"
+        if sh["kind"] == "vtuber":
+            render_vertical_shorts_clip(sh["clip"], out_p, sh["dur"], sh["top_tag"], OVERLAYS_SHORTS, is_broll=False)
+        elif sh["kind"] == "broll":
+            render_vertical_shorts_clip(sh["asset"], out_p, sh["dur"], sh["top_tag"], OVERLAYS_SHORTS, is_broll=True)
+
+    stitched_mp4 = WORK_DIR / "shorts_video_xfade.mp4"
+    clip_tuples = [(CLIPS_SHORTS / f"{sh['id']}.mp4", sh["start"], sh.get("xfade", "fade")) for sh in shots]
+    E.stitch_chunk_xfade(clip_tuples, stitched_mp4, total_dur)
+
+    # Audio mix
+    n_samples = int(round(total_dur * E.SR))
+    voice_bus = np.zeros(n_samples, dtype=np.float32)
+    for bid, (ts, _) in placements.items():
+        arr = E.load_audio_mono(tts_map[bid][0])
+        i0 = int(round(ts * E.SR))
+        i1 = min(n_samples, i0 + len(arr))
+        if i1 > i0:
+            voice_bus[i0:i1] += arr[: i1 - i0] * 1.18
+    sfx_bus = np.zeros(n_samples, dtype=np.float32)
+    for ts, kind in sfx_events:
+        arr = E.synth_sfx(kind)
+        i0 = int(round(ts * E.SR))
+        i1 = min(n_samples, i0 + len(arr))
+        if i1 > i0:
+            sfx_bus[i0:i1] += arr[: i1 - i0] * 0.30
+    bgm = synth_suspense_bgm(total_dur) * 0.24
+    raw_wav = WORK_DIR / "shorts_master_raw.wav"
+    norm_wav = WORK_DIR / "shorts_master_norm.wav"
+    write_wav_mono(raw_wav, voice_bus + sfx_bus + bgm)
+    loudnorm_two_pass(raw_wav, norm_wav, target_lufs=-14.0)
+
+    ass_path = WORK_DIR / "shorts_subtitles.ass"
+    cues = build_subtitle_cues(sbeats, placements, max_units=12.0)
+    E.build_ass_subtitles(cues, ass_path, width=1080, height=1920, font_size=62, margin_v=320)
+    ass_esc = str(ass_path).replace(":", r"\:")
+
+    final_mp4 = OUT_DIR / "bitdog_ep06_mtgox_v9_shorts.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(stitched_mp4), "-i", str(norm_wav),
+            "-vf", f"ass='{ass_esc}'",
+            "-r", str(E.FPS), "-fps_mode", "cfr",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-color_range", "tv", "-movflags", "+faststart",
+            "-c:a", "aac", "-b:a", "192k", "-ar", str(E.SR), "-ac", "2",
+            "-shortest",
+            str(final_mp4),
+        ],
+        check=True,
+    )
+    print(f"[SHORTS] DONE -> {final_mp4} ({total_dur:.1f}s) in {time.time() - t0:.1f}s", flush=True)
+    return {
+        "shorts_mp4": str(final_mp4),
+        "total_dur": round(total_dur, 2),
+        "shots_count": len(shots),
+        "mixed_vtuber_clips": sorted(set(used_clips)),
+    }
+
+
+def main() -> None:
+    script = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
+    scenes_html = WORK_DIR / "scenes_v9_bitdog_ep06.html"
+    E.build_v9_scenes_html(scenes_html)
+
+    print("[STEP 1] Generating Edge TTS narration for Main + Shorts...", flush=True)
+    main_tts = asyncio.run(generate_all_tts(script["beats"], TTS_MAIN))
+    shorts_tts = asyncio.run(generate_all_tts(script["shorts_beats"], TTS_SHORTS))
+    print(f"[STEP 1] TTS ready! Main speech={sum(v[1] for v in main_tts.values()):.1f}s, Shorts speech={sum(v[1] for v in shorts_tts.values()):.1f}s", flush=True)
+
+    print("[STEP 2] Building custom 1280x720 Thumbnail...", flush=True)
+    thumb_path = build_thumbnail(OUT_DIR / "bitdog_ep06_mtgox_v9_thumbnail.jpg")
+
+    print("[STEP 3] Building 9:16 Companion Shorts...", flush=True)
+    shorts_info = build_shorts_video(script, shorts_tts, scenes_html)
+
+    print("[STEP 4] Building 16:9 Full Main Episode...", flush=True)
+    main_info = build_main_video(script, main_tts, scenes_html)
+
+    # Save ready-to-paste YouTube Studio metadata
+    chap_lines = "\n".join(f"{c['timestamp']} {c['title']}" for c in main_info["chapters"])
+    main_desc = (
+        "【比特汪開講 EP06】2014 年 2 月，掌控全球超過 70% 比特幣交易量的日本門頭溝（Mt. Gox）交易所一夜崩盤，"
+        "高達 85 萬顆比特幣憑空蒸發！更荒謬的是，老闆竟在舊錢包「撿回」20 萬顆，而受害者被迫鎖倉整整十年後，"
+        "最後領回的美元總價值竟然反而暴漲超過 20 倍？！\n\n"
+        "本集由比特汪搭配老莫深度分析，完整還原這場改寫幣圈歷史的世紀懸案，並更新 2026 年 10 月 16 日受託人小林信明"
+        "最新公告（還款期限再度延至 2027 年 10 月 31 日），最後整理出每位幣圈投資人必守的三條保命鐵律！\n\n"
+        f"📌 本集章節\n{chap_lines}\n\n"
+        "🔗 幣圈報報常用合規交易所推薦碼（支持頻道創作）\n"
+        "• 台灣合規台幣出入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n"
+        "• 國際主流 OKX 交易所（推薦碼 56XJG5YH）：https://okx.com/join/56XJG5YH\n\n"
+        "⚠️ 免責聲明：本頻道內容僅為歷史案件分享與知識教育，不構成任何投資建議。加密貨幣波動劇烈，請務必自行研究並妥善做好資產安全與冷錢包管理。\n\n"
+        "#比特汪開講 #門頭溝 #MtGox #比特幣 #加密貨幣歷史 #冷錢包 #幣圈報報 #以太喵 #比特汪 #老莫分析"
+    )
+    shorts_desc = (
+        "2014 年被偷走 85 萬顆比特幣的門頭溝（Mt. Gox）世紀懸案，受害者被迫鎖倉十年後美元總價值竟然反賺超過 20 倍？！\n"
+        "最新公告還款期限又延到 2027 年 10 月 31 日！\n\n"
+        "👉 點擊下方相關影片看完整版《比特汪開講 EP06》，拆解鏈上追兇真相與三條保命鐵律！\n"
+        "#Shorts #比特幣 #門頭溝 #MtGox #比特汪開講 #幣圈報報"
+    )
+    metadata = {
+        "episode": "EP06",
+        "playlist": "比特汪開講",
+        "main": {
+            "file": main_info["main_mp4"],
+            "thumbnail": str(thumb_path),
+            "title": script["title"],
+            "description": main_desc,
+            "tags": ["比特汪開講", "門頭溝", "Mt. Gox", "85萬顆比特幣", "比特幣歷史", "加密貨幣", "冷錢包", "小林信明", "法胖", "幣圈報報", "以太喵", "比特汪", "老莫分析"],
+            "chapters": main_info["chapters"],
+            "stats": main_info,
+        },
+        "shorts": {
+            "file": shorts_info["shorts_mp4"],
+            "title": script["shorts_title"],
+            "description": shorts_desc,
+            "tags": ["Shorts", "比特幣", "門頭溝", "Mt. Gox", "比特汪開講", "幣圈報報", "加密貨幣"],
+            "stats": shorts_info,
+        },
+    }
+    meta_path = OUT_DIR / "bitdog_ep06_mtgox_v9_metadata.json"
+    meta_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[ALL DONE] Metadata saved -> {meta_path}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
