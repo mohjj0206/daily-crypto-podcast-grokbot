@@ -1415,7 +1415,7 @@ function render_v9_native_16x9_outro(t, gt, params) {
   ctx.textAlign = "center";
   ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
   ctx.font = "700 22px 'Noto Sans CJK TC', sans-serif";
-  ctx.fillText("推薦觀看｜下一集喵懂幣圈", 96 + 240, 825);
+  ctx.fillText(params.left_label || "推薦觀看｜下一集精彩內容", 96 + 240, 825);
   ctx.fillText("推薦清單｜幣圈報報精選", W - 576 + 240, 825);
 
   // Circular Avatar Emblem (STRICT 1:1 circle, zero aspect distortion!)
@@ -1501,7 +1501,7 @@ function render_v9_shorts_card(t, gt, params) {
 
   // Top brand pill
   ctx.beginPath();
-  ctx.roundRect(70, 120, sw - 140, 82, 22);
+  ctx.roundRect(70, 96, sw - 140, 78, 22);
   ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
   ctx.fill();
   ctx.strokeStyle = accent;
@@ -1510,17 +1510,17 @@ function render_v9_shorts_card(t, gt, params) {
   ctx.textAlign = "center";
   ctx.fillStyle = accent;
   ctx.font = "900 34px 'Noto Sans CJK TC', sans-serif";
-  ctx.fillText(params.tag || "喵懂幣圈 EP05｜空投反嚕真相", sw * 0.5, 174);
+  ctx.fillText(params.tag || "喵懂幣圈 EP05｜空投反嚕真相", sw * 0.5, 148);
 
-  // Main hero KPI card
+  // Main hero KPI card (kept strictly in upper-mid zone so bars sit far above bottom subtitles)
   const slam = easeOutBack(clamp(t / 0.5, 0, 1));
   ctx.save();
-  ctx.translate(sw * 0.5, 670);
+  ctx.translate(sw * 0.5, 555);
   ctx.scale(0.88 + 0.12 * slam, 0.88 + 0.12 * slam);
-  ctx.translate(-sw * 0.5, -670);
+  ctx.translate(-sw * 0.5, -555);
 
   ctx.beginPath();
-  ctx.roundRect(70, 270, sw - 140, 760, 34);
+  ctx.roundRect(70, 210, sw - 140, 680, 34);
   ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
   ctx.fill();
   ctx.strokeStyle = "rgba(" + rgb + ", " + (0.55 + 0.25 * Math.sin(gt * 4.5)) + ")";
@@ -1528,40 +1528,40 @@ function render_v9_shorts_card(t, gt, params) {
   ctx.stroke();
 
   // Pulsing ring
-  const rr = 110 + ((gt * 150) % 230);
+  const rr = 100 + ((gt * 140) % 210);
   ctx.beginPath();
-  ctx.arc(sw * 0.5, 580, rr, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(" + rgb + ", " + Math.max(0, 0.35 * (1 - (rr - 110) / 230)).toFixed(3) + ")";
+  ctx.arc(sw * 0.5, 490, rr, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(" + rgb + ", " + Math.max(0, 0.35 * (1 - (rr - 100) / 210)).toFixed(3) + ")";
   ctx.lineWidth = 4;
   ctx.stroke();
 
   ctx.fillStyle = "#cbd5e1";
-  ctx.font = "800 38px 'Noto Sans CJK TC', sans-serif";
-  ctx.fillText(params.top_label || "", sw * 0.5, 365);
+  ctx.font = "800 36px 'Noto Sans CJK TC', sans-serif";
+  ctx.fillText(params.top_label || "", sw * 0.5, 295);
 
   const kpiStr = String(params.kpi_value || "88%");
-  const fsz = kpiStr.length > 6 ? 128 : 210;
+  const fsz = kpiStr.length > 6 ? 124 : 200;
   ctx.fillStyle = accent;
   ctx.shadowColor = "rgba(" + rgb + ", 0.6)";
   ctx.shadowBlur = 32;
   ctx.font = "900 " + fsz + "px 'Noto Sans CJK TC', sans-serif";
-  ctx.fillText(kpiStr, sw * 0.5, 620);
+  ctx.fillText(kpiStr, sw * 0.5, 525);
   ctx.shadowBlur = 0;
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 50px 'Noto Sans CJK TC', sans-serif";
-  drawWrappedText(params.headline || "", sw * 0.5, 745, sw - 220, 68, 2);
+  ctx.font = "900 48px 'Noto Sans CJK TC', sans-serif";
+  drawWrappedText(params.headline || "", sw * 0.5, 645, sw - 220, 64, 2);
 
   ctx.fillStyle = "#94a3b8";
-  ctx.font = "700 34px 'Noto Sans CJK TC', sans-serif";
-  drawWrappedText(params.sub || "", sw * 0.5, 900, sw - 220, 48, 2);
+  ctx.font = "700 32px 'Noto Sans CJK TC', sans-serif";
+  drawWrappedText(params.sub || "", sw * 0.5, 790, sw - 220, 44, 2);
   ctx.restore();
 
-  // Animated comparison bars below card
+  // Animated comparison bars below card (y <= 1160, leaving >340px clear gap above subtitle band!)
   const bars = params.bars || [];
   bars.slice(0, 2).forEach((b, idx) => {
     const bp = easeOutQuart(clamp((t - 0.35 - idx * 0.2) / 0.7, 0, 1));
-    const by = 1100 + idx * 145;
+    const by = 960 + idx * 130;
     ctx.textAlign = "left";
     ctx.fillStyle = "#f8fafc";
     ctx.font = "800 34px 'Noto Sans CJK TC', sans-serif";

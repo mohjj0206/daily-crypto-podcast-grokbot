@@ -464,7 +464,7 @@ FORWARD_SAFE_MAX_DUR: dict[str, float] = {
     "dog_solo_analyze.mp4": 5.5,
     "dog_solo_deadpan.mp4": 5.5,
     "dog_solo_summarize.mp4": 5.5,
-    "dog_solo_warn.mp4": 5.5,
+    "dog_solo_warn.mp4": 1.9,  # turnaround at 2.0s; keep strictly forward-only
     "dog_solo_deadpan_mci30.mp4": 5.5,
     "cat_solo_explain.mp4": 5.5,
     "cat_solo_roast.mp4": 5.5,
