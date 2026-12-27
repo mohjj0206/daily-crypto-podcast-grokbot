@@ -1,0 +1,212 @@
+{
+  "series": "名人訪談 · 喵解讀",
+  "playlist": "名人訪談 · 喵解讀",
+  "main": {
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_celebrity_saylor_v2/saylor_v2_main.mp4",
+    "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_celebrity_saylor_v2/thumbnail.jpg",
+    "title": "破戒賣出數千顆比特幣？麥可・塞勒親口改口「必要時會賣」：Strategy 85.3 萬顆 BTC 是印鈔機還是高風險？｜名人訪談 · 喵解讀",
+    "description": "喊了六年「永遠不要賣掉比特幣」的麥可・塞勒（Michael Saylor），在 2026 年 10 月 13 日 Bloomberg Crypto 獨家專訪中，親口證實 Strategy 今年夏天先賣出 32 顆「給市場打預防針」，接著又賣出數千顆比特幣！\n\n本集《名人訪談 · 喵解讀》直擊 8 段 Bloomberg 專訪原音，並對照 Strategy 2026 年 12 月 6 日官方投資人簡報的真實財報數字（853,000 顆 BTC、186.5 億美元優先債務與特別股、每年 13.4 億美元利息與股息支出、mNAV 壓縮至 1.03x），用最白話的方式帶你看懂：\n✅ 為什麼塞勒把公司重新定義為「結構化金融公司」？\n✅ AI 搶走資金，比特幣「機器人無法量產」的邏輯哪裡對、哪裡要注意 2026 總經（聯準會主席華許上任後的高利率現實）？\n✅ 號稱「10% 免稅銀行帳戶」的數位信用特別股（STRK / STRF / STRC），跟真正定存差在哪？\n✅ 對台灣一般投資人來說，比特幣現貨、MSTR 普通股、特別股該怎麼看？\n\n📌 章節時間軸：\n00:00 開場直擊\n00:29 01｜破戒賣幣：給市場打預防針？\n02:36 02｜AI 搶走資金？塞勒的稀缺資產論\n04:42 03｜數位信用飛輪：10% 配息真是銀行帳戶？\n07:02 04｜為何必須能賣幣？對加密市場的雙面刃\n08:41 05｜百年豪賭 vs. 台灣散戶的務實選擇\n\n📚 資料來源與查核：\n・Bloomberg Crypto Exclusive Interview with Michael Saylor (2026/10/13, DC Fintech Week / World Bank)\n・Strategy Official MSTR Investor Briefing (As of December 6, 2026 / Form 8-K dated Dec 7, 2026)\n\n🔗 幣圈報報常用交易所開戶連結（支持頻道繼續做深度內容）：\n・台灣合規台幣出入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n・全球主流 OKX 交易所（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n⚠️ 免責聲明：本影片為公開訪談解讀與財報數據整理，純屬資訊與觀點分享，不構成任何投資建議。加密貨幣與相關美股波動劇烈，投資前請務必獨立研究並評估自身風險承受度。\n\n#麥可塞勒 #MichaelSaylor #Strategy #MSTR #比特幣 #Bitcoin #名人訪談喵解讀 #幣圈報報 #加密貨幣 #總體經濟",
+    "tags": [
+      "麥可塞勒",
+      "Michael Saylor",
+      "Strategy",
+      "MSTR",
+      "MicroStrategy",
+      "比特幣",
+      "Bitcoin",
+      "數位信用",
+      "特別股",
+      "mNAV",
+      "名人訪談",
+      "喵解讀",
+      "幣圈報報",
+      "以太喵",
+      "加密貨幣",
+      "華許",
+      "聯準會"
+    ],
+    "duration_sec": 631.13,
+    "size_mib": 103.74,
+    "privacy": "unlisted"
+  },
+  "shorts": {
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_celebrity_saylor_v2/saylor_v2_shorts.mp4",
+    "title": "喊了6年永不賣幣，塞勒竟然親口改口賣出數千顆比特幣？｜名人訪談 · 喵解讀 #Shorts",
+    "description": "喊了六年「永遠不要賣比特幣」的麥可・塞勒，竟然在 Bloomberg 專訪親口承認賣出數千顆比特幣？背後 85.3 萬顆 BTC 與每年 13.4 億美元配息壓力一次看懂！\n\n👉 點擊下方「關聯影片」看完整《名人訪談 · 喵解讀》深度解析！\n\n🔗 交易所推薦連結：\n・MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n・OKX 交易所（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#MichaelSaylor #Strategy #MSTR #比特幣 #幣圈報報 #Shorts",
+    "tags": [
+      "Michael Saylor",
+      "Strategy",
+      "MSTR",
+      "比特幣",
+      "幣圈報報",
+      "Shorts"
+    ],
+    "duration_sec": 44.13,
+    "size_mib": 7.47,
+    "privacy": "unlisted"
+  },
+  "review_reel": "/workspace/daily-crypto-podcast-grokbot/out_celebrity_saylor_v2/saylor_v2_review_reel.mp4",
+  "sources": [
+    {
+      "title": "Michael Saylor on Bloomberg Crypto (10/13/2026)",
+      "youtube_id": "_524Bq_ew5k",
+      "channel": "Strategy"
+    },
+    {
+      "title": "Strategy MSTR Investor Briefing (As of Dec 6, 2026)",
+      "url": "https://assets.contentstack.io/v3/assets/bltf8d808d9b8cebd37/blt36fbde4f9ee6bd70/6b1634a880e5414d9047dfdc/MSTR_Investor_Briefing_As_of_2026-12-06.pdf"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "cold_open",
+      "kind": "N",
+      "start": 0.0,
+      "dur": 24.9
+    },
+    {
+      "id": "fixed_intro",
+      "kind": "BRAND",
+      "start": 24.9,
+      "dur": 5.0
+    },
+    {
+      "id": "n01",
+      "kind": "N",
+      "start": 29.9,
+      "dur": 38.2
+    },
+    {
+      "id": "i01",
+      "kind": "I",
+      "start": 68.1,
+      "dur": 13.2
+    },
+    {
+      "id": "n02",
+      "kind": "N",
+      "start": 81.3,
+      "dur": 27.1
+    },
+    {
+      "id": "i02",
+      "kind": "I",
+      "start": 108.4,
+      "dur": 11.8
+    },
+    {
+      "id": "n03",
+      "kind": "N",
+      "start": 120.2,
+      "dur": 35.9
+    },
+    {
+      "id": "n04",
+      "kind": "N",
+      "start": 156.1,
+      "dur": 27.8
+    },
+    {
+      "id": "i03",
+      "kind": "I",
+      "start": 183.9,
+      "dur": 9.7
+    },
+    {
+      "id": "n05",
+      "kind": "N",
+      "start": 193.6,
+      "dur": 38.6
+    },
+    {
+      "id": "i04",
+      "kind": "I",
+      "start": 232.2,
+      "dur": 12.5
+    },
+    {
+      "id": "n05b",
+      "kind": "N",
+      "start": 244.7,
+      "dur": 22.8
+    },
+    {
+      "id": "i09",
+      "kind": "I",
+      "start": 267.5,
+      "dur": 14.8
+    },
+    {
+      "id": "n06",
+      "kind": "N",
+      "start": 282.3,
+      "dur": 37.8
+    },
+    {
+      "id": "i05",
+      "kind": "I",
+      "start": 320.1,
+      "dur": 12.1
+    },
+    {
+      "id": "n07",
+      "kind": "N",
+      "start": 332.2,
+      "dur": 17.8
+    },
+    {
+      "id": "i06",
+      "kind": "I",
+      "start": 350.0,
+      "dur": 7.6
+    },
+    {
+      "id": "n08",
+      "kind": "N",
+      "start": 357.6,
+      "dur": 64.7
+    },
+    {
+      "id": "n09",
+      "kind": "N",
+      "start": 422.3,
+      "dur": 28.4
+    },
+    {
+      "id": "i07",
+      "kind": "I",
+      "start": 450.7,
+      "dur": 12.6
+    },
+    {
+      "id": "n10",
+      "kind": "N",
+      "start": 463.3,
+      "dur": 58.3
+    },
+    {
+      "id": "n11",
+      "kind": "N",
+      "start": 521.6,
+      "dur": 19.6
+    },
+    {
+      "id": "i08",
+      "kind": "I",
+      "start": 541.2,
+      "dur": 8.9
+    },
+    {
+      "id": "n12",
+      "kind": "N",
+      "start": 550.1,
+      "dur": 69.0
+    },
+    {
+      "id": "fixed_outro",
+      "kind": "BRAND",
+      "start": 619.1,
+      "dur": 12.0
+    }
+  ]
+}
