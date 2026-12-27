@@ -26,7 +26,7 @@ TTS_RATE = "+8%"
 EPISODE_META = {
     "playlist": "加密貨幣深入介紹",
     "title": "XRP 瑞波幣深度解析：銀行救星還是爭議神話？從三秒跨境結算、550億鎖倉機制到四年SEC官司終結全看懂！｜加密貨幣深入介紹",
-    "shorts_title": "打完四年SEC世紀官司！為什麼銀行愛用Ripple、散戶卻吵翻天？36秒看懂XRP最大矛盾！｜加密貨幣深入介紹 #Shorts",
+    "shorts_title": "打完四年SEC世紀官司！為什麼銀行愛用Ripple、散戶卻吵翻天？35秒看懂XRP最大矛盾！｜加密貨幣深入介紹 #Shorts",
     "tags": [
         "XRP", "瑞波幣", "Ripple", "XRPL", "RLUSD", "跨境支付", "SWIFT",
         "SEC官司", "加密貨幣深入介紹", "加密貨幣", "區塊鏈", "幣圈報報",
@@ -665,7 +665,7 @@ SHORTS_BEATS: list[dict[str, Any]] = [
     {
         "id": "sh_02", "speaker": "woof", "emotion": "explain",
         "visual_kind": "shorts_canvas", "visual_ref": "xrp_shorts_swift",
-        "text": "傳統SWIFT跨國匯款要等三到五天，XRPL不用挖礦，靠節點投票三秒結算，手續費幾乎歸零！",
+        "text": "傳統SWIFT跨國匯款要等三到五天，XRP既不用挖礦，靠節點投票三秒結算，手續費幾乎歸零！",
     },
     {
         "id": "sh_03", "speaker": "meow", "emotion": "serious",
@@ -688,7 +688,7 @@ SHORTS_PHRASE_CUES: dict[str, list[str]] = {
     "sh_02": [
         "傳統SWIFT跨國匯款",
         "要等三到五天，",
-        "XRPL不用挖礦，",
+        "XRP既不用挖礦，",
         "靠節點投票三秒結算，",
         "手續費幾乎歸零！",
     ],
