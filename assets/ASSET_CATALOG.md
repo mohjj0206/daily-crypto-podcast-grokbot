@@ -4,7 +4,7 @@
 
 Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-27 (Asia/Taipei)
 
-Total files: **519** · Total size: **807.9 MB** (JSON catalog: 519 files / 807,917,729 bytes, incl. Cycle 6, Cycle 9, Cycle 10 & Cycle 11 archives)
+Total files: **522** · Total size: **816.1 MB** (JSON catalog: 522 files / 816,097,903 bytes, incl. Cycle 6, Cycle 9, Cycle 10, Cycle 11 & Cycle 12 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -25,6 +25,7 @@ Total files: **519** · Total size: **807.9 MB** (JSON catalog: 519 files / 807,
 | `assets/channel_character_assets` | 9 | 15.61 | mp4, png | Channel original character images & short character clips (avatar, vtober, reactions) |
 | assets/evolution_c10 | 2 | 4.69 | mp4 | Cycle 10 reusable animated payment and wallet visuals |
 | assets/evolution_c11 | 1 | 3.86 | mp4 | Cycle 11 interpolated 30fps dual-host explanation |
+| assets/evolution_c12 | 2 | 7.98 | mp4 | Cycle 12 interpolated 30fps dual-host dialogue exchanges |
 | `assets/eth_ep01_long` | 35 | 54.05 | jpg, mp4 | ETH EP01 deep-dive B-roll, 3D clips, documentary photos, thumbnail |
 | `assets/laomo/audio` | 40 | 1.83 | mp3 | 老莫 sentence audio |
 | `assets/laomo` | 5 | 0.26 | jpg, json, py | 老莫 original clips and sentence audio |
@@ -698,3 +699,8 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 ## evolution_c11 (Cycle 11 Self-Learning VTuber Animation, 2026-12-27)
 
 - assets/evolution_c11/c11_duo_dog_serious_30fps.mp4 (3,864,717 bytes, 1920×1080, 30fps, 8.0s) — 30fps 補幀雙人主播片段：比特汪認真解說，以太喵在左側聆聽；適用於機制說明與風險提醒
+
+## evolution_c12 (Cycle 12 Self-Learning Dual-Host Dialogue, 2026-12-27)
+
+- assets/evolution_c12/c12_duo_order_exchange_30fps.mp4 (3,579,557 bytes, 1920×1080, 30fps, 4.9s) — 30fps 雙人對話片段：比特汪先興奮提議，以太喵接著回應；適用於提出問題、下單決策與雙人接話
+- assets/evolution_c12/c12_duo_joke_exchange_30fps.mp4 (4,404,630 bytes, 1920×1080, 30fps, 5.8s) — 30fps 雙人鬥嘴片段：比特汪先驚訝提問，以太喵接著帶笑回應；適用於生活比喻、笑點與雙人互動

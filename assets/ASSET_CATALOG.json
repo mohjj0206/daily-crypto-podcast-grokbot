@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-27 13:29 UTC+8",
+  "generated": "2026-12-27 20:33 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 520,
-  "total_bytes": 808113716,
+  "total_files": 522,
+  "total_bytes": 816097903,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4729,6 +4729,48 @@
       "height": 720,
       "fps": 30,
       "duration_s": 4.867
+    },
+    {
+      "path": "assets/evolution_c12/c12_duo_order_exchange_30fps.mp4",
+      "folder": "evolution_c12",
+      "file_type": "mp4",
+      "size_bytes": 3579557,
+      "sha256": "a683569890bc6c146d750a644cf0f6ff203d86eb367b2b1dd2874f2882fe88c7",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "duration_s": 4.933333,
+      "description": "30fps 雙人對話片段：比特汪先興奮提議，以太喵接著回應；適用於提出問題、下單決策與雙人接話",
+      "source": [
+        "assets/vtuber_studio_v3/studio_dog_talk_cat_listen.mp4",
+        "assets/vtuber_studio_v3/studio_cat_talk_dog_listen.mp4"
+      ],
+      "speakers": [
+        "dog",
+        "cat"
+      ],
+      "emotion": "eager question to explanation"
+    },
+    {
+      "path": "assets/evolution_c12/c12_duo_joke_exchange_30fps.mp4",
+      "folder": "evolution_c12",
+      "file_type": "mp4",
+      "size_bytes": 4404630,
+      "sha256": "190488a0b73ca3d71816794093b0eb450a65f42eaefcad4e04269116373149a1",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "duration_s": 5.833333,
+      "description": "30fps 雙人鬥嘴片段：比特汪先驚訝提問，以太喵接著帶笑回應；適用於生活比喻、笑點與雙人互動",
+      "source": [
+        "assets/vtuber_studio_v3/studio_dog_shocked_cat_smirk.mp4",
+        "assets/vtuber_studio_v3/studio_cat_talk_dog_listen.mp4"
+      ],
+      "speakers": [
+        "dog",
+        "cat"
+      ],
+      "emotion": "surprise to playful response"
     }
   ]
 }
