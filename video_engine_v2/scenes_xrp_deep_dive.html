@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #060b16; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const FONT = '"Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans", sans-serif';
+
+function clamp(v, a = 0, b = 1) { return Math.max(a, Math.min(b, v)); }
+function easeOutCubic(x) { const t = clamp(x); return 1 - Math.pow(1 - t, 3); }
+function easeOutExpo(x) { const t = clamp(x); return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+function wrapText(text, maxWidth, font) {
+  ctx.font = font;
+  const chars = Array.from(String(text || ""));
+  const lines = [];
+  let cur = "";
+  for (const ch of chars) {
+    if (ch === "\n") { lines.push(cur); cur = ""; continue; }
+    const test = cur + ch;
+    if (ctx.measureText(test).width > maxWidth && cur.length > 0) { lines.push(cur); cur = ch; }
+    else { cur = test; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawWrapped(text, x, y, maxWidth, lineH, font, color, align = "left", maxLines = 4) {
+  const lines = wrapText(text, maxWidth, font).slice(0, maxLines);
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lineH));
+  return lines.length;
+}
+
+function drawBg(W, H, accent = "#38bdf8") {
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#060c18"); g.addColorStop(0.5, "#0b1426"); g.addColorStop(1, "#050912");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(148,163,184,0.055)"; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.fillStyle = accent; ctx.fillRect(0, 0, W, 6);
+}
+
+function drawHeader(W, kicker, title, accent = "#38bdf8", rightNote = "幣圈報報 ｜ 加密貨幣深入介紹") {
+  ctx.fillStyle = accent; rr(64, 42, 10, 82, 5); ctx.fill();
+  ctx.font = "800 24px " + FONT; ctx.fillStyle = accent; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(kicker, 90, 42);
+  ctx.font = "900 44px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.fillText(title, 90, 74);
+  if (rightNote) { ctx.font = "700 22px " + FONT; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "right"; ctx.fillText(rightNote, W - 64, 48); }
+}
+
+function drawXrpEmblem(cx, cy, r, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(cx, cy);
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = Math.max(4, r * 0.12); ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.62, -r * 0.56); ctx.quadraticCurveTo(0, -r * 0.08, r * 0.62, -r * 0.56);
+  ctx.moveTo(-r * 0.62, r * 0.56); ctx.quadraticCurveTo(0, r * 0.08, r * 0.62, r * 0.56);
+  ctx.stroke(); ctx.restore();
+}
+
+function drawChapterProgress(W, H, globalT, totalDur) {
+  if (!totalDur || totalDur <= 0) return;
+  const pct = clamp(globalT / totalDur);
+  ctx.fillStyle = "rgba(30,41,59,0.7)"; ctx.fillRect(0, H - 6, W, 6);
+  ctx.fillStyle = "#38bdf8"; ctx.fillRect(0, H - 6, W * pct, 6);
+}
+
+function render_xrp_chapter_stinger(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  const e = easeOutExpo(t / 0.75);
+  const fadeOut = t > dur - 0.35 ? clamp((dur - t) / 0.35) : 1;
+  ctx.save(); ctx.globalAlpha = fadeOut;
+  ctx.fillStyle = "rgba(56,189,248,0.08)";
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * 0.42 * e, 0); ctx.lineTo(W * 0.28 * e, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  ctx.font = "900 260px " + FONT; ctx.fillStyle = "rgba(56,189,248,0.12)"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(p.num || "01", 96, H * 0.48);
+  const pillY = 290 + (1 - e) * 30;
+  ctx.fillStyle = "rgba(14,116,144,0.92)"; rr(160, pillY, 270, 52, 12); ctx.fill();
+  ctx.font = "800 26px " + FONT; ctx.fillStyle = "#e0f2fe"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("CHAPTER " + (p.num || "01"), 295, pillY + 26);
+  drawWrapped(p.title || "", 160, 375 + (1 - e) * 36, W - 320, 88, "900 66px " + FONT, "#f8fafc", "left", 2);
+  ctx.fillStyle = "#facc15"; rr(160, 575, 520 * e, 8, 4); ctx.fill();
+  ctx.globalAlpha = fadeOut * easeOutCubic((t - 0.25) / 0.5);
+  drawWrapped(p.sub || "", 160, 612, W - 320, 50, "700 34px " + FONT, "#cbd5e1", "left", 2);
+  drawXrpEmblem(W - 220, H * 0.48, 120, 0.35 * e);
+  ctx.restore();
+}
+
+function render_xrp_cold_open_paradox(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, p.kicker || "加密貨幣深入介紹", p.headline || "XRP 瑞波幣", "#38bdf8");
+  const stats = p.stats || [];
+  const cardW = 550, cardH = 440, gap = 46, startX = (W - (cardW * 3 + gap * 2)) / 2;
+  const colors = ["#38bdf8", "#facc15", "#f43f5e"];
+  stats.forEach((st, i) => {
+    const e = easeOutExpo((t - i * 0.45) / 0.7);
+    const cx = startX + i * (cardW + gap), cy = 220 + (1 - e) * 55;
+    ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = colors[i % 3]; ctx.lineWidth = 3;
+    rr(cx, cy, cardW, cardH, 22); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = colors[i % 3]; rr(cx, cy, cardW, 12, 6); ctx.fill();
+    ctx.font = "900 84px " + FONT; ctx.fillStyle = colors[i % 3]; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(st.val, cx + cardW / 2, cy + 160);
+    drawWrapped(st.label, cx + 38, cy + 255, cardW - 76, 46, "700 30px " + FONT, "#e2e8f0", "left", 3);
+    ctx.restore();
+  });
+  const bE = easeOutCubic((t - 1.5) / 0.6);
+  ctx.save(); ctx.globalAlpha = bE;
+  ctx.fillStyle = "rgba(30,41,59,0.85)"; rr(120, 725, W - 240, 108, 16); ctx.fill();
+  ctx.font = "800 32px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("沒有挖礦・不能質押・卻活過四輪牛熊的跨境金融基礎設施", W / 2, 779);
+  ctx.restore();
+}
+
+function render_xrp_kinetic_quote(W, H, t, dur, p) {
+  drawBg(W, H, "#facc15");
+  const e = easeOutCubic(t / 0.65);
+  ctx.save(); ctx.globalAlpha = e;
+  ctx.fillStyle = "#facc15"; rr(120, 175, 14, 520 * e, 7); ctx.fill();
+  ctx.font = "800 28px " + FONT; ctx.fillStyle = "#facc15"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.kicker || "", 170, 180);
+  ctx.globalAlpha = easeOutExpo((t - 0.15) / 0.75);
+  drawWrapped(p.quote || "", 170, 245, W - 310, 86, "900 54px " + FONT, "#ffffff", "left", 4);
+  ctx.globalAlpha = easeOutCubic((t - 0.7) / 0.6);
+  drawWrapped(p.sub || "", 170, 560, W - 310, 48, "700 31px " + FONT, "#94a3b8", "left", 2);
+  if (p.source) {
+    ctx.fillStyle = "rgba(30,41,59,0.85)"; rr(170, 715, W - 340, 64, 12); ctx.fill();
+    ctx.font = "700 24px " + FONT; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(p.source, 196, 747);
+  }
+  ctx.restore();
+}
+
+function render_xrp_origin_blueprint(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, "歷史檔案 ｜ 2011–2013 起源藍圖", p.title || "XRPL 與 Ripple 誕生時間軸", "#38bdf8");
+  const nodes = p.nodes || [];
+  const lineY = 295, xStart = 180, xEnd = W - 180, lineProg = easeOutCubic(t / 1.4);
+  ctx.strokeStyle = "rgba(56,189,248,0.25)"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(xStart, lineY); ctx.lineTo(xEnd, lineY); ctx.stroke();
+  ctx.strokeStyle = "#38bdf8";
+  ctx.beginPath(); ctx.moveTo(xStart, lineY); ctx.lineTo(xStart + (xEnd - xStart) * lineProg, lineY); ctx.stroke();
+  const cardW = 390, cardH = 385;
+  nodes.forEach((nd, i) => {
+    const nx = xStart + (xEnd - xStart) * (i / Math.max(1, nodes.length - 1));
+    const ne = easeOutExpo((t - i * 0.4) / 0.65);
+    ctx.save(); ctx.globalAlpha = ne;
+    ctx.fillStyle = "#0b1426"; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(nx, lineY, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.font = "900 30px " + FONT; ctx.fillStyle = "#facc15"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText(nd.date, nx, lineY - 34);
+    const cx = clamp(nx - cardW / 2, 64, W - 64 - cardW), cy = lineY + 52 + (1 - ne) * 35;
+    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = "rgba(56,189,248,0.55)"; ctx.lineWidth = 2;
+    rr(cx, cy, cardW, cardH, 18); ctx.fill(); ctx.stroke();
+    drawWrapped(nd.title, cx + 24, cy + 28, cardW - 48, 44, "900 30px " + FONT, "#f8fafc", "left", 2);
+    ctx.fillStyle = "#38bdf8"; rr(cx + 24, cy + 124, 90, 5, 3); ctx.fill();
+    drawWrapped(nd.desc, cx + 24, cy + 150, cardW - 48, 44, "600 26px " + FONT, "#cbd5e1", "left", 4);
+    ctx.restore();
+  });
+}
+
+function render_xrp_consensus_network(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, "底層共識架構對決", p.title || "PoW 算力挖礦 vs. XRPL UNL 投票共識", "#38bdf8");
+  const pad = 64, mid = W / 2, cardW = mid - pad - 24, topY = 175, cardH = 680;
+  ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = "rgba(251,146,60,0.65)"; ctx.lineWidth = 3;
+  rr(pad, topY, cardW, cardH, 22); ctx.fill(); ctx.stroke();
+  ctx.font = "900 36px " + FONT; ctx.fillStyle = "#fb923c"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.left_title || "比特幣 PoW", pad + 34, topY + 28);
+  const powProg = (t * 0.08) % 1;
+  ctx.fillStyle = "rgba(30,41,59,0.95)"; rr(pad + 34, topY + 110, cardW - 68, 48, 12); ctx.fill();
+  ctx.fillStyle = "#f97316"; rr(pad + 34, topY + 110, (cardW - 68) * powProg, 48, 12); ctx.fill();
+  ctx.font = "800 24px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("算力雜湊競賽中…（平均約 10 分鐘／塊）", pad + cardW / 2, topY + 134);
+  (p.left_metrics || []).forEach((m, i) => {
+    const my = topY + 215 + i * 130;
+    ctx.fillStyle = "rgba(30,41,59,0.65)"; rr(pad + 34, my, cardW - 68, 104, 14); ctx.fill();
+    drawWrapped(m, pad + 56, my + 24, cardW - 112, 38, "700 27px " + FONT, "#e2e8f0", "left", 2);
+  });
+  const rx = mid + 24;
+  ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = "rgba(56,189,248,0.85)"; ctx.lineWidth = 3;
+  rr(rx, topY, cardW, cardH, 22); ctx.fill(); ctx.stroke();
+  ctx.font = "900 36px " + FONT; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.right_title || "XRPL UNL 投票共識", rx + 34, topY + 28);
+  const cycle = (t % 4.0) / 4.0;
+  const votedCount = Math.min(8, Math.floor(cycle * 9.5));
+  const locked = votedCount >= 7;
+  const ncx = rx + cardW / 2, ncy = topY + 205, nr = 92;
+  ctx.strokeStyle = locked ? "rgba(16,185,129,0.5)" : "rgba(56,189,248,0.22)"; ctx.lineWidth = 2;
+  const pts = [];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+    pts.push([ncx + Math.cos(a) * nr * 1.65, ncy + Math.sin(a) * nr * 0.72]);
+  }
+  for (let i = 0; i < 8; i++) {
+    const next = pts[(i + 1) % 8], opp = pts[(i + 3) % 8];
+    ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(next[0], next[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(opp[0], opp[1]); ctx.stroke();
+  }
+  pts.forEach(([px, py], i) => {
+    const ok = i < votedCount;
+    ctx.fillStyle = ok ? "#10b981" : "#1e293b"; ctx.strokeStyle = ok ? "#a7f3d0" : "#64748b"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(px, py, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
+  ctx.fillStyle = locked ? "rgba(16,185,129,0.92)" : "rgba(14,116,144,0.9)";
+  rr(ncx - 135, ncy - 26, 270, 52, 12); ctx.fill();
+  ctx.font = "900 24px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(locked ? "≥80% 達成・帳本封箱！" : ("驗證投票 " + Math.round((votedCount / 8) * 100) + "%"), ncx, ncy);
+  (p.right_metrics || []).forEach((m, i) => {
+    const my = topY + 325 + i * 112;
+    ctx.fillStyle = "rgba(30,41,59,0.65)"; rr(rx + 34, my, cardW - 68, 92, 14); ctx.fill();
+    drawWrapped(m, rx + 56, my + 20, cardW - 112, 36, "700 26px " + FONT, "#e2e8f0", "left", 2);
+  });
+}
+
+function render_xrp_split_swift_vs_xrpl(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, "跨境結算實戰對決", p.title || "傳統 SWIFT vs. XRPL 橋接", "#38bdf8");
+  const laneX = 80, laneW = W - 160;
+  ctx.fillStyle = "rgba(30,18,28,0.88)"; ctx.strokeStyle = "rgba(244,63,94,0.7)"; ctx.lineWidth = 3;
+  rr(laneX, 180, laneW, 300, 20); ctx.fill(); ctx.stroke();
+  ctx.font = "900 34px " + FONT; ctx.fillStyle = "#fb7185"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.left_header || "傳統 SWIFT 代理行體系", laneX + 32, 202);
+  const lSteps = p.left_steps || ["匯款銀行", "中轉行 A", "中轉行 B", "收款銀行"];
+  const boxW = 280, boxH = 84, ly = 280;
+  const lGap = (laneW - 120 - boxW * lSteps.length) / Math.max(1, lSteps.length - 1);
+  ctx.strokeStyle = "rgba(251,113,133,0.45)"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(laneX + 60, ly + boxH / 2); ctx.lineTo(laneX + laneW - 60, ly + boxH / 2); ctx.stroke();
+  const slowX = laneX + 60 + (laneW - 120) * ((t * 0.14) % 1);
+  ctx.fillStyle = "#f43f5e"; ctx.beginPath(); ctx.arc(slowX, ly + boxH / 2, 16, 0, Math.PI * 2); ctx.fill();
+  lSteps.forEach((st, i) => {
+    const bx = laneX + 60 + i * (boxW + lGap);
+    ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 2;
+    rr(bx, ly, boxW, boxH, 14); ctx.fill(); ctx.stroke();
+    ctx.font = "800 28px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(st, bx + boxW / 2, ly + boxH / 2);
+  });
+  ctx.font = "700 26px " + FONT; ctx.fillStyle = "#fda4af"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.left_stats || "", laneX + 32, 412);
+  ctx.fillStyle = "rgba(10,28,44,0.9)"; ctx.strokeStyle = "rgba(16,185,129,0.85)"; ctx.lineWidth = 3;
+  rr(laneX, 520, laneW, 310, 20); ctx.fill(); ctx.stroke();
+  ctx.font = "900 34px " + FONT; ctx.fillStyle = "#34d399"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.right_header || "XRPL 橋接結算路徑", laneX + 32, 542);
+  const rSteps = p.right_steps || ["法幣入金", "XRPL 3–5 秒結算", "當地法幣出金"];
+  const rBoxW = 390, ry = 620;
+  const rGap = (laneW - 120 - rBoxW * rSteps.length) / Math.max(1, rSteps.length - 1);
+  ctx.strokeStyle = "rgba(52,211,153,0.5)"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(laneX + 60, ry + boxH / 2); ctx.lineTo(laneX + laneW - 60, ry + boxH / 2); ctx.stroke();
+  const fastX = laneX + 60 + (laneW - 120) * ((t * 0.65) % 1);
+  ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(fastX, ry + boxH / 2, 18, 0, Math.PI * 2); ctx.fill();
+  rSteps.forEach((st, i) => {
+    const bx = laneX + 60 + i * (rBoxW + rGap);
+    ctx.fillStyle = i === 1 ? "#0e7490" : "#1e293b"; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3;
+    rr(bx, ry, rBoxW, boxH, 14); ctx.fill(); ctx.stroke();
+    ctx.font = "900 28px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(st, bx + rBoxW / 2, ry + boxH / 2);
+  });
+  ctx.font = "700 26px " + FONT; ctx.fillStyle = "#a7f3d0"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText(p.right_stats || "", laneX + 32, 756);
+}
+
+function render_xrp_escrow_waterfall(W, H, t, dur, p) {
+  drawBg(W, H, "#facc15");
+  drawHeader(W, "代幣經濟學 ｜ 鏈上加密託管機制（Escrow）", p.title || "XRP 1,000 億供應與鎖倉水庫", "#facc15");
+  const e1 = easeOutExpo(t / 0.8), e2 = easeOutExpo((t - 0.5) / 0.8), e3 = easeOutExpo((t - 1.0) / 0.8);
+  const barX = 96, barW = W - 192, barY = 190, barH = 96;
+  ctx.fillStyle = "rgba(30,41,59,0.9)"; rr(barX, barY, barW, barH, 16); ctx.fill();
+  ctx.fillStyle = "#0284c7"; rr(barX, barY, barW * 0.55 * e1, barH, 16); ctx.fill();
+  ctx.fillStyle = "#334155"; rr(barX + barW * 0.55, barY, barW * 0.45 * e1, barH, 16); ctx.fill();
+  ctx.font = "900 29px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (e1 > 0.4) {
+    ctx.fillText("550 億顆鎖入鏈上託管（55%｜2017 年 12 月）", barX + barW * 0.275, barY + barH / 2);
+    ctx.fillText("其餘 450 億顆（45%｜流通與早期分配）", barX + barW * 0.775, barY + barH / 2);
+  }
+  ctx.save(); ctx.globalAlpha = e2;
+  const uX = 160, uY = 365, uW = 520, uH = 175;
+  ctx.fillStyle = "rgba(14,116,144,0.35)"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+  rr(uX, uY, uW, uH, 18); ctx.fill(); ctx.stroke();
+  ctx.font = "900 34px " + FONT; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("每月 1 號合約解鎖上限", uX + 28, uY + 26);
+  ctx.font = "900 54px " + FONT; ctx.fillStyle = "#ffffff"; ctx.fillText("10 億顆 XRP／月", uX + 28, uY + 80);
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(420, barY + barH); ctx.lineTo(420, uY); ctx.stroke();
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = e3;
+  const rX = 820, rW = W - rX - 96;
+  ctx.fillStyle = "rgba(6,78,59,0.55)"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3;
+  rr(rX, 345, rW, 200, 18); ctx.fill(); ctx.stroke();
+  ctx.font = "900 34px " + FONT; ctx.fillStyle = "#34d399"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("70%–80% 重新鎖回隊列尾端", rX + 32, 370);
+  drawWrapped(p.relock_note || "", rX + 32, 428, rW - 64, 42, "700 26px " + FONT, "#d1fae5", "left", 2);
+  ctx.fillStyle = "rgba(120,53,15,0.45)"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+  rr(rX, 580, rW, 200, 18); ctx.fill(); ctx.stroke();
+  ctx.font = "900 34px " + FONT; ctx.fillStyle = "#fbbf24"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("20%–30% 實際淨釋出（約 2–3 億顆／月）", rX + 32, 605);
+  drawWrapped(p.net_note || "", rX + 32, 662, rW - 64, 42, "700 26px " + FONT, "#fef3c7", "left", 2);
+  ctx.strokeStyle = "#34d399"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(uX + uW, uY + 60); ctx.lineTo(rX, 445); ctx.stroke();
+  ctx.strokeStyle = "#fbbf24";
+  ctx.beginPath(); ctx.moveTo(uX + uW, uY + 120); ctx.lineTo(rX, 675); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = "rgba(15,23,42,0.9)"; rr(160, 610, 520, 170, 16); ctx.fill();
+  drawWrapped(p.total_label || "", 190, 646, 460, 44, "800 28px " + FONT, "#facc15", "left", 3);
+}
+
+function render_xrp_odl_rlusd_flow(W, H, t, dur, p) {
+  drawBg(W, H, "#10b981");
+  drawHeader(W, "商業模式 ｜ Ripple Payments（ODL）與 RLUSD", p.title || "企業跨境流動性路徑", "#10b981");
+  const steps = [p.step1, p.step2, p.step3, p.step4];
+  const cardW = 390, cardH = 260, gap = 46, startX = (W - (cardW * 4 + gap * 3)) / 2, cy = 230;
+  const trackY = cy + cardH / 2;
+  ctx.strokeStyle = "rgba(16,185,129,0.35)"; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(startX + 40, trackY); ctx.lineTo(startX + cardW * 4 + gap * 3 - 40, trackY); ctx.stroke();
+  const pktX = startX + 40 + (cardW * 4 + gap * 3 - 80) * ((t * 0.35) % 1);
+  ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(pktX, trackY, 18, 0, Math.PI * 2); ctx.fill();
+  const badges = ["STEP 01", "STEP 02", "STEP 03", "STEP 04"], cols = ["#38bdf8", "#facc15", "#10b981", "#a78bfa"];
+  steps.forEach((st, i) => {
+    const e = easeOutExpo((t - i * 0.28) / 0.6), x = startX + i * (cardW + gap);
+    ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = "rgba(15,23,42,0.94)"; ctx.strokeStyle = cols[i]; ctx.lineWidth = 3;
+    rr(x, cy, cardW, cardH, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = cols[i]; rr(x + 24, cy + 24, 130, 38, 10); ctx.fill();
+    ctx.font = "900 22px " + FONT; ctx.fillStyle = "#060c18"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(badges[i], x + 89, cy + 43);
+    drawWrapped(st || "", x + 24, cy + 86, cardW - 48, 44, "800 28px " + FONT, "#f8fafc", "left", 3);
+    ctx.restore();
+  });
+  ctx.save(); ctx.globalAlpha = easeOutCubic((t - 1.2) / 0.6);
+  ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = "rgba(56,189,248,0.6)"; ctx.lineWidth = 2;
+  rr(96, 565, W - 192, 240, 20); ctx.fill(); ctx.stroke();
+  ctx.font = "900 32px " + FONT; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("瑞波公司（Ripple Labs）四大核心營收引擎", 132, 595);
+  drawWrapped(p.rev_note || "", 132, 655, W - 264, 48, "700 30px " + FONT, "#e2e8f0", "left", 3);
+  ctx.restore();
+}
+
+function render_xrp_sec_courtroom_timeline(W, H, t, dur, p) {
+  drawBg(W, H, "#f43f5e");
+  drawHeader(W, "世紀司法檔案 ｜ SEC v. Ripple Labs (S.D.N.Y. 1:20-cv-10832)", p.title || "SEC 訴瑞波案完整時間軸", "#f43f5e");
+  const events = p.events || [];
+  const activeIdx = Math.min(events.length - 1, Math.floor((t / Math.max(1, dur)) * events.length * 1.15));
+  const yLine = 260, x0 = 150, x1 = W - 150;
+  ctx.strokeStyle = "rgba(244,63,94,0.28)"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(x0, yLine); ctx.lineTo(x1, yLine); ctx.stroke();
+  ctx.strokeStyle = "#f43f5e";
+  ctx.beginPath(); ctx.moveTo(x0, yLine); ctx.lineTo(x0 + (x1 - x0) * easeOutCubic(clamp((t / Math.max(1, dur)) * 1.25)), yLine); ctx.stroke();
+  const cardW = 406, cardH = 385, gap = 36, startX = (W - (cardW * 4 + gap * 3)) / 2;
+  events.forEach((ev, i) => {
+    const nx = startX + i * (cardW + gap) + cardW / 2, isAct = i === activeIdx, passed = i <= activeIdx;
+    ctx.fillStyle = isAct ? "#facc15" : (passed ? "#f43f5e" : "#1e293b"); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = isAct ? 5 : 3;
+    ctx.beginPath(); ctx.arc(nx, yLine, isAct ? 22 : 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.font = "900 28px " + FONT; ctx.fillStyle = isAct ? "#facc15" : "#e2e8f0"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText(ev.date, nx, yLine - 30);
+    const cx = startX + i * (cardW + gap), cy = 315;
+    ctx.fillStyle = isAct ? "rgba(30,41,59,0.98)" : "rgba(15,23,42,0.85)";
+    ctx.strokeStyle = isAct ? "#facc15" : (passed ? "rgba(244,63,94,0.65)" : "rgba(100,116,139,0.35)"); ctx.lineWidth = isAct ? 4 : 2;
+    rr(cx, cy, cardW, cardH, 18); ctx.fill(); ctx.stroke();
+    drawWrapped(ev.title, cx + 24, cy + 26, cardW - 48, 42, "900 30px " + FONT, isAct ? "#fde047" : "#f8fafc", "left", 2);
+    drawWrapped(ev.desc, cx + 24, cy + 120, cardW - 48, 42, "600 25px " + FONT, "#cbd5e1", "left", 5);
+  });
+  ctx.fillStyle = "rgba(15,23,42,0.92)"; rr(120, 745, W - 240, 96, 14); ctx.fill();
+  ctx.font = "800 27px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("最終罰金：1.25035 億美元（SEC 原求償近 20 億美元 → 大幅縮減逾 93% ｜ 資料來源：SEC LR-26369）", W / 2, 793);
+}
+
+function render_xrp_unl_governance_meter(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, "治理與籌碼雙維度誠實稽核", p.title || "協議去中心化 vs. 代幣集中度", "#38bdf8");
+  const e = easeOutExpo(t / 0.9), cw = W / 2 - 96;
+  const cols = [
+    { x: 72, title: p.left_title, score: p.left_score, pts: p.left_points || [], color: "#10b981", fillPct: 0.86, barLabel: "獨立驗證節點佔比：逾 94%（瑞波僅佔 ~1–2 個／約 35 個預設節點）" },
+    { x: W / 2 + 24, title: p.right_title, score: p.right_score, pts: p.right_points || [], color: "#f59e0b", fillPct: 0.38, barLabel: "瑞波託管＋國庫持有比例：約 35%–40%+ 總供應量" },
+  ];
+  cols.forEach((c) => {
+    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = c.color; ctx.lineWidth = 3;
+    rr(c.x, 175, cw, 670, 22); ctx.fill(); ctx.stroke();
+    ctx.font = "900 34px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(c.title || "", c.x + 32, 205);
+    ctx.font = "800 28px " + FONT; ctx.fillStyle = c.color; ctx.fillText(c.score || "", c.x + 32, 256);
+    ctx.fillStyle = "rgba(30,41,59,0.95)"; rr(c.x + 32, 308, cw - 64, 34, 10); ctx.fill();
+    ctx.fillStyle = c.color; rr(c.x + 32, 308, (cw - 64) * c.fillPct * e, 34, 10); ctx.fill();
+    ctx.font = "700 21px " + FONT; ctx.fillStyle = "#cbd5e1"; ctx.fillText(c.barLabel, c.x + 32, 354);
+    c.pts.forEach((pt, idx) => {
+      const py = 415 + idx * 135;
+      ctx.fillStyle = "rgba(30,41,59,0.65)"; rr(c.x + 32, py, cw - 64, 114, 14); ctx.fill();
+      drawWrapped("• " + pt, c.x + 52, py + 18, cw - 104, 38, "700 25px " + FONT, "#e2e8f0", "left", 3);
+    });
+  });
+}
+
+function render_xrp_competition_matrix(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, "橫向結構對比", p.title || "競爭版圖對比", "#38bdf8");
+  const rows = p.rows || [], x0 = 64, tw = W - 128;
+  const colW = [330, 350, 350, 380, tw - 1410];
+  const headers = ["項目／體系", "核心速度／上限", "費用／發行機制", "核心護城河", "主要結構風險"];
+  ctx.fillStyle = "rgba(14,116,144,0.88)"; rr(x0, 175, tw, 64, 12); ctx.fill();
+  let cx = x0;
+  headers.forEach((h, i) => {
+    ctx.font = "900 26px " + FONT; ctx.fillStyle = "#f0f9ff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(h, cx + 20, 207); cx += colW[i];
+  });
+  rows.forEach((row, rIdx) => {
+    const e = easeOutExpo((t - rIdx * 0.35) / 0.6), ry = 258 + rIdx * 145 + (1 - e) * 28;
+    const isXrp = String(row.name || "").includes("XRP");
+    ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = isXrp ? "rgba(14,116,144,0.28)" : "rgba(15,23,42,0.9)";
+    ctx.strokeStyle = isXrp ? "#38bdf8" : "rgba(100,116,139,0.4)"; ctx.lineWidth = isXrp ? 3 : 1.5;
+    rr(x0, ry, tw, 126, 14); ctx.fill(); ctx.stroke();
+    const vals = [row.name, row.speed, row.cost, row.moat, row.risk];
+    let rx = x0;
+    vals.forEach((val, ci) => {
+      drawWrapped(val, rx + 20, ry + 20, colW[ci] - 32, 36, (ci === 0 ? "900 27px " : "600 23px ") + FONT, ci === 0 ? (isXrp ? "#38bdf8" : "#facc15") : "#e2e8f0", "left", 3);
+      rx += colW[ci];
+    });
+    ctx.restore();
+  });
+}
+
+function render_xrp_tech_evolution_stack(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  drawHeader(W, "技術演進 ｜ 2012–2025 生態反擊組合拳", p.title || "XRPL 四層架構堆疊", "#38bdf8");
+  const layers = p.layers || [], cols = ["#475569", "#0284c7", "#10b981", "#8b5cf6"];
+  const lx = 120, lw = W - 240, lh = 148, gap = 22;
+  layers.forEach((ly, i) => {
+    const e = easeOutExpo((t - i * 0.4) / 0.7), drawIdx = (layers.length - 1) - i, y = 185 + drawIdx * (lh + gap) + (1 - e) * 40;
+    ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = "rgba(15,23,42,0.94)"; ctx.strokeStyle = cols[i % cols.length]; ctx.lineWidth = 3;
+    rr(lx, y, lw, lh, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = cols[i % cols.length]; rr(lx + 24, y + 38, 230, 72, 14); ctx.fill();
+    ctx.font = "900 28px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(ly.year, lx + 139, y + 74);
+    ctx.font = "900 32px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(ly.name, lx + 286, y + 26);
+    drawWrapped(ly.desc, lx + 286, y + 76, lw - 320, 36, "600 26px " + FONT, "#cbd5e1", "left", 2);
+    ctx.restore();
+  });
+}
+
+function render_xrp_investor_framework(W, H, t, dur, p) {
+  drawBg(W, H, "#facc15");
+  drawHeader(W, "長青分析框架 ｜ 僅供教育研究，非投資建議", p.title || "XRP 結構性順風 vs. 逆風", "#facc15");
+  const cw = W / 2 - 96;
+  const cols = [
+    { x: 72, title: p.bull_title, pts: p.bull_points || [], color: "#10b981", bg: "rgba(6,78,59,0.35)" },
+    { x: W / 2 + 24, title: p.bear_title, pts: p.bear_points || [], color: "#f43f5e", bg: "rgba(136,19,55,0.30)" },
+  ];
+  cols.forEach((c) => {
+    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = c.color; ctx.lineWidth = 3;
+    rr(c.x, 175, cw, 675, 22); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = c.color; rr(c.x, 175, cw, 74, 20); ctx.fill();
+    ctx.font = "900 34px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(c.title || "", c.x + 30, 212);
+    c.pts.forEach((pt, idx) => {
+      const e = easeOutCubic((t - idx * 0.35) / 0.55), py = 272 + idx * 140;
+      ctx.save(); ctx.globalAlpha = e;
+      ctx.fillStyle = c.bg; rr(c.x + 26, py, cw - 52, 122, 14); ctx.fill();
+      drawWrapped((idx + 1) + ". " + pt, c.x + 46, py + 18, cw - 92, 40, "700 26px " + FONT, "#f1f5f9", "left", 3);
+      ctx.restore();
+    });
+  });
+}
+
+function render_xrp_native_16x9_outro(W, H, t, dur, p) {
+  drawBg(W, H, "#38bdf8");
+  const e = easeOutExpo(t / 0.8);
+  ctx.save(); ctx.globalAlpha = e;
+  ctx.font = "900 54px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+  ctx.fillText("感謝收看 《幣圈報報》｜ 以太喵 × 比特汪", W / 2, 74);
+  ctx.font = "700 30px " + FONT; ctx.fillStyle = "#38bdf8";
+  ctx.fillText("加密貨幣深入介紹 — 查證數據、不喊單、只給長青硬核視角", W / 2, 148);
+  ctx.strokeStyle = "rgba(56,189,248,0.75)"; ctx.lineWidth = 4; ctx.fillStyle = "rgba(15,23,42,0.8)";
+  rr(180, 260, 660, 372, 22); ctx.fill(); ctx.stroke();
+  ctx.font = "800 30px " + FONT; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("下一支推薦深度解析", 510, 446);
+  ctx.strokeStyle = "rgba(250,204,21,0.85)";
+  rr(1080, 260, 660, 372, 22); ctx.fill(); ctx.stroke();
+  ctx.font = "900 40px " + FONT; ctx.fillStyle = "#fde047"; ctx.fillText("訂閱 幣圈報報", 1410, 415);
+  ctx.font = "700 26px " + FONT; ctx.fillStyle = "#e2e8f0"; ctx.fillText("開啟小鈴鐺・每週帶你讀懂幣圈底層邏輯", 1410, 478);
+  ctx.font = "700 26px " + FONT; ctx.fillStyle = "#94a3b8";
+  ctx.fillText("本影片內容僅為區塊鏈技術與歷史資訊科普，不構成任何投資建議。", W / 2, 840);
+  ctx.restore();
+}
+
+function drawShortsFrame(W, H, kicker, accent = "#38bdf8") {
+  drawBg(W, H, accent);
+  ctx.fillStyle = accent; rr(70, 96, 410, 56, 14); ctx.fill();
+  ctx.font = "900 28px " + FONT; ctx.fillStyle = "#060c18"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(kicker, 275, 124);
+}
+
+function render_xrp_shorts_hook(W, H, t, dur, p) {
+  drawShortsFrame(W, H, "加密貨幣深入介紹 ｜ XRP", "#38bdf8");
+  const e = easeOutExpo(t / 0.55);
+  drawWrapped("銀行最愛，", 70, 200 + (1 - e) * 30, W - 140, 108, "900 88px " + FONT, "#ffffff", "left", 1);
+  drawWrapped("散戶卻吵翻天？", 70, 312 + (1 - e) * 30, W - 140, 108, "900 88px " + FONT, "#facc15", "left", 1);
+  const cards = [
+    { val: "4.5 年", lbl: "美國 SEC 訴瑞波世紀官司（2020–2025/08 落幕）", c: "#f43f5e" },
+    { val: "3–5 秒", lbl: "XRPL 跨境帳本最終結算速度（免挖礦）", c: "#38bdf8" },
+  ];
+  cards.forEach((cd, i) => {
+    const ce = easeOutExpo((t - 0.35 - i * 0.3) / 0.5), cy = 490 + i * 260 + (1 - ce) * 40;
+    ctx.save(); ctx.globalAlpha = ce;
+    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = cd.c; ctx.lineWidth = 4;
+    rr(70, cy, W - 140, 220, 24); ctx.fill(); ctx.stroke();
+    ctx.font = "900 72px " + FONT; ctx.fillStyle = cd.c; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(cd.val, 110, cy + 28);
+    drawWrapped(cd.lbl, 110, cy + 122, W - 220, 42, "700 30px " + FONT, "#e2e8f0", "left", 2);
+    ctx.restore();
+  });
+  drawXrpEmblem(W / 2, 1190, 95, 0.85 * e);
+}
+
+function render_xrp_shorts_swift(W, H, t, dur, p) {
+  drawShortsFrame(W, H, "3 秒 vs. 3–5 天", "#10b981");
+  drawWrapped("跨境匯款底層對決", 70, 195, W - 140, 80, "900 66px " + FONT, "#f8fafc", "left", 1);
+  ctx.fillStyle = "rgba(40,16,28,0.92)"; ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 4;
+  rr(70, 320, W - 140, 340, 24); ctx.fill(); ctx.stroke();
+  ctx.font = "900 42px " + FONT; ctx.fillStyle = "#fb7185"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("傳統 SWIFT 代理行", 110, 355);
+  ctx.font = "900 64px " + FONT; ctx.fillStyle = "#ffffff"; ctx.fillText("3–5 個工作天", 110, 425);
+  ctx.fillStyle = "rgba(30,41,59,0.95)"; rr(110, 540, W - 220, 38, 12); ctx.fill();
+  ctx.fillStyle = "#f43f5e"; rr(110, 540, (W - 220) * ((t * 0.16) % 1), 38, 12); ctx.fill();
+  ctx.font = "700 28px " + FONT; ctx.fillStyle = "#fda4af"; ctx.fillText("層層中轉抽成・約 20–50 美元／筆", 110, 600);
+  ctx.fillStyle = "rgba(10,32,48,0.94)"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 4;
+  rr(70, 720, W - 140, 380, 24); ctx.fill(); ctx.stroke();
+  ctx.font = "900 42px " + FONT; ctx.fillStyle = "#34d399"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("XRPL 獨特節點共識（UNL）", 110, 755);
+  ctx.font = "900 68px " + FONT; ctx.fillStyle = "#ffffff"; ctx.fillText("3–5 秒直接結算", 110, 825);
+  ctx.fillStyle = "rgba(30,41,59,0.95)"; rr(110, 945, W - 220, 38, 12); ctx.fill();
+  ctx.fillStyle = "#10b981"; rr(110, 945, (W - 220) * ((t * 0.72) % 1), 38, 12); ctx.fill();
+  ctx.font = "700 28px " + FONT; ctx.fillStyle = "#a7f3d0"; ctx.fillText("不靠挖礦・鏈上費用約 0.00001 XRP", 110, 1008);
+}
+
+function render_xrp_shorts_paradox(W, H, t, dur, p) {
+  drawShortsFrame(W, H, "兩大核心爭議真相", "#facc15");
+  drawWrapped("為什麼大家吵翻天？", 70, 195, W - 140, 80, "900 66px " + FONT, "#facc15", "left", 1);
+  const items = [
+    { t: "1. 550 億顆託管鎖倉籌碼", d: "每月 1 號解鎖上限 10 億顆，歷史約 70–80% 重鎖、20–30% 淨釋出", c: "#38bdf8" },
+    { t: "2. 推出自家美元穩定幣 RLUSD", d: "2024/12 獲 NYDFS 核准上線，帶來機構活水但也引發橋接替代討論", c: "#f59e0b" },
+    { t: "3. 瑞波公司 ≠ XRP 代幣", d: "軟體、託管與美債收益歸公司，評估幣價須分開檢驗價值捕獲", c: "#f43f5e" },
+  ];
+  items.forEach((it, i) => {
+    const e = easeOutExpo((t - i * 0.35) / 0.55), y = 325 + i * 285 + (1 - e) * 35;
+    ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = "rgba(15,23,42,0.94)"; ctx.strokeStyle = it.c; ctx.lineWidth = 4;
+    rr(70, y, W - 140, 248, 22); ctx.fill(); ctx.stroke();
+    ctx.font = "900 38px " + FONT; ctx.fillStyle = it.c; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(it.t, 108, y + 30);
+    drawWrapped(it.d, 108, y + 96, W - 216, 44, "700 30px " + FONT, "#e2e8f0", "left", 3);
+    ctx.restore();
+  });
+}
+
+function render_xrp_shorts_cta(W, H, t, dur, p) {
+  drawShortsFrame(W, H, "完整 35 分鐘深度紀錄片", "#10b981");
+  drawWrapped("XRP 瑞波幣全解析", 70, 195, W - 140, 86, "900 72px " + FONT, "#ffffff", "left", 1);
+  const pts = [
+    "✓ 3–5 秒 UNL 共識與 SWIFT 實戰對比",
+    "✓ 550 億鏈上託管與 RLUSD 商業真相",
+    "✓ 2020–2025 SEC 官司落幕與五問框架",
+  ];
+  pts.forEach((txt, i) => {
+    const e = easeOutExpo((t - i * 0.35) / 0.5), py = 335 + i * 145 + (1 - e) * 28;
+    ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = "rgba(56,189,248,0.65)"; ctx.lineWidth = 3;
+    rr(70, py, W - 140, 118, 18); ctx.fill(); ctx.stroke();
+    ctx.font = "800 34px " + FONT; ctx.fillStyle = "#e0f2fe"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(txt, 108, py + 59);
+    ctx.restore();
+  });
+  const pulse = 1 + 0.032 * Math.sin(t * 5.2);
+  const bw = (W - 160) * pulse, bh = 136 * pulse, bx = (W - bw) / 2, by = 825 + (136 - bh) / 2;
+  ctx.fillStyle = "#10b981"; ctx.strokeStyle = "#a7f3d0"; ctx.lineWidth = 5;
+  rr(bx, by, bw, bh, 26); ctx.fill(); ctx.stroke();
+  ctx.font = "900 44px " + FONT; ctx.fillStyle = "#042f2e"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("點擊下方關聯影片看完整版", W / 2, by + bh / 2);
+  const ay = 1030 + Math.sin(t * 6.5) * 16;
+  ctx.fillStyle = "#facc15";
+  ctx.beginPath(); ctx.moveTo(W / 2 - 42, ay); ctx.lineTo(W / 2 + 42, ay); ctx.lineTo(W / 2, ay + 54); ctx.closePath(); ctx.fill();
+  const pct = clamp(t / Math.max(0.5, dur));
+  ctx.fillStyle = "rgba(30,41,59,0.85)"; rr(70, 1170, W - 140, 14, 7); ctx.fill();
+  ctx.fillStyle = "#10b981"; rr(70, 1170, (W - 140) * pct, 14, 7); ctx.fill();
+}
+
+const SCENES = {
+  xrp_chapter_stinger: render_xrp_chapter_stinger,
+  xrp_cold_open_paradox: render_xrp_cold_open_paradox,
+  xrp_kinetic_quote: render_xrp_kinetic_quote,
+  xrp_origin_blueprint: render_xrp_origin_blueprint,
+  xrp_consensus_network: render_xrp_consensus_network,
+  xrp_split_swift_vs_xrpl: render_xrp_split_swift_vs_xrpl,
+  xrp_escrow_waterfall: render_xrp_escrow_waterfall,
+  xrp_odl_rlusd_flow: render_xrp_odl_rlusd_flow,
+  xrp_sec_courtroom_timeline: render_xrp_sec_courtroom_timeline,
+  xrp_unl_governance_meter: render_xrp_unl_governance_meter,
+  xrp_competition_matrix: render_xrp_competition_matrix,
+  xrp_tech_evolution_stack: render_xrp_tech_evolution_stack,
+  xrp_investor_framework: render_xrp_investor_framework,
+  xrp_native_16x9_outro: render_xrp_native_16x9_outro,
+  xrp_shorts_hook: render_xrp_shorts_hook,
+  xrp_shorts_swift: render_xrp_shorts_swift,
+  xrp_shorts_paradox: render_xrp_shorts_paradox,
+  xrp_shorts_cta: render_xrp_shorts_cta,
+};
+
+window.renderFrameJpeg = function(sceneName, localT, globalT, params) {
+  const isShorts = sceneName.startsWith("xrp_shorts_");
+  const W = isShorts ? 1080 : 1920, H = isShorts ? 1920 : 1080;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  const fn = SCENES[sceneName];
+  if (!fn) throw new Error("Unknown scene: " + sceneName);
+  const dur = (params && params.shot_dur) ? params.shot_dur : 6.0;
+  fn(W, H, localT, dur, params || {});
+  if (!isShorts && sceneName !== "xrp_native_16x9_outro") {
+    drawChapterProgress(W, H, globalT, (params && params.total_dur) ? params.total_dur : 0);
+  }
+  return canvas.toDataURL("image/jpeg", 0.90).split(",")[1];
+};
+</script>
+</body>
+</html>
