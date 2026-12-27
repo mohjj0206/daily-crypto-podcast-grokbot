@@ -438,8 +438,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: ShortSub,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,72,72,410,1
-Style: EndCardSub,Noto Sans CJK TC,48,&H00FEF08A,&H0000FFFF,&H0008111E,&HD807111C,-1,0,0,0,100,100,1,0,3,3,0,2,88,88,335,1
+Style: ShortSub,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,60,150,420,1
+Style: EndCardSub,Noto Sans CJK TC,48,&H00FEF08A,&H0000FFFF,&H0008111E,&HD807111C,-1,0,0,0,100,100,1,0,3,3,0,2,60,150,420,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -627,6 +627,53 @@ def render_shorts_endcard(out_mp4: Path, dur: float, overlays_dir: Path) -> Path
     return out_mp4
 
 
+
+def render_vertical_vtuber_fit(
+    src_path: Path,
+    out_mp4: Path,
+    dur: float,
+    top_tag: str,
+    overlays_dir: Path,
+) -> Path:
+    """Place a full 16:9 studio host inside 9:16 with a blurred studio fill.
+
+    Center-cropping 16:9 to 9:16 cuts off ears and headphones, so the host stays
+    fully visible and the sides are filled from the same studio frame.
+    """
+    W, H = 1080, 1920
+    ov_png = overlays_dir / f"{out_mp4.stem}_vt_ov.png"
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    for y in range(1380, H):
+        a = int(210 * ((y - 1380) / float(H - 1380)) ** 1.2)
+        d.line([(0, y), (W, y)], fill=(5, 11, 22, a))
+    d.rounded_rectangle([64, 96, W - 64, 186], radius=22, fill=(11, 22, 38, 238), outline=(245, 158, 11, 245), width=3)
+    f = ImageFont.truetype(E.FONT_BOLD, 34)
+    label = series_badge(top_tag)
+    tb = d.textbbox((0, 0), label, font=f)
+    if (tb[2] - tb[0]) > W - 180:
+        f = ImageFont.truetype(E.FONT_BOLD, 28)
+        tb = d.textbbox((0, 0), label, font=f)
+    d.text(((W - (tb[2] - tb[0])) // 2, 122), label, font=f, fill=(254, 240, 138, 255))
+    ov.save(ov_png)
+    fc = (
+        f"[0:v]trim=start=0:duration={dur + 0.20:.4f},setpts=PTS-STARTPTS,fps={E.FPS},"
+        f"tpad=stop_mode=clone:stop_duration=0.5,split[a][b];"
+        f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=22:2,eq=brightness=-0.06[bg];"
+        f"[b]scale={W}:-2[fg];"
+        f"[bg][fg]overlay=0:430[base];"
+        f"[1:v]format=rgba[ov];[base][ov]overlay=0:0,format=yuv420p[v]"
+    )
+    run_cmd([
+        "ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src_path), "-i", str(ov_png),
+        "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.4f}",
+        "-r", str(E.FPS), "-fps_mode", "cfr", "-an",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+        str(out_mp4),
+    ])
+    return out_mp4
+
+
 def render_vertical_shorts_clip(
     src_path: Path,
     out_mp4: Path,
@@ -792,9 +839,10 @@ def build_shorts_endcard_frame(frame_png: Path) -> Path:
     d.text((W // 2, 290), "看懂委託簿・滑價", font=ImageFont.truetype(E.FONT_BOLD, 84), fill=(248, 250, 252, 255), anchor="mm")
     d.text((W // 2, 390), "與手續費陷阱", font=ImageFont.truetype(E.FONT_BOLD, 84), fill=(251, 191, 36, 255), anchor="mm")
     _draw_mini_orderbook(d, 150, 470, 780, 560, 1.25)
-    d.rounded_rectangle([110, 1080, W - 110, 1300], radius=30, fill=(220, 38, 38, 255))
-    d.text((W // 2, 1150), "▶ 點擊下方關聯影片", font=ImageFont.truetype(E.FONT_BOLD, 62), fill=(255, 255, 255, 255), anchor="mm")
-    d.text((W // 2, 1240), "觀看完整版 ＋ 訂閱幣圈報報", font=ImageFont.truetype(E.FONT_BOLD, 50), fill=(254, 240, 138, 255), anchor="mm")
+    # CTA button + subtext stay inside the center-upper Shorts safe zone (bottom <= 1350).
+    d.rounded_rectangle([110, 1040, W - 110, 1260], radius=30, fill=(220, 38, 38, 255))
+    d.text((W // 2, 1110), "▶ 點擊下方關聯影片", font=ImageFont.truetype(E.FONT_BOLD, 62), fill=(255, 255, 255, 255), anchor="mm")
+    d.text((W // 2, 1200), "觀看完整版 ＋ 訂閱幣圈報報", font=ImageFont.truetype(E.FONT_BOLD, 50), fill=(254, 240, 138, 255), anchor="mm")
     # dedicated subtitle box zone y ~1370..1600 left clear
     img.save(frame_png)
     return frame_png
@@ -1209,6 +1257,26 @@ def build_main_video(
 
 
 # ==================== SHORTS 9:16 BUILDER ====================
+def _shorts_last_spoken_end(wav_path: Path, beat_start: float) -> float:
+    """Timeline time of the last audible sample in the final Shorts beat."""
+    import wave as _wave
+    tmp = WORK_DIR / "shorts_last_beat_mono.wav"
+    run_cmd(["ffmpeg", "-y", "-v", "error", "-i", str(wav_path), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(tmp)])
+    with _wave.open(str(tmp), "rb") as wf:
+        sr = wf.getframerate()
+        raw = wf.readframes(wf.getnframes())
+    samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32)
+    win = max(1, int(0.02 * sr))
+    last = 0.0
+    peak = float(np.max(np.abs(samples))) if len(samples) else 0.0
+    thr = max(200.0, peak * 0.04)
+    for i in range(0, max(0, len(samples) - win), win):
+        rms = float(np.sqrt(np.mean(samples[i:i + win] ** 2)))
+        if rms > thr:
+            last = (i + win) / float(sr)
+    return beat_start + last
+
+
 def build_shorts_video(
     script: dict[str, Any],
     tts_map: dict[str, tuple[Path, float, list[dict[str, Any]]]],
@@ -1243,11 +1311,35 @@ def build_shorts_video(
         print(f"[SHORTS] Rendering {len(html_jobs)} vertical 9:16 HTML5 Canvas scenes...", flush=True)
         E.render_html_scenes_parallel(html_jobs, {"total_dur": round(cur_t, 3), "chapters": []}, scenes_html, WORK_DIR, workers=2, width=1080, height=1920)
 
+    dog_studio = REPO / "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4"
+    cat_studio = REPO / "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4"
+    assert dog_studio.exists() and cat_studio.exists(), "Missing studio VTuber clips for Shorts"
+
     for item in planned_items:
         sb = item["sb"]
         dur = item["dur"]
         vis = item["vis"]
         out_p = item["out"]
+        if sb["id"] == "sh02" and vis["type"] == "broll":
+            # Keep documentary B-roll, then cut to a full 比特汪 studio shot.
+            broll_dur = min(2.70, max(1.6, dur * 0.52))
+            host_dur = max(1.2, dur - broll_dur)
+            asset_p = BROLL_ASSETS[vis["asset"]]
+            broll_guard.register(asset_p)
+            render_vertical_shorts_clip(asset_p, out_p, broll_dur, sb["tag"], OVERLAYS_SHORTS, is_broll=True, book_mode="mini")
+            host_p = CLIPS_SHORTS / "sh02_dog_vtuber.mp4"
+            render_vertical_vtuber_fit(dog_studio, host_p, host_dur, "比特汪｜市價單會吃穿多檔賣價", OVERLAYS_SHORTS)
+            clip_paths.extend([out_p, host_p])
+            continue
+        if sb["id"] == "sh06":
+            # Closing CTA opens on 以太喵, then lands on the end-card.
+            host_dur = min(1.85, max(1.2, dur * 0.42))
+            card_dur = max(1.2, dur - host_dur)
+            host_p = CLIPS_SHORTS / "sh06_cat_vtuber.mp4"
+            render_vertical_vtuber_fit(cat_studio, host_p, host_dur, "以太喵｜完整版在下方關聯影片", OVERLAYS_SHORTS)
+            render_shorts_endcard(out_p, card_dur, OVERLAYS_SHORTS)
+            clip_paths.extend([host_p, out_p])
+            continue
         if vis["type"] == "endcard":
             render_shorts_endcard(out_p, dur, OVERLAYS_SHORTS)
         elif vis["type"] == "broll":
@@ -1262,13 +1354,10 @@ def build_shorts_video(
             render_vertical_shorts_clip(clip_p, out_p, dur, sb["tag"], OVERLAYS_SHORTS, is_broll=False, book_mode=sh_bm)
         clip_paths.append(out_p)
 
-    # Hold the CTA end-card ~3.2s after the last spoken line so the Shorts lands at ~36-37s
-    # (BGM keeps playing and swells here; never dead silence).
+    # End on the last spoken beat. The frozen 3.2s end-card tail is removed;
+    # the mux is trimmed to ~0.8s after the final spoken word.
     speech_end = cur_t
-    tail = 3.2
-    tail_p = CLIPS_SHORTS / "endcard_tail.mp4"
-    render_shorts_endcard(tail_p, tail, OVERLAYS_SHORTS)
-    clip_paths.append(tail_p)
+    tail = 0.0
     cur_t = speech_end + tail
 
     # Concat vertical clips cleanly
@@ -1335,15 +1424,29 @@ def build_shorts_video(
     write_shorts_ass(cues, endcard_beat_id, ass_path)
 
     final_sh = OUT_DIR / "advanced_lesson01_shorts.mp4"
-    escaped_ass = str(ass_path).replace(":", "\\:")
+    escaped_ass = str(ass_path).replace(":", r"\:")
+    burned_sh = WORK_DIR / "shorts_burned.mp4"
     run_cmd([
         "ffmpeg", "-y", "-v", "error", "-i", str(raw_sh_video), "-i", str(norm_wav),
         "-vf", f"ass='{escaped_ass}',format=yuv420p",
         "-map", "0:v:0", "-map", "1:a:0",
         "-r", "30", "-fps_mode", "cfr",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-        "-c:a", "aac", "-b:a", "128k",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-c:a", "aac", "-b:a", "160k",
         "-shortest", "-movflags", "+faststart",
+        str(burned_sh),
+    ])
+    # Keep about 0.8s after the final spoken word, limited-range yuv420p, near -14 LUFS.
+    last_word_end = _shorts_last_spoken_end(tts_map[endcard_beat_id][0], placements[endcard_beat_id][0])
+    trim_to = min(probe_duration(burned_sh), last_word_end + 0.80)
+    run_cmd([
+        "ffmpeg", "-y", "-v", "error", "-i", str(burned_sh), "-t", f"{trim_to:.3f}",
+        "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "-color_range", "tv",
+        "-af", "loudnorm=I=-14.0:TP=-1.5:LRA=11",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+        "-r", "30", "-movflags", "+faststart",
         str(final_sh),
     ])
 
