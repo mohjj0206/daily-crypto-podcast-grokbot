@@ -131,8 +131,65 @@ def probe_lufs(path: Path) -> float:
     return float(m.group(1)) if m else -99.0
 
 
+# ==================== RAW MARKDOWN SANITIZER (permanent guard) ====================
+# Narration text must never carry Markdown emphasis markers: edge-tts literally reads
+# "**" aloud (e.g. "xinghao CBDC") and the verbatim subtitles would burn them on screen.
+_MD_LINK_RE = re.compile(r"!?\[([^\]\n]*)\]\(([^)\n]*)\)")
+_MD_MARK_RE = re.compile(r"[*_`~]+")
+RAW_MARKDOWN_RE = re.compile(r"[*_`~]|!?\[[^\]\n]*\]\([^)\n]*\)")
+
+
+def strip_markdown(text: str) -> str:
+    """Remove raw Markdown markers (**, *, __, _, backtick, ~~, [label](url)) from spoken text."""
+    if not text:
+        return text
+    out = _MD_LINK_RE.sub(r"\1", text)
+    out = _MD_MARK_RE.sub("", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return out.strip()
+
+
+def assert_no_raw_markdown(text: str, label: str) -> None:
+    if RAW_MARKDOWN_RE.search(text or ""):
+        raise AssertionError(f"[{label}] raw Markdown marker found: {text!r}")
+
+
+def sanitize_script_narration(script: dict[str, Any]) -> list[str]:
+    """Strip Markdown from every Main + Shorts narration line in-memory and assert clean."""
+    changed: list[str] = []
+    for key in ("beats", "shorts_beats"):
+        for b in script.get(key, []):
+            raw = b.get("tts", "")
+            clean = strip_markdown(raw)
+            if clean != raw:
+                changed.append(b["id"])
+                b["tts"] = clean
+            assert_no_raw_markdown(b.get("tts", ""), f"{key}:{b.get('id')}")
+    return changed
+
+
+# ==================== SERIES BADGE (no duplicated series name) ====================
+SERIES_NAME = "好書深潛"
+BOOK_NAME = "分層貨幣"
+
+
+def series_badge(detail: str | None) -> str:
+    """Build 'SERIES｜<detail>' with the series name appearing exactly once.
+
+    Empty details or details that are just the series name fall back to the book title,
+    so the badge reads 'SERIES｜BOOK' instead of 'SERIES｜SERIES'.
+    """
+    parts = [p.strip() for p in re.split(r"[｜|]", detail or "") if p.strip()]
+    parts = [p for p in parts if p != SERIES_NAME]
+    label = f"{SERIES_NAME}｜{'｜'.join(parts) if parts else BOOK_NAME}"
+    assert label.count(SERIES_NAME) == 1, f"Duplicated series badge: {label}"
+    assert not re.search(r"EP\s*0?\d", label, re.I), f"EP numbering in badge: {label}"
+    return label
+
+
 # ==================== TTS WITH WORD BOUNDARIES ====================
 async def _tts_one(text: str, speaker: str, out_wav: Path) -> tuple[float, list[dict[str, Any]]]:
+    assert_no_raw_markdown(text, f"TTS input {out_wav.name}")
     wb_json = out_wav.with_suffix(".wb.json")
     if out_wav.exists() and out_wav.stat().st_size > 2000 and wb_json.exists():
         return probe_duration(out_wav), json.loads(wb_json.read_text(encoding="utf-8"))
@@ -372,9 +429,11 @@ def build_subtitle_cues(
         if bid not in placements:
             continue
         t0, dur = placements[bid]
+        assert_no_raw_markdown(b["tts"], f"subtitle source {bid}")
         lines = split_cjk_subtitle_lines(b["tts"], max_units=max_units)
         wb = tts_map[bid][2] if bid in tts_map else []
         for s, e, ln in _align_lines_to_word_boundaries(lines, wb, t0, dur):
+            assert_no_raw_markdown(ln, f"subtitle cue {bid}")
             cues.append((s, e, ln, bid))
     return cues
 
@@ -429,6 +488,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [header]
     for s, e, txt, _ in cues:
+        assert_no_raw_markdown(txt, "ASS subtitle cue")
         esc = txt.replace("{", "（").replace("}", "）").replace("\n", "\\N")
         lines.append(f"Dialogue: 0,{fmt_ass_time(s)},{fmt_ass_time(e)},MainSub,,0,0,0,,{esc}\n")
     out_ass.write_text("".join(lines), encoding="utf-8")
@@ -457,6 +517,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = [header]
     for s, e, txt, bid in cues:
         style = "EndCardSub" if bid == endcard_beat_id else "ShortSub"
+        assert_no_raw_markdown(txt, "ASS subtitle cue")
         esc = txt.replace("{", "（").replace("}", "）").replace("\n", "\\N")
         lines.append(f"Dialogue: 0,{fmt_ass_time(s)},{fmt_ass_time(e)},{style},,0,0,0,,{esc}\n")
     out_ass.write_text("".join(lines), encoding="utf-8")
@@ -491,7 +552,7 @@ def render_studio_vtuber_shot(
 
     # Top-left Book Deep Dive series pill
     f_pill = ImageFont.truetype(E.FONT_BOLD, 28)
-    pill_txt = f"好書深潛｜{kicker or speaker_badge}"
+    pill_txt = series_badge(kicker or speaker_badge)
     tb = d.textbbox((0, 0), pill_txt, font=f_pill)
     pw = min(W - 140, (tb[2] - tb[0]) + 48)
     d.rounded_rectangle([54, 40, 54 + pw, 96], radius=16, fill=(7, 17, 28, 225), outline=accent, width=3)
@@ -684,7 +745,7 @@ def render_vertical_shorts_clip(
 
     d.rounded_rectangle([64, 96, W - 64, 186], radius=22, fill=(11, 22, 38, 238), outline=(245, 158, 11, 245), width=3)
     f = ImageFont.truetype(E.FONT_BOLD, 34)
-    label = f"好書深潛｜{top_tag}"
+    label = series_badge(top_tag)
     tb = d.textbbox((0, 0), label, font=f)
     if (tb[2] - tb[0]) > W - 180:
         f = ImageFont.truetype(E.FONT_BOLD, 28)
@@ -967,6 +1028,30 @@ def build_main_video(
         "xfade": "fade",
     })
     total_dur = outro_start + outro_dur
+
+    # Shot plan manifest (used to invalidate stale cached clips whose content/duration changed)
+    plan_path = WORK_DIR / "main_shot_plan.json"
+    prev_plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else {}
+    new_plan: dict[str, Any] = {}
+    for sh in shots:
+        sig = {
+            "kind": sh["kind"],
+            "dur": round(float(sh["dur"]), 3),
+            "src": str(sh.get("clip") or sh.get("asset") or sh.get("src") or sh.get("scene") or ""),
+            "kicker": series_badge(sh["kicker"]) if sh["kind"] == "vtuber" else "",
+            "headline": sh.get("headline", ""),
+            "speaker": sh.get("speaker", ""),
+            "framing": sh.get("framing", ""),
+            "params": sh.get("params", {}),
+        }
+        new_plan[sh["id"]] = sig
+        clip_p = CLIPS_MAIN / f"{sh['id']}.mp4"
+        if clip_p.exists() and prev_plan and prev_plan.get(sh["id"]) != sig:
+            clip_p.unlink()
+            print(f"[MAIN] invalidated stale cached clip {clip_p.name}", flush=True)
+    plan_path.write_text(json.dumps(new_plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    if os.environ.get("GB46_PLAN_ONLY") == "1":
+        raise SystemExit(0)
 
     # Render HTML5 Canvas scenes in parallel via Chrome CDP
     html_jobs = [
@@ -1268,6 +1353,9 @@ def extract_qa_frames(main_mp4: Path, shorts_mp4: Path, intro_t: float, outro_t:
 def main() -> int:
     t_start = time.time()
     script = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
+    md_changed = sanitize_script_narration(script)
+    if md_changed:
+        print(f"[SANITIZE] Stripped raw Markdown from narration beats: {md_changed}", flush=True)
     scenes_html = WORK_DIR / "scenes_book_v2.html"
     E.build_v9_scenes_html(scenes_html)
 
@@ -1345,7 +1433,31 @@ def main() -> int:
         "elapsed_s": round(time.time() - t_start, 1),
     }
 
+    # Keep the tracked subtitle copies synchronized with the burned-in subtitles.
+    for kind in ("main", "shorts"):
+        generated = OUT_DIR / f"book_layered_money_v2_{kind}.ass"
+        content = generated.read_text(encoding="utf-8")
+        for ln in content.splitlines():
+            if ln.startswith("Dialogue:"):
+                assert_no_raw_markdown(ln.split(",", 9)[-1], generated.name)
+        tracked = REPO / "video_engine_v2" / f"book_layered_money_v2_{kind}_subtitles.ass"
+        tracked.write_text(content, encoding="utf-8")
+
     # Final programmatic compliance assertions
+    for ass_p in (
+        OUT_DIR / "book_layered_money_v2_main.ass",
+        OUT_DIR / "book_layered_money_v2_shorts.ass",
+        REPO / "video_engine_v2" / "book_layered_money_v2_main_subtitles.ass",
+        REPO / "video_engine_v2" / "book_layered_money_v2_shorts_subtitles.ass",
+    ):
+        if ass_p.exists():
+            for ln in ass_p.read_text(encoding="utf-8").splitlines():
+                if ln.startswith("Dialogue:"):
+                    assert_no_raw_markdown(ln.split(",,", 1)[-1], f"{ass_p.name}")
+    for key in ("beats", "shorts_beats"):
+        for b in script[key]:
+            assert_no_raw_markdown(b["tts"], f"final {key}:{b['id']}")
+
     meta_str = json.dumps(metadata, ensure_ascii=False)
     assert not re.search(r"zh-CN-", meta_str, re.I), "zh-CN voice detected!"
     assert not re.search(r"EP\s*0?\d|第五集|第5集", meta_str, re.I), "EP0x/第五集 detected in metadata!"
