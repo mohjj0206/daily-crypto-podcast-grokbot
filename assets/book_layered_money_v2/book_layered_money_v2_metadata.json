@@ -44,7 +44,7 @@
     "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_thumbnail.jpg",
     "file": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_main.mp4",
     "duration_s": 1864.87,
-    "size_mib": 428.04,
+    "size_mib": 428.15,
     "lufs": -15.14,
     "intro_start_s": 45.83,
     "outro_start_s": 1852.85,
@@ -142,7 +142,7 @@
     "description": "你的銀行存款，其實只是金融金字塔的「第二層欠條」？\n點擊下方關聯影片看 30 分鐘完整版《好書深潛：分層貨幣 Layered Money》！\n\n👉 台灣合法台幣入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n👉 全球頂級交易所 OKX（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#好書深潛 #分層貨幣 #比特幣 #穩定幣 #USDT #現貨ETF #幣圈報報 #Shorts",
     "file": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_shorts.mp4",
     "duration_s": 45.57,
-    "size_mib": 22.2,
+    "size_mib": 21.84,
     "lufs": -15.58,
     "subtitle_audit": {
       "label": "SHORTS",
@@ -175,5 +175,5 @@
     "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_main_outro.jpg",
     "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_shorts_endcard.jpg"
   ],
-  "elapsed_s": 58.7
+  "elapsed_s": 1418.4
 }

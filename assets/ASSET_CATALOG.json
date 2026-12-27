@@ -2,8 +2,8 @@
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
   "generated": "2026-12-27 13:29 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 519,
-  "total_bytes": 807917729,
+  "total_files": 520,
+  "total_bytes": 808113716,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -109,13 +109,6 @@
       "file_type": "png",
       "size_bytes": 381347,
       "sha256": "ce874ddc2350ef1e8a37c5aaaef70d42d0adbae25c6bf8cd5e3edec4eed21b6f"
-    },
-    {
-      "path": "assets/book_deep_dive/README.md",
-      "folder": "book_deep_dive",
-      "file_type": "md",
-      "size_bytes": 1049,
-      "sha256": "7c9bfafae498b456ef41a53110eccc2d4e7268319422cab8a4744852aceabec7"
     },
     {
       "path": "assets/book_deep_dive/beginner_btc_01/asset_curation_report.json",
@@ -450,20 +443,6 @@
       "duration_s": 11.07
     },
     {
-      "path": "assets/book_deep_dive/crypto_king/README.TXT",
-      "folder": "book_deep_dive/crypto_king",
-      "file_type": "txt",
-      "size_bytes": 1,
-      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
-    },
-    {
-      "path": "assets/book_deep_dive/crypto_king/VISUAL_ASSET_RESEARCH.md",
-      "folder": "book_deep_dive/crypto_king",
-      "file_type": "md",
-      "size_bytes": 7010,
-      "sha256": "a5470a680314e71b1a04b99ef34aa98e74d5b08e14b8a1320fbd58c32796d6a7"
-    },
-    {
       "path": "assets/book_deep_dive/crypto_king/asset_curation_report.json",
       "folder": "book_deep_dive/crypto_king",
       "file_type": "json",
@@ -494,11 +473,18 @@
       "sha256": "685d09846c5762b3576cbcf251c63c959386d021a5ab03677568962baea02c5c"
     },
     {
-      "path": "assets/book_deep_dive/crypto_politics/VISUAL_ASSET_RESEARCH.md",
-      "folder": "book_deep_dive/crypto_politics",
+      "path": "assets/book_deep_dive/crypto_king/README.TXT",
+      "folder": "book_deep_dive/crypto_king",
+      "file_type": "txt",
+      "size_bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "assets/book_deep_dive/crypto_king/VISUAL_ASSET_RESEARCH.md",
+      "folder": "book_deep_dive/crypto_king",
       "file_type": "md",
-      "size_bytes": 5681,
-      "sha256": "f7a973cccf1997105ce25c02ffdfff2bef6d67ecacdc69cdd33bd876011937af"
+      "size_bytes": 7010,
+      "sha256": "a5470a680314e71b1a04b99ef34aa98e74d5b08e14b8a1320fbd58c32796d6a7"
     },
     {
       "path": "assets/book_deep_dive/crypto_politics/asset_curation_report.json",
@@ -520,6 +506,20 @@
       "file_type": "json",
       "size_bytes": 236324,
       "sha256": "40b3be58658eaa72971aaee9a8d21ae3e0192f997cd5337b3db4495c581439c6"
+    },
+    {
+      "path": "assets/book_deep_dive/crypto_politics/VISUAL_ASSET_RESEARCH.md",
+      "folder": "book_deep_dive/crypto_politics",
+      "file_type": "md",
+      "size_bytes": 5681,
+      "sha256": "f7a973cccf1997105ce25c02ffdfff2bef6d67ecacdc69cdd33bd876011937af"
+    },
+    {
+      "path": "assets/book_deep_dive/README.md",
+      "folder": "book_deep_dive",
+      "file_type": "md",
+      "size_bytes": 1049,
+      "sha256": "7c9bfafae498b456ef41a53110eccc2d4e7268319422cab8a4744852aceabec7"
     },
     {
       "path": "assets/book_ep03_long/ai_depin.jpg",
@@ -610,6 +610,14 @@
       "sha256": "e08b6c1512099fdb72c2bcfa9168dd853962cf64f8a6956cb75e38e202e1a67d",
       "width": 1280,
       "height": 720
+    },
+    {
+      "path": "assets/book_layered_money_v2/book_cover_layered_money.jpg",
+      "folder": "book_layered_money_v2",
+      "file_type": "image",
+      "size_bytes": 195987,
+      "sha256": "0962baa616fad7935bda4a34157a5492986506f10397b9734b6a90a757d35c36",
+      "description": "Official high-resolution book cover of Layered Money by Nik Bhatia (776x1200 JPEG, source: Bookshop.org/Ingram ISBN 9781736110522)"
     },
     {
       "path": "assets/branding/README.md",
@@ -1353,6 +1361,45 @@
       "height": 720
     },
     {
+      "path": "assets/evolution_c10/c10_coin_split_rails_3d.mp4",
+      "folder": "evolution_c10",
+      "file_type": "mp4",
+      "size_bytes": 2606461,
+      "sha256": "5a48addcd9c1fbe1eb094eb79d6cebfcbb10365bf4ae8ccf6c37983562c67e90",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 6,
+      "description": "無文字 2.5D 動態素材：大金幣分流至藍色與綠色兩條軌道，適用於付款、分流、找零與資金分配"
+    },
+    {
+      "path": "assets/evolution_c10/c10_wallet_return_coins_3d.mp4",
+      "folder": "evolution_c10",
+      "file_type": "mp4",
+      "size_bytes": 2085117,
+      "sha256": "5c3fd37f28336f78169aa6d1efa8edfba7d32649a0c8d0363cd2df2cc6ff2d63",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 6,
+      "description": "無文字 2.5D 動態素材：棕色錢包與環繞返回的金幣，適用於錢包、找零、資金回流與結尾訂閱"
+    },
+    {
+      "path": "assets/evolution_c11/c11_duo_dog_serious_30fps.mp4",
+      "folder": "evolution_c11",
+      "file_type": "mp4",
+      "size_bytes": 3864717,
+      "sha256": "db9c4b8963a788acafd16d4b40e3ae9e444498c13355ac480f5052e0af4bdbf8",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 7.966667,
+      "description": "30fps 補幀雙人主播片段：比特汪認真解說，以太喵在左側聆聽；適用於機制說明與風險提醒",
+      "source": "assets/vtuber_studio_v3/studio_dog_serious_cat_listen.mp4",
+      "speaker": "dog",
+      "emotion": "serious_explanation"
+    },
+    {
       "path": "assets/evolution_c6/c6_liquidity_dam_3d.jpg",
       "folder": "evolution_c6",
       "file_type": "jpg",
@@ -1369,6 +1416,112 @@
       "sha256": "0aa5077275d1642554f1768c9fe7146cd404ec55e90e3e5138c00621069049dd",
       "width": 1920,
       "height": 1080
+    },
+    {
+      "path": "assets/evolution_c9/c9_wallstreet_etf_tides_3d.jpg",
+      "folder": "evolution_c9",
+      "file_type": "jpg",
+      "size_bytes": 248918,
+      "sha256": "5799a0e5f5bf8f1af98319d38e93549c531293248d2abe8f4f350e03b5c82b4e",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "assets/evolution_c9/c9_zoom_lens_macro_desk_3d.jpg",
+      "folder": "evolution_c9",
+      "file_type": "jpg",
+      "size_bytes": 117111,
+      "sha256": "da0ad88ce833ac12f080fe64fd266b828893b928314b990639695c7dc66d2004",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "path": "assets/laomo_v2/clips/count-fingers-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 680902,
+      "sha256": "98889564a6824408c8a7c222ff73aa686d111687f40054e81a5904927fe36e45",
+      "width": 1216,
+      "height": 672,
+      "fps": 30,
+      "duration_s": 5.03
+    },
+    {
+      "path": "assets/laomo_v2/clips/explain-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 666078,
+      "sha256": "63ac36d391b92327722b7232bfdf5207d83c5c1b4e29de73e2b5d597fb07ad94",
+      "width": 1216,
+      "height": 672,
+      "fps": 24,
+      "duration_s": 10
+    },
+    {
+      "path": "assets/laomo_v2/clips/lean-in-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 715562,
+      "sha256": "0be82348f4bb7d0ce422d4589f513dceb2ece4e27d606222a82fdef5d9402fb7",
+      "width": 1216,
+      "height": 672,
+      "fps": 30,
+      "duration_s": 5.03
+    },
+    {
+      "path": "assets/laomo_v2/clips/nod-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 628495,
+      "sha256": "f3ba87e1cbaef3ea52aacab1d2899862a598490a36c0b04660f1671202828194",
+      "width": 1216,
+      "height": 672,
+      "fps": 24,
+      "duration_s": 10
+    },
+    {
+      "path": "assets/laomo_v2/clips/open-hands-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 731573,
+      "sha256": "d1e475c19f72f78ab9f1ba89ded9a312fc0c854c5c3238f7d00691ff7f96dcc0",
+      "width": 1216,
+      "height": 672,
+      "fps": 30,
+      "duration_s": 5.03
+    },
+    {
+      "path": "assets/laomo_v2/clips/point-screen-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 664641,
+      "sha256": "4df10ae9b49829c8e383c746c6b86d368cf9c47a81d0cd331078d98165867a0d",
+      "width": 1216,
+      "height": 672,
+      "fps": 30,
+      "duration_s": 5.03
+    },
+    {
+      "path": "assets/laomo_v2/clips/settle-camera-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 582969,
+      "sha256": "62418e4651e07664323d115b53c6eb25b4ed5619552e45d3d2eb348383892c6f",
+      "width": 1216,
+      "height": 672,
+      "fps": 30,
+      "duration_s": 5.03
+    },
+    {
+      "path": "assets/laomo_v2/clips/tap-grey.mp4",
+      "folder": "laomo_v2/clips",
+      "file_type": "mp4",
+      "size_bytes": 711236,
+      "sha256": "77be6e5dff889ea916c0212e867480e9e763f4d6367a2b50853afa0b906312b4",
+      "width": 1216,
+      "height": 672,
+      "fps": 24,
+      "duration_s": 10
     },
     {
       "path": "assets/laomo/audio/sent-00.mp3",
@@ -1732,94 +1885,6 @@
       "height": 720
     },
     {
-      "path": "assets/laomo_v2/clips/count-fingers-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 680902,
-      "sha256": "98889564a6824408c8a7c222ff73aa686d111687f40054e81a5904927fe36e45",
-      "width": 1216,
-      "height": 672,
-      "fps": 30,
-      "duration_s": 5.03
-    },
-    {
-      "path": "assets/laomo_v2/clips/explain-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 666078,
-      "sha256": "63ac36d391b92327722b7232bfdf5207d83c5c1b4e29de73e2b5d597fb07ad94",
-      "width": 1216,
-      "height": 672,
-      "fps": 24,
-      "duration_s": 10
-    },
-    {
-      "path": "assets/laomo_v2/clips/lean-in-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 715562,
-      "sha256": "0be82348f4bb7d0ce422d4589f513dceb2ece4e27d606222a82fdef5d9402fb7",
-      "width": 1216,
-      "height": 672,
-      "fps": 30,
-      "duration_s": 5.03
-    },
-    {
-      "path": "assets/laomo_v2/clips/nod-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 628495,
-      "sha256": "f3ba87e1cbaef3ea52aacab1d2899862a598490a36c0b04660f1671202828194",
-      "width": 1216,
-      "height": 672,
-      "fps": 24,
-      "duration_s": 10
-    },
-    {
-      "path": "assets/laomo_v2/clips/open-hands-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 731573,
-      "sha256": "d1e475c19f72f78ab9f1ba89ded9a312fc0c854c5c3238f7d00691ff7f96dcc0",
-      "width": 1216,
-      "height": 672,
-      "fps": 30,
-      "duration_s": 5.03
-    },
-    {
-      "path": "assets/laomo_v2/clips/point-screen-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 664641,
-      "sha256": "4df10ae9b49829c8e383c746c6b86d368cf9c47a81d0cd331078d98165867a0d",
-      "width": 1216,
-      "height": 672,
-      "fps": 30,
-      "duration_s": 5.03
-    },
-    {
-      "path": "assets/laomo_v2/clips/settle-camera-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 582969,
-      "sha256": "62418e4651e07664323d115b53c6eb25b4ed5619552e45d3d2eb348383892c6f",
-      "width": 1216,
-      "height": 672,
-      "fps": 30,
-      "duration_s": 5.03
-    },
-    {
-      "path": "assets/laomo_v2/clips/tap-grey.mp4",
-      "folder": "laomo_v2/clips",
-      "file_type": "mp4",
-      "size_bytes": 711236,
-      "sha256": "77be6e5dff889ea916c0212e867480e9e763f4d6367a2b50853afa0b906312b4",
-      "width": 1216,
-      "height": 672,
-      "fps": 24,
-      "duration_s": 10
-    },
-    {
       "path": "assets/mci30_vtuber_clips/cat_solo_shocked_mci30.mp4",
       "folder": "mci30_vtuber_clips",
       "file_type": "mp4",
@@ -2031,15 +2096,6 @@
       "duration_s": 5.97
     },
     {
-      "path": "assets/miaodong_solo_clips/sprites/clap.png",
-      "folder": "miaodong_solo_clips/sprites",
-      "file_type": "png",
-      "size_bytes": 567327,
-      "sha256": "9ceb4ccbd5cd228d43dd8c7d4d81af5045081e652531afb12c3c23e0ebfa0545",
-      "width": 768,
-      "height": 768
-    },
-    {
       "path": "assets/miaodong_solo_clips/sprites/clap_cut.png",
       "folder": "miaodong_solo_clips/sprites",
       "file_type": "png",
@@ -2049,11 +2105,11 @@
       "height": 1024
     },
     {
-      "path": "assets/miaodong_solo_clips/sprites/count1.png",
+      "path": "assets/miaodong_solo_clips/sprites/clap.png",
       "folder": "miaodong_solo_clips/sprites",
       "file_type": "png",
-      "size_bytes": 553569,
-      "sha256": "bcf1ac982ffcfdbbfaeb3ee5389f6654ad591495c1151ffa33ef6f3b664e2064",
+      "size_bytes": 567327,
+      "sha256": "9ceb4ccbd5cd228d43dd8c7d4d81af5045081e652531afb12c3c23e0ebfa0545",
       "width": 768,
       "height": 768
     },
@@ -2065,6 +2121,15 @@
       "sha256": "f35f5c76f092429b193b92cc729ee2566fe13cb7b0d3d7ebfa4772a9dcb085d0",
       "width": 1024,
       "height": 1024
+    },
+    {
+      "path": "assets/miaodong_solo_clips/sprites/count1.png",
+      "folder": "miaodong_solo_clips/sprites",
+      "file_type": "png",
+      "size_bytes": 553569,
+      "sha256": "bcf1ac982ffcfdbbfaeb3ee5389f6654ad591495c1151ffa33ef6f3b664e2064",
+      "width": 768,
+      "height": 768
     },
     {
       "path": "assets/miaodong_solo_clips/sprites/count1b_cut.png",
@@ -2475,13 +2540,6 @@
       "sha256": "1fa85071797d54ee40258cfa64933fdb97a9a52f66d743602c7a2999293329a4"
     },
     {
-      "path": "assets/presentation_history.json",
-      "folder": "(root)",
-      "file_type": "json",
-      "size_bytes": 373,
-      "sha256": "7c2d65bd0bf17338bb74911ad7e4b6206cde34b0676e6fda96a1632a34a94fb8"
-    },
-    {
       "path": "assets/presentation_history_beginner.json",
       "folder": "(root)",
       "file_type": "json",
@@ -2531,25 +2589,18 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
+      "path": "assets/presentation_history.json",
+      "folder": "(root)",
+      "file_type": "json",
+      "size_bytes": 373,
+      "sha256": "7c2d65bd0bf17338bb74911ad7e4b6206cde34b0676e6fda96a1632a34a94fb8"
+    },
+    {
       "path": "assets/production_learning_history.json",
       "folder": "(root)",
       "file_type": "json",
       "size_bytes": 3250,
       "sha256": "0997e444d0c9c6d306a20a822e2714268d7483aa64e45268fd9e92800f87344d"
-    },
-    {
-      "path": "assets/scene_library/PREP_REPORT.md",
-      "folder": "scene_library",
-      "file_type": "md",
-      "size_bytes": 6841,
-      "sha256": "1cf1d867e81750301d4bac96f39436b83ff530a8505b8f3e740d528c0c8358b2"
-    },
-    {
-      "path": "assets/scene_library/README.md",
-      "folder": "scene_library",
-      "file_type": "md",
-      "size_bytes": 4517,
-      "sha256": "47c7ec369a6a8130c443dadbb7fd31f014f29a4002058237ef6473947557e7a0"
     },
     {
       "path": "assets/scene_library/manifest.json",
@@ -2773,6 +2824,20 @@
       "sha256": "c6f9ade92b4c4e4fd7c72660ef8c32b3ddff4be023337afb0d84a7e2ce7a06fd",
       "width": 1920,
       "height": 1280
+    },
+    {
+      "path": "assets/scene_library/PREP_REPORT.md",
+      "folder": "scene_library",
+      "file_type": "md",
+      "size_bytes": 6841,
+      "sha256": "1cf1d867e81750301d4bac96f39436b83ff530a8505b8f3e740d528c0c8358b2"
+    },
+    {
+      "path": "assets/scene_library/README.md",
+      "folder": "scene_library",
+      "file_type": "md",
+      "size_bytes": 4517,
+      "sha256": "47c7ec369a6a8130c443dadbb7fd31f014f29a4002058237ef6473947557e7a0"
     },
     {
       "path": "assets/scene_library/validate_manifest.py",
@@ -3335,15 +3400,6 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/cat_excited.png",
-      "folder": "vtuber_prototype_v1/sprites",
-      "file_type": "png",
-      "size_bytes": 1096796,
-      "sha256": "8fea8d87cad2bdd985cf904901457d63936807940c125aaf850a09d967631a25",
-      "width": 1024,
-      "height": 1024
-    },
-    {
       "path": "assets/vtuber_prototype_v1/sprites/cat_excited_raw.jpg",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "jpg",
@@ -3353,11 +3409,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/cat_neutral.png",
+      "path": "assets/vtuber_prototype_v1/sprites/cat_excited.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1002970,
-      "sha256": "96d20ff45285a691489a2e2a501e5cf5a49fbfa0579aeb68bc4be6682f133b27",
+      "size_bytes": 1096796,
+      "sha256": "8fea8d87cad2bdd985cf904901457d63936807940c125aaf850a09d967631a25",
       "width": 1024,
       "height": 1024
     },
@@ -3371,11 +3427,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/cat_point.png",
+      "path": "assets/vtuber_prototype_v1/sprites/cat_neutral.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1096762,
-      "sha256": "8ddb55bae357914940be2edba9364fc4c08f6bc86f4520dbcafd6be644d8493c",
+      "size_bytes": 1002970,
+      "sha256": "96d20ff45285a691489a2e2a501e5cf5a49fbfa0579aeb68bc4be6682f133b27",
       "width": 1024,
       "height": 1024
     },
@@ -3389,11 +3445,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/cat_serious.png",
+      "path": "assets/vtuber_prototype_v1/sprites/cat_point.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1108555,
-      "sha256": "8b19b0f83b65f4c45cb5c2b54b3915a34183494757eac4b5f342afcb25a4c30c",
+      "size_bytes": 1096762,
+      "sha256": "8ddb55bae357914940be2edba9364fc4c08f6bc86f4520dbcafd6be644d8493c",
       "width": 1024,
       "height": 1024
     },
@@ -3407,11 +3463,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/cat_think.png",
+      "path": "assets/vtuber_prototype_v1/sprites/cat_serious.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1121000,
-      "sha256": "400599c12b1f88772623d8d3bae90daa18131363804d779722c5e2103b907732",
+      "size_bytes": 1108555,
+      "sha256": "8b19b0f83b65f4c45cb5c2b54b3915a34183494757eac4b5f342afcb25a4c30c",
       "width": 1024,
       "height": 1024
     },
@@ -3425,11 +3481,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/dog_excited.png",
+      "path": "assets/vtuber_prototype_v1/sprites/cat_think.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1198096,
-      "sha256": "487002d6918a5cdd78921435bc7df09eb4720610cf02ab4bd1d234e18943f27b",
+      "size_bytes": 1121000,
+      "sha256": "400599c12b1f88772623d8d3bae90daa18131363804d779722c5e2103b907732",
       "width": 1024,
       "height": 1024
     },
@@ -3443,11 +3499,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/dog_neutral.png",
+      "path": "assets/vtuber_prototype_v1/sprites/dog_excited.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1013250,
-      "sha256": "bf11e78bd7f14a77dbd8160f931ccf69dae8a42596565cd4c0e56061dfd483f3",
+      "size_bytes": 1198096,
+      "sha256": "487002d6918a5cdd78921435bc7df09eb4720610cf02ab4bd1d234e18943f27b",
       "width": 1024,
       "height": 1024
     },
@@ -3461,11 +3517,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/dog_point.png",
+      "path": "assets/vtuber_prototype_v1/sprites/dog_neutral.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1069366,
-      "sha256": "530c4747ff9a41bd80e72ed89bd03051c9b171a0b41576253ffaa7043cd6344f",
+      "size_bytes": 1013250,
+      "sha256": "bf11e78bd7f14a77dbd8160f931ccf69dae8a42596565cd4c0e56061dfd483f3",
       "width": 1024,
       "height": 1024
     },
@@ -3479,11 +3535,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/dog_serious.png",
+      "path": "assets/vtuber_prototype_v1/sprites/dog_point.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1142032,
-      "sha256": "a6ae4cace0a22f4583ef4213b114ad18f90ac7652096f195bd7583ba41beb235",
+      "size_bytes": 1069366,
+      "sha256": "530c4747ff9a41bd80e72ed89bd03051c9b171a0b41576253ffaa7043cd6344f",
       "width": 1024,
       "height": 1024
     },
@@ -3497,11 +3553,11 @@
       "height": 1024
     },
     {
-      "path": "assets/vtuber_prototype_v1/sprites/dog_think.png",
+      "path": "assets/vtuber_prototype_v1/sprites/dog_serious.png",
       "folder": "vtuber_prototype_v1/sprites",
       "file_type": "png",
-      "size_bytes": 1071112,
-      "sha256": "3dec10958cec66b1586923e0a6e12e21392c4e2e55b8239c64ba9c98345b9dc7",
+      "size_bytes": 1142032,
+      "sha256": "a6ae4cace0a22f4583ef4213b114ad18f90ac7652096f195bd7583ba41beb235",
       "width": 1024,
       "height": 1024
     },
@@ -3511,6 +3567,15 @@
       "file_type": "jpg",
       "size_bytes": 290291,
       "sha256": "46a6c9b5e940be3cd7c99b518a519442ab4eae5fde7e62d982f9bb5c095fa058",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "assets/vtuber_prototype_v1/sprites/dog_think.png",
+      "folder": "vtuber_prototype_v1/sprites",
+      "file_type": "png",
+      "size_bytes": 1071112,
+      "sha256": "3dec10958cec66b1586923e0a6e12e21392c4e2e55b8239c64ba9c98345b9dc7",
       "width": 1024,
       "height": 1024
     },
@@ -4538,24 +4603,6 @@
       "duration_s": 6.04
     },
     {
-      "path": "assets/evolution_c9/c9_wallstreet_etf_tides_3d.jpg",
-      "folder": "evolution_c9",
-      "file_type": "jpg",
-      "size_bytes": 248918,
-      "sha256": "5799a0e5f5bf8f1af98319d38e93549c531293248d2abe8f4f350e03b5c82b4e",
-      "width": 1920,
-      "height": 1080
-    },
-    {
-      "path": "assets/evolution_c9/c9_zoom_lens_macro_desk_3d.jpg",
-      "folder": "evolution_c9",
-      "file_type": "jpg",
-      "size_bytes": 117111,
-      "sha256": "da0ad88ce833ac12f080fe64fd266b828893b928314b990639695c7dc66d2004",
-      "width": 1920,
-      "height": 1080
-    },
-    {
       "path": "assets/vtuber_v3/manifest.json",
       "folder": "vtuber_v3",
       "file_type": "json",
@@ -4682,45 +4729,6 @@
       "height": 720,
       "fps": 30,
       "duration_s": 4.867
-    },
-    {
-      "path": "assets/evolution_c10/c10_coin_split_rails_3d.mp4",
-      "folder": "evolution_c10",
-      "file_type": "mp4",
-      "size_bytes": 2606461,
-      "sha256": "5a48addcd9c1fbe1eb094eb79d6cebfcbb10365bf4ae8ccf6c37983562c67e90",
-      "width": 1920,
-      "height": 1080,
-      "fps": 30,
-      "duration_s": 6.0,
-      "description": "無文字 2.5D 動態素材：大金幣分流至藍色與綠色兩條軌道，適用於付款、分流、找零與資金分配"
-    },
-    {
-      "path": "assets/evolution_c10/c10_wallet_return_coins_3d.mp4",
-      "folder": "evolution_c10",
-      "file_type": "mp4",
-      "size_bytes": 2085117,
-      "sha256": "5c3fd37f28336f78169aa6d1efa8edfba7d32649a0c8d0363cd2df2cc6ff2d63",
-      "width": 1920,
-      "height": 1080,
-      "fps": 30,
-      "duration_s": 6.0,
-      "description": "無文字 2.5D 動態素材：棕色錢包與環繞返回的金幣，適用於錢包、找零、資金回流與結尾訂閱"
-    },
-    {
-      "path": "assets/evolution_c11/c11_duo_dog_serious_30fps.mp4",
-      "folder": "evolution_c11",
-      "file_type": "mp4",
-      "size_bytes": 3864717,
-      "sha256": "db9c4b8963a788acafd16d4b40e3ae9e444498c13355ac480f5052e0af4bdbf8",
-      "width": 1920,
-      "height": 1080,
-      "fps": 30,
-      "duration_s": 7.966667,
-      "description": "30fps 補幀雙人主播片段：比特汪認真解說，以太喵在左側聆聽；適用於機制說明與風險提醒",
-      "source": "assets/vtuber_studio_v3/studio_dog_serious_cat_listen.mp4",
-      "speaker": "dog",
-      "emotion": "serious_explanation"
     }
   ]
 }

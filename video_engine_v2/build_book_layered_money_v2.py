@@ -29,13 +29,17 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None  # type: ignore
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 REPO = Path("/workspace/daily-crypto-podcast-grokbot")
 sys.path.insert(0, str(REPO))
 
+from video_engine_v2 import book_cover_overlays as B
 from video_engine_v2 import v9_canvas_engine as E
 from video_engine_v2.vtuber_emotion_router import AnimationDirector
 
@@ -535,6 +539,7 @@ def render_studio_vtuber_shot(
     headline: str,
     overlays_dir: Path,
     safe_max: float,
+    book_mode: str | None = None,
 ) -> Path:
     W, H = 1920, 1080
     eff_dur = min(dur, safe_max)
@@ -574,6 +579,9 @@ def render_studio_vtuber_shot(
         d.rounded_rectangle([54, 108, 54 + hw, 156], radius=12, fill=(7, 17, 28, 195))
         d.text((74, 117), hl_txt, font=f_hl, fill=(254, 240, 138, 255))
 
+    if book_mode in ("full", "compact", "persistent"):
+        B.draw_main_book_showcase(img, mode=book_mode)
+
     img.save(ov_png)
 
     # Smooth forward-only 30fps playback with subtle cinematic push-in (ZERO reverse/boomerang!)
@@ -606,6 +614,7 @@ def render_broll_shot(
     headline: str,
     accent: tuple[int, int, int],
     overlays_dir: Path,
+    book_mode: str | None = None,
 ) -> Path:
     W, H = 1920, 1080
     ov_png = overlays_dir / f"{out_mp4.stem}_br_ov.png"
@@ -623,6 +632,9 @@ def render_broll_shot(
         hw = min(W - 140, (tb[2] - tb[0]) + 52)
         d.rounded_rectangle([54, 42, 54 + hw, 106], radius=16, fill=(7, 17, 28, 225), outline=(*accent, 245), width=3)
         d.text((80, 56), hl, font=f_hl, fill=(248, 250, 252, 255))
+
+    if book_mode in ("full", "compact", "persistent"):
+        B.draw_main_book_showcase(img, mode=book_mode)
 
     img.save(ov_png)
     is_img = asset_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
@@ -659,59 +671,33 @@ def render_broll_shot(
     return out_mp4
 
 
+def overlay_book_on_html_clip(clip_mp4: Path, book_mode: str, overlays_dir: Path) -> Path:
+    """Composite real book cover showcase onto a rendered 1920x1080 HTML5 Canvas clip."""
+    raw_backup = clip_mp4.with_name(f"{clip_mp4.stem}_raw_html.mp4")
+    if not raw_backup.exists() and clip_mp4.exists():
+        raw_backup.write_bytes(clip_mp4.read_bytes())
+    src_mp4 = raw_backup if raw_backup.exists() else clip_mp4
+    ov_png = overlays_dir / f"{clip_mp4.stem}_book_{book_mode}.png"
+    img = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+    B.draw_main_book_showcase(img, mode=book_mode)
+    img.save(ov_png)
+    tmp_out = clip_mp4.with_name(f"{clip_mp4.stem}_booktmp.mp4")
+    run_cmd([
+        "ffmpeg", "-y", "-v", "error", "-i", str(src_mp4), "-i", str(ov_png),
+        "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]",
+        "-map", "[v]", "-r", str(E.FPS), "-fps_mode", "cfr", "-an",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+        str(tmp_out),
+    ])
+    tmp_out.replace(clip_mp4)
+    return clip_mp4
+
+
 def render_shorts_endcard(out_mp4: Path, dur: float, overlays_dir: Path) -> Path:
-    """Dedicated 9:16 Shorts end-card with clean CTA zone (top/mid) and dedicated non-overlapping subtitle box (y=1380..1620)."""
+    """Dedicated 9:16 Shorts end-card with real Book Cover + Title + Author ABOVE dedicated subtitle box (y=1370..1635)."""
     W, H = 1080, 1920
     frame_png = overlays_dir / "shorts_endcard_frame.png"
-    img = Image.new("RGB", (W, H), (7, 17, 28))
-    d = ImageDraw.Draw(img)
-
-    # Editorial grid
-    for x in range(0, W, 90):
-        d.line([(x, 0), (x, H)], fill=(16, 36, 53), width=1)
-    for y in range(0, H, 90):
-        d.line([(0, y), (W, y)], fill=(16, 36, 53), width=1)
-
-    # Top series badge
-    d.rounded_rectangle([90, 110, W - 90, 196], radius=24, fill=(15, 29, 48), outline=(231, 182, 90), width=4)
-    f_top = ImageFont.truetype(E.FONT_BOLD, 38)
-    t_top = "幣圈報報｜好書深潛"
-    tb = d.textbbox((0, 0), t_top, font=f_top)
-    d.text(((W - (tb[2] - tb[0])) // 2, 132), t_top, font=f_top, fill=(254, 240, 138))
-
-    # Main CTA Card (y=240..1110, strictly ABOVE the dedicated subtitle box!)
-    d.rounded_rectangle([72, 240, W - 72, 1110], radius=34, fill=(11, 22, 38), outline=(56, 189, 248), width=4)
-
-    # Dual circular mascots inside CTA card
-    for p_path, cx, ring in ((REPO / "cat_single.png", 360, (245, 158, 11)), (REPO / "dog_single.png", 720, (56, 189, 248))):
-        if p_path.exists():
-            av = Image.open(p_path).convert("RGBA").resize((240, 240), Image.Resampling.LANCZOS)
-            mask = Image.new("L", (240, 240), 0)
-            ImageDraw.Draw(mask).ellipse((2, 2, 238, 238), fill=255)
-            img.paste(av, (cx - 120, 310), mask)
-            d.ellipse((cx - 126, 304, cx + 126, 556), outline=ring, width=7)
-
-    f_h1 = ImageFont.truetype(E.FONT_BOLD, 66)
-    f_h2 = ImageFont.truetype(E.FONT_BOLD, 44)
-    f_cta = ImageFont.truetype(E.FONT_BOLD, 42)
-    for txt, y, font, col in [
-        ("《分層貨幣》完整版", 605, f_h1, (254, 240, 138)),
-        ("30分鐘深度拆解貨幣金字塔", 705, f_h2, (248, 250, 252)),
-        ("美債 × USDT × 比特幣ETF真相", 785, f_h2, (125, 211, 252)),
-    ]:
-        tb = d.textbbox((0, 0), txt, font=font)
-        d.text(((W - (tb[2] - tb[0])) // 2, y), txt, font=font, fill=col)
-
-    # CTA Button inside card (y=890..1030)
-    d.rounded_rectangle([130, 895, W - 130, 1025], radius=28, fill=(245, 158, 11), outline=(254, 240, 138), width=4)
-    cta_txt = "▼ 點擊下方關聯影片看完整版 ▼"
-    tbc = d.textbbox((0, 0), cta_txt, font=f_cta)
-    d.text(((W - (tbc[2] - tbc[0])) // 2, 935), cta_txt, font=f_cta, fill=(7, 17, 28))
-
-    # Dedicated Non-Overlapping Subtitle Frame (y=1370..1635) — EndCardSub ASS renders right inside here!
-    d.rounded_rectangle([64, 1370, W - 64, 1635], radius=26, fill=(7, 17, 28), outline=(231, 182, 90), width=3)
-
-    img.save(frame_png, quality=95)
+    B.build_shorts_endcard_frame(frame_png)
     n_frames = max(30, int(round(dur * E.FPS)) + 4)
     vf = (
         f"scale=1134:2016,zoompan=z='min(1.0+0.0003*on,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
@@ -733,6 +719,7 @@ def render_vertical_shorts_clip(
     top_tag: str,
     overlays_dir: Path,
     is_broll: bool = False,
+    book_mode: str | None = None,
 ) -> Path:
     W, H = 1080, 1920
     ov_png = overlays_dir / f"{out_mp4.stem}_sh_ov.png"
@@ -751,6 +738,8 @@ def render_vertical_shorts_clip(
         f = ImageFont.truetype(E.FONT_BOLD, 28)
         tb = d.textbbox((0, 0), label, font=f)
     d.text(((W - (tb[2] - tb[0])) // 2, 122), label, font=f, fill=(254, 240, 138, 255))
+    if book_mode in ("hero", "mini"):
+        B.draw_shorts_book_showcase(ov, mode=book_mode)
     ov.save(ov_png)
 
     is_img = src_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
@@ -791,80 +780,11 @@ def render_vertical_shorts_clip(
 
 
 def build_thumbnail(out_jpg: Path) -> Path:
-    """High-CTR 1280x720 thumbnail for 《好書深潛：分層貨幣》 with ZERO EP05 text."""
-    W, H = 1280, 720
-    bg_src = REPO / "assets/scene_library/photos/gold_vault_nara.jpg"
-    if bg_src.exists():
-        bg = Image.open(bg_src).convert("RGBA").resize((W, H), Image.Resampling.LANCZOS)
-        bg = ImageEnhance.Brightness(bg).enhance(0.42)
-        bg = ImageEnhance.Contrast(bg).enhance(1.22)
-    else:
-        bg = Image.new("RGBA", (W, H), (7, 17, 28, 255))
-
-    # Left dark editorial gradient
-    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    od = ImageDraw.Draw(ov)
-    for x in range(W):
-        a = int(235 * max(0.0, 1.0 - (x / (W * 0.85))) ** 1.15)
-        od.line([(x, 0), (x, H)], fill=(7, 17, 28, a))
-    bg = Image.alpha_composite(bg, ov)
-    d = ImageDraw.Draw(bg)
-
-    # Golden Layered Pyramid graphic on right-center
-    pyr_cx, pyr_base = 930, 560
-    tiers = [
-        (360, 260, 560, 445, (245, 158, 11, 210), "L1 美債／比特幣"),
-        (250, 155, 435, 330, (56, 189, 248, 210), "L2 銀行／穩定幣"),
-        (145, 50, 320, 220, (244, 63, 94, 215), "L3 交易所"),
-    ]
-    f_tier = ImageFont.truetype(E.FONT_BOLD, 24)
-    for wb, wt, yb, yt, col, lbl in tiers:
-        pts = [(pyr_cx - wb, yb), (pyr_cx + wb, yb), (pyr_cx + wt, yt), (pyr_cx - wt, yt)]
-        d.polygon(pts, fill=(11, 22, 38, 225), outline=col)
-        d.line(pts + [pts[0]], fill=col, width=4)
-        tb = d.textbbox((0, 0), lbl, font=f_tier)
-        d.text((pyr_cx - (tb[2] - tb[0]) // 2, (yb + yt) // 2 - 14), lbl, font=f_tier, fill=(255, 255, 255, 255))
-
-    # Dual mascots bottom-right
-    for p_path, cx, cy, ring in (
-        (REPO / "cat_single.png", 805, 585, (245, 158, 11, 255)),
-        (REPO / "dog_single.png", 1075, 585, (56, 189, 248, 255)),
-    ):
-        if p_path.exists():
-            av = Image.open(p_path).convert("RGBA").resize((190, 190), Image.Resampling.LANCZOS)
-            mask = Image.new("L", (190, 190), 0)
-            ImageDraw.Draw(mask).ellipse((2, 2, 188, 188), fill=255)
-            bg.paste(av, (cx - 95, cy - 95), mask)
-            d.ellipse((cx - 100, cy - 100, cx + 100, cy + 100), outline=ring, width=6)
-
-    # Top-left series pill (ZERO EP05!)
-    f_pill = ImageFont.truetype(E.FONT_BOLD, 34)
-    d.rounded_rectangle([46, 42, 428, 108], radius=18, fill=(245, 158, 11, 255))
-    d.text((70, 54), "好書深潛｜金融經典", font=f_pill, fill=(7, 17, 28, 255))
-
-    f_h1 = ImageFont.truetype(E.FONT_BOLD, 112)
-    f_h2 = ImageFont.truetype(E.FONT_BOLD, 82)
-    f_sub = ImageFont.truetype(E.FONT_BOLD, 34)
-    f_brand = ImageFont.truetype(E.FONT_BOLD, 30)
-
-    def stroke_text(pos: tuple[int, int], txt: str, font: Any, fill: Any) -> None:
-        x, y = pos
-        for dx, dy in ((-4, 0), (4, 0), (0, -4), (0, 4), (-3, -3), (3, 3)):
-            d.text((x + dx, y + dy), txt, font=font, fill=(5, 11, 22, 255))
-        d.text((x, y), txt, font=font, fill=fill)
-
-    stroke_text((46, 138), "分層貨幣", f_h1, (254, 240, 138, 255))
-    stroke_text((46, 266), "你的存款", f_h2, (255, 255, 255, 255))
-    stroke_text((46, 364), "只是欠條？", f_h2, (244, 63, 94, 255))
-
-    d.rounded_rectangle([46, 496, 590, 566], radius=16, fill=(11, 22, 38, 238), outline=(56, 189, 248, 245), width=3)
-    d.text((70, 509), "美債 × USDT × 比特幣ETF真相", font=f_sub, fill=(224, 242, 254, 255))
-
-    d.rounded_rectangle([46, 588, 520, 650], radius=14, fill=(11, 22, 38, 220), outline=(245, 158, 11, 220), width=2)
-    d.text((70, 600), "幣圈報報｜30分鐘深度說書", font=f_brand, fill=(253, 224, 71, 255))
-
-    d.rectangle([8, 8, W - 9, H - 9], outline=(245, 158, 11, 225), width=6)
-    bg.convert("RGB").save(out_jpg, quality=93, optimize=True)
+    """High-CTR 1280x720 thumbnail showcasing real Book Cover + Book Title + Author (ZERO EP05)."""
+    B.build_layered_money_thumbnail(out_jpg)
+    repo_thumb = REPO / "assets/book_layered_money_v2/book_layered_money_v2_thumbnail.jpg"
+    if out_jpg.resolve() != repo_thumb.resolve():
+        repo_thumb.write_bytes(out_jpg.read_bytes())
     return out_jpg
 
 
@@ -1029,11 +949,31 @@ def build_main_video(
     })
     total_dur = outro_start + outro_dur
 
-    # Shot plan manifest (used to invalidate stale cached clips whose content/duration changed)
+    # Assign Book Cover Showcase modes on Cold Open, Chapter 1 Intro, and Closing Wrap-up
+    # (Fixed Intro & Fixed Outro strictly remain untouched!)
+    full_book_ids = {"m001_broll", "m012_vtuber", "m013_broll", "m419_broll"}
+    compact_book_ids = {
+        "m002_vtuber", "m004_vtuber", "m005_vtuber",
+        "m006_vtuber", "m007_broll", "m008_vtuber", "m009_vtuber", "m010_vtuber",
+        "m014_vtuber", "m016_vtuber", "m017_vtuber",
+        "m019_vtuber", "m020_vtuber",
+        "m420_vtuber", "m421_vtuber", "m422_vtuber", "m423_vtuber", "m424_vtuber", "m425_vtuber",
+    }
+    for sh in shots:
+        if sh["id"] in full_book_ids:
+            sh["book_mode"] = "full"
+        elif sh["id"] in compact_book_ids:
+            sh["book_mode"] = "compact"
+        else:
+            sh["book_mode"] = None
+
+    # Shot plan manifest (used to invalidate stale cached clips & dirty chunks whose content changed)
     plan_path = WORK_DIR / "main_shot_plan.json"
     prev_plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else {}
     new_plan: dict[str, Any] = {}
-    for sh in shots:
+    dirty_chunks: set[int] = set()
+    chunk_size = 12
+    for idx, sh in enumerate(shots):
         sig = {
             "kind": sh["kind"],
             "dur": round(float(sh["dur"]), 3),
@@ -1043,12 +983,17 @@ def build_main_video(
             "speaker": sh.get("speaker", ""),
             "framing": sh.get("framing", ""),
             "params": sh.get("params", {}),
+            "book_mode": sh.get("book_mode") or "",
         }
         new_plan[sh["id"]] = sig
         clip_p = CLIPS_MAIN / f"{sh['id']}.mp4"
-        if clip_p.exists() and prev_plan and prev_plan.get(sh["id"]) != sig:
-            clip_p.unlink()
-            print(f"[MAIN] invalidated stale cached clip {clip_p.name}", flush=True)
+        if prev_plan and prev_plan.get(sh["id"]) != sig:
+            dirty_chunks.add(idx // chunk_size)
+            if sh["kind"] != "html" and clip_p.exists():
+                clip_p.unlink()
+                print(f"[MAIN] invalidated stale cached clip {clip_p.name}", flush=True)
+        elif not clip_p.exists():
+            dirty_chunks.add(idx // chunk_size)
     plan_path.write_text(json.dumps(new_plan, ensure_ascii=False, indent=1), encoding="utf-8")
     if os.environ.get("GB46_PLAN_ONLY") == "1":
         raise SystemExit(0)
@@ -1077,20 +1022,28 @@ def build_main_video(
                 str(out_p),
             ])
         elif kind == "broll":
-            render_broll_shot(sh["asset"], out_p, sh["dur"], sh["headline"], sh["accent"], OVERLAYS_MAIN)
+            render_broll_shot(sh["asset"], out_p, sh["dur"], sh["headline"], sh["accent"], OVERLAYS_MAIN, book_mode=sh.get("book_mode"))
         elif kind == "vtuber":
             render_studio_vtuber_shot(
                 sh["clip"], out_p, sh["dur"], sh["speaker"], sh["framing"],
-                sh["kicker"], sh["headline"], OVERLAYS_MAIN, sh["safe_max"],
+                sh["kicker"], sh["headline"], OVERLAYS_MAIN, sh["safe_max"], book_mode=sh.get("book_mode"),
             )
         return out_p
 
     non_html = [sh for sh in shots if sh["kind"] != "html"]
-    print(f"[MAIN] Rendering {len(non_html)} studio/broll/branding clips...", flush=True)
+    print(f"[MAIN] Rendering {len(non_html)} studio/broll/branding clips (skipping unchanged cached clips)...", flush=True)
     with ThreadPoolExecutor(max_workers=4) as ex:
         futs = [ex.submit(_render_non_html, sh) for sh in non_html]
         for f in as_completed(futs):
             f.result()
+
+    # Composite real book cover showcase onto key opening/Ch1 HTML5 Canvas clips
+    for sh in shots:
+        if sh["kind"] == "html" and sh.get("book_mode"):
+            clip_p = CLIPS_MAIN / f"{sh['id']}.mp4"
+            if clip_p.exists():
+                print(f"[MAIN] Overlaying book showcase ({sh['book_mode']}) on HTML scene {clip_p.name}...", flush=True)
+                overlay_book_on_html_clip(clip_p, sh["book_mode"], OVERLAYS_MAIN)
 
     # Build 100% verbatim synced ASS subtitles (zero subtitles during fixed intro/outro)
     cues = build_subtitle_cues(script["beats"], placements, tts_map, max_units=20.0)
@@ -1101,82 +1054,112 @@ def build_main_video(
     ass_path = OUT_DIR / "book_layered_money_v2_main.ass"
     write_main_ass(cues, ass_path)
 
-    # Assemble video timeline via chunked xfade
-    print(f"[MAIN] Assembling {len(shots)} shots into video timeline...", flush=True)
+    # Assemble video timeline via incremental chunked xfade (reuse clean cached chunks!)
+    print(f"[MAIN] Assembling {len(shots)} shots into video timeline (dirty chunks: {sorted(dirty_chunks)})...", flush=True)
     raw_video = WORK_DIR / "main_video_silent.mp4"
-    E.stitch_chapters_xfade(shots, CLIPS_MAIN, CHUNKS_MAIN, raw_video, total_dur, chunk_size=12, workers=4)
+    groups = [shots[i : i + chunk_size] for i in range(0, len(shots), chunk_size)]
+    chunk_specs: list[tuple[Path, float, str]] = []
 
-    # Mix master audio: TTS + info.mp3 (at fixed intro) + outro.mp3 (at fixed outro) + subtle SFX
-    print("[MAIN] Mixing master audio + loudnorm...", flush=True)
-    n_samples = int(math.ceil((total_dur + 0.5) * E.SR))
-    mix = np.zeros(n_samples, dtype=np.float32)
+    def _render_chunk_if_needed(gi: int, grp: list[dict[str, Any]]) -> tuple[int, Path, float, str]:
+        g_start = grp[0]["start"]
+        is_last = gi == len(groups) - 1
+        g_end = grp[-1]["end"] + (0.0 if is_last else E.XFADE_DUR)
+        g_dur = g_end - g_start
+        c_mp4 = CHUNKS_MAIN / f"chunk_{gi:02d}.mp4"
+        if gi in dirty_chunks or not c_mp4.exists() or c_mp4.stat().st_size < 10_000:
+            clip_tuples = [
+                (CLIPS_MAIN / f"{sh['id']}.mp4", sh["start"] - g_start, sh.get("xfade") or "fade")
+                for sh in grp
+            ]
+            E.stitch_chunk_xfade(clip_tuples, c_mp4, g_dur, xfade_dur=E.XFADE_DUR, fps=E.FPS)
+            print(f"[Chunk {gi+1}/{len(groups)}] re-stitched -> {c_mp4.name}", flush=True)
+        return gi, c_mp4, g_start, grp[-1].get("xfade") or "fade"
 
-    # Place TTS
-    for b in script["beats"]:
-        wav_p, _, _ = tts_map[b["id"]]
-        t0, _ = placements[b["id"]]
-        arr = E.load_audio_mono(wav_p, sr=E.SR)
-        i0 = int(round(t0 * E.SR))
-        i1 = min(n_samples, i0 + len(arr))
-        if i1 > i0:
+    c_results: dict[int, tuple[Path, float, str]] = {}
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for f in as_completed([ex.submit(_render_chunk_if_needed, gi, grp) for gi, grp in enumerate(groups)]):
+            gi, c_mp4, g_start, trans = f.result()
+            c_results[gi] = (c_mp4, g_start, trans)
+    for gi in range(len(groups)):
+        chunk_specs.append(c_results[gi])
+    E.stitch_chunk_xfade(chunk_specs, raw_video, total_dur, xfade_dur=E.XFADE_DUR, fps=E.FPS)
+
+    # Reuse verified cached master audio if exact duration matches (zero TTS changed!)
+    norm_wav = WORK_DIR / "main_audio_norm.wav"
+    if norm_wav.exists() and norm_wav.stat().st_size > 1_000_000 and abs(probe_duration(norm_wav) - total_dur) < 1.5:
+        print(f"[MAIN] Reusing verified cached master audio: {norm_wav.name} ({probe_duration(norm_wav):.2f}s)", flush=True)
+    else:
+        print("[MAIN] Mixing master audio + loudnorm...", flush=True)
+        n_samples = int(math.ceil((total_dur + 0.5) * E.SR))
+        mix = np.zeros(n_samples, dtype=np.float32)
+
+        for b in script["beats"]:
+            wav_p, _, _ = tts_map[b["id"]]
+            t0, _ = placements[b["id"]]
+            arr = E.load_audio_mono(wav_p, sr=E.SR)
+            i0 = int(round(t0 * E.SR))
+            i1 = min(n_samples, i0 + len(arr))
+            if i1 > i0:
+                mix[i0:i1] += arr[: i1 - i0]
+
+        info_mp3 = REPO / "info.mp3"
+        if info_mp3.exists():
+            arr = E.load_audio_mono(info_mp3, max_dur=intro_dur, sr=E.SR) * 0.42
+            fade_n = min(len(arr), int(0.6 * E.SR))
+            arr[:fade_n] *= np.linspace(0.0, 1.0, fade_n, dtype=np.float32)
+            arr[-fade_n:] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
+            i0 = int(round(intro_start * E.SR))
+            i1 = min(n_samples, i0 + len(arr))
             mix[i0:i1] += arr[: i1 - i0]
 
-    # Place signature info.mp3 at Book Deep Dive Fixed Intro (10s)
-    info_mp3 = REPO / "info.mp3"
-    if info_mp3.exists():
-        arr = E.load_audio_mono(info_mp3, max_dur=intro_dur, sr=E.SR) * 0.42
-        fade_n = min(len(arr), int(0.6 * E.SR))
-        arr[:fade_n] *= np.linspace(0.0, 1.0, fade_n, dtype=np.float32)
-        arr[-fade_n:] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
-        i0 = int(round(intro_start * E.SR))
-        i1 = min(n_samples, i0 + len(arr))
-        mix[i0:i1] += arr[: i1 - i0]
+        outro_mp3 = REPO / "outro.mp3"
+        if outro_mp3.exists():
+            arr = E.load_audio_mono(outro_mp3, max_dur=max(1.0, outro_dur - 1.5), sr=E.SR) * 0.40
+            fade_in = min(len(arr), int(1.0 * E.SR))
+            fade_out = min(len(arr), int(2.0 * E.SR))
+            arr[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+            arr[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+            i0 = int(round((outro_start + 1.5) * E.SR))
+            i1 = min(n_samples, i0 + len(arr))
+            mix[i0:i1] += arr[: i1 - i0]
 
-    # Place signature outro.mp3 at Book Deep Dive Fixed Outro (1.5s pause + 10.5s music)
-    outro_mp3 = REPO / "outro.mp3"
-    if outro_mp3.exists():
-        arr = E.load_audio_mono(outro_mp3, max_dur=max(1.0, outro_dur - 1.5), sr=E.SR) * 0.40
-        fade_in = min(len(arr), int(1.0 * E.SR))
-        fade_out = min(len(arr), int(2.0 * E.SR))
-        arr[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
-        arr[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
-        i0 = int(round((outro_start + 1.5) * E.SR))
-        i1 = min(n_samples, i0 + len(arr))
-        mix[i0:i1] += arr[: i1 - i0]
+        for t_ev, kind in sfx_events:
+            sfx = E.synth_sfx(kind, dur=0.28, sr=E.SR) * 0.14
+            i0 = int(round(t_ev * E.SR))
+            i1 = min(n_samples, i0 + len(sfx))
+            if i1 > i0:
+                mix[i0:i1] += sfx[: i1 - i0]
 
-    # Subtle SFX accents
-    for t_ev, kind in sfx_events:
-        sfx = E.synth_sfx(kind, dur=0.28, sr=E.SR) * 0.14
-        i0 = int(round(t_ev * E.SR))
-        i1 = min(n_samples, i0 + len(sfx))
-        if i1 > i0:
-            mix[i0:i1] += sfx[: i1 - i0]
+        mix = np.clip(mix, -0.98, 0.98)
+        raw_wav = WORK_DIR / "main_audio_raw.wav"
+        with wave.open(str(raw_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(E.SR)
+            wf.writeframes((mix * 32767.0).astype(np.int16).tobytes())
 
-    mix = np.clip(mix, -0.98, 0.98)
-    raw_wav = WORK_DIR / "main_audio_raw.wav"
-    with wave.open(str(raw_wav), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(E.SR)
-        wf.writeframes((mix * 32767.0).astype(np.int16).tobytes())
+        run_cmd([
+            "ffmpeg", "-y", "-v", "error", "-i", str(raw_wav),
+            "-af", "loudnorm=I=-14.6:TP=-1.2:LRA=11",
+            "-ar", str(E.SR), "-ac", "2", "-c:a", "pcm_s16le", str(norm_wav),
+        ])
 
-    norm_wav = WORK_DIR / "main_audio_norm.wav"
-    run_cmd([
-        "ffmpeg", "-y", "-v", "error", "-i", str(raw_wav),
-        "-af", "loudnorm=I=-14.6:TP=-1.2:LRA=11",
-        "-ar", str(E.SR), "-ac", "2", "-c:a", "pcm_s16le", str(norm_wav),
-    ])
+    # Persistent non-intrusive top-right book mini-badge (strictly OFF during Cold Open, Fixed Intro, Ch1 Showcase, Closing Showcase, and Fixed Outro!)
+    persist_png = OVERLAYS_MAIN / "persistent_book_badge.png"
+    B.build_persistent_badge_png(persist_png)
+    persist_start = next((sh["end"] for sh in shots if sh["id"] == "m020_vtuber"), intro_start + intro_dur + 38.0)
+    persist_end = next((sh["start"] for sh in shots if sh["id"] == "m419_broll"), outro_start - 30.0)
 
     # Final burn-in + size-capped encode (<= 480 MiB target ~420-460 MiB)
     final_mp4 = OUT_DIR / "book_layered_money_v2_main.mp4"
-    escaped_ass = str(ass_path).replace(":", "\\:")
+    escaped_ass = str(ass_path).replace(":", r"\:")
     target_v_kbps = min(1900, max(1250, int((445 * 8192) / max(60.0, total_dur) - 128)))
-    print(f"[MAIN] Burning 100% verbatim subtitles & encoding final MP4 (target ~{target_v_kbps}k video -> <=480 MiB)...", flush=True)
+    print(f"[MAIN] Burning persistent book badge ({persist_start:.1f}s..{persist_end:.1f}s) + 100% verbatim subtitles (target ~{target_v_kbps}k -> <=480 MiB)...", flush=True)
     run_cmd([
         "ffmpeg", "-y", "-v", "error",
-        "-i", str(raw_video), "-i", str(norm_wav),
-        "-vf", f"ass='{escaped_ass}',format=yuv420p",
-        "-map", "0:v:0", "-map", "1:a:0",
+        "-i", str(raw_video), "-i", str(norm_wav), "-i", str(persist_png),
+        "-filter_complex", f"[0:v][2:v]overlay=0:0:enable='between(t,{persist_start:.3f},{persist_end:.3f})',ass='{escaped_ass}',format=yuv420p[v]",
+        "-map", "[v]", "-map", "1:a:0",
         "-r", "30", "-fps_mode", "cfr",
         "-c:v", "libx264", "-preset", "medium", "-crf", "23",
         "-maxrate", f"{target_v_kbps}k", "-bufsize", f"{target_v_kbps * 2}k",
@@ -1258,11 +1241,13 @@ def build_shorts_video(
         elif vis["type"] == "broll":
             asset_p = BROLL_ASSETS[vis["asset"]]
             broll_guard.register(asset_p)
-            render_vertical_shorts_clip(asset_p, out_p, dur, sb["tag"], OVERLAYS_SHORTS, is_broll=True)
+            sh_bm = "hero" if sb["id"] == "sh01" else None
+            render_vertical_shorts_clip(asset_p, out_p, dur, sb["tag"], OVERLAYS_SHORTS, is_broll=True, book_mode=sh_bm)
         elif vis["type"] == "vtuber":
             char_key = "meow" if sb["speaker"] == "cat" else "woof"
             clip_p, _, _, _, _ = director.select(char_key, sb["tts"], required_dur=dur, explicit_emotion=sb.get("emotion"), chapter="shorts", prefer_framing="solo")
-            render_vertical_shorts_clip(clip_p, out_p, dur, sb["tag"], OVERLAYS_SHORTS, is_broll=False)
+            sh_bm = "mini" if sb["id"] == "sh02" else None
+            render_vertical_shorts_clip(clip_p, out_p, dur, sb["tag"], OVERLAYS_SHORTS, is_broll=False, book_mode=sh_bm)
         clip_paths.append(out_p)
 
     # Concat vertical clips cleanly
