@@ -1,0 +1,76 @@
+{
+  "series": "喵懂幣圈",
+  "playlist": "喵懂幣圈",
+  "title": "為什麼你一買就跌、一賣就漲？揭開幣圈「插針獵殺止損」與流動性掃蕩的 3 大手法！｜喵懂幣圈",
+  "description": "明明看對比特幣大方向，止損一設好卻在半夜三點被一根細針精準打掉，三分鐘後價格頭也不回直接飛上天？\n這不是交易所工讀生盯著你的螢幕，而是幣圈造市商與大戶最常用的「流動性掃蕩（Liquidity Sweep）」！\n\n這集《喵懂幣圈》，以太喵用 CoinGlass 歷史實證數據（2024/8/5 黑色星期一單日爆倉超 10 億美元、2025/2/3 單日爆倉超 22 億美元逾 70 萬人強平），一次揭開幣圈插針獵殺止損、高倍槓桿爆倉距離陷阱、永續合約年化破 109.5% 資金費率吸血的三大手法，並分享散戶最實用的自保三招！\n\n【本章節時間軸】\n00:00 開場：為什麼剛設好止損就被插針 V 轉？\n01:03 第一章：委託簿與止損聚集池\n03:23 第二章：手法一「插針獵殺止損」歷史實證\n05:09 第三章：手法二「槓桿爆倉距離陷阱」\n07:16 第四章：手法三「永續合約資金費率隱形吸血」\n09:11 第五章：散戶防插針自保 3 招\n\n【台灣新手安全入場推薦連結】\n✅ 台灣合規台幣入金 MAX 交易所（專屬手續費折抵）：https://max.maicoin.com/signup?r=31497255 （推薦碼：31497255）\n✅ 全球主流 OKX 交易所（專屬交易手續費減免）：https://www.okx.com/join/56XJG5YH （推薦碼：56XJG5YH）\n\n⚠️ 免責聲明：本頻道內容僅為加密貨幣產業知識、市場結構與歷史數據分享，不構成任何投資建議。加密貨幣市場波動劇烈，請遠離高倍槓桿、做好資產安全與風險控管。\n\n#喵懂幣圈 #幣圈報報 #比特幣 #插針 #止損 #流動性掃蕩 #資金費率 #永續合約 #爆倉 #加密貨幣知識",
+  "tags": [
+    "喵懂幣圈",
+    "幣圈報報",
+    "比特幣",
+    "加密貨幣",
+    "插針",
+    "獵殺止損",
+    "流動性掃蕩",
+    "爆倉",
+    "資金費率",
+    "永續合約",
+    "以太喵",
+    "現貨投資"
+  ],
+  "shorts_title": "明明看對方向卻在起飛前3分鐘被洗下車？揭開幣圈莊家「插針獵殺止損」真相！｜喵懂幣圈 #Shorts",
+  "shorts_description": "明明看對比特幣方向，卻總在起飛前 3 分鐘被插針洗下車？\n點下方關聯影片看《喵懂幣圈》完整版，一次搞懂 3 大莊家獵殺手法 ＋ 散戶防插針自保 3 招！\n\n✅ 台灣台幣入金 MAX 交易所：https://max.maicoin.com/signup?r=31497255 （推薦碼：31497255）\n✅ 全球主流 OKX 交易所：https://www.okx.com/join/56XJG5YH （推薦碼：56XJG5YH）\n\n#喵懂幣圈 #幣圈報報 #比特幣 #插針 #止損 #爆倉 #Shorts",
+  "couplets_visual_only": {
+    "top": "專盯你這單",
+    "left": "精準插針掃止損",
+    "right": "完美反彈創高點"
+  },
+  "voice": "zh-TW-HsiaoChenNeural (+6%)",
+  "chapters": [
+    {
+      "time_sec": 63.16,
+      "label": "第一章：委託簿與止損聚集池"
+    },
+    {
+      "time_sec": 203.54,
+      "label": "第二章：手法一「插針獵殺止損」歷史實證"
+    },
+    {
+      "time_sec": 309.33,
+      "label": "第三章：手法二「槓桿爆倉距離陷阱」"
+    },
+    {
+      "time_sec": 436.54,
+      "label": "第四章：手法三「永續合約資金費率隱形吸血」"
+    },
+    {
+      "time_sec": 551.91,
+      "label": "第五章：散戶防插針自保 3 招"
+    }
+  ],
+  "files": {
+    "main_mp4": "/workspace/daily-crypto-podcast-grokbot/out_meow_knows_crypto_v2/meow_knows_crypto_v2_main.mp4",
+    "shorts_mp4": "/workspace/daily-crypto-podcast-grokbot/out_meow_knows_crypto_v2/meow_knows_crypto_v2_shorts.mp4",
+    "thumbnail_jpg": "/workspace/daily-crypto-podcast-grokbot/out_meow_knows_crypto_v2/thumbnail.jpg",
+    "review_reel_mp4": "/workspace/daily-crypto-podcast-grokbot/out_meow_knows_crypto_v2/review_reel.mp4",
+    "qa_main_sheet_jpg": "/workspace/daily-crypto-podcast-grokbot/out_meow_knows_crypto_v2/qa_main_sheet.jpg",
+    "qa_shorts_strip_jpg": "/workspace/daily-crypto-podcast-grokbot/out_meow_knows_crypto_v2/qa_shorts_strip.jpg"
+  },
+  "metrics": {
+    "main_duration_sec": 702.9,
+    "main_size_mib": 183.7,
+    "main_lufs": "-14.50",
+    "main_true_peak_dbtp": "-1.50",
+    "shorts_duration_sec": 36.6,
+    "shorts_size_mib": 8.36,
+    "shorts_lufs": "-14.49",
+    "shorts_true_peak_dbtp": "-2.32",
+    "review_reel_duration_sec": 84.52
+  },
+  "assertions": {
+    "zero_ep_numbering": true,
+    "zero_laomo": true,
+    "zero_meta_words": true,
+    "couplet_never_spoken": true,
+    "zh_tw_voice_only": true
+  }
+}

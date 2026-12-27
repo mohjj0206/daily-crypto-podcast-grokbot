@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #070b14; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const FONT = '"Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans", sans-serif';
+let _outroAvatarImg = null;
+
+function clamp(v, a = 0, b = 1) { return Math.max(a, Math.min(b, v)); }
+function easeOutCubic(x) { const t = clamp(x); return 1 - Math.pow(1 - t, 3); }
+function easeOutExpo(x) { const t = clamp(x); return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+function easeInOutQuad(x) { const t = clamp(x); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+function rr(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawGridBg(W, H, accent = "#f43f5e") {
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#080d1a");
+  g.addColorStop(0.55, "#0d1426");
+  g.addColorStop(1, "#060a14");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "rgba(148,163,184,0.065)";
+  ctx.lineWidth = 1;
+  const step = 80;
+  for (let x = 0; x <= W; x += step) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += step) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Top editorial accent bar
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, W, 6);
+}
+
+function drawHeader(W, kicker, title, accent = "#f43f5e", sourceNote = "") {
+  ctx.fillStyle = accent;
+  rr(64, 44, 10, 82, 5); ctx.fill();
+
+  ctx.font = "800 24px " + FONT;
+  ctx.fillStyle = accent;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillText(kicker || "喵懂幣圈｜市場微觀結構", 90, 44);
+
+  ctx.font = "900 48px " + FONT;
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillText(title || "", 90, 76);
+
+  if (sourceNote) {
+    ctx.font = "600 22px " + FONT;
+    ctx.fillStyle = "#94a3b8";
+    ctx.textAlign = "right";
+    ctx.fillText(sourceNote, W - 64, 52);
+    ctx.textAlign = "left";
+  }
+}
+
+function wrapLines(text, maxW, fontSpec) {
+  ctx.font = fontSpec;
+  const out = [];
+  for (const para of String(text || "").split("\n")) {
+    let cur = "";
+    for (const ch of para) {
+      if (ctx.measureText(cur + ch).width <= maxW || !cur) cur += ch;
+      else { out.push(cur); cur = ch; }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+
+// =========================================================================
+// SCENE 1: md2_wick_stophunt — Live 30fps Candlestick Stop-Hunt Simulation
+// =========================================================================
+function sceneWickStopHunt(t, dur, p, W, H) {
+  drawGridBg(W, H, "#f43f5e");
+  drawHeader(W, p.kicker || "手法一｜流動性掃蕩（Liquidity Sweep）", p.title || "3 分鐘插針獵殺止損：為什麼一掃完就 V 轉？", "#f43f5e", p.source || "市場微觀結構動態模擬");
+
+  const prog = clamp(t / Math.max(0.1, dur));
+  const chartX = 96, chartY = 175, chartW = 1180, chartH = 685;
+
+  // Chart frame
+  ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+  ctx.lineWidth = 2;
+  rr(chartX, chartY, chartW, chartH, 20); ctx.fill(); ctx.stroke();
+
+  // Horizontal price grid + labels
+  const prices = [
+    { y: chartY + 80, label: "$84,000" },
+    { y: chartY + 210, label: "$82,000" },
+    { y: chartY + 340, label: "$80,000（整數關卡）", highlight: true },
+    { y: chartY + 490, label: "$78,500（止損聚集區）", danger: true },
+    { y: chartY + 610, label: "$77,200" },
+  ];
+  for (const pr of prices) {
+    ctx.strokeStyle = pr.highlight ? "rgba(250, 204, 21, 0.85)" : pr.danger ? "rgba(244, 63, 94, 0.55)" : "rgba(148, 163, 184, 0.14)";
+    ctx.lineWidth = pr.highlight ? 3 : 1.5;
+    ctx.setLineDash(pr.highlight || pr.danger ? [14, 10] : []);
+    ctx.beginPath(); ctx.moveTo(chartX + 20, pr.y); ctx.lineTo(chartX + chartW - 20, pr.y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.font = pr.highlight ? "800 22px " + FONT : "700 20px " + FONT;
+    ctx.fillStyle = pr.highlight ? "#fde047" : pr.danger ? "#fda4af" : "#94a3b8";
+    ctx.textAlign = "right";
+    ctx.fillText(pr.label, chartX + chartW - 28, pr.y - 26);
+  }
+  ctx.textAlign = "left";
+
+  // Glowing stop-loss liquidity pool band between $78,500 and $80,000
+  const poolAlpha = 0.14 + 0.10 * Math.sin(t * 4.5);
+  ctx.fillStyle = "rgba(244, 63, 94, " + poolAlpha.toFixed(3) + ")";
+  ctx.fillRect(chartX + 24, chartY + 350, chartW - 48, 155);
+  ctx.font = "800 24px " + FONT;
+  ctx.fillStyle = "rgba(253, 164, 175, 0.92)";
+  ctx.fillText("散戶多單止損 & 高倍槓桿強平聚集池（市價賣單地雷區）", chartX + 44, chartY + 415);
+
+  // Candlesticks animating over prog
+  // [openY, closeY, highY, lowY, isGreen]
+  const baseCandles = [
+    [290, 250, 230, 310, true],
+    [250, 275, 235, 305, false],
+    [275, 225, 205, 290, true],
+    [225, 265, 215, 315, false],
+    [265, 310, 250, 330, false],
+    [310, 280, 265, 332, true],
+    [280, 325, 270, 338, false],
+    // Index 7: THE KILLER FLASH WICK!
+    [325, 295, 280, 565, false],
+    // Index 8..10: Instant V-reversal!
+    [295, 205, 190, 305, true],
+    [205, 130, 115, 220, true],
+    [130, 88, 70, 145, true],
+  ];
+
+  const cStartX = chartX + 90;
+  const cStep = 86;
+  const revealFloat = prog * (baseCandles.length + 1.5);
+
+  for (let i = 0; i < baseCandles.length; i++) {
+    const local = clamp(revealFloat - i);
+    if (local <= 0) continue;
+    const [oy, cy, hy, ly, isGreen] = baseCandles[i];
+    const cx = cStartX + i * cStep;
+    const isKiller = (i === 7);
+
+    let drawLy = ly, drawCy = cy;
+    if (isKiller) {
+      // Phase 1: slam wick down fast; Phase 2: snap close back above $80,000!
+      const slam = easeOutExpo(clamp(local * 1.8));
+      drawLy = oy + (ly - oy) * slam;
+      const bounce = easeOutCubic(clamp((local - 0.45) * 1.85));
+      drawCy = oy + 145 * slam * (1 - bounce) + (cy - oy) * bounce;
+    } else {
+      const e = easeOutCubic(local);
+      drawCy = oy + (cy - oy) * e;
+      drawLy = oy + (ly - oy) * e;
+    }
+
+    const col = isGreen ? "#10b981" : "#f43f5e";
+    const wickCol = isKiller ? "#ff2d55" : (isGreen ? "#34d399" : "#fb7185");
+
+    ctx.strokeStyle = wickCol;
+    ctx.lineWidth = isKiller ? 8 : 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, chartY + hy);
+    ctx.lineTo(cx, chartY + drawLy);
+    ctx.stroke();
+
+    const top = Math.min(oy, drawCy);
+    const hgt = Math.max(16, Math.abs(drawCy - oy));
+    ctx.fillStyle = col;
+    rr(cx - 22, chartY + top, 44, hgt, 5); ctx.fill();
+
+    if (isKiller && local > 0.35) {
+      const hitY = chartY + drawLy;
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, hitY, 26, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath(); ctx.arc(cx, hitY, 12, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Right-side Step-by-Step Story Panel
+  const px = 1316, py = 175, pw = 540, ph = 685;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+  ctx.strokeStyle = "rgba(244, 63, 94, 0.45)";
+  ctx.lineWidth = 2.5;
+  rr(px, py, pw, ph, 20); ctx.fill(); ctx.stroke();
+
+  ctx.font = "900 32px " + FONT;
+  ctx.fillStyle = "#facc15";
+  ctx.fillText("莊家獵殺 4 步驟拆解", px + 32, py + 32);
+
+  const steps = p.steps || [
+    { n: "01", t: "鎖定整數止損池", d: "散戶把止損扎堆在 $80,000 下方 1%–2%", at: 0.05 },
+    { n: "02", t: "低流動性時段砸盤", d: "半夜委託簿變薄，少量籌碼就能砸穿支撐", at: 0.32 },
+    { n: "03", t: "觸發連鎖市價強平", d: "止損單＋槓桿強平自動拋售，大戶限價全吃", at: 0.56 },
+    { n: "04", t: "吃飽籌碼瞬間 V 轉", d: "賣壓清空後 3 分鐘拉回，散戶只剩地板截圖", at: 0.78 },
+  ];
+
+  steps.forEach((st, idx) => {
+    const sy = py + 100 + idx * 140;
+    const active = prog >= st.at;
+    const a = active ? easeOutCubic(clamp((prog - st.at) * 5)) : 0.28;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = active ? "rgba(30, 41, 59, 0.96)" : "rgba(15, 23, 42, 0.5)";
+    ctx.strokeStyle = active ? "#f43f5e" : "rgba(148,163,184,0.2)";
+    ctx.lineWidth = active ? 2.5 : 1.5;
+    rr(px + 24, sy, pw - 48, 120, 14); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#f43f5e";
+    rr(px + 40, sy + 20, 56, 40, 8); ctx.fill();
+    ctx.font = "900 24px " + FONT;
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.fillText(st.n, px + 68, sy + 27);
+    ctx.textAlign = "left";
+
+    ctx.font = "900 28px " + FONT;
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText(st.t, px + 112, sy + 22);
+
+    ctx.font = "600 22px " + FONT;
+    ctx.fillStyle = "#cbd5e1";
+    const lines = wrapLines(st.d, pw - 96, "600 22px " + FONT);
+    lines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, px + 40, sy + 68 + li * 28));
+    ctx.globalAlpha = 1;
+  });
+}
+
+// =========================================================================
+// SCENE 2: md2_liquidation_shock — Verified Historical Liquidation Bars
+// =========================================================================
+function sceneLiquidationShock(t, dur, p, W, H) {
+  drawGridBg(W, H, "#f59e0b");
+  drawHeader(W, p.kicker || "歷史實證｜CoinGlass 全網 24 小時爆倉數據", p.title || "兩場教科書級插針洗盤：單日蒸發超過 22 億美元", "#f59e0b", "資料來源：CoinGlass 全網合約強平統計（美元）");
+
+  const e1 = easeOutCubic(clamp(t / 1.4));
+  const e2 = easeOutCubic(clamp((t - 0.8) / 1.6));
+
+  const cards = [
+    {
+      x: 96, w: 820, accent: "#fb923c", e: e1,
+      date: "2024 年 8 月 5 日｜黑色星期一",
+      bigVal: 10.6, prefix: "$", suffix: " 億美元+",
+      unit: "CoinGlass 全網 24 小時合約爆倉總額",
+      bullets: [
+        "比特幣單日閃跌跌破 $50,000（低點觸及約 $49,000）",
+        "高倍多單在亞洲早盤低流動性時段連鎖強平",
+        "洗盤完成後，當週隨即強勢反彈重返 $60,000 上方",
+      ],
+    },
+    {
+      x: 1004, w: 820, accent: "#f43f5e", e: e2,
+      date: "2025 年 2 月 3 日｜歷史級多空雙殺",
+      bigVal: 22.0, prefix: "$", suffix: " 億美元+",
+      unit: "CoinGlass 全網 24 小時合約爆倉總額（逾 70 萬名交易者）",
+      bullets: [
+        "比特幣單日急殺近 $10,000，山寨幣插針幅度達 20%–40%",
+        "超過 70 萬個合約帳戶在 24 小時內被迫強制平倉",
+        "多頭槓桿瞬間歸零後，現貨買盤隨即接手迅速拉回",
+      ],
+    },
+  ];
+
+  for (const c of cards) {
+    const y = 190, h = 660;
+    ctx.globalAlpha = clamp(c.e * 1.4);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = c.accent;
+    ctx.lineWidth = 3;
+    rr(c.x, y, c.w, h, 24); ctx.fill(); ctx.stroke();
+
+    // Date pill
+    ctx.fillStyle = c.accent;
+    rr(c.x + 36, y + 34, 490, 50, 12); ctx.fill();
+    ctx.font = "900 26px " + FONT;
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText(c.date, c.x + 56, y + 45);
+
+    // Animated rolling counter
+    const curVal = (c.bigVal * c.e).toFixed(1);
+    ctx.font = "900 98px " + FONT;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(c.prefix + curVal + c.suffix, c.x + 36, y + 118);
+
+    ctx.font = "700 24px " + FONT;
+    ctx.fillStyle = "#fde047";
+    ctx.fillText(c.unit, c.x + 36, y + 236);
+
+    // Animated magnitude bar
+    ctx.fillStyle = "rgba(30, 41, 59, 0.95)";
+    rr(c.x + 36, y + 286, c.w - 72, 34, 17); ctx.fill();
+    const ratio = (c.bigVal / 24.0) * c.e;
+    ctx.fillStyle = c.accent;
+    rr(c.x + 36, y + 286, Math.max(34, (c.w - 72) * ratio), 34, 17); ctx.fill();
+
+    // Bullets
+    c.bullets.forEach((b, bi) => {
+      const by = y + 365 + bi * 86;
+      ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+      rr(c.x + 36, by, c.w - 72, 68, 12); ctx.fill();
+      ctx.fillStyle = c.accent;
+      ctx.beginPath(); ctx.arc(c.x + 64, by + 34, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "700 25px " + FONT;
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillText(b, c.x + 86, by + 20);
+    });
+    ctx.globalAlpha = 1;
+  }
+}
+
+// =========================================================================
+// SCENE 3: md2_orderbook_wall — Animated Order Book Depth & Vacuum
+// =========================================================================
+function sceneOrderBookWall(t, dur, p, W, H) {
+  drawGridBg(W, H, "#38bdf8");
+  drawHeader(W, p.kicker || "市場微觀結構｜委託簿深度（Order Book）", p.title || "為什麼大戶砸盤能一針穿底？看懂「流動性真空」", "#38bdf8", "委託簿深度與市價連鎖滑點示意");
+
+  const prog = clamp(t / Math.max(0.1, dur));
+  const leftX = 96, topY = 190, panelW = 1040, panelH = 660;
+
+  ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+  ctx.lineWidth = 2.5;
+  rr(leftX, topY, panelW, panelH, 22); ctx.fill(); ctx.stroke();
+
+  ctx.font = "800 26px " + FONT;
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillText("價格檔位（USDT）", leftX + 36, topY + 28);
+  ctx.fillText("買賣掛單深度（委託量）", leftX + 340, topY + 28);
+
+  const rows = [
+    { price: "$81,200", side: "ask", depth: 0.58, tag: "賣單掛單" },
+    { price: "$80,600", side: "ask", depth: 0.44, tag: "賣單掛單" },
+    { price: "$80,000", side: "mid", depth: 0.85, tag: "整數心理支撐（散戶密集區）" },
+    { price: "$79,500", side: "vacuum", depth: 0.14, tag: "流動性真空！幾乎無買單接盤" },
+    { price: "$79,000", side: "stop", depth: 0.92, tag: "止損市價單爆炸區（自動砸盤）" },
+    { price: "$78,200", side: "whale", depth: 0.98, tag: "大戶低價限價買牆（一次吃飽）" },
+  ];
+
+  const sweptLevel = prog * 5.2;
+  rows.forEach((r, i) => {
+    const ry = topY + 86 + i * 92;
+    const isHit = sweptLevel >= i;
+    const barW = Math.round((panelW - 410) * r.depth * easeOutCubic(clamp(t * 1.4 - i * 0.15)));
+
+    ctx.fillStyle = isHit && r.side === "stop" ? "rgba(244, 63, 94, 0.25)" : "rgba(30, 41, 59, 0.72)";
+    rr(leftX + 28, ry, panelW - 56, 74, 12); ctx.fill();
+
+    ctx.font = "900 30px " + FONT;
+    ctx.fillStyle = r.side === "mid" ? "#facc15" : r.side === "stop" ? "#fb7185" : r.side === "whale" ? "#34d399" : "#e2e8f0";
+    ctx.fillText(r.price, leftX + 46, ry + 20);
+
+    const barCol = r.side === "ask" ? "#ef4444" : r.side === "mid" ? "#eab308" : r.side === "vacuum" ? "#64748b" : r.side === "stop" ? "#f43f5e" : "#10b981";
+    ctx.fillStyle = barCol;
+    rr(leftX + 340, ry + 14, Math.max(24, barW), 46, 8); ctx.fill();
+
+    ctx.font = "800 22px " + FONT;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(r.tag, leftX + 356, ry + 24);
+  });
+
+  // Right-side Key Takeaway Box
+  const rx = 1176, ry = 190, rw = 648, rh = 660;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+  ctx.strokeStyle = "rgba(250, 204, 21, 0.5)";
+  ctx.lineWidth = 2.5;
+  rr(rx, ry, rw, rh, 22); ctx.fill(); ctx.stroke();
+
+  ctx.font = "900 34px " + FONT;
+  ctx.fillStyle = "#fde047";
+  ctx.fillText("大戶最愛的三個條件", rx + 36, ry + 36);
+
+  const notes = [
+    { h: "1. 整數關卡過度擁擠", b: "全市場都知道 $80,000 下方塞滿止損，等於公開亮出底牌。" },
+    { h: "2. 止損單＝市價賣單", b: "一旦觸發，系統不計代價往下市價拋售，自己幫莊家砸盤。" },
+    { h: "3. 大戶只需要對手盤", b: "大資金想一次買進數千萬美元現貨，唯有掃掉止損池才買得夠便宜、夠快。" },
+  ];
+
+  notes.forEach((n, idx) => {
+    const ny = ry + 110 + idx * 175;
+    const al = easeOutCubic(clamp((t - idx * 0.7) / 0.8));
+    ctx.globalAlpha = al;
+    ctx.fillStyle = "rgba(30, 41, 59, 0.88)";
+    rr(rx + 32, ny, rw - 64, 150, 16); ctx.fill();
+    ctx.font = "900 28px " + FONT;
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText(n.h, rx + 54, ny + 22);
+    ctx.font = "600 24px " + FONT;
+    ctx.fillStyle = "#e2e8f0";
+    wrapLines(n.b, rw - 110, "600 24px " + FONT).forEach((ln, li) => ctx.fillText(ln, rx + 54, ny + 68 + li * 34));
+    ctx.globalAlpha = 1;
+  });
+}
+
+// =========================================================================
+// SCENE 4: md2_leverage_ladder — Leverage Liquidation Distance Ladder
+// =========================================================================
+function sceneLeverageLadder(t, dur, p, W, H) {
+  drawGridBg(W, H, "#f43f5e");
+  drawHeader(W, p.kicker || "手法二｜槓桿爆倉距離陷阱", p.title || "開幾倍槓桿，離歸零只差一根針？", "#f43f5e", "估算基準：反向波動觸及強平距離（含 0.5% 維持保證金）");
+
+  const levels = [
+    { lev: "2 倍槓桿", dist: 49.5, label: "-49.5% 才爆倉", col: "#10b981", note: "容錯大，但仍須支付資金費率" },
+    { lev: "5 倍槓桿", dist: 19.5, label: "-19.5% 爆倉", col: "#34d399", note: "山寨幣一天回調就能打穿" },
+    { lev: "10 倍槓桿", dist: 9.5, label: "-9.5% 爆倉", col: "#facc15", note: "一次總經數據公布就可能歸零" },
+    { lev: "20 倍槓桿", dist: 4.5, label: "-4.5% 爆倉", col: "#fb923c", note: "比特幣普通單日插針就收工" },
+    { lev: "50 倍槓桿", dist: 1.5, label: "-1.5% 爆倉", col: "#f43f5e", note: "連上個廁所回來帳戶都已清空" },
+    { lev: "100 倍槓桿", dist: 0.5, label: "-0.5% 爆倉", col: "#dc2626", note: "3 分鐘常態波動＝直接送錢給交易所" },
+  ];
+
+  const bx = 96, by = 186, bw = 1728, rowH = 108;
+  levels.forEach((lv, i) => {
+    const y = by + i * rowH;
+    const e = easeOutCubic(clamp((t - i * 0.25) / 0.9));
+    ctx.globalAlpha = clamp(e * 1.4);
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+    ctx.strokeStyle = i >= 4 ? "rgba(244, 63, 94, 0.55)" : "rgba(148, 163, 184, 0.2)";
+    ctx.lineWidth = i >= 4 ? 2.5 : 1.5;
+    rr(bx, y, bw, 92, 16); ctx.fill(); ctx.stroke();
+
+    ctx.font = "900 32px " + FONT;
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText(lv.lev, bx + 32, y + 26);
+
+    // Distance bar
+    const trackX = bx + 250, trackW = 720;
+    ctx.fillStyle = "rgba(30, 41, 59, 0.95)";
+    rr(trackX, y + 26, trackW, 40, 10); ctx.fill();
+
+    const barW = Math.max(18, Math.round(trackW * (lv.dist / 50.0) * e));
+    ctx.fillStyle = lv.col;
+    rr(trackX, y + 26, barW, 40, 10); ctx.fill();
+
+    ctx.font = "900 30px " + FONT;
+    ctx.fillStyle = lv.col;
+    ctx.fillText(lv.label, trackX + trackW + 30, y + 27);
+
+    ctx.font = "700 24px " + FONT;
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText(lv.note, trackX + trackW + 270, y + 30);
+
+    ctx.globalAlpha = 1;
+  });
+}
+
+// =========================================================================
+// SCENE 5: md2_funding_meter — 8-Hour Funding Rate Annualized Cost
+// =========================================================================
+function sceneFundingMeter(t, dur, p, W, H) {
+  drawGridBg(W, H, "#a855f7");
+  drawHeader(W, p.kicker || "手法三｜永續合約資金費率隱形吸血", p.title || "每 8 小時扣一次血：牛市狂熱期年化竟高達 109.5%！", "#a855f7", "計算公式：每 8 小時費率 × 3 次/日 × 365 日 = 年化資金費率");
+
+  const items = [
+    { rate: "+0.01% / 8小時", apr: 10.95, title: "平常基準費率", desc: "市場平靜時，多頭一年仍要多付 10.95% 持有成本", col: "#38bdf8" },
+    { rate: "+0.05% / 8小時", apr: 54.75, title: "牛市追高過熱", desc: "散戶瘋狂開多時，光資金費率一年就吃掉一半以上本金", col: "#f59e0b" },
+    { rate: "+0.10% / 8小時", apr: 109.5, title: "極端 FOMO 狂熱", desc: "價格橫盤不動，一年光是扣費就能把本金扣到見底！", col: "#f43f5e" },
+  ];
+
+  const startX = 96, cardW = 548, gap = 42, topY = 200, cardH = 650;
+  items.forEach((it, i) => {
+    const x = startX + i * (cardW + gap);
+    const e = easeOutCubic(clamp((t - i * 0.45) / 1.1));
+    ctx.globalAlpha = clamp(e * 1.3);
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = it.col;
+    ctx.lineWidth = 3;
+    rr(x, topY, cardW, cardH, 24); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = it.col;
+    rr(x + 32, topY + 32, 260, 48, 12); ctx.fill();
+    ctx.font = "900 26px " + FONT;
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText(it.rate, x + 50, topY + 42);
+
+    ctx.font = "900 32px " + FONT;
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText(it.title, x + 32, topY + 106);
+
+    // Animated vertical bar inside card
+    const barBaseY = topY + 440, maxH = 210;
+    const h = Math.round(maxH * (it.apr / 115.0) * e);
+    ctx.fillStyle = "rgba(30, 41, 59, 0.88)";
+    rr(x + 32, barBaseY - maxH, cardW - 64, maxH, 14); ctx.fill();
+    ctx.fillStyle = it.col;
+    rr(x + 32, barBaseY - h, cardW - 64, Math.max(18, h), 14); ctx.fill();
+
+    // Rolling APR number
+    const valStr = (it.apr * e).toFixed(it.apr === 109.5 ? 1 : 2) + "%";
+    ctx.font = "900 68px " + FONT;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("年化 " + valStr, x + 32, topY + 158);
+
+    // Description
+    ctx.font = "700 25px " + FONT;
+    ctx.fillStyle = "#cbd5e1";
+    wrapLines(it.desc, cardW - 64, "700 25px " + FONT).forEach((ln, li) => ctx.fillText(ln, x + 32, topY + 476 + li * 36));
+    ctx.globalAlpha = 1;
+  });
+}
+
+// =========================================================================
+// SCENE 6: md2_spot_vs_perp — Spot vs High-Leverage Perp Comparison
+// =========================================================================
+function sceneSpotVsPerp(t, dur, p, W, H) {
+  drawGridBg(W, H, "#10b981");
+  drawHeader(W, p.kicker || "核心對照｜為什麼莊家最怕你買現貨？", p.title || "現貨長期持有 vs 高倍永續合約：4 大關鍵差距", "#10b981", "以比特幣現貨與高倍永續合約結構對照");
+
+  const rows = [
+    { k: "強制平倉風險", spot: "0%（無爆倉價，插針再深都洗不掉）", perp: "極高（反向 1%–5% 即觸發強平歸零）" },
+    { k: "每 8 小時資金費率", spot: "0 元（永久免付持有息費）", perp: "年化 10.95%～109.5% 持續吸血" },
+    { k: "時間站在誰那邊", spot: "時間是朋友（拿得住大波段紅利）", perp: "時間是敵人（越久成本與插針風險越高）" },
+    { k: "半夜睡眠品質", spot: "一覺到天亮（不用設鬧鐘盯盤）", perp: "半夜三點被強平簡訊驚醒" },
+  ];
+
+  // Column headers
+  ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
+  rr(450, 186, 660, 66, 14); ctx.fill();
+  ctx.font = "900 32px " + FONT; ctx.fillStyle = "#34d399";
+  ctx.fillText("現貨長期持有（Spot）", 480, 202);
+
+  ctx.fillStyle = "rgba(244, 63, 94, 0.2)";
+  rr(1140, 186, 684, 66, 14); ctx.fill();
+  ctx.fillStyle = "#fb7185";
+  ctx.fillText("高倍永續合約（Perp）", 1170, 202);
+
+  rows.forEach((r, i) => {
+    const y = 278 + i * 144;
+    const e = easeOutCubic(clamp((t - i * 0.35) / 0.8));
+    ctx.globalAlpha = clamp(e * 1.4);
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+    ctx.lineWidth = 2;
+    rr(96, y, 330, 120, 16); ctx.fill(); ctx.stroke();
+    ctx.font = "900 30px " + FONT; ctx.fillStyle = "#facc15";
+    ctx.fillText(r.k, 124, y + 42);
+
+    ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
+    ctx.strokeStyle = "rgba(16, 185, 129, 0.55)";
+    rr(450, y, 660, 120, 16); ctx.fill(); ctx.stroke();
+    ctx.font = "700 28px " + FONT; ctx.fillStyle = "#ecfdf5";
+    wrapLines(r.spot, 600, "700 28px " + FONT).forEach((ln, li) => ctx.fillText(ln, 480, y + 36 + li * 38));
+
+    ctx.fillStyle = "rgba(244, 63, 94, 0.12)";
+    ctx.strokeStyle = "rgba(244, 63, 94, 0.55)";
+    rr(1140, y, 684, 120, 16); ctx.fill(); ctx.stroke();
+    ctx.font = "700 28px " + FONT; ctx.fillStyle = "#fff1f2";
+    wrapLines(r.perp, 620, "700 28px " + FONT).forEach((ln, li) => ctx.fillText(ln, 1170, y + 36 + li * 38));
+    ctx.globalAlpha = 1;
+  });
+}
+
+// =========================================================================
+// SCENE 7: md2_defense_checklist — 3-Step Self-Defense Playbook
+// =========================================================================
+function sceneDefenseChecklist(t, dur, p, W, H) {
+  drawGridBg(W, H, "#10b981");
+  drawHeader(W, p.kicker || "實戰防身指南｜跳出莊家獵殺劇本", p.title || "散戶防插針自保 3 招：守住籌碼不被洗下車", "#10b981", "幣圈報報｜現貨優先、不槓桿核心紀律");
+
+  const rules = [
+    {
+      num: "01", col: "#10b981",
+      title: "核心倉位回歸現貨＋分批定投",
+      body: "現貨沒有強平價、不扣 8 小時資金費率。只要不開高倍槓桿，莊家半夜插針插到地心，也拿走不了你手上一顆比特幣。",
+    },
+    {
+      num: "02", col: "#38bdf8",
+      title: "絕不在整數關卡扎堆，也不在費率過熱時追高",
+      body: "避開大家一眼就看穿的 $80,000、$75,000 整數支撐下緣；當全網資金費率飆破 +0.05% / 8小時（年化 >54%），代表多頭極度擁擠，隨時可能插針洗盤。",
+    },
+    {
+      num: "03", col: "#f59e0b",
+      title: "把「爆倉清洗」當成冷靜觀察訊號",
+      body: "真正的大行情往往發生在高倍槓桿被清洗乾淨之後。先看未平倉合約（Open Interest）與資金費率回歸健康，再用閒錢分批布局，遠離情緒追殺。",
+    },
+  ];
+
+  rules.forEach((r, i) => {
+    const y = 200 + i * 218;
+    const e = easeOutCubic(clamp((t - i * 0.65) / 0.85));
+    ctx.globalAlpha = clamp(e * 1.35);
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = r.col;
+    ctx.lineWidth = 3;
+    rr(96, y, 1728, 192, 22); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = r.col;
+    rr(128, y + 36, 108, 120, 18); ctx.fill();
+    ctx.font = "900 54px " + FONT;
+    ctx.fillStyle = "#0f172a";
+    ctx.textAlign = "center";
+    ctx.fillText(r.num, 182, y + 66);
+    ctx.textAlign = "left";
+
+    ctx.font = "900 36px " + FONT;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(r.title, 268, y + 32);
+
+    ctx.font = "700 26px " + FONT;
+    ctx.fillStyle = "#cbd5e1";
+    wrapLines(r.body, 1520, "700 26px " + FONT).forEach((ln, li) => ctx.fillText(ln, 268, y + 92 + li * 38));
+    ctx.globalAlpha = 1;
+  });
+}
+
+// =========================================================================
+// SCENE 8: md2_chapter_slate — Crisp Editorial Chapter Transition
+// =========================================================================
+function sceneChapterSlate(t, dur, p, W, H) {
+  const accent = p.accent || "#f43f5e";
+  drawGridBg(W, H, accent);
+  const e = easeOutCubic(clamp(t / 0.8));
+
+  ctx.globalAlpha = e;
+  ctx.fillStyle = accent;
+  rr(140, 290, 260, 56, 14); ctx.fill();
+  ctx.font = "900 30px " + FONT;
+  ctx.fillStyle = "#0f172a";
+  ctx.textAlign = "center";
+  ctx.fillText(p.tag || "CHAPTER", 270, 304);
+  ctx.textAlign = "left";
+
+  ctx.font = "900 72px " + FONT;
+  ctx.fillStyle = "#ffffff";
+  wrapLines(p.title || "", 1580, "900 72px " + FONT).forEach((ln, li) => ctx.fillText(ln, 140, 384 + li * 94));
+
+  ctx.font = "700 34px " + FONT;
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillText(p.subtitle || "", 140, 610);
+
+  // Clean progress bar
+  ctx.fillStyle = "rgba(148, 163, 184, 0.2)";
+  rr(140, 688, 1640, 10, 5); ctx.fill();
+  ctx.fillStyle = accent;
+  rr(140, 688, Math.round(1640 * easeOutExpo(clamp(t / Math.max(0.2, dur)))), 10, 5); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+// =========================================================================
+// SCENE 9: v9_native_16x9_outro — Official 16:9 Fixed Outro (End Screen)
+// =========================================================================
+function sceneOutro16x9(t, dur, p, W, H) {
+  drawGridBg(W, H, "#f59e0b");
+  const e = easeOutCubic(clamp(t / 1.0));
+  ctx.globalAlpha = e;
+
+  // Top center brand banner (leaves bottom-left & bottom-right 16:9 cards clear for YouTube End Screen!)
+  if (_outroAvatarImg) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(W / 2, 165, 84, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(_outroAvatarImg, W / 2 - 84, 81, 168, 168);
+    ctx.restore();
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(W / 2, 165, 86, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  ctx.textAlign = "center";
+  ctx.font = "900 54px " + FONT;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("幣圈報報｜以太喵 × 比特汪", W / 2, 286);
+
+  ctx.font = "700 30px " + FONT;
+  ctx.fillStyle = "#fde047";
+  ctx.fillText(p.headline || "喜歡這集《喵懂幣圈》嗎？訂閱並開啟小鈴鐺，守住你的每一顆現貨！", W / 2, 360);
+
+  // Two clean YouTube End Screen video placeholders (left & right)
+  for (const [bx, lbl] of [[180, "推薦延伸觀看"], [1180, "《喵懂幣圈》完整播放清單"]]) {
+    ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
+    ctx.lineWidth = 3;
+    rr(bx, 470, 560, 315, 22); ctx.fill(); ctx.stroke();
+    ctx.font = "800 26px " + FONT;
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText(lbl, bx + 280, 615);
+  }
+
+  ctx.font = "600 22px " + FONT;
+  ctx.fillStyle = "#64748b";
+  ctx.fillText("本頻道內容僅供加密貨幣知識與市場結構分享，不構成任何投資建議。", W / 2, 855);
+  ctx.textAlign = "left";
+  ctx.globalAlpha = 1;
+}
+
+// =========================================================================
+// SCENE 10: md2_shorts_vertical — Native 9:16 (1080x1920) Shorts Visuals
+// =========================================================================
+function sceneShortsVertical(t, dur, p, W, H) {
+  drawGridBg(W, H, "#f43f5e");
+  const mode = p.mode || "wick";
+  const prog = clamp(t / Math.max(0.1, dur));
+
+  // Top safe-zone series badge (y=120)
+  ctx.fillStyle = "#e11d48";
+  rr(64, 110, 270, 62, 14); ctx.fill();
+  ctx.font = "900 34px " + FONT;
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.fillText("喵懂幣圈", 199, 124);
+  ctx.textAlign = "left";
+
+  ctx.font = "900 54px " + FONT;
+  ctx.fillStyle = "#ffffff";
+  const hLines = wrapLines(p.headline || "為什麼你一買就跌、一賣就漲？", W - 128, "900 54px " + FONT);
+  hLines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, 64, 200 + li * 70));
+
+  // Main visual stage (y=360..1180 — leaves y=1200..1580 for huge safe-zone subtitles & y>1620 for YouTube Shorts UI!)
+  const sx = 54, sy = 365, sw = W - 108, sh = 790;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+  ctx.strokeStyle = mode === "cta" ? "#10b981" : "#f43f5e";
+  ctx.lineWidth = 3;
+  rr(sx, sy, sw, sh, 28); ctx.fill(); ctx.stroke();
+
+  if (mode === "wick") {
+    // Live animated vertical Candlestick Stop-Hunt!
+    const slY = sy + 430;
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4; ctx.setLineDash([16, 12]);
+    ctx.beginPath(); ctx.moveTo(sx + 30, slY); ctx.lineTo(sx + sw - 30, slY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = "900 30px " + FONT; ctx.fillStyle = "#fde047";
+    ctx.fillText("整數止損聚集線（$80,000）", sx + 40, slY - 42);
+
+    const cs = [
+      [330, 290, 260, 360, true],
+      [290, 340, 275, 385, false],
+      [340, 380, 315, 415, false],
+      [380, 330, 310, 680, false], // Killer flash wick!
+      [330, 210, 180, 345, true],
+      [210, 105, 80, 225, true],
+    ];
+    const rev = prog * (cs.length + 1.2);
+    cs.forEach((c, i) => {
+      const loc = clamp(rev - i);
+      if (loc <= 0) return;
+      const [oy, cy, hy, ly, g] = c;
+      const cx = sx + 135 + i * 140;
+      const isK = (i === 3);
+      let dLy = ly, dCy = cy;
+      if (isK) {
+        const s = easeOutExpo(clamp(loc * 1.8));
+        dLy = oy + (ly - oy) * s;
+        const b = easeOutCubic(clamp((loc - 0.45) * 1.8));
+        dCy = oy + 190 * s * (1 - b) + (cy - oy) * b;
+      } else {
+        const e = easeOutCubic(loc);
+        dCy = oy + (cy - oy) * e;
+        dLy = oy + (ly - oy) * e;
+      }
+      ctx.strokeStyle = isK ? "#ff2d55" : (g ? "#34d399" : "#fb7185");
+      ctx.lineWidth = isK ? 10 : 5;
+      ctx.beginPath(); ctx.moveTo(cx, sy + hy); ctx.lineTo(cx, sy + dLy); ctx.stroke();
+      ctx.fillStyle = g ? "#10b981" : "#f43f5e";
+      rr(cx - 28, sy + Math.min(oy, dCy), 56, Math.max(20, Math.abs(dCy - oy)), 6); ctx.fill();
+      if (isK && loc > 0.35) {
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(cx, sy + dLy, 32, 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+
+    ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
+    rr(sx + 36, sy + 700, sw - 72, 64, 14); ctx.fill();
+    ctx.font = "900 30px " + FONT; ctx.fillStyle = "#fda4af"; ctx.textAlign = "center";
+    ctx.fillText("2025/2/3 CoinGlass 單日爆倉 $22 億美元 • 逾 70 萬人被洗出", W / 2, sy + 716);
+    ctx.textAlign = "left";
+  } else if (mode === "ladder") {
+    const rows = [
+      ["10 倍槓桿", "-9.5% 爆倉", 0.38, "#facc15"],
+      ["20 倍槓桿", "-4.5% 爆倉", 0.22, "#fb923c"],
+      ["50 倍槓桿", "-1.5% 爆倉", 0.11, "#f43f5e"],
+      ["100 倍槓桿", "-0.5% 爆倉", 0.05, "#dc2626"],
+    ];
+    ctx.font = "900 38px " + FONT; ctx.fillStyle = "#fde047";
+    ctx.fillText("開幾倍槓桿，離歸零只差一根針？", sx + 44, sy + 44);
+    ctx.font = "700 24px " + FONT; ctx.fillStyle = "#94a3b8";
+    ctx.fillText("反向跌幅強平距離（含 0.5% 維持保證金）", sx + 44, sy + 100);
+    rows.forEach((r, i) => {
+      const ry = sy + 175 + i * 145;
+      const e = easeOutCubic(clamp((t - i * 0.3) / 0.8));
+      ctx.fillStyle = "rgba(30, 41, 59, 0.9)";
+      rr(sx + 40, ry, sw - 80, 118, 16); ctx.fill();
+      ctx.font = "900 36px " + FONT; ctx.fillStyle = "#ffffff";
+      ctx.fillText(r[0], sx + 68, ry + 18);
+      ctx.fillStyle = r[3];
+      ctx.textAlign = "right";
+      ctx.fillText(r[1], sx + sw - 68, ry + 18);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+      rr(sx + 68, ry + 72, sw - 136, 26, 13); ctx.fill();
+      ctx.fillStyle = r[3];
+      rr(sx + 68, ry + 72, Math.max(24, Math.round((sw - 136) * r[2] * 2.3 * e)), 26, 13); ctx.fill();
+    });
+  } else {
+    // CTA Card pointing cleanly to YouTube Related Video
+    const pulse = 1 + 0.03 * Math.sin(t * 5);
+    ctx.textAlign = "center";
+    ctx.font = "900 54px " + FONT; ctx.fillStyle = "#34d399";
+    ctx.fillText("跳出莊家插針劇本！", W / 2, sy + 120);
+    ctx.font = "800 38px " + FONT; ctx.fillStyle = "#ffffff";
+    ctx.fillText("完整解析 3 大獵殺手法 ＋ 自保 3 招", W / 2, sy + 220);
+    ctx.font = "700 32px " + FONT; ctx.fillStyle = "#fde047";
+    ctx.fillText("含資金費率年化 109.5% 陷阱完整算給你看", W / 2, sy + 300);
+
+    ctx.save();
+    ctx.translate(W / 2, sy + 520);
+    ctx.scale(pulse, pulse);
+    ctx.fillStyle = "#10b981";
+    rr(-360, -64, 720, 128, 28); ctx.fill();
+    ctx.font = "900 44px " + FONT; ctx.fillStyle = "#064e3b";
+    ctx.textBaseline = "middle";
+    ctx.fillText("點擊下方關聯影片看完整版 ↓", 0, 2);
+    ctx.textBaseline = "top";
+    ctx.restore();
+    ctx.textAlign = "left";
+  }
+}
+
+window.renderFrameJpeg = function(scene, localT, globalT, params) {
+  const W = canvas.width, H = canvas.height;
+  const p = params || {};
+  const t = Number.isFinite(localT) ? localT : 0;
+  const dur = (p.shot_dur && Number.isFinite(p.shot_dur)) ? p.shot_dur : 10.0;
+  ctx.clearRect(0, 0, W, H);
+  switch (scene) {
+    case "md2_wick_stophunt": sceneWickStopHunt(t, dur, p, W, H); break;
+    case "md2_liquidation_shock": sceneLiquidationShock(t, dur, p, W, H); break;
+    case "md2_orderbook_wall": sceneOrderBookWall(t, dur, p, W, H); break;
+    case "md2_leverage_ladder": sceneLeverageLadder(t, dur, p, W, H); break;
+    case "md2_funding_meter": sceneFundingMeter(t, dur, p, W, H); break;
+    case "md2_spot_vs_perp": sceneSpotVsPerp(t, dur, p, W, H); break;
+    case "md2_defense_checklist": sceneDefenseChecklist(t, dur, p, W, H); break;
+    case "md2_chapter_slate": sceneChapterSlate(t, dur, p, W, H); break;
+    case "v9_native_16x9_outro": sceneOutro16x9(t, dur, p, W, H); break;
+    case "md2_shorts_vertical": sceneShortsVertical(t, dur, p, W, H); break;
+    default: sceneChapterSlate(t, dur, p, W, H); break;
+  }
+  return canvas.toDataURL("image/jpeg", 0.90).split(",")[1];
+};
+</script>
+</body>
+</html>
