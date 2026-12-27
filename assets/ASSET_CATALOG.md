@@ -2,9 +2,9 @@
 
 > **生成新素材前，請先查這份目錄（assets/ASSET_CATALOG.json / ASSET_CATALOG.md）與 GitHub `assets/`，確認沒有可直接使用、且本集尚未用過的素材，才自行生成。所有生成或收集的素材都要存回 GitHub；同一部影片中每個 B-roll／照片／插播素材最多只能出現一次。**
 
-Branch: `feat/vtuber-30fps-engine-v2` · Generated: 2026-12-26 (Asia/Taipei)
+Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-27 (Asia/Taipei)
 
-Total files: **504** · Total size: **698.5 MB** (JSON catalog: 504 files / 732,450,125 bytes, incl. Cycle 6 & Cycle 9 archives)
+Total files: **518** · Total size: **804.1 MB** (JSON catalog: 518 files / 804,053,012 bytes, incl. Cycle 6, Cycle 9 & Cycle 10 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -23,6 +23,7 @@ Total files: **504** · Total size: **698.5 MB** (JSON catalog: 504 files / 732,
 | `assets/broll_3d` | 6 | 17.40 | mp4 | AI-generated 3D concept B-roll clips |
 | `assets/broll_ai_concepts` | 11 | 67.61 | mp4, png | AI-generated concept B-roll images/clips (daily hybrid + evolution rounds) |
 | `assets/channel_character_assets` | 9 | 15.61 | mp4, png | Channel original character images & short character clips (avatar, vtober, reactions) |
+| assets/evolution_c10 | 2 | 4.69 | mp4 | Cycle 10 reusable animated payment and wallet visuals |
 | `assets/eth_ep01_long` | 35 | 54.05 | jpg, mp4 | ETH EP01 deep-dive B-roll, 3D clips, documentary photos, thumbnail |
 | `assets/laomo/audio` | 40 | 1.83 | mp3 | 老莫 sentence audio |
 | `assets/laomo` | 5 | 0.26 | jpg, json, py | 老莫 original clips and sentence audio |
@@ -687,3 +688,8 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/vtuber_v3/woof_v3_talk_confident.mp4 (5,319,669 bytes, 1280x720, 30fps, 11.933s)
 - assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4 (3,969,476 bytes, 1280x720, 30fps, 11.333s)
 - assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4 (2,728,849 bytes, 1280x720, 30fps, 4.867s)
+
+## evolution_c10 (Cycle 10 Self-Learning Animated Visuals, 2026-12-27)
+
+- assets/evolution_c10/c10_coin_split_rails_3d.mp4 (2,606,461 bytes, 1920×1080, 30fps, 6.0s) — 無文字 2.5D 動態素材：大金幣分流至藍色與綠色兩條軌道，適用於付款、分流、找零與資金分配
+- assets/evolution_c10/c10_wallet_return_coins_3d.mp4 (2,085,117 bytes, 1920×1080, 30fps, 6.0s) — 無文字 2.5D 動態素材：棕色錢包與環繞返回的金幣，適用於錢包、找零、資金回流與結尾訂閱

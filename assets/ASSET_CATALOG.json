@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-27 01:43 UTC+8",
+  "generated": "2026-12-27 08:36 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 516,
-  "total_bytes": 799361434,
+  "total_files": 518,
+  "total_bytes": 804053012,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4682,6 +4682,30 @@
       "height": 720,
       "fps": 30,
       "duration_s": 4.867
+    },
+    {
+      "path": "assets/evolution_c10/c10_coin_split_rails_3d.mp4",
+      "folder": "evolution_c10",
+      "file_type": "mp4",
+      "size_bytes": 2606461,
+      "sha256": "5a48addcd9c1fbe1eb094eb79d6cebfcbb10365bf4ae8ccf6c37983562c67e90",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 6.0,
+      "description": "無文字 2.5D 動態素材：大金幣分流至藍色與綠色兩條軌道，適用於付款、分流、找零與資金分配"
+    },
+    {
+      "path": "assets/evolution_c10/c10_wallet_return_coins_3d.mp4",
+      "folder": "evolution_c10",
+      "file_type": "mp4",
+      "size_bytes": 2085117,
+      "sha256": "5c3fd37f28336f78169aa6d1efa8edfba7d32649a0c8d0363cd2df2cc6ff2d63",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 6.0,
+      "description": "無文字 2.5D 動態素材：棕色錢包與環繞返回的金幣，適用於錢包、找零、資金回流與結尾訂閱"
     }
   ]
 }
