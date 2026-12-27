@@ -34,6 +34,7 @@ CLIP_FILES = {
         "confident": "woof_v3_talk_confident.mp4",
         "shocked_drama": "woof_v3_talk_shocked_drama.mp4",
         "shocked_roast": "woof_v3_talk_shocked_drama.mp4",
+        "sarcastic_roast": "woof_v3_talk_cheerful_laugh.mp4",
         "serious_analysis": "woof_v3_talk_serious_analysis.mp4",
         "serious_warning": "woof_v3_talk_serious_analysis.mp4",
         "cheerful_laugh": "woof_v3_talk_cheerful_laugh.mp4",
@@ -65,15 +66,21 @@ ALIASES = {
         "talk_confident": "confident",
         "shocked": "shocked_drama",
         "shocked_drama": "shocked_drama",
-        "shocked_roast": "shocked_drama",
+        "shocked_roast": "sarcastic_roast",
+        "sarcastic_roast": "sarcastic_roast",
+        "sarcastic": "sarcastic_roast",
+        "roast": "sarcastic_roast",
+        "deadpan": "sarcastic_roast",
         "drama": "shocked_drama",
         "serious": "serious_analysis",
         "serious_analysis": "serious_analysis",
-        "serious_warning": "serious_analysis",
+        "serious_warning": "serious_warning",
+        "warning": "serious_warning",
         "cheerful": "cheerful_laugh",
         "cheerful_laugh": "cheerful_laugh",
-        "warm_cta": "cheerful_laugh",
-        "cta": "cheerful_laugh",
+        "warm_cta": "warm_cta",
+        "cta": "warm_cta",
+        "warm": "warm_cta",
         "listen": "listen_nod",
         "listen_nod": "listen_nod",
     },
@@ -319,7 +326,7 @@ def _active_speaker_at(t: float, speaker_spans: Sequence[dict]) -> str | None:
         if float(sp["start"]) <= t < float(sp["end"]):
             who = sp.get("speaker")
             if who:
-                return normalize_character(str(who)) if str(who).lower() not in ("laomo", "老莫", "none") else str(who)
+                return normalize_character(str(who)) if str(who).lower() != "none" else str(who)
             return None
     return None
 
@@ -448,18 +455,18 @@ def crossfade_filter(events: Sequence[TimelineEvent | dict], fps: int = 30) -> s
 # Safe forward-only maximum slice durations (seconds) to avoid reverse-motion
 # artifacts on ping-pong looped v3 clips and seam jumps on 6s legacy 30fps clips.
 FORWARD_SAFE_MAX_DUR: dict[str, float] = {
-    # New v3 30fps clips (ping-pong clips strictly capped inside forward first half)
+    # New v3 30fps clips (strictly < source_duration - 0.25s AND within forward half for ping-pong clips)
     "woof_v3_talk_confident.mp4": 5.5,
-    "woof_v3_talk_shocked_drama.mp4": 4.7,
+    "woof_v3_talk_shocked_drama.mp4": 4.6,  # source 4.867s -> 4.60s strictly < dur - 0.25s
     "woof_v3_talk_serious_analysis.mp4": 5.4,
     "woof_v3_talk_cheerful_laugh.mp4": 5.5,
     "woof_v3_listen_nod.mp4": 5.3,
     "meow_v3_talk_excited.mp4": 5.3,
-    "meow_v3_talk_shocked_roast.mp4": 4.7,
-    "meow_v3_talk_serious_warning.mp4": 4.7,
+    "meow_v3_talk_shocked_roast.mp4": 4.6,
+    "meow_v3_talk_serious_warning.mp4": 4.6,
     "meow_v3_talk_warm_cta.mp4": 5.3,
     "meow_v3_listen_nod.mp4": 5.3,
-    # Existing fluid 30fps clips (forward-only 6.0s clips)
+    # Existing fluid 30fps clips (forward-only 6.033s clips -> 5.5s strictly < dur - 0.25s)
     "dog_solo_excited.mp4": 5.5,
     "dog_solo_analyze.mp4": 5.5,
     "dog_solo_deadpan.mp4": 5.5,
@@ -473,34 +480,43 @@ FORWARD_SAFE_MAX_DUR: dict[str, float] = {
     "cat_solo_curious.mp4": 5.5,
 }
 
-# Fluid 30fps mixed pools combining BOTH new v3 clips AND existing 30fps clips
-# for richer visual variety. Never includes static PNGs or drawn-mouth patches.
+# Fluid 30fps mixed pools combining BOTH new v3 clips AND existing 30fps clips.
+# Every pool contains ONLY clips whose visual emotion & body language match that category.
 MIXED_30FPS_POOLS: dict[str, dict[str, tuple[str, ...]]] = {
     "woof": {
-        "excited": (
-            "assets/vtuber_v3/woof_v3_talk_confident.mp4",
-            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
-            "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
-        ),
-        "confident": (
-            "assets/vtuber_v3/woof_v3_talk_confident.mp4",
-            "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
-            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
-        ),
         "shocked_drama": (
             "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4",
+        ),
+        "sarcastic_roast": (
             "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
-            "assets/mci30_vtuber_clips/dog_solo_deadpan_mci30.mp4",
+            "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
         ),
         "serious_analysis": (
             "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
             "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+        ),
+        "serious_warning": (
             "assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4",
+            "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+        ),
+        "confident": (
+            "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+        ),
+        "excited": (
+            "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+            "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+        ),
+        "warm_cta": (
+            "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+            "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
         ),
         "cheerful_laugh": (
             "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
             "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
-            "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
         ),
         "listen_nod": (
             "assets/vtuber_v3/woof_v3_listen_nod.mp4",
@@ -531,6 +547,37 @@ MIXED_30FPS_POOLS: dict[str, dict[str, tuple[str, ...]]] = {
     },
 }
 
+# Content-level body-language scoring cues for each clip filename (eliminates blind round-robin).
+CLIP_CONTENT_CUES: dict[str, tuple[str, ...]] = {
+    "woof_v3_talk_shocked_drama.mp4": (
+        "蒸發", "歸零", "駭客", "掏空", "被捕", "起訴", "暫停", "幽靈", "Willy", "昏倒", "荒唐", "失竊", "破產", "震驚", "哭著感謝",
+    ),
+    "dog_solo_deadpan.mp4": (
+        "諧音", "法胖", "換輪胎", "PHP", "星巴克", "冰咖啡", "撿回", "五百塊", "防手癢", "定存", "吐槽", "魔幻", "中風", "掉進溝裡", "荒謬",
+    ),
+    "dog_solo_analyze.mp4": (
+        "鏈上", "鑑識", "WizSec", "假匿名", "公開帳本", "轉賣", "版本控制", "法庭", "數據", "拆解", "受託人", "公告", "時間線",
+    ),
+    "woof_v3_talk_serious_analysis.mp4": (
+        "法庭", "版本控制", "官方公告", "小林信明", "還款期限", "二零二七", "審理", "結構", "紀錄", "冷靜", "合規",
+    ),
+    "dog_solo_warn.mp4": (
+        "Not your keys", "冷錢包", "私鑰", "保命鐵律", "大到不能倒", "警告", "小心", "千萬不要", "風險",
+    ),
+    "dog_solo_summarize.mp4": (
+        "濃縮", "三條", "保命鐵律", "截圖", "說穿了", "災難級", "總結", "重點", "核心",
+    ),
+    "woof_v3_talk_confident.mp4": (
+        "我是比特汪", "翻開來", "凡走過必留下痕跡", "真功夫", "撮合", "歷史", "檔案",
+    ),
+    "dog_solo_excited.mp4": (
+        "暴漲", "二十倍", "百倍", "周杰倫", "瘋狂", "逆轉奇蹟", "飆到", "搶", "大賺",
+    ),
+    "woof_v3_talk_cheerful_laugh.mp4": (
+        "歡迎回到", "訂閱", "小鈴鐺", "按讚", "留言", "掰掰", "開心", "笑", "山溝",
+    ),
+}
+
 
 def forward_safe_max_dur(clip_path: str | Path, default: float = 5.3) -> float:
     """Return the maximum safe forward-only slice duration (seconds) for a clip."""
@@ -545,8 +592,11 @@ def select_mixed_30fps_clip(
     shot_index: int = 0,
     explicit: str | None = None,
     repo_root: str | Path | None = None,
+    required_dur: float | None = None,
+    preferred_clip: str | None = None,
+    prev_clip: str | None = None,
 ) -> tuple[Path, float, str]:
-    """Select a fluid 30fps clip mixing new v3 and existing 30fps clips.
+    """Select a fluid 30fps clip driven by narration emotion & body language (NO blind round-robin).
 
     Returns (resolved_clip_path, forward_safe_max_duration_sec, canonical_emotion).
     """
@@ -556,10 +606,41 @@ def select_mixed_30fps_clip(
         emo = "listen_nod"
     else:
         emo = classify_emotion(text, character=ch, explicit=explicit)
+
+    # 1. Explicit per-shot clip override (when safe for required_dur)
+    if preferred_clip:
+        pref_path = Path(preferred_clip)
+        if not pref_path.is_absolute():
+            pref_path = root / pref_path
+        if pref_path.exists():
+            pref_max = forward_safe_max_dur(pref_path)
+            if required_dur is None or required_dur <= pref_max + 1e-6:
+                return pref_path, pref_max, emo
+
     pool = MIXED_30FPS_POOLS[ch].get(emo) or MIXED_30FPS_POOLS[ch]["excited"]
     existing = [root / rel for rel in pool if (root / rel).exists()]
     if not existing:
         fallback = root / "assets" / "vtuber_v3" / lookup_clip(ch, emo, state=state)
         return fallback, forward_safe_max_dur(fallback), emo
-    chosen = existing[int(shot_index) % len(existing)]
+
+    # 2. Filter strictly by forward-safe duration when required_dur is given
+    if required_dur is not None:
+        fitting = [p for p in existing if forward_safe_max_dur(p) >= required_dur - 1e-6]
+        candidates = fitting if fitting else [max(existing, key=forward_safe_max_dur)]
+    else:
+        candidates = existing
+
+    # 3. Content-driven scoring (body-language match + avoid immediate back-to-back repeat)
+    src = text or ""
+    prev_name = Path(prev_clip).name if prev_clip else None
+
+    def _score(idx_p: tuple[int, Path]) -> tuple[int, int, int]:
+        pos, p = idx_p
+        cues = CLIP_CONTENT_CUES.get(p.name, ())
+        cue_hits = sum(1 for w in cues if w in src)
+        not_repeat = 0 if (prev_name and p.name == prev_name and len(candidates) > 1) else 1
+        # Primary: semantic body-language hits; Secondary: avoid immediate repeat; Tertiary: pool priority
+        return (cue_hits, not_repeat, -pos)
+
+    _, chosen = max(enumerate(candidates), key=_score)
     return chosen, forward_safe_max_dur(chosen), emo

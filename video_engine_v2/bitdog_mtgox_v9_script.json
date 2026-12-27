@@ -1,8 +1,8 @@
 {
   "episode_id": "bitdog_ep06_mtgox_v9",
   "series": "比特汪開講",
-  "title": "【比特汪開講 EP06】85萬顆比特幣一夜蒸發！門頭溝 Mt. Gox 世紀懸案：被迫鎖倉十年反賺20倍？",
-  "shorts_title": "被偷85萬顆比特幣，十年後受害者卻哭著感謝駭客？！門頭溝世紀懸案｜比特汪開講 EP06 #Shorts #比特幣 #幣圈報報",
+  "title": "【比特汪開講】85萬顆比特幣一夜蒸發！門頭溝 Mt. Gox 世紀懸案：被迫鎖倉十年反賺20倍？",
+  "shorts_title": "被偷85萬顆比特幣，十年後受害者卻哭著感謝駭客？！門頭溝世紀懸案｜比特汪開講#Shorts #比特幣 #幣圈報報",
   "chapters": [
     {
       "id": "cold_open",
@@ -36,7 +36,7 @@
     },
     {
       "id": "ch6",
-      "title": "第六章：老莫深度剖析與幣圈人必守的三條保命鐵律",
+      "title": "第六章：結構啟示與幣圈人必守的三條保命鐵律",
       "start_beat": "b44"
     }
   ],
@@ -48,7 +48,7 @@
       "emotion": "shocked_drama",
       "sfx": "impact",
       "tts": "想像一下，有一天早上你睡眼惺忪打開手機，發現全球最大的比特幣交易所網頁變成一片全白，裡面八十五萬顆比特幣憑空蒸發，你的全部身家一秒歸零！",
-      "display_sub": "想像一下，有一天早上打開手機，全球最大的比特幣交易所變成一片全白，85 萬顆比特幣憑空蒸發，你的身家一秒歸零！",
+      "display_sub": "想像一下，有一天早上你睡眼惺忪打開手機，發現全球最大的比特幣交易所網頁變成一片全白，裡面八十五萬顆比特幣憑空蒸發，你的全部身家一秒歸零！",
       "shots": [
         {
           "type": "broll",
@@ -98,15 +98,17 @@
       "id": "b02",
       "chapter": "cold_open",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "excited",
       "sfx": "whoosh",
       "tts": "但更荒謬的劇情還在後面：當年氣到想把老闆送進牢裡的受害者，因為被迫鎖倉整整十年，最後拿回來的美元價值，竟然反過來暴漲超過二十倍！",
-      "display_sub": "更荒謬的是：當年氣到想把老闆送進牢裡的受害者，因為被迫鎖倉整整十年，最後拿回來的美元價值，竟然暴漲超過 20 倍！",
+      "display_sub": "但更荒謬的劇情還在後面：當年氣到想把老闆送進牢裡的受害者，因為被迫鎖倉整整十年，最後拿回來的美元價值，竟然反過來暴漲超過二十倍！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "CASE #06｜比特汪開講",
-          "headline": "最荒謬的歷史反轉：被偷反而賺翻？"
+          "headline": "最荒謬的歷史反轉：被偷反而賺翻？",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+          "emotion": "excited"
         },
         {
           "type": "html",
@@ -143,12 +145,14 @@
       "emotion": "confident",
       "sfx": "chime",
       "tts": "這不是電影劇本，而是改寫整個加密貨幣歷史的「門頭溝 Mt. Gox 世紀懸案」。我是比特汪，今天我們就把這份塵封十多年的檔案，一頁一頁翻開來！",
-      "display_sub": "這不是電影劇本，而是改寫加密貨幣歷史的「門頭溝 Mt. Gox 世紀懸案」。我是比特汪，今天就來翻開這份世紀檔案！",
+      "display_sub": "這不是電影劇本，而是改寫整個加密貨幣歷史的「門頭溝 Mt. Gox 世紀懸案」。我是比特汪，今天我們就把這份塵封十多年的檔案，一頁一頁翻開來！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "比特汪開講｜幣圈頭號懸案",
-          "headline": "塵封十年的門頭溝檔案，正式開箱！"
+          "headline": "塵封十年的門頭溝檔案，正式開箱！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+          "emotion": "confident"
         }
       ]
     },
@@ -159,12 +163,14 @@
       "emotion": "cheerful_laugh",
       "sfx": "pop",
       "tts": "歡迎回到比特汪開講！很多人第一次聽到「門頭溝」，還以為這家交易所開在北京門頭溝區，甚至懷疑老闆是不是在山溝裡面挖礦。其實完全不是喔！",
-      "display_sub": "歡迎回到比特汪開講！很多人第一次聽到「門頭溝」，還以為交易所開在山溝裡挖礦，其實完全不是喔！",
+      "display_sub": "歡迎回到比特汪開講！很多人第一次聽到「門頭溝」，還以為這家交易所開在北京門頭溝區，甚至懷疑老闆是不是在山溝裡面挖礦。其實完全不是喔！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "第一章｜離奇起源",
-          "headline": "「門頭溝」根本不是地名！"
+          "headline": "「門頭溝」根本不是地名！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+          "emotion": "cheerful_laugh"
         },
         {
           "type": "html",
@@ -184,10 +190,10 @@
       "id": "b06",
       "chapter": "ch1",
       "speaker": "dog",
-      "emotion": "confident",
+      "emotion": "sarcastic_roast",
       "sfx": "whoosh",
       "tts": "它的英文全名叫做 Magic: The Gathering Online eXchange，原本是程式設計師傑德麥卡勒布，在二零零七年註冊來賣「魔法風雲會」集換式卡片的域名。中文幣圈直接音譯成「門頭溝」，結果幾年之後，它真的讓全球幾十萬投資人「頭殼摸著掉進溝裡」，這個諧音梗根本神預言！",
-      "display_sub": "原本是賣《魔法風雲會》卡片的網站，中文音譯「門頭溝」——結果最後真的讓全球投資人「頭殼摸著掉進溝裡」！",
+      "display_sub": "它的英文全名叫做 Magic: The Gathering Online eXchange，原本是程式設計師傑德麥卡勒布，在二零零七年註冊來賣「魔法風雲會」集換式卡片的域名。中文幣圈直接音譯成「門頭溝」，結果幾年之後，它真的讓全球幾十萬投資人「頭殼摸著掉進溝裡」，這個諧音梗根本神預言！",
       "shots": [
         {
           "type": "broll",
@@ -202,7 +208,9 @@
         {
           "type": "vtuber",
           "kicker": "幣圈神預言諧音梗",
-          "headline": "從「賣遊戲卡片」到「頭殼摸著掉進溝裡」"
+          "headline": "從「賣遊戲卡片」到「頭殼摸著掉進溝裡」",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+          "emotion": "sarcastic_roast"
         },
         {
           "type": "html",
@@ -243,15 +251,17 @@
       "id": "b07",
       "chapter": "ch1",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "warm_cta",
       "sfx": "chime",
       "tts": "看到這裡，如果你自己也曾經把大半身家全部放在交易所裡從沒提過，先順手按下訂閱跟小鈴鐺，今天比特汪幫你把這場血淚史拆透，以後絕對少踩九成大坑！",
-      "display_sub": "如果你也曾把資產全放在交易所從沒提過，先順手按下訂閱跟小鈴鐺，今天比特汪帶你一次拆透這場血淚史！",
+      "display_sub": "看到這裡，如果你自己也曾經把大半身家全部放在交易所裡從沒提過，先順手按下訂閱跟小鈴鐺，今天比特汪幫你把這場血淚史拆透，以後絕對少踩九成大坑！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "幣圈報報｜訂閱提醒",
-          "headline": "先把訂閱按起來，跟著比特汪一起避大坑！"
+          "headline": "先把訂閱按起來，跟著比特汪一起避大坑！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+          "emotion": "warm_cta"
         }
       ]
     },
@@ -262,7 +272,7 @@
       "emotion": "confident",
       "sfx": "whoosh",
       "tts": "話說二零一零年七月，創辦人傑德讀到一篇比特幣介紹，發現大家買賣比特幣竟然還要到論壇私訊面交，超不方便！他心想：反正我手上閒著一個賣卡片的網域，不如寫幾行程式拿來撮合比特幣吧！",
-      "display_sub": "2010 年 7 月，Jed McCaleb 發現買賣比特幣還要去論壇面交，順手就把閒置的卡片域名改成比特幣交易所！",
+      "display_sub": "話說二零一零年七月，創辦人傑德讀到一篇比特幣介紹，發現大家買賣比特幣竟然還要到論壇私訊面交，超不方便！他心想：反正我手上閒著一個賣卡片的網域，不如寫幾行程式拿來撮合比特幣吧！",
       "shots": [
         {
           "type": "broll",
@@ -277,7 +287,9 @@
         {
           "type": "vtuber",
           "kicker": "第一章｜無心插柳",
-          "headline": "閒置網域隨手一改，竟變成幣圈唯一入口"
+          "headline": "閒置網域隨手一改，竟變成幣圈唯一入口",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+          "emotion": "confident"
         }
       ]
     },
@@ -288,7 +300,7 @@
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "沒想到這個半玩票性質的網站一上線就爆紅！但傑德這個人天生喜歡開新副本，覺得管交易所客服太煩，於是在二零一一年三月，他把門頭溝賣給了一位住在日本東京澀谷的法國工程師——馬克卡佩萊斯，也就是後來幣圈無人不知的「法胖」。",
-      "display_sub": "2011 年 3 月，Jed 嫌客服太煩，把 Mt. Gox 賣給住在東京澀谷的法國工程師 Mark Karpelès（幣圈人稱「法胖」）。",
+      "display_sub": "沒想到這個半玩票性質的網站一上線就爆紅！但傑德這個人天生喜歡開新副本，覺得管交易所客服太煩，於是在二零一一年三月，他把門頭溝賣給了一位住在日本東京澀谷的法國工程師——馬克卡佩萊斯，也就是後來幣圈無人不知的「法胖」。",
       "shots": [
         {
           "type": "html",
@@ -320,7 +332,9 @@
         {
           "type": "vtuber",
           "kicker": "靈魂人物登場",
-          "headline": "法胖 Mark Karpelès：愛喝精品咖啡的孤獨碼農"
+          "headline": "法胖 Mark Karpelès：愛喝精品咖啡的孤獨碼農",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+          "emotion": "serious_analysis"
         }
       ]
     },
@@ -331,7 +345,7 @@
       "emotion": "excited",
       "sfx": "whoosh",
       "tts": "當時正好碰上比特幣第一波破百美元、再衝上一千美元的大牛市。門頭溝幾乎壟斷了全球超過百分之七十的比特幣交易量！用今天的尺度來比喻，它就像把幣安、Coinbase 跟那斯達克三家合在一起，獨霸整個加密世界。",
-      "display_sub": "2013 年大牛市，Mt. Gox 壟斷全球超過 70% 比特幣交易量，簡直是當時幣圈的「唯一央行」！",
+      "display_sub": "當時正好碰上比特幣第一波破百美元、再衝上一千美元的大牛市。門頭溝幾乎壟斷了全球超過百分之七十的比特幣交易量！用今天的尺度來比喻，它就像把幣安、Coinbase 跟那斯達克三家合在一起，獨霸整個加密世界。",
       "shots": [
         {
           "type": "broll",
@@ -396,10 +410,10 @@
       "id": "b10b",
       "chapter": "ch1",
       "speaker": "dog",
-      "emotion": "confident",
+      "emotion": "excited",
       "sfx": "pop",
       "tts": "想像一下二零一三年那種瘋狂氛圍：全世界的散戶看到比特幣從十幾塊飆到幾百塊，每個人都像搶周杰倫演唱會門票一樣，拼命把美金國際電匯到日本銀行，只求能在門頭溝開到一個帳號！當全市場只有這一個最大售票口，根本沒人會去懷疑售票亭裡面的保險箱是不是早就破了個大洞。",
-      "display_sub": "2013 年全球散戶像搶演唱會門票一樣把美金電匯到日本開戶——當市場只有唯一大門，沒人懷疑保險箱早已破洞。",
+      "display_sub": "想像一下二零一三年那種瘋狂氛圍：全世界的散戶看到比特幣從十幾塊飆到幾百塊，每個人都像搶周杰倫演唱會門票一樣，拼命把美金國際電匯到日本銀行，只求能在門頭溝開到一個帳號！當全市場只有這一個最大售票口，根本沒人會去懷疑售票亭裡面的保險箱是不是早就破了個大洞。",
       "shots": [
         {
           "type": "broll",
@@ -414,7 +428,9 @@
         {
           "type": "vtuber",
           "kicker": "散戶心理學",
-          "headline": "當全市場只有一個售票口，大家就忘了檢查後台安不安全"
+          "headline": "當全市場只有一個售票口，大家就忘了檢查後台安不安全",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+          "emotion": "excited"
         }
       ]
     },
@@ -425,12 +441,14 @@
       "emotion": "shocked_drama",
       "sfx": "impact",
       "tts": "所有人都以為，這座日進斗金的超級帝國背後，一定有一支像華爾街銀行一樣嚴密的頂尖資安團隊。但殘酷的真相是——門頭溝的底層架構，其實荒唐到讓現代工程師看了會集體昏倒！",
-      "display_sub": "所有人都以為它背後有銀行級資安團隊，真相卻荒唐到讓現代工程師看了會集體昏倒！",
+      "display_sub": "所有人都以為，這座日進斗金的超級帝國背後，一定有一支像華爾街銀行一樣嚴密的頂尖資安團隊。但殘酷的真相是——門頭溝的底層架構，其實荒唐到讓現代工程師看了會集體昏倒！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "風暴前夕",
-          "headline": "表面是全球霸主，裡面卻是超級草台班子！"
+          "headline": "表面是全球霸主，裡面卻是超級草台班子！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+          "emotion": "shocked_drama"
         },
         {
           "type": "broll",
@@ -451,7 +469,7 @@
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "進到第二章，我們來看看東京澀谷辦公室裡到底有多離譜。根據後來流出的內部紀錄跟法庭文件，門頭溝管理著上億美元的用戶資產，竟然長期沒有正規的程式碼版本控制系統！",
-      "display_sub": "第二章：管理上億美元資產的門頭溝，竟然長期沒有正規程式碼版本控制系統！",
+      "display_sub": "進到第二章，我們來看看東京澀谷辦公室裡到底有多離譜。根據後來流出的內部紀錄跟法庭文件，門頭溝管理著上億美元的用戶資產，竟然長期沒有正規的程式碼版本控制系統！",
       "shots": [
         {
           "type": "html",
@@ -491,7 +509,9 @@
         {
           "type": "vtuber",
           "kicker": "第二章｜草台班子實錄",
-          "headline": "沒有測試機、沒有 Git，直接改線上！"
+          "headline": "沒有測試機、沒有 Git，直接改線上！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
+          "emotion": "serious_analysis"
         }
       ]
     },
@@ -499,15 +519,17 @@
       "id": "b14",
       "chapter": "ch2",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "sarcastic_roast",
       "sfx": "pop",
       "tts": "沒錯，法胖常常半夜在線上直接改 PHP 程式碼，連測試環境都省了！各位，這就像什麼？這就像你開著一台載滿黃金的法拉利在高速公路飆到時速兩百，然後你突然探出頭說：「欸，我一邊開一邊自己換輪胎喔！」不出車禍才有鬼！",
-      "display_sub": "法胖常常直接改正式機 PHP 程式碼——這就像開法拉利在高速公路時速 200，邊開邊換輪胎！",
+      "display_sub": "沒錯，法胖常常半夜在線上直接改 PHP 程式碼，連測試環境都省了！各位，這就像什麼？這就像你開著一台載滿黃金的法拉利在高速公路飆到時速兩百，然後你突然探出頭說：「欸，我一邊開一邊自己換輪胎喔！」不出車禍才有鬼！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "比特汪吐槽時間",
-          "headline": "時速 200 邊開邊換輪胎：最狂 PHP 維運術"
+          "headline": "時速 200 邊開邊換輪胎：最狂 PHP 維運術",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+          "emotion": "sarcastic_roast"
         },
         {
           "type": "broll",
@@ -528,7 +550,7 @@
       "emotion": "shocked_drama",
       "sfx": "impact",
       "tts": "更致命的是，二零一一年六月門頭溝就已經遭遇過一次重大入侵，比特幣在平台上的報價一度被砸到零點零一美元！但這還只是開胃菜——真正的世紀大失血，是從二零一一年九月悄悄開始的。",
-      "display_sub": "2011 年 6 月首次遇駭價格閃崩至 $0.01，但真正的世紀大失血，是從 2011 年 9 月悄悄開始的！",
+      "display_sub": "更致命的是，二零一一年六月門頭溝就已經遭遇過一次重大入侵，比特幣在平台上的報價一度被砸到零點零一美元！但這還只是開胃菜——真正的世紀大失血，是從二零一一年九月悄悄開始的。",
       "shots": [
         {
           "type": "html",
@@ -581,12 +603,14 @@
       "emotion": "serious_analysis",
       "sfx": "whoosh",
       "tts": "根據後來安全團隊 WizSec 的鏈上鑑識，駭客早在二零一一年九月就複製了門頭溝未加密的熱錢包私鑰檔案。從那天起，每當有新用戶把比特幣存進門頭溝，駭客就在暗中把幣悄悄轉走。最誇張的是，門頭溝的後台程式竟然沒發現金庫空了，還繼續在網頁上顯示用戶帳戶「餘額充足」！",
-      "display_sub": "駭客早在 2011 年 9 月就偷走私鑰，新用戶一存幣就被抽走，門頭溝後台竟完全沒發現金庫早已見底！",
+      "display_sub": "根據後來安全團隊 WizSec 的鏈上鑑識，駭客早在二零一一年九月就複製了門頭溝未加密的熱錢包私鑰檔案。從那天起，每當有新用戶把比特幣存進門頭溝，駭客就在暗中把幣悄悄轉走。最誇張的是，門頭溝的後台程式竟然沒發現金庫空了，還繼續在網頁上顯示用戶帳戶「餘額充足」！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "溫水煮青蛙式掏空",
-          "headline": "用戶存多少，駭客暗中提多少，後台卻全無警覺"
+          "headline": "用戶存多少，駭客暗中提多少，後台卻全無警覺",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+          "emotion": "serious_analysis"
         },
         {
           "type": "html",
@@ -624,7 +648,7 @@
       "emotion": "shocked_drama",
       "sfx": "tick",
       "tts": "如果只是被偷也就算了，二零一三年門頭溝內部還出現了兩個神秘幽靈交易帳號，分別被研究人員取名為 Markus 跟 Willy Bot。這兩個機器人根本不需要真錢，就能在盤面上憑空印出數億美元的假法幣，瘋狂掃貨買入比特幣！",
-      "display_sub": "2013 年更出現神秘幽靈機器人 Markus 與 Willy Bot，憑空印假美元在盤面上瘋狂掃貨拉盤！",
+      "display_sub": "如果只是被偷也就算了，二零一三年門頭溝內部還出現了兩個神秘幽靈交易帳號，分別被研究人員取名為 Markus 跟 Willy Bot。這兩個機器人根本不需要真錢，就能在盤面上憑空印出數億美元的假法幣，瘋狂掃貨買入比特幣！",
       "shots": [
         {
           "type": "broll",
@@ -639,7 +663,9 @@
         {
           "type": "vtuber",
           "kicker": "世紀謎團｜幽靈機器人",
-          "headline": "不花一毛真錢，每 5–10 分鐘自動掃貨 10–20 顆 BTC！"
+          "headline": "不花一毛真錢，每 5–10 分鐘自動掃貨 10–20 顆 BTC！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+          "emotion": "shocked_drama"
         }
       ]
     },
@@ -650,7 +676,7 @@
       "emotion": "serious_analysis",
       "sfx": "whoosh",
       "tts": "有學術論文甚至指出，Willy Bot 每五到十分鐘就自動買進十到二十顆比特幣，把二零一三年底的比特幣價格一路從一百多美元推上超過一千一百美元！外表看起來牛氣沖天、人聲鼎沸，其實整個交易所早就是一棟被白蟻蛀空的危樓，只差最後一根稻草。",
-      "display_sub": "Willy Bot 把 2013 年 BTC 從 100 多美元一路推破 1,100 美元——外表牛氣沖天，裡面早就被蛀空！",
+      "display_sub": "有學術論文甚至指出，Willy Bot 每五到十分鐘就自動買進十到二十顆比特幣，把二零一三年底的比特幣價格一路從一百多美元推上超過一千一百美元！外表看起來牛氣沖天、人聲鼎沸，其實整個交易所早就是一棟被白蟻蛀空的危樓，只差最後一根稻草。",
       "shots": [
         {
           "type": "html",
@@ -707,7 +733,7 @@
       "emotion": "shocked_drama",
       "sfx": "impact",
       "tts": "二零一四年二月七日，紙終於包不住火了！門頭溝突然宣布「暫停所有比特幣提領」，一開始還發公告把鍋全甩給比特幣底層協議的「交易延展性漏洞」，想裝成只是技術小維修。",
-      "display_sub": "2014 年 2 月 7 日，門頭溝突然宣布暫停提領，還把鍋甩給「交易延展性漏洞」想裝作只是小維修！",
+      "display_sub": "二零一四年二月七日，紙終於包不住火了！門頭溝突然宣布「暫停所有比特幣提領」，一開始還發公告把鍋全甩給比特幣底層協議的「交易延展性漏洞」，想裝成只是技術小維修。",
       "shots": [
         {
           "type": "html",
@@ -745,7 +771,9 @@
         {
           "type": "vtuber",
           "kicker": "第三章｜2014 黑色二月",
-          "headline": "甩鍋失敗！短短 21 天，全球霸主徹底蒸發"
+          "headline": "甩鍋失敗！短短 21 天，全球霸主徹底蒸發",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+          "emotion": "shocked_drama"
         }
       ]
     },
@@ -756,7 +784,7 @@
       "emotion": "serious_analysis",
       "sfx": "whoosh",
       "tts": "結果短短十七天後，二月二十四日，門頭溝官網直接變成一片空白，推特貼文全數刪光！四天後的二月二十八日，法胖穿著西裝出現在東京記者會上深鞠躬，正式向東京地方法院聲請破產保護，親口承認：大約八十五萬顆比特幣，不見了！",
-      "display_sub": "2 月 24 日網站一片空白，2 月 28 日法胖在東京記者會鞠躬宣布破產：大約 85 萬顆比特幣不見了！",
+      "display_sub": "結果短短十七天後，二月二十四日，門頭溝官網直接變成一片空白，推特貼文全數刪光！四天後的二月二十八日，法胖穿著西裝出現在東京記者會上深鞠躬，正式向東京地方法院聲請破產保護，親口承認：大約八十五萬顆比特幣，不見了！",
       "shots": [
         {
           "type": "broll",
@@ -786,10 +814,10 @@
       "id": "b23b",
       "chapter": "ch3",
       "speaker": "dog",
-      "emotion": "shocked_drama",
+      "emotion": "sarcastic_roast",
       "sfx": "tick",
       "tts": "當時東京澀谷門頭溝總部樓下，還出現一個讓幣圈永生難忘的畫面：一位遠從英國飛到東京的投資人，寒風中站在大樓門口高舉紙板抗議，上面寫著「門頭溝，我們的錢去哪了？」結果法胖從旁邊走過去，手上竟然還悠哉拿著一杯星巴克冰咖啡！那一幕的照片瞬間傳遍全球，徹底引爆散戶怒火。",
-      "display_sub": "英國受害者飛到東京澀谷大樓前舉牌抗議「我們的錢去哪了？」，法胖走過卻手拿冰咖啡——照片瞬間引爆全球怒火！",
+      "display_sub": "當時東京澀谷門頭溝總部樓下，還出現一個讓幣圈永生難忘的畫面：一位遠從英國飛到東京的投資人，寒風中站在大樓門口高舉紙板抗議，上面寫著「門頭溝，我們的錢去哪了？」結果法胖從旁邊走過去，手上竟然還悠哉拿著一杯星巴克冰咖啡！那一幕的照片瞬間傳遍全球，徹底引爆散戶怒火。",
       "shots": [
         {
           "type": "broll",
@@ -804,7 +832,9 @@
         {
           "type": "vtuber",
           "kicker": "歷史名場面",
-          "headline": "苦主寒風中舉牌討錢，老闆手拿冰咖啡路過！"
+          "headline": "苦主寒風中舉牌討錢，老闆手拿冰咖啡路過！",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+          "emotion": "sarcastic_roast"
         }
       ]
     },
@@ -812,15 +842,17 @@
       "id": "b24",
       "chapter": "ch3",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "sarcastic_roast",
       "sfx": "pop",
       "tts": "各位，就在全世界投資人痛哭流涕、以為一顆都拿不回來的三個禮拜後，二零一四年三月二十日，幣圈史上最魔幻、最荒唐的名場面出現了！法胖突然發公告說：「欸不好意思，我們在一個二零一一年格式的舊錢包裡，奇蹟『撿回』了二十萬顆比特幣！」",
-      "display_sub": "3 月 20 日史上最荒唐名場面：法胖突然公告，在一個 2011 年舊錢包裡「奇蹟撿回」20 萬顆比特幣！",
+      "display_sub": "各位，就在全世界投資人痛哭流涕、以為一顆都拿不回來的三個禮拜後，二零一四年三月二十日，幣圈史上最魔幻、最荒唐的名場面出現了！法胖突然發公告說：「欸不好意思，我們在一個二零一一年格式的舊錢包裡，奇蹟『撿回』了二十萬顆比特幣！」",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "幣圈最魔幻名場面",
-          "headline": "「欸不好意思，我在舊錢包撿到 20 萬顆比特幣！」"
+          "headline": "「欸不好意思，我在舊錢包撿到 20 萬顆比特幣！」",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+          "emotion": "sarcastic_roast"
         },
         {
           "type": "broll",
@@ -841,7 +873,7 @@
       "emotion": "cheerful_laugh",
       "sfx": "chime",
       "tts": "拜託！我們普通人冬天翻舊外套口袋，摸到一張忘記花掉的五百塊台幣就已經開心到飛上天了；這位老兄是在舊硬碟角落裡，隨手摸出二十萬顆比特幣！這也直接證明一件事——門頭溝的帳務混亂到，連老闆自己都不知道公司到底還有多少錢！",
-      "display_sub": "我們冬天翻外套摸到 500 塊就開心上天，他在舊硬碟隨手摸出 20 萬顆 BTC——足見帳務有多混亂！",
+      "display_sub": "拜託！我們普通人冬天翻舊外套口袋，摸到一張忘記花掉的五百塊台幣就已經開心到飛上天了；這位老兄是在舊硬碟角落裡，隨手摸出二十萬顆比特幣！這也直接證明一件事——門頭溝的帳務混亂到，連老闆自己都不知道公司到底還有多少錢！",
       "shots": [
         {
           "type": "html",
@@ -883,7 +915,9 @@
         {
           "type": "vtuber",
           "kicker": "冷笑話時間",
-          "headline": "從舊硬碟摸出 20 萬顆 BTC，卻成了債權人的救命稻草"
+          "headline": "從舊硬碟摸出 20 萬顆 BTC，卻成了債權人的救命稻草",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+          "emotion": "cheerful_laugh"
         }
       ]
     },
@@ -894,7 +928,7 @@
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "但也正是這意外撿回來的二十萬顆比特幣，把門頭溝的淨損失從八十五萬顆降到六十五萬顆，而且陰錯陽差成了十年後所有受害者逆天翻盤的關鍵火種！至於消失的那六十五萬顆到底跑去哪裡了？接下來就是堪比好萊塢偵探片的鏈上追兇！",
-      "display_sub": "正是這意外尋回的 20 萬顆 BTC，成了十年後受害者逆天翻盤的火種！那消失的 65 萬顆到底流向哪裡？",
+      "display_sub": "但也正是這意外撿回來的二十萬顆比特幣，把門頭溝的淨損失從八十五萬顆降到六十五萬顆，而且陰錯陽差成了十年後所有受害者逆天翻盤的關鍵火種！至於消失的那六十五萬顆到底跑去哪裡了？接下來就是堪比好萊塢偵探片的鏈上追兇！",
       "shots": [
         {
           "type": "broll",
@@ -915,12 +949,14 @@
       "emotion": "confident",
       "sfx": "whoosh",
       "tts": "第四章：六十五萬顆比特幣不可能人間蒸發，因為區塊鏈最大的特性就是「凡走過必留下痕跡」！門頭溝倒閉後，一群同樣是受害者的東京安全研究員組成了 WizSec 團隊，自掏腰包在鏈上追查了整整好幾年。",
-      "display_sub": "第四章：區塊鏈凡走過必留下痕跡！受害者組成的東京安全團隊 WizSec，自掏腰包在鏈上追查數年！",
+      "display_sub": "第四章：六十五萬顆比特幣不可能人間蒸發，因為區塊鏈最大的特性就是「凡走過必留下痕跡」！門頭溝倒閉後，一群同樣是受害者的東京安全研究員組成了 WizSec 團隊，自掏腰包在鏈上追查了整整好幾年。",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "第四章｜世紀鏈上追兇",
-          "headline": "區塊鏈不會說謊：WizSec 展開跨國金流大追蹤"
+          "headline": "區塊鏈不會說謊：WizSec 展開跨國金流大追蹤",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_confident.mp4",
+          "emotion": "confident"
         },
         {
           "type": "broll",
@@ -941,7 +977,7 @@
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "他們一筆一筆比對上百萬筆鏈上交易，終於發現一個驚人規律：從門頭溝熱錢包流出去的巨額比特幣，有超過三十萬顆最後全都流進了同一家神秘的暗網風格交易所——那就是惡名昭彰的俄羅斯背景平台 BTC-e！",
-      "display_sub": "WizSec 比對上百萬筆交易，發現超過 30 萬顆贓幣全流向俄羅斯背景的神秘交易所 BTC-e！",
+      "display_sub": "他們一筆一筆比對上百萬筆鏈上交易，終於發現一個驚人規律：從門頭溝熱錢包流出去的巨額比特幣，有超過三十萬顆最後全都流進了同一家神秘的暗網風格交易所——那就是惡名昭彰的俄羅斯背景平台 BTC-e！",
       "shots": [
         {
           "type": "html",
@@ -995,7 +1031,7 @@
       "emotion": "serious_analysis",
       "sfx": "whoosh",
       "tts": "這場跨國追兇也幫全世界打破了一個大迷思：很多人總以為比特幣是完全匿名的犯罪天堂，其實大錯特錯！比特幣只是「假匿名」，每一筆轉帳都永遠刻在公開帳本上。只要髒錢最後想換回法幣花掉，在進出交易所的節點上，照樣會被鏈上偵探一網打盡！",
-      "display_sub": "這場追兇打破了「比特幣完全匿名」的迷思：它是假匿名，每筆轉帳永遠刻在公開帳本，最後一樣被一網打盡！",
+      "display_sub": "這場跨國追兇也幫全世界打破了一個大迷思：很多人總以為比特幣是完全匿名的犯罪天堂，其實大錯特錯！比特幣只是「假匿名」，每一筆轉帳都永遠刻在公開帳本上。只要髒錢最後想換回法幣花掉，在進出交易所的節點上，照樣會被鏈上偵探一網打盡！",
       "shots": [
         {
           "type": "html",
@@ -1026,7 +1062,9 @@
         {
           "type": "vtuber",
           "kicker": "鏈上科普",
-          "headline": "比特幣是假匿名不是真隱身，鏈上帳本記仇一輩子！"
+          "headline": "比特幣是假匿名不是真隱身，鏈上帳本記仇一輩子！",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+          "emotion": "serious_analysis"
         }
       ]
     },
@@ -1037,12 +1075,14 @@
       "emotion": "shocked_drama",
       "sfx": "impact",
       "tts": "二零一七年七月，BTC-e 的核心營運者亞歷山大維尼克在希臘度假時當場被捕！更震撼的是二零二三年六月，美國司法部紐約南區檢察官正式起訴兩名俄羅斯籍駭客——比柳琴科跟維爾納，直接點名他們就是二零一一年入侵門頭溝伺服器、聯手掏空數十萬顆比特幣並透過 BTC-e 洗錢的幕後真兇！",
-      "display_sub": "2017 年 BTC-e 營運者 Vinnik 在希臘被捕；2023 年 6 月美國司法部正式起訴兩名俄籍主謀駭客！",
+      "display_sub": "二零一七年七月，BTC-e 的核心營運者亞歷山大維尼克在希臘度假時當場被捕！更震撼的是二零二三年六月，美國司法部紐約南區檢察官正式起訴兩名俄羅斯籍駭客——比柳琴科跟維爾納，直接點名他們就是二零一一年入侵門頭溝伺服器、聯手掏空數十萬顆比特幣並透過 BTC-e 洗錢的幕後真兇！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "真相大白｜2023 DOJ 起訴書",
-          "headline": "十年懸案破局：兩名俄籍駭客遭美國司法部正式起訴！"
+          "headline": "十年懸案破局：兩名俄籍駭客遭美國司法部正式起訴！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+          "emotion": "shocked_drama"
         },
         {
           "type": "html",
@@ -1080,7 +1120,7 @@
       "emotion": "confident",
       "sfx": "whoosh",
       "tts": "至於原本背了最大黑鍋的法胖呢？日本法院經過多年審理，認為沒有證據顯示法胖自己偷走了用戶的比特幣，最後只針對他竄改電子財務紀錄判處兩年半徒刑、緩刑四年。說穿了，他與其說是冷血大盜，更像是一個能力完全配不上野心、把百億金庫當成個人玩具在管的災難級 CEO。",
-      "display_sub": "日本法院認定法胖未私吞用戶 BTC，僅因竄改紀錄判緩刑——他更像是能力配不上百億金庫的災難級 CEO。",
+      "display_sub": "至於原本背了最大黑鍋的法胖呢？日本法院經過多年審理，認為沒有證據顯示法胖自己偷走了用戶的比特幣，最後只針對他竄改電子財務紀錄判處兩年半徒刑、緩刑四年。說穿了，他與其說是冷血大盜，更像是一個能力完全配不上野心、把百億金庫當成個人玩具在管的災難級 CEO。",
       "shots": [
         {
           "type": "broll",
@@ -1095,7 +1135,9 @@
         {
           "type": "vtuber",
           "kicker": "歷史定論",
-          "headline": "不是每個暴雷都是蓄意詐騙，但無能一樣能讓你歸零"
+          "headline": "不是每個暴雷都是蓄意詐騙，但無能一樣能讓你歸零",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+          "emotion": "confident"
         }
       ]
     },
@@ -1103,15 +1145,17 @@
       "id": "b38",
       "chapter": "ch5",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "excited",
       "sfx": "chime",
       "tts": "接下來第五章，是整個門頭溝故事裡最戲劇化、連編劇都不敢這樣寫的「逆轉奇蹟」！當年撿回來的約二十萬顆比特幣，交給了東京律師小林信明擔任破產受託人。一開始依照日本破產法，債權人本來只能拿回二零一四年破產當天一顆約四百八十美元的法幣折算價！",
-      "display_sub": "第五章：破產受託人小林信明接手 20 萬顆 BTC，原本依破產法只能按 2014 年約 $480 美元法幣折算！",
+      "display_sub": "接下來第五章，是整個門頭溝故事裡最戲劇化、連編劇都不敢這樣寫的「逆轉奇蹟」！當年撿回來的約二十萬顆比特幣，交給了東京律師小林信明擔任破產受託人。一開始依照日本破產法，債權人本來只能拿回二零一四年破產當天一顆約四百八十美元的法幣折算價！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "第五章｜十年逆轉奇蹟",
-          "headline": "如果當年直接法幣清算，債權人就真的哭死了！"
+          "headline": "如果當年直接法幣清算，債權人就真的哭死了！",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+          "emotion": "excited"
         },
         {
           "type": "html",
@@ -1154,7 +1198,7 @@
       "emotion": "excited",
       "sfx": "whoosh",
       "tts": "好在債權人們團結打了一場超漂亮的法律戰，成功把程序從「破產清算」改成了「民事再生」，讓大家可以直接拿回真金白銀的比特幣！終於在二零二四年七月，小林信明正式透過 Kraken、Bitstamp 等合作交易所啟動還款！",
-      "display_sub": "債權人成功爭取「民事再生」直接領回 BTC！2024 年 7 月起透過 Kraken、Bitstamp 等交易所正式啟動還款！",
+      "display_sub": "好在債權人們團結打了一場超漂亮的法律戰，成功把程序從「破產清算」改成了「民事再生」，讓大家可以直接拿回真金白銀的比特幣！終於在二零二四年七月，小林信明正式透過 Kraken、Bitstamp 等合作交易所啟動還款！",
       "shots": [
         {
           "type": "broll",
@@ -1208,15 +1252,17 @@
       "id": "b40",
       "chapter": "ch5",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "sarcastic_roast",
       "sfx": "pop",
       "tts": "算筆帳你就知道有多扯：雖然債權人最後只拿回原本幣數的大約百分之十五到二十三，但因為當年被偷時一顆才四五百美元，十年後早就漲了超過一百倍！扣掉比例一算，他們拿回來的美元總價值，反而比當年暴漲超過二十倍！難怪網友笑說，這根本是被迫參加了「十年期強制防手癢高息定存」，自己拿在手上說不定漲到一千塊就早早賣飛了！",
-      "display_sub": "雖只拿回原幣數約 15%–23%，但十年後幣價翻逾百倍，折合美元反賺超過 20 倍——自己拿著說不定早賣飛了！",
+      "display_sub": "算筆帳你就知道有多扯：雖然債權人最後只拿回原本幣數的大約百分之十五到二十三，但因為當年被偷時一顆才四五百美元，十年後早就漲了超過一百倍！扣掉比例一算，他們拿回來的美元總價值，反而比當年暴漲超過二十倍！難怪網友笑說，這根本是被迫參加了「十年期強制防手癢高息定存」，自己拿在手上說不定漲到一千塊就早早賣飛了！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "幣圈最玄黑色幽默",
-          "headline": "自己拿著漲一倍就賣飛，被門頭溝鎖十年反賺 20 倍！"
+          "headline": "自己拿著漲一倍就賣飛，被門頭溝鎖十年反賺 20 倍！",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+          "emotion": "sarcastic_roast"
         },
         {
           "type": "broll",
@@ -1237,7 +1283,7 @@
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "而且這齣長壽劇還沒完全大結局喔！根據小林信明受託人在二零二六年十月十六日發布的最新官方公告，雖然大多數完成手續的債權人都已經陸續收到款項，但仍有相當多債權人因為資料還沒填完或流程卡關還沒領到，所以經東京法院核准，還款期限已經從二零二六年十月三十一日，再度延長一年到二零二七年十月三十一日！",
-      "display_sub": "最新進度（2026.10.16 公告）：仍有大量債權人未完成領取手續，還款期限再延一年至 2027 年 10 月 31 日！",
+      "display_sub": "而且這齣長壽劇還沒完全大結局喔！根據小林信明受託人在二零二六年十月十六日發布的最新官方公告，雖然大多數完成手續的債權人都已經陸續收到款項，但仍有相當多債權人因為資料還沒填完或流程卡關還沒領到，所以經東京法院核准，還款期限已經從二零二六年十月三十一日，再度延長一年到二零二七年十月三十一日！",
       "shots": [
         {
           "type": "html",
@@ -1254,7 +1300,9 @@
         {
           "type": "vtuber",
           "kicker": "冷笑話補刀",
-          "headline": "從 2014 演到 2027，比台灣鄉土劇還不會完結篇！"
+          "headline": "從 2014 演到 2027，比台灣鄉土劇還不會完結篇！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
+          "emotion": "serious_analysis"
         }
       ]
     },
@@ -1265,7 +1313,7 @@
       "emotion": "cheerful_laugh",
       "sfx": "whoosh",
       "tts": "從二零一四演到二零二七，整整十三年，比台灣八點檔鄉土劇還不會完結篇！不過市場經過二零二四年以來的分批消化，門頭溝賣壓的威懾力也已經大幅減輕，不再像以前那樣動不動就嚇崩大盤了。",
-      "display_sub": "從 2014 演到 2027 整整十三年！不過經過分批消化，門頭溝賣壓對大盤的威懾力已大幅降低。",
+      "display_sub": "從二零一四演到二零二七，整整十三年，比台灣八點檔鄉土劇還不會完結篇！不過市場經過二零二四年以來的分批消化，門頭溝賣壓的威懾力也已經大幅減輕，不再像以前那樣動不動就嚇崩大盤了。",
       "shots": [
         {
           "type": "broll",
@@ -1285,30 +1333,34 @@
       "speaker": "dog",
       "emotion": "confident",
       "sfx": "chime",
-      "tts": "故事講完笑過之後，最重要的還是要帶走能保護自己血汗錢的真功夫！這一段，我們請出最冷靜的老莫，來幫我們從結構與人性角度，拆解門頭溝事件留給每一位幣圈投資人的核心啟示。",
-      "display_sub": "第六章：故事笑過之後，請出老莫從結構與人性角度，拆解門頭溝留給每一位投資人的核心啟示！",
+      "tts": "故事講完笑過之後，最重要的還是要帶走能保護自己血汗錢的真功夫！接下來，比特汪直接從結構跟人性兩個角度，幫大家拆解門頭溝事件留給每一位幣圈投資人的核心啟示。",
+      "display_sub": "故事講完笑過之後，最重要的還是要帶走能保護自己血汗錢的真功夫！接下來，比特汪直接從結構跟人性兩個角度，幫大家拆解門頭溝事件留給每一位幣圈投資人的核心啟示。",
       "shots": [
         {
           "type": "vtuber",
-          "kicker": "第六章｜老莫深度分析",
-          "headline": "有請老莫登場：十年輪迴背後，投資人真正該學的事"
+          "kicker": "核心啟示｜結構剖析",
+          "headline": "從門頭溝血淚史，看穿幣圈反覆重演的結構陷阱",
+          "emotion": "confident",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_confident.mp4"
         }
       ]
     },
     {
       "id": "b45",
       "chapter": "ch6",
-      "speaker": "laomo",
+      "speaker": "dog",
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "很多人看門頭溝的故事，只看到法胖的粗心，卻忽略了背後一個反覆重演的結構陷阱。二零一四年的門頭溝市佔超過七成，八年後的二零二二年，FTX 也是全球頂尖巨頭，兩家公司倒閉前，所有人都覺得它們大到不能倒。",
-      "display_sub": "【老莫分析】2014 年門頭溝市佔逾七成，八年後 FTX 也是頂尖巨頭——倒閉前，所有人都覺得它們大到不能倒。",
+      "display_sub": "很多人看門頭溝的故事，只看到法胖的粗心，卻忽略了背後一個反覆重演的結構陷阱。二零一四年的門頭溝市佔超過七成，八年後的二零二二年，FTX 也是全球頂尖巨頭，兩家公司倒閉前，所有人都覺得它們大到不能倒。",
       "shots": [
         {
-          "type": "laomo",
+          "type": "vtuber",
           "clip": "count-fingers-grey.mp4",
-          "kicker": "老莫分析｜歷史的押韻",
-          "headline": "從 2014 門頭溝到 2022 FTX：同一個劇本演兩次"
+          "kicker": "核心啟示｜結構陷阱",
+          "headline": "從 2014 門頭溝到 2022 FTX：同一個劇本演兩次",
+          "emotion": "serious_analysis",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4"
         },
         {
           "type": "html",
@@ -1342,17 +1394,19 @@
     {
       "id": "b46",
       "chapter": "ch6",
-      "speaker": "laomo",
-      "emotion": "serious_analysis",
+      "speaker": "dog",
+      "emotion": "serious_warning",
       "sfx": "whoosh",
       "tts": "所以第一條鐵律非常簡單：交易所是讓你換幣的菜市場，絕對不是幫你守財十年的保險箱。只要私鑰不在你自己手裡，帳面上的數字就只是一張隨時可能跳票的欠條。真正要長期持有的核心倉位，一定要學會轉進自己掌控助記詞的冷錢包。",
-      "display_sub": "【老莫分析】交易所只是換幣的「菜市場」，絕不是守財十年的「保險箱」——核心倉位務必放進冷錢包！",
+      "display_sub": "所以第一條鐵律非常簡單：交易所是讓你換幣的菜市場，絕對不是幫你守財十年的保險箱。只要私鑰不在你自己手裡，帳面上的數字就只是一張隨時可能跳票的欠條。真正要長期持有的核心倉位，一定要學會轉進自己掌控助記詞的冷錢包。",
       "shots": [
         {
-          "type": "laomo",
+          "type": "vtuber",
           "clip": "lean-in-grey.mp4",
-          "kicker": "老莫分析｜第一條鐵律",
-          "headline": "Not Your Keys, Not Your Coins"
+          "kicker": "核心啟示｜冷錢包鐵律",
+          "headline": "Not Your Keys, Not Your Coins",
+          "emotion": "serious_warning",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4"
         },
         {
           "type": "broll",
@@ -1369,17 +1423,19 @@
     {
       "id": "b47",
       "chapter": "ch6",
-      "speaker": "laomo",
+      "speaker": "dog",
       "emotion": "serious_analysis",
       "sfx": "chime",
       "tts": "第二點更值得深思。門頭溝受害者之所以最後美元價值反漲二十倍，不是因為他們眼光多準，而是因為法院替他們關掉了賣出鍵整整十年。真正成熟的投資人，不需要靠交易所破產來逼自己拿住好資產；用閒錢配置、做好倉位分散、少盯短線噪音，時間自然會站在你這邊。",
-      "display_sub": "【老莫分析】受害者反賺 20 倍是因為法院關掉了賣出鍵十年——成熟投資人應靠紀律與閒錢配置，而非靠破產鎖倉。",
+      "display_sub": "第二點更值得深思。門頭溝受害者之所以最後美元價值反漲二十倍，不是因為他們眼光多準，而是因為法院替他們關掉了賣出鍵整整十年。真正成熟的投資人，不需要靠交易所破產來逼自己拿住好資產；用閒錢配置、做好倉位分散、少盯短線噪音，時間自然會站在你這邊。",
       "shots": [
         {
-          "type": "laomo",
+          "type": "vtuber",
           "clip": "open-hands-grey.mp4",
-          "kicker": "老莫分析｜紀律的力量",
-          "headline": "別靠交易所破產幫你鎖倉，用紀律拿住長期趨勢"
+          "kicker": "核心啟示｜投資紀律",
+          "headline": "別靠交易所破產幫你鎖倉，用紀律拿住長期趨勢",
+          "emotion": "serious_analysis",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4"
         }
       ]
     },
@@ -1389,13 +1445,15 @@
       "speaker": "dog",
       "emotion": "confident",
       "sfx": "pop",
-      "tts": "老莫這段真的太透徹了！比特汪幫大家把今天這集濃縮成三條隨身保命鐵律，直接截圖存起來：",
-      "display_sub": "比特汪幫大家濃縮成「三條隨身保命鐵律」，建議直接記下來！",
+      "tts": "把這幾個教訓全部攤開來看真的太透徹了！比特汪幫大家把今天這集濃縮成三條隨身保命鐵律，直接截圖存起來：",
+      "display_sub": "把這幾個教訓全部攤開來看真的太透徹了！比特汪幫大家把今天這集濃縮成三條隨身保命鐵律，直接截圖存起來：",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "比特汪總整理",
-          "headline": "門頭溝血淚換來的三條保命鐵律！"
+          "headline": "門頭溝血淚換來的三條保命鐵律！",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+          "emotion": "confident"
         },
         {
           "type": "html",
@@ -1432,10 +1490,10 @@
       "id": "b49",
       "chapter": "ch6",
       "speaker": "dog",
-      "emotion": "serious_analysis",
+      "emotion": "serious_warning",
       "sfx": "whoosh",
       "tts": "第一，Not your keys, not your coins，交易放交易所，長期囤幣一定要學會用冷錢包；第二，別迷信大到不能倒，挑平台一定要看儲備證明跟合規透明度，而且資產要適度分散；第三，用自己的紀律取代「被迫鎖倉」，把時間變成你的朋友，而不是情緒的敵人！",
-      "display_sub": "① 冷錢包守核心倉 ② 查儲備證明、分散風險 ③ 用紀律取代「被迫鎖倉」，讓時間站你這邊！",
+      "display_sub": "第一，Not your keys, not your coins，交易放交易所，長期囤幣一定要學會用冷錢包；第二，別迷信大到不能倒，挑平台一定要看儲備證明跟合規透明度，而且資產要適度分散；第三，用自己的紀律取代「被迫鎖倉」，把時間變成你的朋友，而不是情緒的敵人！",
       "shots": [
         {
           "type": "broll",
@@ -1450,7 +1508,9 @@
         {
           "type": "vtuber",
           "kicker": "長青心法",
-          "headline": "市場永遠不缺暴富神話，活下來才是最大贏家"
+          "headline": "市場永遠不缺暴富神話，活下來才是最大贏家",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
+          "emotion": "serious_warning"
         }
       ]
     },
@@ -1458,20 +1518,24 @@
       "id": "b50",
       "chapter": "ch6",
       "speaker": "dog",
-      "emotion": "cheerful_laugh",
+      "emotion": "warm_cta",
       "sfx": "chime",
       "tts": "聽完門頭溝的故事，換我問問大家：如果當年你也是苦主之一，被迫鎖倉整整十年後反賺二十倍，你會哭著感謝法胖，還是照樣氣到中風？歡迎在底下留言跟我聊！喜歡這集比特汪開講的話，記得按讚、訂閱「幣圈報報」並開啟小鈴鐺，我們下集繼續挖更多幣圈精彩懸案，掰掰！",
-      "display_sub": "如果當年被迫鎖倉十年反賺 20 倍，你會感謝法胖還是氣到中風？留言告訴我，記得按讚訂閱開啟小鈴鐺，下集見！",
+      "display_sub": "聽完門頭溝的故事，換我問問大家：如果當年你也是苦主之一，被迫鎖倉整整十年後反賺二十倍，你會哭著感謝法胖，還是照樣氣到中風？歡迎在底下留言跟我聊！喜歡這集比特汪開講的話，記得按讚、訂閱「幣圈報報」並開啟小鈴鐺，我們下集繼續挖更多幣圈精彩懸案，掰掰！",
       "shots": [
         {
           "type": "vtuber",
           "kicker": "互動時間｜留言聊聊",
-          "headline": "被迫鎖倉十年反賺 20 倍，你會感謝還是氣炸？"
+          "headline": "被迫鎖倉十年反賺 20 倍，你會感謝還是氣炸？",
+          "vtuber_clip": "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
+          "emotion": "sarcastic_roast"
         },
         {
           "type": "vtuber",
           "kicker": "感謝收看｜幣圈報報",
-          "headline": "按讚、訂閱、開鈴鐺，下集比特汪開講見！"
+          "headline": "按讚、訂閱、開鈴鐺，下集比特汪開講見！",
+          "vtuber_clip": "assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4",
+          "emotion": "warm_cta"
         }
       ]
     }
@@ -1483,10 +1547,14 @@
       "emotion": "shocked_drama",
       "sfx": "impact",
       "tts": "曾經有一家交易所被偷走八十五萬顆比特幣，十年後受害者卻反過來哭著感謝駭客？！",
-      "display_sub": "曾經有人被偷走 85 萬顆比特幣，十年後受害者卻哭著感謝駭客？！",
+      "display_sub": "曾經有一家交易所被偷走八十五萬顆比特幣，十年後受害者卻反過來哭著感謝駭客？！",
       "visual": {
         "type": "vtuber",
-        "top_tag": "幣圈最荒謬世紀懸案"
+        "top_tag": "幣圈最荒謬世紀懸案",
+        "vtuber_clips": [
+          "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+          "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4"
+        ]
       }
     },
     {
@@ -1495,7 +1563,7 @@
       "emotion": "serious_analysis",
       "sfx": "whoosh",
       "tts": "二零一四年，佔全球七成交易量的日本門頭溝突然破產，八十五萬顆比特幣一夜蒸發！",
-      "display_sub": "2014 年掌控全球 70% 交易量的門頭溝突然破產，85 萬顆 BTC 一夜蒸發！",
+      "display_sub": "二零一四年，佔全球七成交易量的日本門頭溝突然破產，八十五萬顆比特幣一夜蒸發！",
       "visual": {
         "type": "html",
         "params": {
@@ -1528,7 +1596,7 @@
       "emotion": "cheerful_laugh",
       "sfx": "pop",
       "tts": "結果老闆竟然在舊硬碟裡「撿回」二十萬顆，還整整打了十年官司才開始還幣！",
-      "display_sub": "結果老闆在舊硬碟「撿回」20 萬顆，打官司整整鎖了十年才開始還幣！",
+      "display_sub": "結果老闆竟然在舊硬碟裡「撿回」二十萬顆，還整整打了十年官司才開始還幣！",
       "visual": {
         "type": "broll",
         "asset": "vault_3d",
@@ -1541,7 +1609,7 @@
       "emotion": "excited",
       "sfx": "chime",
       "tts": "十年後幣價翻逾百倍，苦主就算只領回兩成幣數，折合美元反而大賺超過二十倍！",
-      "display_sub": "十年後幣價翻逾百倍，苦主雖只領回約兩成幣數，折合美元竟反賺超過 20 倍！",
+      "display_sub": "十年後幣價翻逾百倍，苦主就算只領回兩成幣數，折合美元反而大賺超過二十倍！",
       "visual": {
         "type": "html",
         "params": {
@@ -1574,10 +1642,14 @@
       "emotion": "serious_analysis",
       "sfx": "tick",
       "tts": "更扯的是，受託人最新公告，還款期限又延到二零二七年十月！",
-      "display_sub": "更扯的是，官方最新公告：還款期限再度延到 2027 年 10 月 31 日！",
+      "display_sub": "更扯的是，受託人最新公告，還款期限又延到二零二七年十月！",
       "visual": {
         "type": "vtuber",
-        "top_tag": "2026.10 最新公告再延一年！"
+        "top_tag": "2026.10 最新公告再延一年！",
+        "vtuber_clips": [
+          "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+          "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4"
+        ]
       }
     },
     {
@@ -1586,7 +1658,7 @@
       "emotion": "cheerful_laugh",
       "sfx": "whoosh",
       "tts": "想看怎麼抓出俄籍真兇和三條保命鐵律？點下方相關影片看完整版，記得訂閱幣圈報報！",
-      "display_sub": "想看怎麼抓出俄籍真兇、三招保護資產？點下方相關影片看完整版，記得訂閱幣圈報報！",
+      "display_sub": "想看怎麼抓出俄籍真兇和三條保命鐵律？點下方相關影片看完整版，記得訂閱幣圈報報！",
       "visual": {
         "type": "html",
         "params": {
@@ -1595,7 +1667,7 @@
           "top_label": "比特汪開講｜門頭溝世紀懸案",
           "kpi_value": "完整 13 分鐘",
           "headline": "點擊下方相關影片立即收看！",
-          "sub": "鏈上追兇 × 十年還款 × 老莫三條保命鐵律",
+          "sub": "鏈上追兇 × 十年還款 × 三條保命鐵律",
           "bars": [
             {
               "label": "記得按讚訂閱",
@@ -1607,6 +1679,5 @@
         }
       }
     }
-  ],
-  "episode_number": "EP06"
+  ]
 }

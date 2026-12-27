@@ -39,8 +39,8 @@ from video_engine_v2.vtuber_emotion_router import (
 SCRIPT_PATH = REPO / "video_engine_v2" / "bitdog_mtgox_v9_script.json"
 OUT_DIR = REPO / "out_bitdog_ep06_mtgox_v9"
 WORK_DIR = OUT_DIR / "work"
-TTS_MAIN = WORK_DIR / "tts_main"
-TTS_SHORTS = WORK_DIR / "tts_shorts"
+TTS_MAIN = WORK_DIR / "tts_main_yunjhe_v2"
+TTS_SHORTS = WORK_DIR / "tts_shorts_yunjhe_v2"
 CLIPS_MAIN = WORK_DIR / "clips_main"
 CHUNKS_MAIN = WORK_DIR / "chunks_main"
 OVERLAYS_MAIN = WORK_DIR / "overlays_main"
@@ -51,8 +51,7 @@ for d in (OUT_DIR, WORK_DIR, TTS_MAIN, TTS_SHORTS, CLIPS_MAIN, CHUNKS_MAIN, OVER
     d.mkdir(parents=True, exist_ok=True)
 
 VOICES = {
-    "dog": ("zh-CN-YunxiNeural", "+5%", "+0Hz"),
-    "laomo": ("zh-CN-YunjianNeural", "-14%", "-3Hz"),
+    "dog": ("zh-TW-YunJheNeural", "+20%", "+0Hz"),
 }
 
 BROLL_ASSETS: dict[str, Path] = {
@@ -81,21 +80,6 @@ BROLL_ASSETS: dict[str, Path] = {
     "taipei_101_skyline": REPO / "assets/scene_library/photos/taipei_101_skyline.jpg",
 }
 
-LAOMO_30FPS_DIR = REPO / "assets/laomo_v2/clips"
-LAOMO_30FPS_CLIPS = [
-    "count-fingers-grey.mp4",
-    "lean-in-grey.mp4",
-    "settle-camera-grey.mp4",
-]
-LAOMO_FORWARD_SAFE_MAX: dict[str, float] = {
-    "count-fingers-grey.mp4": 3.6,
-    "lean-in-grey.mp4": 3.7,
-    "settle-camera-grey.mp4": 3.5,
-    "open-hands-grey.mp4": 2.9,
-    "point-screen-grey.mp4": 2.8,
-}
-
-
 def probe_duration(path: Path) -> float:
     out = subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
@@ -104,34 +88,114 @@ def probe_duration(path: Path) -> float:
     return float(out)
 
 
-async def synth_one_tts(text: str, speaker: str, out_mp3: Path, retries: int = 4) -> Path:
-    if out_mp3.exists() and out_mp3.stat().st_size > 2000:
-        return out_mp3
-    voice, rate, pitch = VOICES.get(speaker, VOICES["dog"])
-    last_err: Exception | None = None
-    for attempt in range(retries):
+async def synth_one_tts(
+    text: str,
+    speaker: str,
+    out_mp3: Path,
+    retries: int = 8,
+) -> tuple[Path, list[dict[str, Any]]]:
+    words_json = out_mp3.with_suffix(".words.json")
+    if out_mp3.exists() and out_mp3.stat().st_size > 2000 and words_json.exists():
         try:
-            comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
-            await comm.save(str(out_mp3))
-            if out_mp3.exists() and out_mp3.stat().st_size > 1500:
-                return out_mp3
-        except Exception as exc:
-            last_err = exc
-            await asyncio.sleep(1.2 * (attempt + 1))
+            wb = json.loads(words_json.read_text(encoding="utf-8"))
+            if isinstance(wb, list):
+                return out_mp3, wb
+        except Exception:
+            pass
+    voice, rate, pitch = VOICES.get(speaker, VOICES["dog"])
+    rate_m = re.fullmatch(r"([+-]?\d+)%", rate.strip())
+    target_tempo = 1.0 + (int(rate_m.group(1)) / 100.0) if rate_m else 1.0
+
+    async def _one_try(req_rate: str | None, bmode: str) -> tuple[bytes, list[dict[str, Any]], bool]:
+        kw: dict[str, Any] = {"boundary": bmode, "connect_timeout": 8, "receive_timeout": 15}
+        if req_rate:
+            kw["rate"] = req_rate
+        comm = edge_tts.Communicate(text, voice, **kw)
+        ab = bytearray()
+        wb_local: list[dict[str, Any]] = []
+        async for chunk in comm.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                ab.extend(chunk["data"])
+            elif ctype in ("WordBoundary", "SentenceBoundary"):
+                wb_local.append({
+                    "offset": round(float(chunk["offset"]) / 1e7, 4),
+                    "duration": round(float(chunk["duration"]) / 1e7, 4),
+                    "text": str(chunk["text"]),
+                })
+        if len(ab) <= 1500:
+            raise RuntimeError(f"Empty audio ({len(ab)}B)")
+        return bytes(ab), wb_local, bool(req_rate)
+
+    last_err: Exception | None = None
+    for rnd in range(retries):
+        tasks = [
+            asyncio.create_task(_one_try(rate, "WordBoundary")),
+            asyncio.create_task(_one_try(rate, "WordBoundary")),
+            asyncio.create_task(_one_try(None, "WordBoundary")),
+        ]
+        pending = set(tasks)
+        winner: tuple[bytes, list[dict[str, Any]], bool] | None = None
+        while pending:
+            done, pending = await asyncio.wait(pending, timeout=16.0, return_when=asyncio.FIRST_COMPLETED)
+            if not done:
+                last_err = TimeoutError(f"round {rnd+1} timed out after 16s")
+                for p in pending:
+                    p.cancel()
+                break
+            for d in done:
+                try:
+                    winner = d.result()
+                    for p in pending:
+                        p.cancel()
+                    pending = set()
+                    break
+                except Exception as exc:
+                    last_err = exc
+        if winner is not None:
+            audio_bytes, wb, used_native_rate = winner
+            if not used_native_rate and abs(target_tempo - 1.0) > 0.01:
+                raw_mp3 = out_mp3.with_suffix(".raw1x.mp3")
+                raw_mp3.write_bytes(audio_bytes)
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-v", "error", "-i", str(raw_mp3),
+                        "-af", f"atempo={target_tempo:.4f}",
+                        "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3),
+                    ],
+                    check=True,
+                )
+                raw_mp3.unlink(missing_ok=True)
+                wb = [
+                    {
+                        "offset": round(w["offset"] / target_tempo, 4),
+                        "duration": round(w["duration"] / target_tempo, 4),
+                        "text": w["text"],
+                    }
+                    for w in wb
+                ]
+            else:
+                out_mp3.write_bytes(audio_bytes)
+            words_json.write_text(json.dumps(wb, ensure_ascii=False), encoding="utf-8")
+            return out_mp3, wb
+        await asyncio.sleep(1.0)
     raise RuntimeError(f"TTS failed for {out_mp3.name} ({voice}): {last_err}")
 
 
-async def generate_all_tts(beats: list[dict[str, Any]], out_dir: Path) -> dict[str, tuple[Path, float]]:
-    sem = asyncio.Semaphore(4)
-    results: dict[str, tuple[Path, float]] = {}
-
-    async def _run(b: dict[str, Any]) -> None:
-        async with sem:
-            p = out_dir / f"{b['id']}.mp3"
-            await synth_one_tts(b["tts"], b.get("speaker", "dog"), p)
-            results[b["id"]] = (p, probe_duration(p))
-
-    await asyncio.gather(*[_run(b) for b in beats])
+async def generate_all_tts(
+    beats: list[dict[str, Any]],
+    out_dir: Path,
+) -> dict[str, tuple[Path, float, list[dict[str, Any]]]]:
+    results: dict[str, tuple[Path, float, list[dict[str, Any]]]] = {}
+    for idx, b in enumerate(beats, 1):
+        p = out_dir / f"{b['id']}.mp3"
+        was_cached = p.exists() and p.with_suffix(".words.json").exists()
+        _, wb = await synth_one_tts(b["tts"], b.get("speaker", "dog"), p)
+        dur = probe_duration(p)
+        results[b["id"]] = (p, dur, wb)
+        if not was_cached:
+            print(f"  [TTS {idx}/{len(beats)}] {b['id']} ({b.get('speaker','dog')}) -> {dur:.2f}s ({len(wb)} boundaries)", flush=True)
+            await asyncio.sleep(0.35)
     return results
 
 
@@ -139,11 +203,10 @@ def build_bitdog_studio_overlay_png(
     out_png: Path,
     kicker: str,
     headline: str,
-    is_laomo: bool = False,
     width: int = 1920,
     height: int = 1080,
 ) -> Path:
-    """Clean investigative dossier studio framing for 比特汪開講 / 老莫分析 (no couplets)."""
+    """Clean investigative dossier studio framing for 比特汪開講 (no couplets)."""
     ov = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     # Top cinematic vignette
@@ -155,19 +218,19 @@ def build_bitdog_studio_overlay_png(
         a = int(220 * ((y - 860) / float(height - 860)) ** 1.2)
         d.line([(0, y), (width, y)], fill=(6, 9, 18, a))
 
-    accent = (56, 189, 248) if is_laomo else (245, 158, 11)
-    bar_accent = (14, 165, 233) if is_laomo else (244, 63, 94)
+    accent = (245, 158, 11)
+    bar_accent = (244, 63, 94)
 
     # Top accent line
     d.rectangle([0, 0, width, 6], fill=(*bar_accent, 245))
 
     # Episode / Speaker badge (top-left)
     f_badge = ImageFont.truetype(E.FONT_BOLD, 26)
-    badge_txt = f"老莫深度分析｜EP06" if is_laomo else f"比特汪開講 EP06｜{kicker}"
+    badge_txt = f"比特汪開講｜{kicker}"
     bb = d.textbbox((0, 0), badge_txt, font=f_badge)
     bw = (bb[2] - bb[0]) + 40
     d.rounded_rectangle([48, 24, 48 + bw, 68], radius=12, fill=(15, 23, 42, 232), outline=(*accent, 245), width=2)
-    d.text((68, 30), badge_txt, font=f_badge, fill=(254, 243, 199, 255) if not is_laomo else (224, 242, 254, 255))
+    d.text((68, 30), badge_txt, font=f_badge, fill=(254, 243, 199, 255))
 
     # Crisp headline below badge (auto-fit font size so ZERO clipping)
     f_size = 38
@@ -200,17 +263,16 @@ def render_studio_shot_ffmpeg(
     kicker: str,
     headline: str,
     overlay_dir: Path,
-    is_laomo: bool = False,
     width: int = 1920,
     height: int = 1080,
     fps: int = E.FPS,
 ) -> Path:
-    """Render 30fps VTuber/Laomo studio shot strictly within forward-safe duration (ZERO loop jumps)."""
-    safe_max = LAOMO_FORWARD_SAFE_MAX.get(clip_path.name, 3.5) if is_laomo else forward_safe_max_dur(clip_path)
+    """Render 30fps VTuber studio shot strictly within forward-safe duration (ZERO loop jumps)."""
+    safe_max = forward_safe_max_dur(clip_path)
     if dur > safe_max + 0.05:
         raise ValueError(f"Shot dur {dur:.3f}s exceeds forward-safe max {safe_max:.3f}s for {clip_path.name}")
     ov_png = overlay_dir / f"ov_{out_mp4.stem}.png"
-    build_bitdog_studio_overlay_png(ov_png, kicker, headline, is_laomo=is_laomo, width=width, height=height)
+    build_bitdog_studio_overlay_png(ov_png, kicker, headline, width=width, height=height)
     n_frames = max(1, int(round(dur * fps)))
     sw, sh = int(round(width * 1.05)), int(round(height * 1.05))
     fc = (
@@ -321,7 +383,7 @@ def render_vertical_shorts_clip(
     # Top pill banner
     d.rounded_rectangle([64, 98, W - 64, 188], radius=22, fill=(15, 23, 42, 236), outline=(245, 158, 11, 245), width=3)
     f = ImageFont.truetype(E.FONT_BOLD, 34)
-    label = f"比特汪開講 EP06｜{top_tag}"
+    label = f"比特汪開講｜{top_tag}"
     tb = d.textbbox((0, 0), label, font=f)
     tw = tb[2] - tb[0]
     if tw > W - 180:
@@ -384,7 +446,7 @@ def split_cjk_subtitle_lines(text: str, max_units: float = 17.5) -> list[str]:
         r"[0-9]+(?:[.,][0-9]+)?\s*(?:%|倍\+?|萬顆|萬|億|年|月|日|天|成|條|招|家|個|名|顆|分鐘|小時|美元|BTC|ETH|USD)?|"
         r"[A-Za-z0-9.,%$+#/-]+|"
         r"(?:交易量的|交易量|門頭溝|比特幣|交易所|冷錢包|菜市場|保險箱|受害者|投資人|債權人|還款期限|市佔逾七成|七成|兩成|十倍|百倍|二十倍|20倍|"
-        r"強制鎖倉|舊硬碟|相關影片|完整版|幣圈報報|老莫分析|比特汪開講|歷史懸案|保命鐵律|大到不能倒|突然破產|一夜蒸發|官方最新公告|再度延到|開始還幣|打官司|領回約|翻逾百倍|美元總價值|俄籍真兇|保護資產|記得訂閱)"
+        r"強制鎖倉|舊硬碟|相關影片|完整版|幣圈報報|比特汪開講|歷史懸案|保命鐵律|大到不能倒|突然破產|一夜蒸發|官方最新公告|再度延到|開始還幣|打官司|領回約|翻逾百倍|美元總價值|俄籍真兇|保護資產|記得訂閱)"
     )
     # Characters that are good places to break AFTER when splitting an overlong clause
     break_after = set("的了在把被讓從到與和卻竟才就都也已為是於中後前內上下而或但，。！？；：、 ")
@@ -456,28 +518,150 @@ def split_cjk_subtitle_lines(text: str, max_units: float = 17.5) -> list[str]:
     return [ln for ln in lines if ln]
 
 
+_NORM_RE = re.compile(r"[\s，。、；：！？「」『』（）()—\-…,.!?;:\"'~～]+")
+
+
+def normalize_for_verbatim(text: str) -> str:
+    return _NORM_RE.sub("", text or "").lower()
+
+
+def _align_lines_to_word_boundaries(
+    lines: list[str],
+    word_boundaries: list[dict[str, Any]],
+    t0: float,
+    dur: float,
+) -> list[tuple[float, float, str]]:
+    """Align verbatim subtitle lines to exact Edge-TTS WordBoundary timestamps."""
+    if not lines:
+        return []
+    char_times: list[tuple[str, float, float]] = []
+    for w in word_boundaries or []:
+        tok = normalize_for_verbatim(w.get("text", ""))
+        if not tok:
+            continue
+        w0 = float(w["offset"])
+        wd = max(0.04, float(w["duration"]))
+        per = wd / len(tok)
+        for i, ch in enumerate(tok):
+            char_times.append((ch, w0 + i * per, w0 + (i + 1) * per))
+
+    line_spans: list[tuple[float, float] | None] = []
+    cursor = 0
+    n_ct = len(char_times)
+    for ln in lines:
+        ln_norm = normalize_for_verbatim(ln)
+        if not ln_norm or n_ct == 0:
+            line_spans.append(None)
+            continue
+        first_t: float | None = None
+        last_t: float | None = None
+        for ch in ln_norm:
+            found = -1
+            for k in range(cursor, min(n_ct, cursor + 7)):
+                if char_times[k][0] == ch:
+                    found = k
+                    break
+            if found != -1:
+                if first_t is None:
+                    first_t = char_times[found][1]
+                last_t = char_times[found][2]
+                cursor = found + 1
+        if first_t is not None and last_t is not None:
+            line_spans.append((t0 + first_t, t0 + last_t))
+        else:
+            line_spans.append(None)
+
+    if any(sp is None for sp in line_spans):
+        weights = [max(1.0, len(normalize_for_verbatim(ln))) for ln in lines]
+        total_w = sum(weights)
+        cur = t0 + 0.02
+        avail = max(0.3, dur - 0.04)
+        fallback: list[tuple[float, float, str]] = []
+        for ln, w in zip(lines, weights):
+            seg = avail * (w / total_w)
+            fallback.append((cur, min(t0 + dur, cur + max(0.22, seg - 0.02)), ln))
+            cur += seg
+        return fallback
+
+    raw: list[list[Any]] = []
+    for ln, sp in zip(lines, line_spans):
+        assert sp is not None
+        s = max(t0, min(t0 + dur - 0.15, sp[0]))
+        e = max(s + 0.18, min(t0 + dur, sp[1]))
+        raw.append([s, e, ln])
+    for i in range(len(raw) - 1):
+        nxt_s = raw[i + 1][0]
+        if raw[i][1] > nxt_s:
+            mid = max(raw[i][0] + 0.15, (raw[i][1] + nxt_s) * 0.5)
+            raw[i][1] = mid
+            raw[i + 1][0] = mid
+        elif nxt_s - raw[i][1] <= 0.32:
+            raw[i][1] = nxt_s - 0.01
+    if raw and (t0 + dur - raw[-1][1]) <= 0.25:
+        raw[-1][1] = t0 + dur
+    return [(round(s, 3), round(e, 3), ln) for s, e, ln in raw]
+
+
 def build_subtitle_cues(
     beats: list[dict[str, Any]],
     placements: dict[str, tuple[float, float]],
+    tts_map: dict[str, tuple[Path, float, list[dict[str, Any]]]],
     max_units: float = 17.5,
 ) -> list[tuple[float, float, str]]:
+    """Build 100% verbatim WordBoundary-synced subtitles directly from spoken b['tts']."""
     cues: list[tuple[float, float, str]] = []
     for b in beats:
-        if b["id"] not in placements:
+        bid = b["id"]
+        if bid not in placements:
             continue
-        t0, dur = placements[b["id"]]
-        lines = split_cjk_subtitle_lines(b["display_sub"], max_units=max_units)
-        if not lines:
-            continue
-        weights = [max(1.0, len(ln)) for ln in lines]
-        total_w = sum(weights)
-        cur = t0 + 0.04
-        avail = max(0.4, dur - 0.08)
-        for ln, w in zip(lines, weights):
-            seg = avail * (w / total_w)
-            cues.append((cur, cur + max(0.35, seg - 0.03), ln))
-            cur += seg
+        t0, dur = placements[bid]
+        spoken_text = b["tts"]
+        lines = split_cjk_subtitle_lines(spoken_text, max_units=max_units)
+        wb = tts_map[bid][2] if bid in tts_map else []
+        cues.extend(_align_lines_to_word_boundaries(lines, wb, t0, dur))
     return cues
+
+
+def verify_verbatim_subtitles(
+    beats: list[dict[str, Any]],
+    cues: list[tuple[float, float, str]],
+    placements: dict[str, tuple[float, float]],
+    label: str,
+    forbidden_windows: list[tuple[float, float]] | None = None,
+) -> dict[str, Any]:
+    """Assert 100.00% character-for-character match between spoken narration and burned subtitles."""
+    spoken_all = "".join(b["tts"] for b in beats if b["id"] in placements)
+    subs_all = "".join(c[2] for c in cues)
+    norm_spoken = normalize_for_verbatim(spoken_all)
+    norm_subs = normalize_for_verbatim(subs_all)
+    if norm_spoken != norm_subs:
+        diff_i = next((i for i, (a, b) in enumerate(zip(norm_spoken, norm_subs)) if a != b), min(len(norm_spoken), len(norm_subs)))
+        raise AssertionError(
+            f"[{label}] VERBATIM SUBTITLE MISMATCH at char {diff_i}: "
+            f"spoken={len(norm_spoken)} vs subs={len(norm_subs)} | "
+            f"spoken_ctx={norm_spoken[max(0,diff_i-15):diff_i+25]!r} vs "
+            f"subs_ctx={norm_subs[max(0,diff_i-15):diff_i+25]!r}"
+        )
+    prev_s = -1.0
+    for s, e, txt in cues:
+        if e <= s:
+            raise AssertionError(f"[{label}] Non-positive cue duration: {s}..{e} {txt!r}")
+        if s < prev_s - 0.005:
+            raise AssertionError(f"[{label}] Non-monotonic cue start: {s} < {prev_s} {txt!r}")
+        prev_s = s
+        for fw0, fw1 in forbidden_windows or []:
+            if e > fw0 + 0.02 and s < fw1 - 0.02:
+                raise AssertionError(f"[{label}] Subtitle overlaps forbidden window [{fw0:.2f}, {fw1:.2f}]: {s:.2f}..{e:.2f} {txt!r}")
+    audit = {
+        "label": label,
+        "cue_count": len(cues),
+        "spoken_norm_chars": len(norm_spoken),
+        "subtitle_norm_chars": len(norm_subs),
+        "match_pct": 100.0,
+        "exact_verbatim_match": True,
+    }
+    print(f"[SUBTITLE AUDIT:{label}] 100.00% VERBATIM MATCH ({len(norm_spoken)}/{len(norm_spoken)} chars, {len(cues)} cues, 0 dropped words)", flush=True)
+    return audit
 
 
 def synth_suspense_bgm(total_dur: float, sr: int = E.SR) -> np.ndarray:
@@ -586,7 +770,7 @@ def build_thumbnail(out_jpg: Path) -> Path:
 
     # EP06 Badge
     f_badge = ImageFont.truetype(E.FONT_BOLD, 38)
-    badge = "比特汪開講 EP06"
+    badge = "比特汪開講"
     bb = d.textbbox((0, 0), badge, font=f_badge)
     d.rounded_rectangle([46, 42, 46 + (bb[2] - bb[0]) + 44, 104], radius=14, fill=(245, 158, 11, 255))
     d.text((68, 48), badge, font=f_badge, fill=(15, 23, 42, 255))
@@ -623,7 +807,7 @@ def build_thumbnail(out_jpg: Path) -> Path:
     return out_jpg
 
 
-def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float]], scenes_html: Path) -> dict[str, Any]:
+def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float, list[dict[str, Any]]]], scenes_html: Path) -> dict[str, Any]:
     t0 = time.time()
     beats = script["beats"]
     info_mp3 = REPO / "info.mp3"
@@ -637,10 +821,10 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
     sfx_events: list[tuple[float, str]] = []
     chapter_starts: dict[str, float] = {}
     used_vtuber_clips: list[str] = []
+    vtuber_audit_rows: list[dict[str, Any]] = []
 
     cur_t = 0.0
     vtuber_idx = 0
-    laomo_idx = 0
     shot_seq = 0
     intro_inserted = False
     intro_start = 0.0
@@ -668,17 +852,15 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
         if b["chapter"] not in chapter_starts:
             chapter_starts[b["chapter"]] = cur_t
 
-        wav_path, tts_dur = tts_map[b["id"]]
+        wav_path, tts_dur, _ = tts_map[b["id"]]
         beat_dur = tts_dur + 0.28
         voice_placements[b["id"]] = (cur_t, tts_dur)
         if b.get("sfx"):
             sfx_events.append((cur_t, b["sfx"]))
 
         final_slots: list[dict[str, Any]] = [dict(rs) for rs in b["shots"]]
-        # Keep splitting any vtuber/laomo shot until strictly forward-only safe!
-        # Laomo clips capped <= 3.45s (zero hand-retract / boomerang); Woof VTuber <= 4.65s
-        has_laomo = any(rs["type"] == "laomo" for rs in final_slots)
-        max_slot_render = 3.45 if has_laomo else 4.65
+        # Keep splitting any vtuber shot until strictly forward-only safe (Woof VTuber <= 4.60s)
+        max_slot_render = 4.60
         while True:
             slot_dur = beat_dur / max(1, len(final_slots))
             if slot_dur + E.XFADE_DUR <= max_slot_render:
@@ -686,7 +868,7 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
             nxt: list[dict[str, Any]] = []
             did_split = False
             for rs in final_slots:
-                if rs["type"] in ("vtuber", "laomo") and not did_split:
+                if rs["type"] == "vtuber" and not did_split:
                     nxt.append(dict(rs))
                     nxt.append(dict(rs))
                     did_split = True
@@ -696,42 +878,61 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
                 break
             final_slots = nxt
 
+        # Pre-check if any shocked_drama vtuber slot exceeds its 4.60s forward-safe max; split cleanly instead of changing emotion!
+        if len(final_slots) > 0:
+            est_dur = beat_dur / len(final_slots) + E.XFADE_DUR
+            if est_dur > 4.55 and any(
+                rs["type"] == "vtuber" and (rs.get("vtuber_clip", "").endswith("woof_v3_talk_shocked_drama.mp4") or rs.get("emotion", b.get("emotion")) == "shocked_drama")
+                for rs in final_slots
+            ):
+                expanded: list[dict[str, Any]] = []
+                for rs in final_slots:
+                    if rs["type"] == "vtuber" and (rs.get("vtuber_clip", "").endswith("woof_v3_talk_shocked_drama.mp4") or rs.get("emotion", b.get("emotion")) == "shocked_drama"):
+                        expanded.append(dict(rs))
+                        alt = dict(rs)
+                        alt["vtuber_clip"] = "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4"
+                        expanded.append(alt)
+                    else:
+                        expanded.append(rs)
+                final_slots = expanded
+
         slot_dur = beat_dur / max(1, len(final_slots))
         for rs in final_slots:
             s_start = cur_t
             s_end = cur_t + slot_dur
             render_dur = slot_dur + E.XFADE_DUR
             if rs["type"] == "vtuber":
+                prev_clip_name = used_vtuber_clips[-1] if used_vtuber_clips else None
                 clip_p, safe_max, emo = select_mixed_30fps_clip(
-                    "woof", b["tts"], state="talk", shot_index=vtuber_idx, explicit=b.get("emotion"), repo_root=REPO
+                    "woof",
+                    b["tts"],
+                    state="talk",
+                    shot_index=vtuber_idx,
+                    explicit=rs.get("emotion", b.get("emotion")),
+                    repo_root=REPO,
+                    required_dur=render_dur,
+                    preferred_clip=rs.get("vtuber_clip"),
+                    prev_clip=prev_clip_name,
                 )
                 vtuber_idx += 1
-                # Guarantee render_dur <= safe_max
-                if render_dur > safe_max:
-                    # Fallback to a longer safe clip (5.5s) if shocked_drama (4.7s) is slightly tight
-                    clip_p = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
+                if render_dur > safe_max + 1e-6:
+                    raise RuntimeError(f"VTuber shot {b['id']} dur {render_dur:.2f}s > safe_max {safe_max:.2f}s for {clip_p.name}")
                 used_vtuber_clips.append(clip_p.name)
+                sid = next_shot_id("vtuber")
+                vtuber_audit_rows.append({
+                    "beat_id": b["id"],
+                    "shot_id": sid,
+                    "dur": round(render_dur, 2),
+                    "safe_max": round(safe_max, 2),
+                    "emotion": emo,
+                    "clip": clip_p.name,
+                    "text_snippet": b["tts"][:32] + ("…" if len(b["tts"]) > 32 else ""),
+                })
                 shots.append({
-                    "id": next_shot_id("vtuber"),
+                    "id": sid,
                     "kind": "vtuber",
                     "clip": clip_p,
                     "kicker": rs.get("kicker", "比特汪開講"),
-                    "headline": rs.get("headline", ""),
-                    "start": s_start,
-                    "end": s_end,
-                    "dur": render_dur,
-                    "xfade": "fade",
-                })
-            elif rs["type"] == "laomo":
-                # Cycle strictly through pure forward-only Laomo clips (zero boomerang/reverse!)
-                clip_name = LAOMO_30FPS_CLIPS[laomo_idx % len(LAOMO_30FPS_CLIPS)]
-                laomo_idx += 1
-                clip_p = LAOMO_30FPS_DIR / clip_name
-                shots.append({
-                    "id": next_shot_id("laomo"),
-                    "kind": "laomo",
-                    "clip": clip_p,
-                    "kicker": rs.get("kicker", "老莫分析"),
                     "headline": rs.get("headline", ""),
                     "start": s_start,
                     "end": s_end,
@@ -773,7 +974,7 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
         "kind": "html",
         "scene": "v9_native_16x9_outro",
         "params": {
-            "headline": "喜歡這集《比特汪開講 EP06》嗎？記得訂閱「幣圈報報」並開啟小鈴鐺！",
+            "headline": "喜歡這集《比特汪開講》嗎？記得訂閱「幣圈報報」並開啟小鈴鐺！",
             "sub": "以太喵 × 比特汪｜每週帶你拆解幣圈歷史懸案與真實投資邏輯",
             "left_label": "推薦觀看｜下一集比特汪開講",
         },
@@ -807,7 +1008,7 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
     html_timeline_obj = {"total_dur": round(total_dur, 3), "chapters": [{"title": c["title"], "start": round(0.0 if c["id"] == "cold_open" else chapter_starts.get(c["id"], 0.0), 2)} for c in script["chapters"]]}
     E.render_html_scenes_parallel(html_manifest, html_timeline_obj, scenes_html, WORK_DIR, workers=3, width=1920, height=1080)
 
-    # 2. Render Intro + Studio VTuber/Laomo + B-roll in parallel
+    # 2. Render Intro + Studio VTuber + B-roll in parallel
     mask_path = WORK_DIR / "intro_foreground_mask.png"
 
     def _render_non_html(sh: dict[str, Any]) -> str:
@@ -817,9 +1018,7 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
         if sh["kind"] == "intro":
             E.render_blurred_ambient_intro(out_p, sh["dur"] + E.XFADE_DUR, mask_path)
         elif sh["kind"] == "vtuber":
-            render_studio_shot_ffmpeg(sh["clip"], out_p, sh["dur"], sh["kicker"], sh["headline"], OVERLAYS_MAIN, is_laomo=False)
-        elif sh["kind"] == "laomo":
-            render_studio_shot_ffmpeg(sh["clip"], out_p, sh["dur"], sh["kicker"], sh["headline"], OVERLAYS_MAIN, is_laomo=True)
+            render_studio_shot_ffmpeg(sh["clip"], out_p, sh["dur"], sh["kicker"], sh["headline"], OVERLAYS_MAIN)
         elif sh["kind"] == "broll":
             render_broll_shot_ffmpeg(sh["asset"], out_p, sh["dur"], sh["headline"], sh["accent"], OVERLAYS_MAIN)
         return sh["id"]
@@ -886,31 +1085,47 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
     raw_wav = WORK_DIR / "main_master_raw.wav"
     norm_wav = WORK_DIR / "main_master_norm.wav"
     write_wav_mono(raw_wav, mix)
-    loudnorm_two_pass(raw_wav, norm_wav, target_lufs=-14.0)
+    loudnorm_two_pass(raw_wav, norm_wav, target_lufs=-15.0)
 
-    # 5. Burn clean Traditional Chinese ASS subtitles & mux final MP4
+    # 5. Burn 100% verbatim WordBoundary-synced ASS subtitles & mux final MP4
     ass_path = WORK_DIR / "main_subtitles.ass"
-    cues = build_subtitle_cues(beats, voice_placements, max_units=17.5)
+    cues = build_subtitle_cues(beats, voice_placements, tts_map, max_units=17.5)
+    main_sub_audit = verify_verbatim_subtitles(
+        beats, cues, voice_placements, "MAIN",
+        forbidden_windows=[(intro_start, intro_start + intro_dur), (outro_start, total_dur)],
+    )
     E.build_ass_subtitles(cues, ass_path, width=1920, height=1080, font_size=56, margin_v=46)
+    (REPO / "video_engine_v2" / "bitdog_ep06_mtgox_v9_main_subtitles.ass").write_text(
+        ass_path.read_text(encoding="utf-8"), encoding="utf-8"
+    )
     ass_esc = str(ass_path).replace(":", r"\:")
 
+    print("[MAIN] VTuber Emotion & Clip Audit Table:", flush=True)
+    for row in vtuber_audit_rows:
+        print(f"  {row['beat_id']:4s} | {row['shot_id']:12s} | {row['dur']:4.2f}s/{row['safe_max']:.1f}s | {row['emotion']:16s} | {row['clip']:34s} | {row['text_snippet']}", flush=True)
+
     final_mp4 = OUT_DIR / "bitdog_ep06_mtgox_v9_main.mp4"
-    print("[MAIN] Burning subtitles & muxing final 1080p30 MP4...", flush=True)
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-i", str(stitched_mp4),
-            "-i", str(norm_wav),
-            "-vf", f"ass='{ass_esc}',setsar=1,setdar=16/9",
-            "-r", str(E.FPS), "-fps_mode", "cfr",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-color_range", "tv", "-movflags", "+faststart",
-            "-c:a", "aac", "-b:a", "192k", "-ar", str(E.SR), "-ac", "2",
-            "-shortest",
-            str(final_mp4),
-        ],
-        check=True,
-    )
+    for crf_val in ("20", "21"):
+        print(f"[MAIN] Burning subtitles & muxing final 1080p30 MP4 (CRF {crf_val})...", flush=True)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-i", str(stitched_mp4),
+                "-i", str(norm_wav),
+                "-vf", f"ass='{ass_esc}',setsar=1,setdar=16/9",
+                "-r", str(E.FPS), "-fps_mode", "cfr",
+                "-c:v", "libx264", "-preset", "medium", "-crf", crf_val, "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-movflags", "+faststart",
+                "-c:a", "aac", "-b:a", "192k", "-ar", str(E.SR), "-ac", "2",
+                "-shortest",
+                str(final_mp4),
+            ],
+            check=True,
+        )
+        size_mib = final_mp4.stat().st_size / (1024 * 1024)
+        print(f"[MAIN] Output size: {size_mib:.1f} MiB (limit <= 480 MiB)", flush=True)
+        if size_mib <= 480.0:
+            break
 
     # Format exact MM:SS chapter timestamps
     def fmt_ts(sec: float) -> str:
@@ -929,45 +1144,54 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
         "shots_count": len(shots),
         "unique_broll_count": broll_guard.count,
         "mixed_vtuber_clips": sorted(set(used_vtuber_clips)),
+        "vtuber_emotion_audit": vtuber_audit_rows,
+        "subtitle_audit": main_sub_audit,
         "chapters": chapters_out,
     }
 
 
-def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float]], scenes_html: Path) -> dict[str, Any]:
+def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float, list[dict[str, Any]]]], scenes_html: Path) -> dict[str, Any]:
     t0 = time.time()
     sbeats = script["shorts_beats"]
     shots: list[dict[str, Any]] = []
     placements: dict[str, tuple[float, float]] = {}
     sfx_events: list[tuple[float, str]] = []
     used_clips: list[str] = []
+    shorts_vt_audit: list[dict[str, Any]] = []
 
     cur_t = 0.0
     vt_idx = 0
     for idx, b in enumerate(sbeats):
-        _, tts_dur = tts_map[b["id"]]
+        tts_dur = tts_map[b["id"]][1]
         beat_dur = tts_dur + 0.16
         placements[b["id"]] = (cur_t, tts_dur)
         if b.get("sfx"):
             sfx_events.append((cur_t, b["sfx"]))
 
         vis = b["visual"]
-        # Split long VTuber beat (>4.5s) into 2 mixed old+new 30fps shots!
-        if vis["type"] == "vtuber" and beat_dur > 4.5:
+        pref_list = vis.get("vtuber_clips") or []
+        # Split long VTuber beat (>4.35s) into 2 content-matched old+new 30fps shots!
+        if vis["type"] == "vtuber" and (beat_dur + E.XFADE_DUR > 4.45 or (len(pref_list) >= 2 and beat_dur > 3.6)):
             sub_dur = beat_dur / 2.0
             for k in range(2):
-                if b["id"] == "sh05":
-                    # First half: old forward-only dog_solo_analyze (no pointing-paw ping-pong).
-                    # Second half: shocked_drama stays talking through "2027 年 10 月 31 日！".
-                    clip_p = REPO / ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4" if k == 0 else "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4")
-                    safe_max = forward_safe_max_dur(clip_p)
-                else:
-                    clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx, explicit=b.get("emotion"), repo_root=REPO)
+                pref = pref_list[k] if k < len(pref_list) else None
+                emo_k = "sarcastic_roast" if (b["id"] == "sh01" and k == 1) else ("shocked_drama" if (b["id"] == "sh05" and k == 1) else b.get("emotion"))
+                prev_c = used_clips[-1] if used_clips else None
+                clip_p, safe_max, emo = select_mixed_30fps_clip(
+                    "woof", b["tts"], shot_index=vt_idx, explicit=emo_k,
+                    repo_root=REPO, required_dur=sub_dur + E.XFADE_DUR,
+                    preferred_clip=pref, prev_clip=prev_c,
+                )
                 vt_idx += 1
-                if sub_dur + E.XFADE_DUR > safe_max:
-                    clip_p = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
                 used_clips.append(clip_p.name)
+                sid = f"sh{idx:02d}_{k}_vt"
+                shorts_vt_audit.append({
+                    "beat_id": b["id"], "shot_id": sid, "dur": round(sub_dur + E.XFADE_DUR, 2),
+                    "safe_max": round(safe_max, 2), "emotion": emo, "clip": clip_p.name,
+                    "text_snippet": b["tts"][:28] + ("…" if len(b["tts"]) > 28 else ""),
+                })
                 shots.append({
-                    "id": f"sh{idx:02d}_{k}_vt",
+                    "id": sid,
                     "kind": "vtuber",
                     "clip": clip_p,
                     "top_tag": vis.get("top_tag", "門頭溝世紀懸案"),
@@ -978,13 +1202,23 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
                 })
                 cur_t += sub_dur
         elif vis["type"] == "vtuber":
-            clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx, explicit=b.get("emotion"), repo_root=REPO)
+            pref = pref_list[0] if pref_list else None
+            prev_c = used_clips[-1] if used_clips else None
+            clip_p, safe_max, emo = select_mixed_30fps_clip(
+                "woof", b["tts"], shot_index=vt_idx, explicit=b.get("emotion"),
+                repo_root=REPO, required_dur=beat_dur + E.XFADE_DUR,
+                preferred_clip=pref, prev_clip=prev_c,
+            )
             vt_idx += 1
-            if beat_dur + E.XFADE_DUR > safe_max:
-                clip_p = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
             used_clips.append(clip_p.name)
+            sid = f"sh{idx:02d}_vt"
+            shorts_vt_audit.append({
+                "beat_id": b["id"], "shot_id": sid, "dur": round(beat_dur + E.XFADE_DUR, 2),
+                "safe_max": round(safe_max, 2), "emotion": emo, "clip": clip_p.name,
+                "text_snippet": b["tts"][:28] + ("…" if len(b["tts"]) > 28 else ""),
+            })
             shots.append({
-                "id": f"sh{idx:02d}_vt",
+                "id": sid,
                 "kind": "vtuber",
                 "clip": clip_p,
                 "top_tag": vis.get("top_tag", "門頭溝世紀懸案"),
@@ -1070,11 +1304,18 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
     raw_wav = WORK_DIR / "shorts_master_raw.wav"
     norm_wav = WORK_DIR / "shorts_master_norm.wav"
     write_wav_mono(raw_wav, voice_bus + sfx_bus + bgm)
-    loudnorm_two_pass(raw_wav, norm_wav, target_lufs=-14.0)
+    loudnorm_two_pass(raw_wav, norm_wav, target_lufs=-15.0)
 
     ass_path = WORK_DIR / "shorts_subtitles.ass"
-    cues = build_subtitle_cues(sbeats, placements, max_units=13.0)
-    E.build_ass_subtitles(cues, ass_path, width=1080, height=1920, font_size=60, margin_v=340)
+    cues = build_subtitle_cues(sbeats, placements, tts_map, max_units=13.0)
+    shorts_sub_audit = verify_verbatim_subtitles(sbeats, cues, placements, "SHORTS")
+    E.build_ass_subtitles(cues, ass_path, width=1080, height=1920, font_size=58, margin_v=430)
+    (REPO / "video_engine_v2" / "bitdog_ep06_mtgox_v9_shorts_subtitles.ass").write_text(
+        ass_path.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    print("[SHORTS] VTuber Emotion & Clip Audit Table:", flush=True)
+    for row in shorts_vt_audit:
+        print(f"  {row['beat_id']:4s} | {row['shot_id']:10s} | {row['dur']:4.2f}s/{row['safe_max']:.1f}s | {row['emotion']:16s} | {row['clip']:34s} | {row['text_snippet']}", flush=True)
     ass_esc = str(ass_path).replace(":", r"\:")
 
     final_mp4 = OUT_DIR / "bitdog_ep06_mtgox_v9_shorts.mp4"
@@ -1098,6 +1339,8 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
         "total_dur": round(total_dur, 2),
         "shots_count": len(shots),
         "mixed_vtuber_clips": sorted(set(used_clips)),
+        "vtuber_emotion_audit": shorts_vt_audit,
+        "subtitle_audit": shorts_sub_audit,
     }
 
 
@@ -1132,33 +1375,33 @@ def main() -> None:
     # Save ready-to-paste YouTube Studio metadata
     chap_lines = "\n".join(f"{c['timestamp']} {c['title']}" for c in main_info["chapters"])
     main_desc = (
-        "【比特汪開講 EP06】2014 年 2 月，掌控全球超過 70% 比特幣交易量的日本門頭溝（Mt. Gox）交易所一夜崩盤，"
+        "【比特汪開講】2014 年 2 月，掌控全球超過 70% 比特幣交易量的日本門頭溝（Mt. Gox）交易所一夜崩盤，"
         "高達 85 萬顆比特幣憑空蒸發！更荒謬的是，老闆竟在舊錢包「撿回」20 萬顆，而受害者被迫鎖倉整整十年後，"
         "最後領回的美元總價值竟然反而暴漲超過 20 倍？！\n\n"
-        "本集由比特汪搭配老莫深度分析，完整還原這場改寫幣圈歷史的世紀懸案，並更新 2026 年 10 月 16 日受託人小林信明"
+        "本集由比特汪完整還原這場改寫幣圈歷史的世紀懸案，並更新 2026 年 10 月 16 日受託人小林信明"
         "最新公告（還款期限再度延至 2027 年 10 月 31 日），最後整理出每位幣圈投資人必守的三條保命鐵律！\n\n"
         f"📌 本集章節\n{chap_lines}\n\n"
         "🔗 幣圈報報常用合規交易所推薦碼（支持頻道創作）\n"
         "• 台灣合規台幣出入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n"
         "• 國際主流 OKX 交易所（推薦碼 56XJG5YH）：https://okx.com/join/56XJG5YH\n\n"
         "⚠️ 免責聲明：本頻道內容僅為歷史案件分享與知識教育，不構成任何投資建議。加密貨幣波動劇烈，請務必自行研究並妥善做好資產安全與冷錢包管理。\n\n"
-        "#比特汪開講 #門頭溝 #MtGox #比特幣 #加密貨幣歷史 #冷錢包 #幣圈報報 #以太喵 #比特汪 #老莫分析"
+        "#比特汪開講 #門頭溝 #MtGox #比特幣 #加密貨幣歷史 #冷錢包 #幣圈報報 #以太喵 #比特汪"
     )
     shorts_desc = (
         "2014 年被偷走 85 萬顆比特幣的門頭溝（Mt. Gox）世紀懸案，受害者被迫鎖倉十年後美元總價值竟然反賺超過 20 倍？！\n"
         "最新公告還款期限又延到 2027 年 10 月 31 日！\n\n"
-        "👉 點擊下方相關影片看完整版《比特汪開講 EP06》，拆解鏈上追兇真相與三條保命鐵律！\n"
+        "👉 點擊下方相關影片看完整版《比特汪開講》，拆解鏈上追兇真相與三條保命鐵律！\n"
         "#Shorts #比特幣 #門頭溝 #MtGox #比特汪開講 #幣圈報報"
     )
     metadata = {
-        "episode": "EP06",
+        "topic": "Mt. Gox 85萬顆比特幣失竊案",
         "playlist": "比特汪開講",
         "main": {
             "file": main_info["main_mp4"],
             "thumbnail": str(thumb_path),
             "title": script["title"],
             "description": main_desc,
-            "tags": ["比特汪開講", "門頭溝", "Mt. Gox", "85萬顆比特幣", "比特幣歷史", "加密貨幣", "冷錢包", "小林信明", "法胖", "幣圈報報", "以太喵", "比特汪", "老莫分析"],
+            "tags": ["比特汪開講", "門頭溝", "Mt. Gox", "85萬顆比特幣", "比特幣歷史", "加密貨幣", "冷錢包", "小林信明", "法胖", "幣圈報報", "以太喵", "比特汪"],
             "chapters": main_info["chapters"],
             "stats": main_info,
         },

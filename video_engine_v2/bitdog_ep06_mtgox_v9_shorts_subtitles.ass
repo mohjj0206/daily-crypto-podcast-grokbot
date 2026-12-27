@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H00120B08,&H90000000,-1,0,0,0,100,100,1,0,1,4.2,2.2,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.08,0:00:01.27,Default,,0,0,0,,曾經有一家交易所被
+Dialogue: 0,0:00:01.28,0:00:02.89,Default,,0,0,0,,偷走八十五萬顆比特幣，
+Dialogue: 0,0:00:02.90,0:00:03.91,Default,,0,0,0,,十年後受害者卻
+Dialogue: 0,0:00:03.91,0:00:05.16,Default,,0,0,0,,反過來哭著感謝駭客？！
+Dialogue: 0,0:00:06.33,0:00:07.29,Default,,0,0,0,,二零一四年，
+Dialogue: 0,0:00:07.30,0:00:09.07,Default,,0,0,0,,佔全球七成交易量的日本門頭溝
+Dialogue: 0,0:00:09.08,0:00:09.89,Default,,0,0,0,,突然破產，
+Dialogue: 0,0:00:09.90,0:00:11.38,Default,,0,0,0,,八十五萬顆比特幣一夜蒸發！
+Dialogue: 0,0:00:12.35,0:00:13.84,Default,,0,0,0,,結果老闆竟然在舊硬碟裡
+Dialogue: 0,0:00:13.85,0:00:14.95,Default,,0,0,0,,「撿回」二十萬顆，
+Dialogue: 0,0:00:14.96,0:00:16.13,Default,,0,0,0,,還整整打了十年官司才
+Dialogue: 0,0:00:16.14,0:00:16.89,Default,,0,0,0,,開始還幣！
+Dialogue: 0,0:00:17.91,0:00:19.50,Default,,0,0,0,,十年後幣價翻逾百倍，
+Dialogue: 0,0:00:19.51,0:00:21.24,Default,,0,0,0,,苦主就算只領回兩成幣數，
+Dialogue: 0,0:00:21.25,0:00:23.16,Default,,0,0,0,,折合美元反而大賺超過二十倍！
+Dialogue: 0,0:00:24.12,0:00:26.28,Default,,0,0,0,,更扯的是，受託人最新公告，
+Dialogue: 0,0:00:26.29,0:00:27.32,Default,,0,0,0,,還款期限又延到
+Dialogue: 0,0:00:27.33,0:00:28.45,Default,,0,0,0,,二零二七年十月！
+Dialogue: 0,0:00:29.46,0:00:31.27,Default,,0,0,0,,想看怎麼抓出俄籍真兇和三條
+Dialogue: 0,0:00:31.28,0:00:31.95,Default,,0,0,0,,保命鐵律？
+Dialogue: 0,0:00:32.64,0:00:34.63,Default,,0,0,0,,點下方相關影片看完整版，
+Dialogue: 0,0:00:34.64,0:00:35.85,Default,,0,0,0,,記得訂閱幣圈報報！
