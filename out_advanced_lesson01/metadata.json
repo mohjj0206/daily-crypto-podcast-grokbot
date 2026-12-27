@@ -1,0 +1,216 @@
+{
+  "episode_id": "advanced_lesson01",
+  "series": "幣圈進階 10 堂課",
+  "lesson": "第 1 堂",
+  "playlist": "幣圈進階10堂課",
+  "playlist_note": "新系列首播；若頻道尚未建立「幣圈進階10堂課」播放清單，上傳時再建立。本次未上傳。",
+  "visibility": "unlisted",
+  "uploaded": false,
+  "voices": {
+    "cat": {
+      "name": "以太喵",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+8%",
+      "engine": "Azure Speech zh-TW 48kHz"
+    },
+    "dog": {
+      "name": "比特汪",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+8%",
+      "engine": "Azure Speech zh-TW 48kHz"
+    }
+  },
+  "main": {
+    "title": "看懂委託簿、限價／市價／止損單與手續費陷阱｜幣圈進階 10 堂課 第 1 堂",
+    "description": "按下「市價買入」的那一秒，成交價真的就是你畫面上看到的那個價格嗎？\n《幣圈進階 10 堂課》第 1 堂，以太喵 × 比特汪帶你看懂現貨下單：委託簿、市價單與滑價、限價單與 Maker／Taker 手續費，以及止損限價單和止損市價單的差別。\n\n本堂重點：\n✅ 委託簿實戰判讀：買盤 Bids（綠）、賣盤 Asks（紅）、買賣價差 Spread、深度 Depth 與流動性牆\n✅ 市價單與滑價：為什麼一鍵買入在深度薄或急漲急跌時，會一路吃穿多檔價格\n✅ 限價單與 Maker／Taker 手續費：掛單與吃單的差別，以及 Post-Only（只做 Maker）\n✅ 止損限價單 vs 止損市價單：觸發價與委託價的差別，為什麼急跌插針時可能觸發卻沒成交\n✅ 現貨下單實戰檢查清單：4 步驟\n\n影片中的 BTC/USDT 價格、數量與手續費，皆為教學示範假設或教學示範費率，實際價格與費率請依各交易所當下畫面與公告為準。\n\n📌 本集章節時間軸：\n00:00 開場：按下「市價買入」，成交價真的是你看到的價格嗎？\n00:59 第一段：委託簿實戰判讀——買盤、賣盤、價差、深度與流動性牆\n03:17 第二段：市價單與滑價真相——一鍵買入為什麼會吃穿多檔價格\n05:39 第三段：限價單與 Maker／Taker 手續費陷阱、Post-Only\n08:32 第四段：止損限價單 vs 止損市價單——觸發價與委託價的差別\n10:53 第五段：現貨下單實戰檢查清單（4 步驟）\n\n━━━━━━━━━━━━━━━━━━━━━━\n🔥 幣圈報報專屬安全開戶連結（支援繁體中文）\n👉 台灣合法合規台幣入金首選｜MAX 交易所（推薦碼 31497255）：\nhttps://max.maicoin.com/signup?r=31497255\n👉 全球頂級流動性交易所｜OKX 歐易（推薦碼 56XJG5YH）：\nhttps://www.okx.com/join/56XJG5YH\n━━━━━━━━━━━━━━━━━━━━━━\n\n⚠️ 免責聲明：本頻道所有內容皆為加密貨幣知識與操作觀念分享，不構成任何投資建議。加密貨幣市場波動劇烈，投資前請務必獨立思考並評估自身風險承受能力。\n\n#幣圈進階10堂課 #委託簿 #限價單 #市價單 #止損單 #滑價 #Maker #Taker #比特幣 #幣圈報報 #以太喵 #比特汪",
+    "tags": [
+      "幣圈進階10堂課",
+      "委託簿",
+      "Order Book",
+      "限價單",
+      "市價單",
+      "止損單",
+      "止損限價單",
+      "滑價",
+      "Maker",
+      "Taker",
+      "Post-Only",
+      "手續費",
+      "比特幣",
+      "現貨",
+      "幣圈報報",
+      "以太喵",
+      "比特汪"
+    ],
+    "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/thumbnail.jpg",
+    "chapters": [
+      "00:00 開場：按下「市價買入」，成交價真的是你看到的價格嗎？",
+      "00:59 第一段：委託簿實戰判讀——買盤、賣盤、價差、深度與流動性牆",
+      "03:17 第二段：市價單與滑價真相——一鍵買入為什麼會吃穿多檔價格",
+      "05:39 第三段：限價單與 Maker／Taker 手續費陷阱、Post-Only",
+      "08:32 第四段：止損限價單 vs 止損市價單——觸發價與委託價的差別",
+      "10:53 第五段：現貨下單實戰檢查清單（4 步驟）"
+    ],
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/advanced_lesson01_main.mp4",
+    "duration_s": 754.33,
+    "size_mib": 150.06,
+    "lufs": -14.0,
+    "intro_start_s": 54.1,
+    "outro_start_s": 742.32,
+    "chapter_starts": {
+      "cold_open": 0.0,
+      "ch1": 59.293063,
+      "ch2": 196.5182079999999,
+      "ch3": 339.2585419999997,
+      "ch4": 512.3926899999993,
+      "ch5": 652.6311269999997
+    },
+    "broll_unique_count": 12,
+    "subtitle_audit": {
+      "label": "MAIN",
+      "chars": 3840,
+      "cues": 360,
+      "verbatim_match_pct": 100.0
+    },
+    "animation_report": {
+      "total_vtuber_shots": 119,
+      "unique_clips_used": 23,
+      "unique_clip_names": [
+        "c11_duo_dog_serious_30fps.mp4",
+        "cat_solo_curious.mp4",
+        "cat_solo_emphasize.mp4",
+        "cat_solo_explain.mp4",
+        "cat_solo_roast.mp4",
+        "clip01_cat_welcome_dog_nod.mp4",
+        "clip02_dog_roast_cat_laugh.mp4",
+        "clip04_cat_point_explain_dog_think.mp4",
+        "clip05_dog_hype_cat_wink.mp4",
+        "dog_solo_analyze.mp4",
+        "dog_solo_deadpan.mp4",
+        "dog_solo_deadpan_mci30.mp4",
+        "dog_solo_excited.mp4",
+        "dual_cat_talks_explain.mp4",
+        "dual_cat_talks_roast.mp4",
+        "dual_cat_talks_serious.mp4",
+        "dual_dog_talks_excited.mp4",
+        "dual_dog_talks_explain.mp4",
+        "meow_v3_talk_excited.mp4",
+        "meow_v3_talk_serious_warning.mp4",
+        "woof_v3_talk_cheerful_laugh.mp4",
+        "woof_v3_talk_confident.mp4",
+        "woof_v3_talk_serious_analysis.mp4"
+      ],
+      "consecutive_repeats": 0,
+      "framing_distribution": {
+        "solo": 58,
+        "dual": 61
+      },
+      "listener_reactions": {
+        "dog_react": 7,
+        "cat_react": 6,
+        "dog_nod": 1,
+        "dog_think": 12,
+        "cat_wink": 2,
+        "dog_listen": 9,
+        "cat_listen": 13,
+        "cat_laugh": 6,
+        "dog_serious": 5
+      },
+      "emotion_distribution": {
+        "roast_sarcasm": 13,
+        "data_reveal": 19,
+        "excitement_hype": 3,
+        "deep_explain": 68,
+        "subscribe_cta": 2,
+        "warning_skepticism": 10,
+        "welcome_opening": 4
+      }
+    },
+    "duration_hms": "12:34",
+    "size_bytes": 157353570,
+    "true_peak_dbfs": -2.5,
+    "resolution": "1920x1080",
+    "fps": 30
+  },
+  "shorts": {
+    "title": "按「市價買入」其實一直在多付隱形學費？看懂委託簿、滑價與 Maker/Taker 手續費差｜幣圈進階 10 堂課 #Shorts",
+    "description": "按「市價買入」，其實一直在多付隱形學費？\n點擊下方關聯影片，觀看約 13 分鐘完整版《幣圈進階 10 堂課》第 1 堂：看懂委託簿、限價／市價／止損單與手續費陷阱！\n\n👉 台灣合法台幣入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n👉 全球頂級交易所 OKX（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#幣圈進階10堂課 #委託簿 #滑價 #比特幣 #幣圈報報 #Shorts",
+    "duration_wording": "Shorts 約 39 秒；完整版約 13 分鐘",
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/advanced_lesson01_shorts.mp4",
+    "duration_s": 38.6,
+    "size_mib": 5.72,
+    "lufs": -14.0,
+    "subtitle_audit": {
+      "label": "SHORTS",
+      "chars": 180,
+      "cues": 17,
+      "verbatim_match_pct": 100.0
+    },
+    "animation_report": {
+      "total_vtuber_shots": 0,
+      "unique_clips_used": 0,
+      "unique_clip_names": [],
+      "consecutive_repeats": 0,
+      "framing_distribution": {
+        "solo": 0,
+        "dual": 0
+      },
+      "listener_reactions": {},
+      "emotion_distribution": {}
+    },
+    "size_bytes": 5994422,
+    "true_peak_dbfs": -2.5,
+    "resolution": "1080x1920",
+    "fps": 30
+  },
+  "qa_frames": [
+    "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/qa/qa_main_intro.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/qa/qa_main_pyramid.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/qa/qa_main_timeline_or_vtuber.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/qa/qa_main_outro.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_advanced_lesson01/qa/qa_shorts_endcard.jpg"
+  ],
+  "elapsed_s": 634.5,
+  "review_reel": {
+    "file": "out_advanced_lesson01/review_reel.mp4",
+    "duration_s": 36.2,
+    "note": "30–40s highlights: fixed intro, live order book, documentary B-roll, VTuber banter, fee comparison, outro. Cuts follow sentence boundaries.",
+    "segments": [
+      {
+        "name": "fixed_intro",
+        "start_s": 54.05,
+        "end_s": 59.22
+      },
+      {
+        "name": "orderbook",
+        "start_s": 68.32,
+        "end_s": 73.32
+      },
+      {
+        "name": "documentary_broll",
+        "start_s": 42.92,
+        "end_s": 48.95
+      },
+      {
+        "name": "vtuber_banter",
+        "start_s": 332.85,
+        "end_s": 338.38
+      },
+      {
+        "name": "fee_comparison",
+        "start_s": 427.72,
+        "end_s": 431.05
+      },
+      {
+        "name": "outro",
+        "start_s": 742.2,
+        "end_s": 754.33
+      }
+    ],
+    "lufs": -14.7
+  },
+  "qa_sheets": {
+    "main": "out_advanced_lesson01/qa_main_sheet.jpg",
+    "shorts": "out_advanced_lesson01/qa_shorts_strip.jpg"
+  }
+}

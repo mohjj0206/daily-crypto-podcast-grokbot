@@ -1,0 +1,32 @@
+[Script Info]
+Title: Book Deep Dive Layered Money Shorts
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortSub,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,72,72,410,1
+Style: EndCardSub,Noto Sans CJK TC,48,&H00FEF08A,&H0000FFFF,&H0008111E,&HD807111C,-1,0,0,0,100,100,1,0,3,3,0,2,88,88,335,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.63,ShortSub,,0,0,0,,按「市價買入」，
+Dialogue: 0,0:00:01.64,0:00:03.54,ShortSub,,0,0,0,,其實一直在多付隱形學費？
+Dialogue: 0,0:00:04.36,0:00:07.05,ShortSub,,0,0,0,,市價單會從最佳賣價開始往上吃，
+Dialogue: 0,0:00:07.06,0:00:08.30,ShortSub,,0,0,0,,深度薄就容易買貴。
+Dialogue: 0,0:00:09.30,0:00:11.07,ShortSub,,0,0,0,,教學示範假設裡，
+Dialogue: 0,0:00:11.08,0:00:13.09,ShortSub,,0,0,0,,平均成交價比最佳賣價高了
+Dialogue: 0,0:00:13.10,0:00:14.34,ShortSub,,0,0,0,,大約 34.8 USDT，
+Dialogue: 0,0:00:15.28,0:00:16.14,ShortSub,,0,0,0,,這就是滑價。
+Dialogue: 0,0:00:16.92,0:00:18.69,ShortSub,,0,0,0,,限價單沒立刻成交，
+Dialogue: 0,0:00:18.70,0:00:19.62,ShortSub,,0,0,0,,通常是掛單 Maker；
+Dialogue: 0,0:00:20.00,0:00:21.27,ShortSub,,0,0,0,,直接吃掉對手單，
+Dialogue: 0,0:00:21.28,0:00:22.02,ShortSub,,0,0,0,,就是吃單 Taker。
+Dialogue: 0,0:00:23.07,0:00:24.92,ShortSub,,0,0,0,,教學示範費率中，
+Dialogue: 0,0:00:24.93,0:00:26.65,ShortSub,,0,0,0,,Maker 大約 0.08%，
+Dialogue: 0,0:00:27.07,0:00:30.03,ShortSub,,0,0,0,,Taker 大約 0.10% 到 0.15%。
+Dialogue: 0,0:00:30.92,0:00:32.84,EndCardSub,,0,0,0,,完整說明在下方關聯影片，
+Dialogue: 0,0:00:33.24,0:00:34.48,EndCardSub,,0,0,0,,歡迎訂閱幣圈報報！

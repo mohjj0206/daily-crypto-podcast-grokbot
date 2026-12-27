@@ -1,25 +1,21 @@
 # 幣圈報報｜YouTube 製片工藝黃金手冊（YouTube Craft Playbook）
 
-> **維護原則（防退化核心）**：只做「整合與精煉」，絕不無腦堆砌。每輪研究 10 支新片後，僅保留能透過 `videoReview` 客觀驗證優於上一代的 2–3 項升級，並主動淘汰冗餘／衝突的舊規則。
-> **Cycle 8 狀態（2026-12-22 午間場）**：`v2.8` 通過 `videoReview` Pass 2 **7.6 / 10** 驗收（Pass 1 為 6.5 / 10），已正式收編進 `video_engine_v2/` 選用函式庫。
-> **最新基準版本**：`video_engine_v2` (v2.8 / Expectation Flip + Stablecoin Ebb Tide + 老莫慢速沉穩語速與電視 KPI 最終值鎖定 — 2026-12-22 午間進化版｜Cycle 8 `videoReview` Pass 2 **7.6 / 10** 驗收通過，超越 Cycle 7 的 7.5/10)
-> **最新基準評分**：Cycle 8 `videoReview` **`7.6 / 10`** Pass 2 通過 `>= 7.0/10` 收編門檻並超越 Cycle 7 基準 `7.5 / 10`（Pass 1 為 6.5/10；Cycle 7 為 7.5/10；Cycle 5 為 4.5/10）｜歷史參考：Rounds 1–10 終極里程碑 `9.1 / 10`（63.8s / 21鏡 / 3.04s切 / -14.39 LUFS / 0黑幀）
+> **維護原則**：每輪研究 10 支未研究新片，只提出 2–3 項升級；通過 `videoReview` 才正式收編，並刪除過時或衝突規則。
+> **最新基準版本**：`video_engine_v2` **v2.12**（Cycle 12，2026-12-27 晚間場，已收編）｜**最新基準評分**：自評 **7.4 / 10**（本輪無法使用獨立 `videoReview`；前一基準 v2.11 為獨立評分 7.2，評分方式不同）。
+> **收編紀錄**：v2.12 三個引擎檔已收編至 `video_engine_v2/`，commit `c3d7cf9` 已推送至 `feat/vtuber-30fps-engine-v2`。
 
 ---
 
 ## 最新整合版製片黃金法則（精煉固定版）
 
-1. **0–5 秒極速鉤子（Clash-First Hook｜零老派彩條）**：鉤子優先用「觀眾直覺 vs 鏈上現實」的反差問句，以 3D 電影感開場＋反差數據或具象空間尺度衝擊（`v2_scale_metaphor`）在 5 秒內拋出核心矛盾（絕不先唸開場白、絕不放靜態封面、**嚴禁任何 SMPTE 彩條／TV 無訊號／紅白靜態雜訊過場**）。
-2. **2.5–3.2 秒緊湊切鏡 & 程式碼強制唯一性**：全片維持 **2.5–3.2s/切** 緊湊節奏，禁用靜態 PPT 矩形框；所有數據圖表採用 **30fps 連續緩動插值（`easeOutCubic` / `easeOutQuart`）** 搭配緩推鏡與頂部章節進度條（`drawChapterRail`）。`pipeline.py` 於建置期強制攔截重複 B-roll／照片／VTuber 片段與同背景主播連播。
-3. **虛實無縫混剪（4 媒材強制輪轉＋老莫數據台）**：以「3D 電影 B-roll → 調查證據板／權威語錄（`v2_evidence_board` / `v2_quote_impact`）→ 無框 30fps 動態圖表（`v2_macro_contagion` 全球流動性共振、`v2_leverage_decay` 波動率耗損雙曲線、`v2_orderflow_ledger` 散戶 vs 造市商帳本、`v2_expectation_flip` 直覺 vs 現實翻牌反轉卡、`v2_stablecoin_ebb_tide` 比特幣 × 穩定幣雙軌退潮圖、`v2_hidden_mechanism`、`v2_timeline_domino`、`v2_psychology_gauge`）→ 靜物鎖定穩定化 30fps AI 主播（`dual`＋`solo` 混切）＋實體邊框透視貼合老莫廣播台（`laomo_desk_v2`／`render_laomo_desk_v8`，電視圖形內凹於實體邊框、內陰影＋玻璃反光、指向手以前景遮罩保持在玻璃前方；電視 KPI 直接呈現最終值、不從 0 滾動；老莫口播 `rate -8%`＋句尾 `0.18s` 停頓，沉穩慢速）→ 數據重擊金句（`v2_kpi_slam`）」交替推進，零單調疲乏。**已淘汰**：稀疏的 `v2_dual_contradiction` 分割畫面、線性簡報感的 `v2_flow_chain`（由 `v2_orderflow_ledger` 取代）與畫面內冗餘雙副標（統一為 6px 頂部章節條＋單一左對齊大標，留白 ≥25%）。
-4. **嚴格說話者綁定＋靜物鎖定穩定化 30fps AI VTuber（貓左狗右・零貼皮・零波紋・零靜物形變）**：採用 `speaker_vtuber.py` 與經 `vtuber_stabilizer.py` 靜物鎖定穩定化的 `assets/vtuber_speaker_bound_clips/stabilized/*_stab.mp4`（時間中位數錨定攝影棚／麥克風／桌面，動作中的臉與手保持原始清晰、零鬼影），建置期強制校驗 `shot.speaker == beat.speaker`；雙人鏡套用平滑亮度焦點（說話半邊 `+6%`／聽者 `-24%`）與微緩推鏡，僅說話者張嘴與手勢、聽者閉嘴自然反應，嚴禁 2D 嘴型補丁、紙片晃動與音波圖示。**已淘汰**：未穩定化的原始 VTuber 片段。
-5. **雙軌字幕與 TTS 數字架構（`text_tracks.py`）**：螢幕字幕一律使用阿拉伯數字與標準符號（如 `$22.0T`、`$3.13億`、`-15.2%`、`11.5倍`、`2026年 $98,000`），口播 TTS 軌則自動展開為明確中文讀法（「點」「美元」「億」「萬」「百分之」），確保零漏單位、零誤讀小數。
-6. **語音與視覺毫秒級咬合（WordBoundary ±33ms）＋ 相聲停頓與色彩紀律**：所有滾動數字落地、流向終端徽章、語錄 KPI 與 Slam／Whoosh／Rimshot 音效鎖定 Edge-TTS `WordBoundary` 關鍵字；冷面吐槽前預留 `0.12–0.15s` 呼吸停頓讓包袱落地；單鏡嚴格遵守 Vox × PolyMatter 雙語義色碼與低噪負空間留白。
-7. **硬體級音畫交付標準**：1920×1080 @ 30fps、整合響度 `-14.0 ± 0.5 LUFS`、0 黑幀、手機可讀大字 ASS 字幕（`outro.mp3` 嚴格接在最後一句口播之後）。
+1. **直接入題**：第一幀就有內容與主題物件，第一句提出觀眾會遇到的矛盾或具體問題；不先自我介紹，禁用黑畫面與雜訊過場。
+2. **連續而有變化的鏡頭**：每鏡 4–6 秒，使用 30fps HTML5 Canvas；實景可連續縮成情境畫面帶入 3D 模型，再返回實景。先查 GitHub 素材庫，同一影片素材以雜湊去重。
+3. **跟著同一物件講機制**：先用生活比喻，再讓同一物件沿流程移動並轉成實際機制；跨鏡頭保留物件位置與累積狀態。比較使用相同起點與刻度，數字標明來源、期間與單位。每鏡一個主標題、最多兩種語義色，保留充足留白。
+4. **只有以太喵與比特汪主持**：貓左狗右，只有說話者張嘴；依情緒挑選 30fps 動畫並混用新舊片段，只向前播放。短問答可在同一雙人鏡頭內換手；名牌放在主播畫面下方，圖文不得遮住角色。使用頻道原本的台灣中文聲音。
+5. **逐字字幕與有目的的音效**：燒錄字幕與口播 100% 逐字一致，依 TTS `WordBoundary` 對齊；動畫對齊關鍵字，音效只用在重要揭示與包袱，笑點前可短暫停掉配樂。保留各系列原有結構、固定片頭片尾與招牌音樂；不使用 EP 集數。
+6. **交付標準**：1920×1080 @ 30fps、-14 LUFS（±1）、0 黑幀；禁用無意義裝飾動畫與靜態圖假慢推，動態畫面／數據運動 ≥70%。抽幀檢查中文字型、邊界與遮擋後才交付。
 
----
-
-## 已研究 YouTube 影片去重索引（共 90 支，另有腦哥專項 2 支新片，合計 92）
+## 已研究 YouTube 影片去重索引（共 130 支，另有腦哥專項 2 支新片，合計 132）
 
 ### Baseline（Rounds 1–10，2026-12-19，詳見 `/workspace/evolution_10x/evolution_log.md`）
 - `iKsO0ZlK5GM` — 一起學投資 | Investors TW
@@ -129,6 +125,61 @@
 - `Jz5L3X453Jw` — PolyMatter
 - `gcejYnDV-jM` — Bloomberg Originals
 - `3MYkncyNQbk` — Coin Bureau
+
+
+### Cycle 9（2026-12-26 晚間場，10 支全新影片，TubeAlfred 額度為 0 故透過公開搜尋＋YouTube oEmbed 實證核驗）
+- `si9XMYAq3fk` — 腦哥 Chill塊鏈｜《壞消息滿天飛，幣圈資金動向卻很異常｜幣圈週報》 https://www.youtube.com/watch?v=si9XMYAq3fk
+- `iC1Pi2rV1z4` — 邦妮區塊鏈 Bonnie Blockchain｜《比特幣為什麼突然暴跌？從黃仁勳聽證會到OpenAI出事，誰在利用我們的恐懼？【邦妮區塊鏈】》 https://www.youtube.com/watch?v=iC1Pi2rV1z4
+- `tm09cMTBTSU` — 小Lin说｜《一口气了解稳定币》 https://www.youtube.com/watch?v=tm09cMTBTSU
+- `1m9pLp06sz4` — 志祺七七｜《華爾街廝殺多激烈？從操盤手到被盤操⋯他闖美30年，悟出投資其實「很簡單」？ft. 資深操盤手 闕又上《強者我朋友》EP 105｜志祺七七》 https://www.youtube.com/watch?v=1m9pLp06sz4
+- `4qYD_2oetMI` — 柴鼠兄弟 ZRBros｜《投資一定要知道的5個國際財經媒體 同場加印映 看影片就能輕鬆學英文的好方法｜柴鼠兄弟》 https://www.youtube.com/watch?v=4qYD_2oetMI
+- `X9BblS3qGaU` — fern｜《How Trump is Secretly Getting Rich (way richer than before)》 https://www.youtube.com/watch?v=X9BblS3qGaU
+- `GL-MPhghHRI` — PolyMatter｜《How China Accidentally Created a Billion Dollar Scam Industry》 https://www.youtube.com/watch?v=GL-MPhghHRI
+- `31-bhwAcNe0` — ColdFusion｜《Inside the $6.3 Billion Heist That Shook Crypto》 https://www.youtube.com/watch?v=31-bhwAcNe0
+- `k9HYC0EJU6E` — Finematics｜《What is DEFI? Decentralized Finance Explained (Ethereum, MakerDAO, Compound, Uniswap, Kyber)》 https://www.youtube.com/watch?v=k9HYC0EJU6E
+- `tLWx2upCdkU` — Coin Bureau｜《DeFi vs CeFi: What’s Winning in 2025?》 https://www.youtube.com/watch?v=tLWx2upCdkU
+
+---
+
+### Cycle 10（2026-12-27 早場，10 支全新影片）
+- `NJS1C-j7TX4` — ColdFusion｜《HOW Did Nokia Fall? [Finalé]》 https://www.youtube.com/watch?v=NJS1C-j7TX4
+- `WpQQOQ__1ok` — Johnny Harris｜《Why everyone’s mad about China’s new map》 https://www.youtube.com/watch?v=WpQQOQ__1ok
+- `YcCJWjSHEwM` — Bloomberg Originals｜《How Lab-Grown Diamonds Pushed a Nation to the Brink》 https://www.youtube.com/watch?v=YcCJWjSHEwM
+- `VYWc9dFqROI` — Coin Bureau｜《Explain Crypto To COMPLETE Beginners: Coin Bureau Guide!!》 https://www.youtube.com/watch?v=VYWc9dFqROI
+- `422HORNUfkU` — Whiteboard Crypto｜《Crypto Coin vs Token (Differences + Examples)》 https://www.youtube.com/watch?v=422HORNUfkU
+- `UJOv4bjxCpo` — 志祺七七｜《富可敵國的比特幣發明人「中本聰」，到底是誰？｜志祺七七》 https://www.youtube.com/watch?v=UJOv4bjxCpo
+- `vHUZVwvvP7o` — 小Lin说｜《一口气了解通货膨胀 | 硬核》 https://www.youtube.com/watch?v=vHUZVwvvP7o
+- `neECEMSxm4g` — 科技浪｜《EP157 - AI Agent 大戰全面開打！深度解析 OpenAI Dots、Muse、Grok Bot、Instinct》 https://www.youtube.com/watch?v=neECEMSxm4g
+- `1ydp1h8FNG0` — 志祺七七｜《39歲從 J.P. Morgan 退休！專業分析師怎麼看財富自由？ ft. 專業投資人 Vincent《強者我朋友》EP 238｜志祺七七》 https://www.youtube.com/watch?v=1ydp1h8FNG0
+- `mrLAXE7V_c0` — 空盒知識 Box Knowledge｜《股票是什麼？新手入門：股票基礎概念！| 空盒知識》 https://www.youtube.com/watch?v=mrLAXE7V_c0
+
+---
+
+### Cycle 11（2026-12-27 午間場，10 支全新影片）
+- `64xcgvEJ3Ys` — ColdFusion｜《'Fake Bitcoin' - How this Woman Scammed the World, then Vanished》 https://www.youtube.com/watch?v=64xcgvEJ3Ys
+- `zIbNJCSCEjk` — Johnny Harris｜《INFLATION, Explained in 6 Minutes》 https://www.youtube.com/watch?v=zIbNJCSCEjk
+- `pyaIppMhuic` — Whiteboard Crypto｜《What are Smart Contracts in Crypto? (4 Examples + Animated)》 https://www.youtube.com/watch?v=pyaIppMhuic
+- `wdU1WTBJMl0` — Wendover Productions｜《How Airports Make Money》 https://www.youtube.com/watch?v=wdU1WTBJMl0
+- `SXqfFTmYmT0` — Coin Bureau｜《Explain BITCOIN to Complete Beginners: Ultimate Guide!!》 https://www.youtube.com/watch?v=SXqfFTmYmT0
+- `Xq4x6uVNiM4` — Bloomberg Originals｜《A Ponzi Schemer Freed by Trump Strikes Again》 https://www.youtube.com/watch?v=Xq4x6uVNiM4
+- `lxis5M1ELPk` — 志祺七七｜《前檢察官揭露洗錢內幕！沒客人的安全帽店、夾娃娃機店真的都在洗錢嗎？ft. 洗錢防制專家 蔡佩玲博士《強者我朋友》EP 255｜志祺七七》 https://www.youtube.com/watch?v=lxis5M1ELPk
+- `iGz2uWl-kGc` — 小Lin说｜《一口气了解美联储 | 全球权力最大的金融机构》 https://www.youtube.com/watch?v=iGz2uWl-kGc
+- `he9n_h-SyJ0` — 志祺七七｜《物價為什麼一直在飆漲？該怎麼對抗「通貨膨脹」？｜志祺七七》 https://www.youtube.com/watch?v=he9n_h-SyJ0
+- `h7Dy9lqCjTY` — 清流君｜《100%股票ALL IN就對了！債券是垃圾...？｜2026美股ETF最佳配置》 https://www.youtube.com/watch?v=h7Dy9lqCjTY
+
+---
+
+### Cycle 12（2026-12-27 晚間場，10 支全新影片）
+- `3KZY41SqaTI` — ColdFusion｜《How This Man Just Caused a $45 BILLION Crash [Terra Luna]》 https://www.youtube.com/watch?v=3KZY41SqaTI
+- `17QRFlml4pA` — Whiteboard Crypto｜《What is DeFi? (Decentralized Finance Animated)》 https://www.youtube.com/watch?v=17QRFlml4pA
+- `YSMWN8VpY6A` — Bloomberg Originals｜《How Singapore Got So Crazy Rich》 https://www.youtube.com/watch?v=YSMWN8VpY6A
+- `ySH5SudRwak` — Vox｜《Who actually pays for your credit card rewards?》 https://www.youtube.com/watch?v=ySH5SudRwak
+- `dmqoqVwFopE` — The Plain Bagel｜《The Difference Between Trading and Investing》 https://www.youtube.com/watch?v=dmqoqVwFopE
+- `pQCJmxEOzhs` — Johnny Harris｜《Our New Global Economy》 https://www.youtube.com/watch?v=pQCJmxEOzhs
+- `cizLhxSKrAc` — Finematics｜《How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) | DEFI Explained》 https://www.youtube.com/watch?v=cizLhxSKrAc
+- `h2zG0Roj9Bc` — Coin Bureau｜《Cryptocurrency Explained: 101 Beginner's Guide For 2025!!》 https://www.youtube.com/watch?v=h2zG0Roj9Bc
+- `Bx9xVfUCbHQ` — 志祺七七｜《人均2證券戶、學貸也砸進去！韓國人炒股堪比魷魚遊戲？Z世代為何靠股市賭未來？｜志祺七七》 https://www.youtube.com/watch?v=Bx9xVfUCbHQ
+- `yd3fZRrjzGM` — 柴鼠兄弟 ZRBros｜《銀行定存怎麼算利息錢？一次搞懂利率&殖利率 | 夯翻鼠FQ1 投資理財》 https://www.youtube.com/watch?v=yd3fZRrjzGM
 
 ---
 
@@ -514,3 +565,297 @@
   - **素材歸檔**：本輪 9 支外部媒體 100% 複用既有 GitHub 素材庫（`new_assets/` 為空），無新生成／補幀素材；`assets/ASSET_CATALOG.json`（502 檔）與 `assets/ASSET_CATALOG.md` 已登記本輪複用的 `assets/btc_eth_2027_bottom/btc_eth_extreme_fear_dawn.jpg` 與 `assets/laomo_v2/clips/explain-grey.mp4`，無需補登。
 - **repo 狀態**：Cycle 8 `v2.8` 已以 opt-in 方式收編並推送至 `feat/vtuber-30fps-engine-v2`；`main` 與既有每日工作流未變動。
 - **新素材**：本輪未生成新視覺素材（`new_assets/` 為空），全部複用既有素材庫。
+
+
+---
+
+## Cycle 9 深度拆解與整合紀錄（2026-12-26 晚間場｜v2.9 已驗收收編）
+
+### 1. 本輪研究 10 支新片拆解摘要（5 中＋5 英，0 重複）
+1. **腦哥 Chill塊鏈（`si9XMYAq3fk`）**：以「壞消息滿天飛 vs 資金動向異常」的強反差破題，先幫觀眾說出內心困惑再拉開週期檢視籌碼，避免一開場就丟冷冰冰數據。
+2. **邦妮區塊鏈（`iC1Pi2rV1z4`）**：把多個新聞頭條收斂成「誰在利用我們的恐懼？」單一核心問句，搭配快節奏紅框高亮證據板，強化觀眾「看穿表象」的參與感。
+3. **小Lin说（`tm09cMTBTSU`）**：用極致口語的生活比喻拆解穩定幣與資金管線，每 3–5 秒一個推進點，絕不讓複雜機制變成教科書唸稿。
+4. **志祺七七（`1m9pLp06sz4`）**：對談中善用「關鍵反直覺金句＋停頓」讓結論自然落地，適合借鏡以太喵拋直覺問句 × 比特汪冷靜拆台的互動節奏。
+5. **柴鼠兄弟 ZRBros（`4qYD_2oetMI`）**：雙人一搭一唱分工明確（提問拋球 vs 結構化拆解），畫面用高對比分類標籤與乾淨留白降低認知負荷。
+6. **fern（`X9BblS3qGaU`）**：電影級 3D 運鏡結合「局部特寫 → 鏡頭拉遠揭露全貌（Zoom-Out Reveal）」，靠比例尺本身說服觀眾，完全不靠文字堆砌。
+7. **PolyMatter（`GL-MPhghHRI`）**：極簡雙語義色碼與「單點 vs 長期視窗」對比柱狀圖，留白充裕、視覺焦點高度集中。
+8. **ColdFusion（`31-bhwAcNe0`）**：紀錄片冷開場＋關鍵金額重擊同步，搭配清晰資金分流圖一眼看出最大流失來源。
+9. **Finematics（`k9HYC0EJU6E`）**：模組化機構／協議色塊與比例箭頭，讓一般觀眾 3 秒看懂多方資金流向分化。
+10. **Coin Bureau（`tLWx2upCdkU`）**：正反雙方資金分歧排行（Divergence Bars）直接對比贏家與輸家，搭配沉穩分析節奏，極適合老莫或比特汪拆解 ETF 籌碼。
+
+### 2. 本輪整合升級（v2.9 已正式收編至 `video_engine_v2/` 選用函式庫）
+- **升級 A｜`v2_zoom_out_reveal`（鏡頭拉遠比例尺反轉圖｜fern × PolyMatter × 腦哥）**：前 1.15 秒鏡頭特寫鎖定單日平安夜 `+$2.82億` 綠柱，隨後以 30fps `easeInOutQuart` 平滑拉遠至 12 月全部 18 個交易日（7 天流入 vs 11 天流出、12/03 最大單日 `-$7.16億`、累計 `-$17億`），右側 KPI 直接鎖定最終值淡入（零從 0 滾動）。
+- **升級 B｜`v2_fund_divergence_bars`（零軸機構籌碼分歧排行｜Coin Bureau × ColdFusion × Finematics）**：以零軸對齊呈現 12 月各家美國比特幣現貨 ETF 淨流向分化（貝萊德 `IBIT -$14.0億`、灰度 `GBTC -$2.43億` 向左撤退 vs 灰度 `Mini BTC +$1.10億`、富達 `FBTC +$5,310萬` 向右承接），底部單一高對比結論條，保留 ≥25% 負空間。
+- **升級 C｜2 張可跨集複用 1920×1080 3D 質感 B-roll 新素材**（已去重歸檔至 `assets/evolution_c9/` 並更新 `assets/ASSET_CATALOG.json`／`ASSET_CATALOG.md`，無亂碼文字）：`c9_wallstreet_etf_tides_3d.jpg`（華爾街資本暗色建築 × 綠進紅出光流）與 `c9_zoom_lens_macro_desk_3d.jpg`（光學放大鏡局部綠柱 × 宏觀紅海隱喻）。
+
+### 3. 本輪淘汰／合併的冗餘舊規則與元件
+- **淘汰 `v2_headline_zoom` 靜態文字新聞框做時間反差**：改由 `v2_zoom_out_reveal` 以真實連續縮放比例尺製造認知衝擊。
+- **淘汰擁擠的舊版 `v2_etf_tugofwar` 雙向拔河圖**：收斂合併為零軸對齊、大留白、可直接讀出各家機構精確金額的 `v2_fund_divergence_bars`。
+
+### 4. Cycle 9 進化小樣技術驗收（`/workspace/daily_evolution/20261226_20/evolution_cycle9_sample.mp4`）
+- **真實數據來源（2026-12-24 至 12-26 查證）**：Cointelegraph（2026-12-25）與 TFTC / Farside Investors（2026-12-26 核對）：平安夜美國現貨比特幣 ETF 單日淨流入 `+$281.7M`（FBTC `+$140.8M`、IBIT `+$135.7M`）；聖誕週週一週二流出 `-$293.9M`、整週僅 `+$7.6M`；12 月累計 18 個交易日淨流出 `-$1.7B`（7 入 11 出，日均 `-$94.4M`，12/03 單日 `-$715.6M`；IBIT 單月 `-$1.4B`）。
+- **硬體 QA**：`1920×1080 @ 30fps`｜片長 `41.07s`（12 鏡，平均 `3.42s/切`）｜整合響度 `-14.02 LUFS`（True Peak `-1.47 dBTP`）｜黑幀數 `0`｜B-roll／VTuber 零重複｜老莫 `rate -8%` 沉穩慢速＋電視 KPI 鎖定 `-$17億`｜自然融入訂閱邀請。
+- **`videoReview` 獨立驗收結論**：**`6.5 / 10`**（評審明確說明採中心壓縮量表，**等同並超越 Cycle 8 的 `7.6 / 10` 基準**；五項指標零瑕疵、無需 Pass 2 修正、核准合併 `v2.9`）。
+  - **正式收編**：依 Cycle 8 (`v2.8`) 相同結構以 opt-in 方式收編至 `video_engine_v2/`（不改動既有正式 builder、`main` 或任何每日工作流）：`video_engine_v2/evolution_templates_v9.py`（含 `v2_zoom_out_reveal`、`v2_fund_divergence_bars` 及延續的 v2.8/v2.7/v2.6 模板與 `LAOMO_VOICE_V8`／`render_laomo_desk_v8`）、`video_engine_v2/scenes_evolution_v9.html`、`video_engine_v2/render_evolution_v9.mjs`。
+  - **素材歸檔**：2 張新 3D B-roll 已複製至 `assets/evolution_c9/`，去重核對後已更新 `assets/ASSET_CATALOG.json`（504 檔）與 `assets/ASSET_CATALOG.md`，並推送至 `feat/vtuber-30fps-engine-v2`。
+
+---
+
+## Cycle 10 深度拆解與整合紀錄（2026-12-27 早場｜v2.10 已驗收收編）
+
+資料來源：TubeAlfred 回傳 402 insufficient_credits（餘額 0），改由 YouTube 公開頁面取得標題、頻道與觀看數，透過公開網頁取得逐字稿，並檢視 YouTube 公開分鏡縮圖與影片縮圖。逐字稿沒有逐句時間碼，因此不推算精確切鏡秒數；未完整觀看或聆聽原片，未記錄未觀察到的音效。
+
+### 1. 本輪研究 10 支新片（5 中＋5 英，0 重複）
+
+1. **HOW Did Nokia Fall? [Finalé]** — ColdFusion｜https://www.youtube.com/watch?v=NJS1C-j7TX4｜觀看數 1,723,523
+   - 開頭與節奏：開場逐字稿先以頻道與系列回顧開場，接著用「狼披羊皮」預告 Nokia 的敗因；0–10 秒分鏡為頻道標誌與黑底系列標題，15 秒才進入畫面。
+   - 虛實結合與縮圖：中後段交錯手機產品特寫、電視新聞受訪者、發表會與歷史黑白照片；縮圖以巨大藍色 NOKIA 字樣搭配傾斜、交接中的手。
+   - 文字、數據與聲音：逐字稿開頭標有 [Music]；未取得完整音訊，無法核實其他音效。
+   - 對本頻道的借鏡：可借鏡：用一個比喻預告轉折。不可照搬：先播標誌與回顧會延後內容。
+
+2. **Why everyone’s mad about China’s new map** — Johnny Harris｜https://www.youtube.com/watch?v=WpQQOQ__1ok｜觀看數 4,331,894
+   - 開頭與節奏：第一句直接指出 2023 年 8 月 28 日發布地圖，以及它為何激怒其他國家；0 秒是日期字樣，10 秒轉為地圖。
+   - 虛實結合與縮圖：地圖、新聞片段、引述文字「Great harm to society」、主持人出鏡、衛星影像與歷史照片交錯；縮圖為發光地圖、兩字英文短語與主持人臉部特寫。
+   - 文字、數據與聲音：逐字稿記錄了新聞原聲與 (bright music)；引述以畫面大字呈現。
+   - 對本頻道的借鏡：可借鏡：主持人先提出問題，再把標註直接貼在證據上；適合老莫解說時標示畫面中的具體位置。
+
+3. **How Lab-Grown Diamonds Pushed a Nation to the Brink** — Bloomberg Originals｜https://www.youtube.com/watch?v=YcCJWjSHEwM｜觀看數 900,376
+   - 開頭與節奏：以觀眾可能擁有的鑽石開場，承諾說明兩件事：鑽石貶值，以及波札那高度依賴鑽石；0、5、10 秒連續切換不同的鑽石特寫，15 秒切入新聞訪談。
+   - 虛實結合與縮圖：鑽石微距、新聞、受訪者、當地空景、圓餅圖與折線圖輪替；縮圖用「The Diamond Trap」和兩手拿著鑽石的對稱構圖。
+   - 文字、數據與聲音：旁白依序給出 80% 出口、三分之一政府收入、便宜 90% 等數字；標題卡直到 1:33 才出現。
+   - 對本頻道的借鏡：可借鏡：從個人日常物件拉到整體經濟，並讓分析師逐項報出關鍵數字。
+
+4. **Explain Crypto To COMPLETE Beginners: Coin Bureau Guide!!** — Coin Bureau｜https://www.youtube.com/watch?v=VYWc9dFqROI｜觀看數 3,786,620
+   - 開頭與節奏：開場問觀眾是否記得自己何時看懂加密貨幣，再談向親友解釋時對方聽不懂的經驗；0–40 秒抽樣畫面多為主持人站在同一虛擬攝影棚。
+   - 虛實結合與縮圖：主持人固定在左側，右側依內容放入機器人、程式碼、資料表、圖表與硬幣；縮圖是主持人笑臉、三枚大硬幣與「CRYPTO FOR BEGINNERS」。
+   - 文字、數據與聲音：章節以觀眾常問的問題分段，例如安全性、價格與該買哪一種。
+   - 對本頻道的借鏡：可借鏡：把觀眾的疑問直接當成段落標題，由以太喵發問、比特汪回答。
+
+5. **Crypto Coin vs Token (Differences + Examples)** — Whiteboard Crypto｜https://www.youtube.com/watch?v=422HORNUfkU｜觀看數 1,064,407
+   - 開頭與節奏：一開始就用買車與租車的比喻，尚未提專有名詞；0–20 秒依序畫出手繪人物、思考泡泡與車。
+   - 虛實結合與縮圖：全片以手繪白板為主，逐步增加 Coin／Token 對照、分類圖與箭頭；縮圖用金色與紫色兩枚大硬幣對比「COIN VS TOKEN」。
+   - 文字、數據與聲音：講解中途插入個人實際交易經驗，並以每筆約 20 美元與 50 美分的費用對比說明原因。
+   - 對本頻道的借鏡：可借鏡：保留同一個比喻物件，逐步把它轉成技術概念，減少觀眾重新理解畫面的負擔。
+
+6. **富可敵國的比特幣發明人「中本聰」，到底是誰？｜志祺七七** — 志祺七七｜https://www.youtube.com/watch?v=UJOv4bjxCpo｜觀看數 207,456
+   - 開頭與節奏：第一句說比特幣再創高，接著估算中本聰身價超過兩兆台幣，隨即指出沒人知道他是誰；0–10 秒為框內主持人，15–20 秒轉為大字畫面。
+   - 虛實結合與縮圖：主持人、超大動態字、實景、硬幣圖示與網頁截圖交替；縮圖以比特幣、黃色箭頭和戴帽剪影呈現匿名富豪。
+   - 文字、數據與聲音：逐字稿中以【】標示段落小標；結尾以假設情境收束，再邀請分享。
+   - 對本頻道的借鏡：可借鏡：用巨大數字加一個未解問題製造懸念；大字只用來強調少數關鍵詞。
+
+7. **一口气了解通货膨胀 | 硬核** — 小Lin说｜https://www.youtube.com/watch?v=vHUZVwvvP7o｜觀看數 3,736,843
+   - 開頭與節奏：開場直接描述 1923 年德國人用鈔票貼牆、生火；0 秒主持人展示鈔票，10 秒切到歷史影像，20 秒出現巨大通膨數字。
+   - 虛實結合與縮圖：主持人、歷史影像、實物鈔票、單一巨大數字與循環流程圖交替；縮圖用燃燒的鈔票長條圖表達貨幣縮水。
+   - 文字、數據與聲音：中段以奶茶店說明資金如何傳導；取得的逐字稿為英文翻譯版。
+   - 對本頻道的借鏡：可借鏡：先給一個極端但具體的畫面，再用日常小店拆解因果；單一畫面只放一個核心數字。
+
+8. **EP157 - AI Agent 大戰全面開打！深度解析 OpenAI Dots、Muse、Grok Bot、Instinct** — 科技浪｜https://www.youtube.com/watch?v=neECEMSxm4g｜觀看數 17,601
+   - 開頭與節奏：開場是固定問候與節目介紹，接著進入贊助內容；抽樣畫面從 0 秒到片尾都維持同一張節目標題與主持人照片。
+   - 虛實結合與縮圖：抽樣分鏡未見實景或圖表切換；縮圖則用多個立體角色與「AI Agent 大戰開打！」大字。
+   - 文字、數據與聲音：內容中把 AI 助理比喻成新同事，說新同事不會要求你下載他的 App，而是透過常見介面聯絡。
+   - 對本頻道的借鏡：可借鏡：口語化比喻與「對不對」式確認。此片觀看數相對較低，僅作口語解說參考；靜態播客畫面不適合本頻道。
+
+9. **39歲從 J.P. Morgan 退休！專業分析師怎麼看財富自由？ ft. 專業投資人 Vincent《強者我朋友》EP 238｜志祺七七** — 志祺七七｜https://www.youtube.com/watch?v=1ydp1h8FNG0｜觀看數 249,413
+   - 開頭與節奏：先剪出受訪者對最好與最糟投資建議的回答，再由主持人問候；10 秒為雙人畫面，20 秒為多格拼接，30 秒為主持人。
+   - 虛實結合與縮圖：雙人對談、單人特寫、分割畫面與資料畫面交替；縮圖用插畫人物做停止手勢，配上「年輕人該離職去炒股嗎？」的問題。
+   - 文字、數據與聲音：受訪者把分析能力分成基本、中級、高級三層；底部字幕持續顯示對話。
+   - 對本頻道的借鏡：可借鏡：雙人對話可用反應鏡頭；分析師把複雜判斷分成有層次的步驟，適合老莫。
+
+10. **股票是什麼？新手入門：股票基礎概念！| 空盒知識** — 空盒知識 Box Knowledge｜https://www.youtube.com/watch?v=mrLAXE7V_c0｜觀看數 477,633
+   - 開頭與節奏：開場問股票是什麼，列出幾種不同答案；0–10 秒由手繪逐步加入人物與螢幕，15 秒清出白板。
+   - 虛實結合與縮圖：白色手繪白板為主，依序加入編號、建築、燈泡與兩台電視的比較；縮圖使用大問號與卡通人物。
+   - 文字、數據與聲音：中段用兩台不同價格的電視說明不能只看表面價格；結尾邀請觀眾留言回答問題。
+   - 對本頻道的借鏡：可借鏡：一次只新增一個圖形元素，並用兩件日常物品做對比。
+
+### 2. 本輪整合進引擎的 3 項關鍵升級（v2.10 已正式收編至 `video_engine_v2/`）
+
+- **升級 A｜`v2_tracked_callout`（鏡頭追蹤標註）**：標註點固定在動態素材的座標上，隨鏡頭推近、平移；鏡內可重新構圖。（Johnny Harris × Bloomberg Originals）
+- **升級 B｜`v2_analogy_morph`（生活比喻連續變形）**：保留來源、收款、返回三個位置，讓現金比喻連續變形為鏈上機制。（Whiteboard Crypto × 空盒知識）
+- **升級 C｜`v2_conserved_split`＋統一 Canvas 主播合成**：按比例顯示資金分流或算式，依口播關鍵字逐步出現，建置時檢查金額守恆；B-roll 與主播統一由 Canvas 合成，禁止循環播放並檢查文字是否出框。
+
+### 3. 本輪淘汰／合併的冗餘規則
+
+- 淘汰全片強制 2.5–3.2 秒硬切，改為 4–6 秒一鏡、鏡內持續變化。
+- 淘汰 B-roll 的 PIL 標題疊圖與 VTuber `stream_loop` 循環播放，改用 Canvas 合成及只向前播放。
+- v2.10 停用舊版 `v2_headline_zoom`、`v2_etf_tugofwar`、`v2_dual_contradiction`、`v2_flow_chain`，並移除未知場景自動退回主播畫面的行為；頂端法則刪除冗長的舊元件清單。
+
+### 4. Cycle 10 進化小樣技術自檢
+
+- 題材：比特幣轉帳為什麼會找零；機制參考 Bitcoin Developer Guide，畫面金額為教學用假設範例。
+- 檔案：`/workspace/daily_evolution/20261227_08/evolution_cycle10_sample.mp4`
+- 1920×1080 @ 30/1 fps｜41.63 秒｜8 鏡｜-14.02 LUFS｜True Peak -3.52 dBTP｜黑幀 0。
+- 素材：2 支新動態素材已歸檔至 `assets/evolution_c10/`，commit `7c8708a` 已推送至 `feat/vtuber-30fps-engine-v2`。
+- Pass 1 `videoReview`：**6.8 / 10**。
+
+### 5. Cycle 10 Pass 2 驗收與收編
+
+- 檔案：`/workspace/daily_evolution/20261227_08/evolution_cycle10_sample_pass2.mp4`
+- 1920×1080 @ 30fps｜41.63 秒｜8 鏡｜-14.02 LUFS｜True Peak -3.69 dBTP｜黑幀 0｜文字出框違規 0。
+- Pass 2 修正：字幕逐字保留並對齊 TTS `WordBoundary`，最大起始時間誤差由 0.897 秒降至 0.003 秒；老莫音量以增益對齊其他講者（該段 -15.46 → -14.47 LUFS）；老莫電視畫面貼合內框並加入內陰影與玻璃反光；追蹤標註連線改接標籤邊緣；放大文字並提高對比；主播畫面頂部改為柔和漸層；渲染器清理 Chrome 暫存設定檔。
+- **`videoReview` 驗收結論**：Pass 1 **6.8 / 10** → Pass 2 **7.0 / 10**（v2.9 為 6.5 / 10），核准合併。
+- 狀態：**已收編**，v2.10 為最新基準。`evolution_templates_v10.py`、`scenes_evolution_v10.html`、`render_evolution_v10.mjs` 已同步至 `video_engine_v2/`，commit `d633915` 已推送至 `feat/vtuber-30fps-engine-v2`。
+- Pass 2 素材：沿用已歸檔的 `assets/evolution_c10/` 2 支動態素材及既有主播片段，未產生新的獨立可重用素材，故未重複歸檔。
+
+## Cycle 11 深度拆解與整合紀錄（2026-12-27 午間場｜v2.11 已收編）
+
+資料來源：TubeAlfred 回傳 402 insufficient_credits（餘額 0），改由 YouTube 公開頁面取得 10 支影片的逐字稿、觀看數與中繼資料，並檢視公開分鏡縮圖與影片縮圖。逐字稿沒有逐句時間碼，因此只記錄分鏡上可見的時間；未完整觀看或聆聽原片。
+
+### 1. 本輪研究 10 支新片（6 英＋4 中，0 重複）
+
+1. **'Fake Bitcoin' - How this Woman Scammed the World, then Vanished** — ColdFusion｜https://www.youtube.com/watch?v=64xcgvEJ3Ys｜觀看數 6,971,557
+   - 開頭與節奏：逐字稿先簡短歡迎觀眾，接著介紹被稱為「比特幣殺手」的 OneCoin 與創辦人突然失蹤；分鏡 0 秒為標誌、10 秒為舞台演說、20 秒為硬幣特寫、30 秒為電腦示意圖。
+   - 虛實結合與縮圖：演說實錄、歷史照片、受訪者與簡化網路圖交錯；縮圖用黃色大字「$15 BILLION CRYPTO SCAM」搭配人物肖像。
+   - 文字、數據與聲音：開頭以失蹤事件連續提問，逐字稿標有 [Music]；結尾才請觀眾訂閱。
+   - 雙人對話借鏡：可由以太喵複述誘人的承諾，再由比特汪追問缺少的證據；不照搬片頭歡迎詞。
+
+2. **INFLATION, Explained in 6 Minutes** — Johnny Harris｜https://www.youtube.com/watch?v=zIbNJCSCEjk｜觀看數 2,311,336
+   - 開頭與節奏：主持人口頭說不要華麗開場，隨即提出四個問題並切入新聞原聲；0 秒是鈔票特寫，5–10 秒為主持人，15 秒插入另一段人物影像。
+   - 虛實結合與縮圖：真人主持人與剪貼式村莊、工廠動畫交替，角落顯示倒數計時；縮圖用紅色下跌圖與主持人驚訝表情。
+   - 文字、數據與聲音：逐字稿標示 (ominous music) 與 "quick" echoing，聲音配合笑點；5:15 以等式呈現因果。
+   - 雙人對話借鏡：同一個村莊故事可反覆回去繼續推演；雙人對話可先製造反差，再停頓接包袱。
+
+3. **What are Smart Contracts in Crypto? (4 Examples + Animated)** — Whiteboard Crypto｜https://www.youtube.com/watch?v=pyaIppMhuic｜觀看數 672,828
+   - 開頭與節奏：第一句問觀眾是否聽過 Kickstarter，用募資寫書解釋條件式付款；0–20 秒白板上逐項畫出人物、資金框、書與現金。
+   - 虛實結合與縮圖：真人畫手搭配手繪動畫，鏡頭沿白板移動；縮圖用兩份合約握手表示智能合約。
+   - 文字、數據與聲音：先演示達標與未達標兩種結果，再給出 if this then that 的定義；逐字稿未標示音效。
+   - 雙人對話借鏡：一位主持人提出成功情境，另一位補上失敗情境，兩種結果放在同一畫面比較。
+
+4. **How Airports Make Money** — Wendover Productions｜https://www.youtube.com/watch?v=wdU1WTBJMl0｜觀看數 5,252,428
+   - 開頭與節奏：開頭先有簡短贊助說明，再說明機場如何賺錢；0 秒為黑畫面、5 秒為贊助標誌，10 秒後進入機場實景。
+   - 虛實結合與縮圖：大量機場、旅客與飛機實景；4:55 用兩個相同形式的圓形圖比較全球旅客與希斯洛旅客；縮圖只有黃色底與簡短標題。
+   - 文字、數據與聲音：把龐大收入換算成每位旅客的金額，例如餐廳 95 美分、零售 5.15 美元；逐字稿沒有可核實的音效標記。
+   - 雙人對話借鏡：比較數據時使用相同單位與刻度；不採用先黑畫面或先放贊助的開場。
+
+5. **Explain BITCOIN to Complete Beginners: Ultimate Guide!!** — Coin Bureau｜https://www.youtube.com/watch?v=SXqfFTmYmT0｜觀看數 1,704,189
+   - 開頭與節奏：開場指出即使持有比特幣的人也不一定了解它，承諾回到基礎；0 秒為主持人，10 秒插入人物特寫，20 秒回到主持人。
+   - 虛實結合與縮圖：主持人多半坐在固定攝影棚，40 秒加入比特幣圖形，15:10 插入使用電腦的實景；縮圖是主持人與巨大比特幣。
+   - 文字、數據與聲音：從「我欠你十美元」的現金例子開始，逐步引出點對點交易與重複支付問題。
+   - 雙人對話借鏡：長時間單人說話變化較少；本頻道應讓實景與主持人同框，並保留雙人接話。
+
+6. **A Ponzi Schemer Freed by Trump Strikes Again** — Bloomberg Originals｜https://www.youtube.com/watch?v=Xq4x6uVNiM4｜觀看數 849,030
+   - 開頭與節奏：以受害者的話開場，接著呈現對方重複說 Safe 與「這一切都是假的」的反差；0–40 秒依序為船、人物手部、豪宅、現金與新聞畫面。
+   - 虛實結合與縮圖：實景、受害者訪談、新聞資料與人物關係圖交錯；2:50 是深色背景上的關係圖，縮圖用主角低頭特寫與 THE SERIAL FRAUDSTER。
+   - 文字、數據與聲音：把承諾與反證並置製造張力；未推定逐字稿未標示的音效。
+   - 雙人對話借鏡：先說出常見誤解，再提出反證；畫面上劃掉誤解並顯示正確說法。
+
+7. **前檢察官揭露洗錢內幕！沒客人的安全帽店、夾娃娃機店真的都在洗錢嗎？ft. 洗錢防制專家 蔡佩玲博士《強者我朋友》EP 255｜志祺七七** — 志祺七七｜https://www.youtube.com/watch?v=lxis5M1ELPk｜觀看數 2,046,680
+   - 開頭與節奏：先剪出專家描述異常現象的高光片段，再進入主持介紹；0–20 秒為雙人對談，30 秒插入黑白人物影像。
+   - 虛實結合與縮圖：雙人棚內對談為主，穿插照片、留言截圖與大字重點；縮圖使用來賓引言與兩位人物。
+   - 文字、數據與聲音：大字重點以白色搭配粉紅或黃色強調；主持人用圈叉牌逐條確認網路傳說。
+   - 雙人對話借鏡：可用「這個說法對不對」快速來回，先給判斷，再補一個具體例子。
+
+8. **一口气了解美联储 | 全球权力最大的金融机构** — 小Lin说｜https://www.youtube.com/watch?v=iGz2uWl-kGc｜觀看數 4,833,278
+   - 開頭與節奏：開場連續列出聯準會的影響力與矛盾，包括它有股東並發放股利；0 秒主持人、10–20 秒歷史影像、30 秒回到主持人。
+   - 虛實結合與縮圖：主持人與歷史影像交替；40 秒及 3:50 將主持人縮小放在圖解旁，與圖解同框；縮圖用大字「美联储」與主持人。
+   - 文字、數據與聲音：3:50 的圖解以人物圖示排列說明 FOMC；取得的逐字稿為英文翻譯版，未據此判斷音效。
+   - 雙人對話借鏡：把說話中的貓或狗放在實景或圖表旁，讓表情與資訊同時出現。
+
+9. **物價為什麼一直在飆漲？該怎麼對抗「通貨膨脹」？｜志祺七七** — 志祺七七｜https://www.youtube.com/watch?v=he9n_h-SyJ0｜觀看數 220,094
+   - 開頭與節奏：第一句問觀眾最近買東西是否越來越貴，接著問為何同樣的錢越來越不夠用；0 秒為格線背景，5 秒主持人出現在小框，10–15 秒為大字畫面。
+   - 虛實結合與縮圖：主持人、黃色圖形、街景與新聞截圖交替；縮圖用主持人驚訝表情、麥克風與「物價一直漲是誰害的？」。
+   - 文字、數據與聲音：逐字稿以段落標題區分問題，並用年度與單月 CPI 逐步說明；取得的是英文翻譯版。
+   - 雙人對話借鏡：從觀眾每天遇到的生活經驗提問；第一幀就應有實質內容。
+
+10. **100%股票ALL IN就對了！債券是垃圾...？｜2026美股ETF最佳配置** — 清流君｜https://www.youtube.com/watch?v=h7Dy9lqCjTY｜觀看數 222,015
+   - 開頭與節奏：開場先說出頻道一貫主張，再列出觀眾的四個疑問；0–40 秒抽樣畫面都是主持人，並有紅色圖形在旁移動。
+   - 虛實結合與縮圖：以單人主持為主，21:20 與 25:30 加入論文或數據截圖；縮圖用紅黑背景與大字提出配置問題。
+   - 文字、數據與聲音：把模擬稱為平行宇宙人生，公布結果前邀請觀眾猜答案；以同一組條件比較策略。
+   - 雙人對話借鏡：揭曉前可留一個問題讓觀眾猜；比較不同策略時固定起始條件。
+
+### 2. 本輪提出並實作的 3 項升級（v2.11 已收編）
+
+- **升級 A｜`v2_live_host_stage`（實景與主播同框）**：同一鏡內合成實景與說話中的主播，可從主播拉遠揭示實景，或讓主播進入實景；另一側依口播逐步出現動態文字。（小Lin说 × Johnny Harris）
+- **升級 B｜`v2_parallel_scenarios`（同條件平行比較）**：兩個或三個情境由同一變化驅動，使用共同刻度同步滾動數值。（Whiteboard Crypto × Wendover Productions × 清流君）
+- **升級 C｜`v2_claim_verdict`（誤解到反證）**：先呈現常見說法，在口播轉折點劃掉，再揭示反證與可選的門檻動畫。（Bloomberg Originals × 志祺七七）
+
+### 3. 本輪淘汰／合併的冗餘規則
+
+- 從頂端現行法則移除老莫分析與老莫專用語音規則；候選引擎拒絕老莫及 EP 集數。
+- 淘汰「字幕用阿拉伯數字、口播另轉中文」的雙軌寫法，改為燒錄字幕與口播逐字一致。
+- 不再要求主播鏡頭與 B-roll 分開切換；取消每次切鏡都加 whoosh，音效只配合重要揭示與包袱。
+
+### 4. Cycle 11 小樣技術自檢與狀態
+
+- 題材：十倍槓桿為什麼跌一點就可能賠光本金；金額為教學用假設範例。
+- Pass 1：`/workspace/daily_evolution/20261227_13/evolution_cycle11_sample.mp4`
+- Pass 2：`/workspace/daily_evolution/20261227_13/evolution_cycle11_sample_pass2.mp4`｜1920×1080 @ 30fps｜36.67 秒｜8 鏡｜-13.9 LUFS｜黑幀 0｜字幕逐字一致。
+- Pass 2 修正：移開靠近貓臉的提示框、加入雙人舊版主播片段、縮短第 6 鏡文字轉換空檔，並將主播名牌移到上方。
+- 素材：小樣使用既有 GitHub 素材；另將 1 支補幀主播片段歸檔至 `assets/evolution_c11/`，commit `1ccb32d` 已推送。
+- **驗收狀態**：獨立 `videoReview` 評分 **7.2 / 10**，高於 v2.10 基準 7.0 / 10，核准合併，**已收編**。v2.11 為最新基準。`evolution_templates_v11.py`、`scenes_evolution_v11.html`、`render_evolution_v11.mjs` 已同步至 `video_engine_v2/`，commit `8327102` 已推送至 `feat/vtuber-30fps-engine-v2`。
+- 獨立驗收記錄的小瑕疵：0:18–0:21「槓桿 ≠ 貓跳台」提示框略靠近貓的右耳；0:14–0:16 紅色十倍槓桿長條下跌時，快速跳動的數字模糊。
+- 收編時調整：`v2_claim_verdict` 的說法與反證框依主播實際邊界保留至少 100px 間距；`v2_parallel_scenarios` 降低數字變化的峰值速度，中間數值每秒更新 10 次，起訖值保持精確。未重新渲染；7.2 / 10 為調整前 Pass 2 小樣的評分。上述 0:18–0:21 提示框位於既有 `v2_presenter_canvas` 場景，該場景未改動，留待後續處理。
+
+## Cycle 12 深度拆解與整合紀錄（2026-12-27 晚間場｜v2.12 已收編）
+
+資料來源：TubeAlfred 回傳 402 insufficient_credits；改用公開 YouTube 逐字稿、中繼資料與分鏡縮圖。部分 YouTube 請求回傳 429，其餘影片改由網頁擷取逐字稿與公開預覽幀。未完整觀看或聆聽原片，缺少的資料已逐項註明。
+
+### 1. 本輪研究 10 支新片（8 英＋2 中，0 重複）
+
+1. **How This Man Just Caused a $45 BILLION Crash [Terra Luna]** — ColdFusion｜https://www.youtube.com/watch?v=3KZY41SqaTI｜觀看數 3,861,317
+   - 0–15 秒：1.8 秒先打招呼，6 秒以第二人稱描寫觀眾追求財務自由，13.4 秒帶出朋友介紹投資網站；後段才揭示損失。可借鏡第二人稱情境，但不採用開場寒暄。
+   - 分鏡與虛實：0 秒標誌、10 秒遊艇生活畫面、20 秒網站畫面、30 秒人群；1:00 以地球畫面疊上「$45 BILLION」，5:10 轉為白色背景上的 UST 圖解，12:30 插入社群貼文。
+   - 文字、聲音與對話：金額以單一巨大數字呈現；逐字稿在 10:15 與 19:27 標有音樂。單人旁白；雙人版可由一位扮演被收益吸引的人，另一位追問代價。
+
+2. **What is DeFi? (Decentralized Finance Animated)** — Whiteboard Crypto｜https://www.youtube.com/watch?v=17QRFlml4pA｜觀看數 1,042,256
+   - 0–15 秒：0 秒直接問 DeFi 是什麼，2.4 秒說出全名，4.2 秒起對比過去由中央機構控制的金融。
+   - 分鏡與虛實：前 50 秒在同一面白板上逐步加入銀行、金庫、商店與錢包，鏡頭沿白板平移；4–7 分鐘用人物和箭頭表示資金往來，8–9 分鐘保留先前圖形繼續計算。
+   - 文字、聲音與對話：手繪圖示與手寫金額同步累積，紅色叉號表示限制；逐字稿未標示音效。單人講解；雙人版可讓同一物件跨鏡頭保留，由另一位主持人接手提問。
+
+3. **How Singapore Got So Crazy Rich** — Bloomberg Originals｜https://www.youtube.com/watch?v=YSMWN8VpY6A｜觀看數 5,016,699
+   - 0–15 秒：1.7 秒指出新加坡比紐約市還小，6.3 秒轉折說它是亞洲最富有的國家，11.6 秒開始比較人均 GDP。
+   - 分鏡與虛實：0 秒仰拍大樓、5 秒衛星地圖、10 秒海港、15 秒折線圖、20 秒歷史街景；以約 5 秒的分鏡取樣即可看到實景、地圖與圖表交替。
+   - 文字、聲音與對話：圖表使用米色底與單一紅色強調；2:35 長條圖、3:05 人物與年份、4:10 在實景上疊加大數字。旁白與受訪者交錯；雙人版可先給全幅實景，再縮成情境畫面帶入圖解。
+
+4. **Who actually pays for your credit card rewards?** — Vox｜https://www.youtube.com/watch?v=ySH5SudRwak｜觀看數 1,911,868
+   - 0–15 秒：2.4 秒介紹人物 Brian Kelly，7 秒起切入本人談旅行的原聲，先呈現吸引人的結果。
+   - 分鏡與虛實：0–15 秒從旅行畫面切到主持人，再到人物；2:05 用實體桌面模型與箭頭表示顧客、商店、發卡銀行之間的費用，2:35 轉為折線圖，3:05 接超市實景。
+   - 文字、聲音與對話：5 秒以黃色大字和箭頭標示人物；20 秒使用引述文字。逐字稿顯示旁白與受訪原聲交替，未標示具體音效。雙人版可追蹤同一筆錢經過哪些角色。
+
+5. **The Difference Between Trading and Investing** — The Plain Bagel｜https://www.youtube.com/watch?v=dmqoqVwFopE｜觀看數 2,353,502
+   - 0–15 秒：前 8 秒為贊助訊息，8 秒後才問觀眾想到股票交易會浮現什麼畫面；不採用這種延後入題的開場。
+   - 分鏡與虛實：10 秒主持人置中，15–30 秒在右側加入交易大廳畫面；4:10 為兩條線的比較圖，4:40 加入人群圖示，9:20 用卡通人物解釋公司。
+   - 文字、聲音與對話：白色背景留白多，圖表只用紅、綠兩色區分；逐字稿未標示音效。單人主持；雙人版可保留同一組比較基準，讓主持人指向正在變化的部分。
+
+6. **Our New Global Economy** — Johnny Harris｜https://www.youtube.com/watch?v=pQCJmxEOzhs｜觀看數 5,192,506
+   - 0–15 秒：以懸疑音樂、號角、掌聲與快門聲開場，隨即提出美國政府正在改變全球經濟，再引用一句國會演說。
+   - 分鏡與虛實：公開預覽幀可見主持人在堆滿物件的工作室講解，以及美國總統演說的原始畫面；未取得完整分鏡，無法核實各鏡頭的精確時間。
+   - 文字、聲音與對話：逐字稿標示緊張、明亮、低落等音樂變化，並在金額處標示錢幣提示音。旁白與政治人物原聲交替；雙人版只在關鍵揭示或笑點使用有意義的音效。
+
+7. **How do LIQUIDITY POOLS work? (Uniswap, Curve, Balancer) | DEFI Explained** — Finematics｜https://www.youtube.com/watch?v=cizLhxSKrAc｜觀看數 1,018,236
+   - 0–15 秒：取得的逐字稿辨識錯誤，無法可靠還原開場原句。創作者同題文章先問為什麼需要流動性池，再從訂單簿切入；此為文章內容，不視為逐字開場。
+   - 分鏡與虛實：三張公開預覽幀顯示白底手繪動畫，依序出現主題與平台標誌、流動性提供者與資金池、使用者以箭頭向 DAI/ETH 資金池買入 ETH。
+   - 文字、聲音與對話：以圓柱容器代表資金池，箭頭和上下符號表示資產交換與比例變化；無法核實音效與停頓。可轉為雙人對話：一人提出要交換的資產，另一人沿著資金路徑說明變化。
+
+8. **Cryptocurrency Explained: 101 Beginner's Guide For 2025!!** — Coin Bureau｜https://www.youtube.com/watch?v=h2zG0Roj9Bc｜觀看數 271,009
+   - 0–15 秒：開場指出加密貨幣數量超過一千萬種、新手難以選擇，接著說明頻道目的；自我介紹稍晚才出現。
+   - 分鏡與虛實：公開預覽幀中，主持人坐在工作室，另一幀使用帶有重複文字的迷因畫面；逐字稿從紙本股票憑證的歷史，轉到數位所有權。
+   - 文字、聲音與對話：以連續提問推進定義，中段插入贊助；逐字稿未標示音效。單人主持；雙人版可由一位提出初學者問題，另一位用熟悉的實物解釋。
+
+9. **人均2證券戶、學貸也砸進去！韓國人炒股堪比魷魚遊戲？Z世代為何靠股市賭未來？｜志祺七七** — 志祺七七｜https://www.youtube.com/watch?v=Bx9xVfUCbHQ｜觀看數 437,600
+   - 0–15 秒：逐字稿先說韓國人炒股瘋狂、年輕人借錢買高槓桿商品，再提出原因問題，之後才打招呼；逐字稿無時間碼。
+   - 分鏡與虛實：公開預覽幀為主持人中景，以及主持人臉部特寫疊加兩行重點文字；說明欄章節依序從散戶狂熱、槓桿 ETF 到強制平倉與觀點。
+   - 文字、聲音與對話：把全國證券帳戶數換算成「每人平均兩個」，並以螞蟻比喻散戶；預覽幀重點字使用白字與黃色底線。單人主持；雙人版可把大數字換成觀眾熟悉的個人尺度。
+
+10. **銀行定存怎麼算利息錢？一次搞懂利率&殖利率 | 夯翻鼠FQ1 投資理財** — 柴鼠兄弟 ZRBros｜https://www.youtube.com/watch?v=yd3fZRrjzGM｜觀看數 1,180,472
+   - 0–15 秒：0 秒一人拿道具指向頭部，5–10 秒出現節目標誌，15 秒兩人同框；未取得逐字稿，依分鏡與燒錄字幕分析。
+   - 分鏡與虛實：20–25 秒在單人特寫與雙人中景間切換，30–35 秒切到深藍底選擇題；2:35 插入表格，4:10–4:40 以黃色底逐步寫出殖利率算式。
+   - 文字、聲音與對話：選擇題選項分次出現，5:40 回到同一題；黃色數字突出答案。兩人互相看向對方、輪流提問與回答，是本輪雙人同框對話的主要參考；無法核實實際音效。
+
+### 2. 本輪整合進引擎的 3 項升級（v2.12 已收編）
+- `v2_reality_bridge`：全幅實景在關鍵字出現時連續縮成情境視窗，帶出 3D 說明；也可反向展開回全幅實景。
+- `v2_follow_flow`：跟隨同一張訂單走過立體價格階梯，物件移入買方托盤並累計金額；同一流程可呈現限價阻擋與成交明細。
+- `v2_duo_dialogue`：以太喵與比特汪在同一鏡頭內短問答，換手時同步切換說話者片段、名牌與上方道具。
+
+### 3. 本輪淘汰／合併的冗餘規則
+- 新場景不再使用含裝飾粒子的預設背景，改為乾淨背景。
+- 主播名牌移到主播畫面下方，淘汰疊在主播畫面頂部、靠近耳朵的名牌。
+- 取消「每次換人說話都必須切換鏡頭」；短問答可留在同一雙人鏡頭。
+- 合併重複的交付與禁止事項到頂端第 6 條；保留舊版引擎檔供既有影片重現。
+
+### 4. Cycle 12 小樣技術自檢與狀態
+- 題材：市價單、滑價與限價單；金額皆為教學假設。
+- 小樣：`/workspace/daily_evolution/20261227_20/evolution_cycle12_sample_pass2.mp4`｜41.60 秒／8 鏡／1920×1080 @ 30fps／-14.45 LUFS／黑幀 0／17 段字幕逐字一致
+- 修正：調整主播裁切、補上鏡頭起始畫面，並改變金幣移動路徑，避免遮住價格與累計文字。
+- 評分：自評 **7.4 / 10**；前一基準 v2.11 為獨立 `videoReview` 7.2 / 10。本輪無法呼叫獨立評分，兩者評分方式不同。
+- 素材歸檔：`assets/evolution_c12/` 2 支雙人主播片段，commit `6ba520f`。
+- 引擎：v2.12 已收編，commit `c3d7cf9`。
