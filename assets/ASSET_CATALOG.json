@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-27 08:36 UTC+8",
+  "generated": "2026-12-27 13:29 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 518,
-  "total_bytes": 804053012,
+  "total_files": 519,
+  "total_bytes": 807917729,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4706,6 +4706,21 @@
       "fps": 30,
       "duration_s": 6.0,
       "description": "無文字 2.5D 動態素材：棕色錢包與環繞返回的金幣，適用於錢包、找零、資金回流與結尾訂閱"
+    },
+    {
+      "path": "assets/evolution_c11/c11_duo_dog_serious_30fps.mp4",
+      "folder": "evolution_c11",
+      "file_type": "mp4",
+      "size_bytes": 3864717,
+      "sha256": "db9c4b8963a788acafd16d4b40e3ae9e444498c13355ac480f5052e0af4bdbf8",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 7.966667,
+      "description": "30fps 補幀雙人主播片段：比特汪認真解說，以太喵在左側聆聽；適用於機制說明與風險提醒",
+      "source": "assets/vtuber_studio_v3/studio_dog_serious_cat_listen.mp4",
+      "speaker": "dog",
+      "emotion": "serious_explanation"
     }
   ]
 }

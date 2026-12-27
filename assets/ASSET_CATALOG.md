@@ -4,7 +4,7 @@
 
 Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-27 (Asia/Taipei)
 
-Total files: **518** · Total size: **804.1 MB** (JSON catalog: 518 files / 804,053,012 bytes, incl. Cycle 6, Cycle 9 & Cycle 10 archives)
+Total files: **519** · Total size: **807.9 MB** (JSON catalog: 519 files / 807,917,729 bytes, incl. Cycle 6, Cycle 9, Cycle 10 & Cycle 11 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -24,6 +24,7 @@ Total files: **518** · Total size: **804.1 MB** (JSON catalog: 518 files / 804,
 | `assets/broll_ai_concepts` | 11 | 67.61 | mp4, png | AI-generated concept B-roll images/clips (daily hybrid + evolution rounds) |
 | `assets/channel_character_assets` | 9 | 15.61 | mp4, png | Channel original character images & short character clips (avatar, vtober, reactions) |
 | assets/evolution_c10 | 2 | 4.69 | mp4 | Cycle 10 reusable animated payment and wallet visuals |
+| assets/evolution_c11 | 1 | 3.86 | mp4 | Cycle 11 interpolated 30fps dual-host explanation |
 | `assets/eth_ep01_long` | 35 | 54.05 | jpg, mp4 | ETH EP01 deep-dive B-roll, 3D clips, documentary photos, thumbnail |
 | `assets/laomo/audio` | 40 | 1.83 | mp3 | 老莫 sentence audio |
 | `assets/laomo` | 5 | 0.26 | jpg, json, py | 老莫 original clips and sentence audio |
@@ -693,3 +694,7 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 
 - assets/evolution_c10/c10_coin_split_rails_3d.mp4 (2,606,461 bytes, 1920×1080, 30fps, 6.0s) — 無文字 2.5D 動態素材：大金幣分流至藍色與綠色兩條軌道，適用於付款、分流、找零與資金分配
 - assets/evolution_c10/c10_wallet_return_coins_3d.mp4 (2,085,117 bytes, 1920×1080, 30fps, 6.0s) — 無文字 2.5D 動態素材：棕色錢包與環繞返回的金幣，適用於錢包、找零、資金回流與結尾訂閱
+
+## evolution_c11 (Cycle 11 Self-Learning VTuber Animation, 2026-12-27)
+
+- assets/evolution_c11/c11_duo_dog_serious_30fps.mp4 (3,864,717 bytes, 1920×1080, 30fps, 8.0s) — 30fps 補幀雙人主播片段：比特汪認真解說，以太喵在左側聆聽；適用於機制說明與風險提醒
