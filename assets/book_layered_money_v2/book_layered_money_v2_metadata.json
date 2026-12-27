@@ -1,0 +1,179 @@
+{
+  "episode_id": "book_layered_money_v2",
+  "playlist": "好書深潛",
+  "visibility": "unlisted",
+  "voices": {
+    "cat": [
+      "zh-TW-HsiaoChenNeural",
+      "+8%",
+      "+0Hz"
+    ],
+    "dog": [
+      "zh-TW-YunJheNeural",
+      "+8%",
+      "+0Hz"
+    ]
+  },
+  "main": {
+    "title": "【好書深潛】你的存款只是銀行欠條？《分層貨幣 Layered Money》深度拆解：從1252佛羅倫斯金幣到2026穩定幣美債與比特幣現貨ETF真相！",
+    "description": "你以為存在銀行帳戶裡的台幣或美金，都是你口袋裡實打實的錢嗎？\n今天《好書深潛》，以太喵 × 比特汪帶你一口氣深度拆解前華爾街美債交易員 Nik Bhatia（尼克・巴提亞）的金融經典神書——《分層貨幣 Layered Money：從黃金和美元到比特幣和央行數位貨幣》！\n\n我們不只完整剖析原著 10 章的「貨幣金字塔」架構，更把【2021 年書中預言】與【2025–2026 真實金融現況】清楚區分、直球對決：\n✅ 1252 年佛羅倫斯金弗羅林為何成為歐洲第一代 Layer 1？\n✅ 1609 年阿姆斯特丹銀行怎麼從 100% 儲備走向秘密挪用破產（四百年前的 FTX）？\n✅ 1971 年尼克森關閉黃金窗口後，美國國債如何篡位坐上 Layer 1 寶座？\n✅ 【2026 現實大反轉】美國禁發 CBDC、簽署《GENIUS Act》，Tether 美債曝險衝破 1,410 億美元！\n✅ 【2026 現實大反轉】貝萊德 IBIT 囤逾 77 萬顆 BTC，現貨 ETF 成了華爾街版「比特幣 Layer 2」？\n✅ 以太喵 × 比特汪跨層級實戰對談：普通投資人必學的「風險分層體檢表」與「三尺配置法」！\n\n📌 本集章節時間軸：\n00:00 開場：你的銀行存款，其實只是第二層欠條？\n00:56 第一章：1252 佛羅倫斯金弗羅林——什麼是 Layer 1 第一層貨幣？\n04:00 第二章：匯票、安特衛普貼現與 1609 阿姆斯特丹銀行破產啟示\n07:16 第三章：英格蘭銀行到 1913 聯準會——Fedwire 與四層貨幣金字塔\n10:20 第四章：1933 沒收黃金到 1971 尼克森衝擊——美債如何篡位當上 Layer 1？\n13:49 第五章：失修的美元大廈——歐洲美元、2008 海嘯與 2019 回購市場驚魂\n16:16 第六章：貨幣文藝復興——書中如何把比特幣定位為新世代 Layer 1？\n19:26 第七章：【2021書中 vs. 2026現實】美國禁 CBDC、GENIUS Act 與 USDT 狂買 1,410 億美債\n22:57 第八章：【2021書中 vs. 2026現實】貝萊德 IBIT 現貨 ETF、閃電網路與 2026 雙金字塔\n26:54 第九章：以太喵 × 比特汪實戰對談——普通投資人的「跨層級」風控與三尺配置法\n30:00 第十章：全書濃縮三大實戰檢核清單與結尾\n\n━━━━━━━━━━━━━━━━━━━━━━\n🔥 幣圈報報專屬安全開戶連結（支援繁體中文）\n👉 台灣合法合規台幣入金首選｜MAX 交易所（推薦碼 31497255）：\nhttps://max.maicoin.com/signup?r=31497255\n👉 全球頂級流動性交易所｜OKX 歐易（推薦碼 56XJG5YH）：\nhttps://www.okx.com/join/56XJG5YH\n━━━━━━━━━━━━━━━━━━━━━━\n\n⚠️ 免責聲明：本頻道所有內容皆為書籍導讀、歷史研究與金融科普分享，不構成任何投資建議。加密貨幣與金融市場波動劇烈，投資前請務必獨立思考並評估自身風險承受能力。\n\n#好書深潛 #分層貨幣 #LayeredMoney #比特幣 #穩定幣 #USDT #美國國債 #現貨ETF #IBIT #幣圈報報 #以太喵 #比特汪",
+    "tags": [
+      "好書深潛",
+      "分層貨幣",
+      "Layered Money",
+      "Nik Bhatia",
+      "比特幣",
+      "Bitcoin",
+      "穩定幣",
+      "USDT",
+      "USDC",
+      "GENIUS Act",
+      "美國國債",
+      "貝萊德",
+      "IBIT",
+      "比特幣現貨ETF",
+      "閃電網路",
+      "CBDC",
+      "貨幣金字塔",
+      "聯準會",
+      "幣圈報報",
+      "以太喵",
+      "比特汪",
+      "加密貨幣說書"
+    ],
+    "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_thumbnail.jpg",
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_main.mp4",
+    "duration_s": 1883.97,
+    "size_mib": 428.0,
+    "lufs": -15.14,
+    "intro_start_s": 45.83,
+    "outro_start_s": 1871.96,
+    "chapter_starts": {
+      "cold_open": 0.0,
+      "ch1": 55.982,
+      "ch2": 239.81399999999988,
+      "ch3": 435.8099999999997,
+      "ch4": 619.6220000000002,
+      "ch5": 828.5060000000007,
+      "ch6": 976.0100000000007,
+      "ch7": 1165.7020000000016,
+      "ch8": 1376.7980000000007,
+      "ch9": 1614.074000000001,
+      "ch10": 1799.6860000000024
+    },
+    "broll_unique_count": 41,
+    "subtitle_audit": {
+      "label": "MAIN",
+      "chars": 10464,
+      "cues": 828,
+      "verbatim_match_pct": 100.0
+    },
+    "animation_report": {
+      "total_vtuber_shots": 359,
+      "unique_clips_used": 30,
+      "unique_clip_names": [
+        "cat_solo_curious.mp4",
+        "cat_solo_emphasize.mp4",
+        "cat_solo_explain.mp4",
+        "cat_solo_roast.mp4",
+        "cat_solo_shocked.mp4",
+        "cat_solo_shocked_mci30.mp4",
+        "clip01_cat_welcome_dog_nod.mp4",
+        "clip02_dog_roast_cat_laugh.mp4",
+        "clip03_cat_shock_dog_smirk.mp4",
+        "clip04_cat_point_explain_dog_think.mp4",
+        "clip05_dog_hype_cat_wink.mp4",
+        "clip06_duo_outro_wave.mp4",
+        "dog_solo_analyze.mp4",
+        "dog_solo_deadpan.mp4",
+        "dog_solo_excited.mp4",
+        "dog_solo_summarize.mp4",
+        "dual_cat_talks_explain.mp4",
+        "dual_cat_talks_roast.mp4",
+        "dual_cat_talks_serious.mp4",
+        "dual_dog_talks_excited.mp4",
+        "dual_dog_talks_explain.mp4",
+        "dual_dog_talks_warn.mp4",
+        "meow_v3_talk_excited.mp4",
+        "meow_v3_talk_serious_warning.mp4",
+        "meow_v3_talk_shocked_roast.mp4",
+        "meow_v3_talk_warm_cta.mp4",
+        "woof_v3_talk_cheerful_laugh.mp4",
+        "woof_v3_talk_confident.mp4",
+        "woof_v3_talk_serious_analysis.mp4",
+        "woof_v3_talk_shocked_drama.mp4"
+      ],
+      "consecutive_repeats": 0,
+      "framing_distribution": {
+        "solo": 196,
+        "dual": 163
+      },
+      "listener_reactions": {
+        "dog_nod": 18,
+        "cat_laugh": 27,
+        "cat_listen": 30,
+        "dog_think": 29,
+        "dog_listen": 11,
+        "cat_wink": 10,
+        "cat_alert": 4,
+        "dog_react": 10,
+        "dog_serious": 9,
+        "dog_smirk": 9,
+        "duo_wave": 4,
+        "cat_react": 2
+      },
+      "emotion_distribution": {
+        "welcome_hook": 3,
+        "punchline_laugh": 13,
+        "excitement_hype": 59,
+        "deep_explain": 123,
+        "setup_storytelling": 37,
+        "shock_crisis": 14,
+        "warning_skepticism": 39,
+        "roast_sarcasm": 35,
+        "subscribe_cta": 14,
+        "data_reveal": 10,
+        "book_summary": 12
+      }
+    }
+  },
+  "shorts": {
+    "title": "你的存款只是銀行欠條？40秒看懂《分層貨幣》美債穩定幣與比特幣ETF真相 #好書深潛 #分層貨幣 #比特幣 #Shorts",
+    "description": "你的銀行存款，其實只是金融金字塔的「第二層欠條」？\n點擊下方關聯影片看 30 分鐘完整版《好書深潛：分層貨幣 Layered Money》！\n\n👉 台灣合法台幣入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n👉 全球頂級交易所 OKX（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#好書深潛 #分層貨幣 #比特幣 #穩定幣 #USDT #現貨ETF #幣圈報報 #Shorts",
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_shorts.mp4",
+    "duration_s": 45.57,
+    "size_mib": 22.21,
+    "lufs": -15.58,
+    "subtitle_audit": {
+      "label": "SHORTS",
+      "chars": 238,
+      "cues": 22,
+      "verbatim_match_pct": 100.0
+    },
+    "animation_report": {
+      "total_vtuber_shots": 2,
+      "unique_clips_used": 2,
+      "unique_clip_names": [
+        "cat_solo_explain.mp4",
+        "woof_v3_talk_serious_analysis.mp4"
+      ],
+      "consecutive_repeats": 0,
+      "framing_distribution": {
+        "solo": 2,
+        "dual": 0
+      },
+      "listener_reactions": {},
+      "emotion_distribution": {
+        "deep_explain": 2
+      }
+    }
+  },
+  "qa_frames": [
+    "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_main_intro.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_main_pyramid.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_main_timeline_or_vtuber.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_main_outro.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_shorts_endcard.jpg"
+  ],
+  "elapsed_s": 2441.4
+}

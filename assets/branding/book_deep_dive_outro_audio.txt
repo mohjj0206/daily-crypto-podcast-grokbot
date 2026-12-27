@@ -1,0 +1,2 @@
+file '/workspace/daily-crypto-podcast-grokbot/assets/branding/book_deep_dive_outro_pause.mp3'
+file '/workspace/daily-crypto-podcast-grokbot/assets/branding/book_deep_dive_outro_music.mp3'

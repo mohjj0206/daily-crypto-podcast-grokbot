@@ -1,0 +1,37 @@
+[Script Info]
+Title: Book Deep Dive Layered Money Shorts
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortSub,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,72,72,410,1
+Style: EndCardSub,Noto Sans CJK TC,48,&H00FEF08A,&H0000FFFF,&H0008111E,&HD807111C,-1,0,0,0,100,100,1,0,3,3,0,2,88,88,335,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.31,ShortSub,,0,0,0,,你以為銀行帳戶裡的存款，
+Dialogue: 0,0:00:02.32,0:00:05.47,ShortSub,,0,0,0,,都是你口袋裡實打實的錢嗎？錯！
+Dialogue: 0,0:00:06.39,0:00:08.39,ShortSub,,0,0,0,,華爾街神書《分層貨幣》
+Dialogue: 0,0:00:08.40,0:00:09.41,ShortSub,,0,0,0,,揭開真相：
+Dialogue: 0,0:00:09.42,0:00:10.85,ShortSub,,0,0,0,,你網銀裡的數字，
+Dialogue: 0,0:00:10.86,0:00:13.21,ShortSub,,0,0,0,,其實只是金融金字塔第二層的欠條！
+Dialogue: 0,0:00:14.18,0:00:16.20,ShortSub,,0,0,0,,一九七一年黃金退場後，
+Dialogue: 0,0:00:16.21,0:00:18.36,ShortSub,,0,0,0,,美國國債坐上第一層寶座，
+Dialogue: 0,0:00:18.37,0:00:20.18,ShortSub,,0,0,0,,銀行拿你的錢去放貸，
+Dialogue: 0,0:00:20.19,0:00:21.97,ShortSub,,0,0,0,,一遇擠兌就會瞬間卡關！
+Dialogue: 0,0:00:22.95,0:00:24.77,ShortSub,,0,0,0,,二零二六年的今天，泰達幣
+Dialogue: 0,0:00:24.77,0:00:26.99,ShortSub,,0,0,0,,狂買逾一千四百一十億美元美債，
+Dialogue: 0,0:00:27.00,0:00:28.95,ShortSub,,0,0,0,,直接成了鏈上超級數位美元！
+Dialogue: 0,0:00:29.90,0:00:31.64,ShortSub,,0,0,0,,而貝萊德現貨 ETF 囤了
+Dialogue: 0,0:00:31.65,0:00:33.47,ShortSub,,0,0,0,,逾七十七萬顆比特幣，
+Dialogue: 0,0:00:33.48,0:00:35.48,ShortSub,,0,0,0,,把第一層硬資產重新包成了
+Dialogue: 0,0:00:35.49,0:00:37.00,ShortSub,,0,0,0,,華爾街第二層憑證！
+Dialogue: 0,0:00:38.00,0:00:39.92,EndCardSub,,0,0,0,,你的錢到底落在哪一層？
+Dialogue: 0,0:00:40.70,0:00:42.35,EndCardSub,,0,0,0,,點擊下方關聯影片，
+Dialogue: 0,0:00:42.36,0:00:43.87,EndCardSub,,0,0,0,,三十分鐘完整拆解
+Dialogue: 0,0:00:43.88,0:00:44.93,EndCardSub,,0,0,0,,《分層貨幣》，
+Dialogue: 0,0:00:44.94,0:00:46.40,EndCardSub,,0,0,0,,別忘了訂閱幣圈報報！

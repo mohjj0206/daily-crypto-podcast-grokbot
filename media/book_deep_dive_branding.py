@@ -20,14 +20,24 @@ INTRO_SECONDS = LONGFORM_INTRO_SECONDS
 OUTRO_SECONDS = 12.0
 OUTRO_PAUSE_SECONDS = 1.5
 OUTRO_MUSIC_SECONDS = OUTRO_SECONDS - OUTRO_PAUSE_SECONDS
-FPS = 24
+FPS = 30
 WIDTH = 1920
 HEIGHT = 1080
 
 
 def _font(root: Path, size: int):
-    import media_engine
-    return ImageFont.truetype(media_engine.get_system_font_path(), size)
+    try:
+        import media_engine
+        return ImageFont.truetype(media_engine.get_system_font_path(), size)
+    except Exception:
+        for p in (
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
+        ):
+            if Path(p).is_file():
+                return ImageFont.truetype(p, size)
+        raise
 
 
 def _mascot(canvas: Image.Image, path: Path, center: tuple[int, int], size: int, ring: str):
@@ -85,7 +95,7 @@ def _make_intro_frame(root: Path, path: Path):
                            outline="#35546a", width=3)
     draw.rectangle((112, 190, 126, 750), fill="#e7b65a")
     _draw_book(draw, 260, 360, 1.22)
-    draw.text((250, 175), "幣看深潛  /  BOOK DEEP DIVE", font=_font(root, 32), fill="#75cbd8")
+    draw.text((250, 175), "幣圈報報  /  BOOK DEEP DIVE", font=_font(root, 32), fill="#75cbd8")
     draw.text((250, 700), "好書拆解室", font=_font(root, 96), fill="#f5f2e9",
               stroke_width=1, stroke_fill="#07111c")
     draw.text((258, 825), "從一本書，看懂加密世界與金融秩序", font=_font(root, 38), fill="#e7b65a")
@@ -105,7 +115,7 @@ def _make_outro_frame(root: Path, path: Path):
     draw.text((150, 150), "BOOK DEEP DIVE  /  好書拆解室", font=_font(root, 32), fill="#75cbd8")
     _draw_book(draw, 210, 390, 1.35)
     draw.text((210, 790), "把一本書，讀成一張世界地圖", font=_font(root, 48), fill="#f5f2e9")
-    draw.text((210, 875), "訂閱《幣看深潛》｜和以太喵、比特汪繼續深讀", font=_font(root, 30), fill="#e7b65a")
+    draw.text((210, 875), "訂閱《幣圈報報》｜和以太喵、比特汪繼續深讀", font=_font(root, 30), fill="#e7b65a")
     _mascot(image, root / "cat_single.png", (1420, 600), 280, "#e7b65a")
     _mascot(image, root / "dog_single.png", (1715, 600), 280, "#5cc4d2")
     draw.text((1300, 800), "以太喵", font=_font(root, 30), fill="#f5f2e9")
@@ -119,8 +129,7 @@ def _render_still(image_path: Path, output_path: Path, duration: float, ffmpeg: 
         f"zoompan=z='min(zoom+0.00022,1.012)':"
         f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
         f"d=1:s={WIDTH}x{HEIGHT}:fps={FPS},"
-        f"drawbox=x='-iw*0.18+(iw*1.18)*t/{duration:.4f}':y=0:"
-        f"w='iw*0.13':h=ih:color=0x4bbbd0@0.08:t=fill,"
+        ""
         f"fade=t=in:st=0:d=0.7,fade=t=out:st={max(0.0, duration-0.8):.3f}:d=0.8,"
         "format=yuv420p"
     )

@@ -1588,3 +1588,408 @@ function render_v9_shorts_card(t, gt, params) {
 
   ctx.textAlign = "left";
 }
+
+
+// ============================================================================
+// 《好書深潛：分層貨幣 Layered Money》 Bespoke 30fps HTML5 Canvas Motion Graphics
+// 1. v9_layered_pyramid    : Animated 3D-feel Layered Money Pyramid (L1-L4 + finality beam)
+// 2. v9_balance_sheet_flow : Animated Balance Sheet T-Account & Cross-Layer IOU Particle Flow
+// 3. v9_monetary_timeline  : Animated 1252->2026 Monetary History Timeline with Travelling Pulse
+// ============================================================================
+
+function render_v9_layered_pyramid(t, gt, params) {
+  params = params || {};
+  const D = Math.max(2.5, Number(params.shot_dur || 5.5));
+  const p = clamp(t / D, 0, 1);
+  const accent = params.accent || "#f59e0b";
+  const rgb = hexToRgbStr(accent);
+
+  // Editorial Book Deep Dive navy-gold backdrop with subtle animated grid
+  ctx.fillStyle = "#07111c";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.065)";
+  ctx.lineWidth = 1;
+  const gxOff = (gt * 14) % 96;
+  for (let x = -96 + gxOff; x < W + 96; x += 96) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += 96) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  const rad = ctx.createRadialGradient(W * 0.42, H * 0.56, 40, W * 0.42, H * 0.56, 760);
+  rad.addColorStop(0, "rgba(" + rgb + ", 0.16)");
+  rad.addColorStop(1, "rgba(7, 17, 28, 0)");
+  ctx.fillStyle = rad;
+  ctx.fillRect(0, 0, W, H);
+
+  drawCleanV7Header(params.headline || "《分層貨幣》現代金融金字塔", accent, params.tag || "BOOK DEEP DIVE｜LAYERED MONEY");
+
+  const layers = params.layers || [
+    { tier: "LAYER 1", title: "第一層：最終結算資產", desc: "黃金／美國國債／比特幣（零對手風險）", color: "#f59e0b" },
+    { tier: "LAYER 2", title: "第二層：央行與商銀負債", desc: "銀行準備金／商業銀行存款／合規穩定幣", color: "#38bdf8" },
+    { tier: "LAYER 3", title: "第三層：衍生流通通道", desc: "交易所餘額／支付 App／現貨 ETF 憑證", color: "#f43f5e" },
+  ];
+  const n = Math.min(4, Math.max(2, layers.length));
+
+  // Center pyramid geometry (bottom = Layer 1 base, top = Layer N apex)
+  const cx = 680;
+  const baseY = 825;
+  const totalH = 580;
+  const layerH = totalH / n;
+  const maxW = 1040;
+  const minW = 340;
+
+  // Vertical settlement-finality energy beam rising from Layer 1
+  const beamH = totalH * easeOutQuart(clamp(t / 1.4, 0, 1));
+  const beamGrad = ctx.createLinearGradient(cx, baseY, cx, baseY - beamH);
+  beamGrad.addColorStop(0, "rgba(245, 158, 11, 0.35)");
+  beamGrad.addColorStop(0.5, "rgba(56, 189, 248, 0.20)");
+  beamGrad.addColorStop(1, "rgba(244, 63, 94, 0.0)");
+  ctx.fillStyle = beamGrad;
+  ctx.fillRect(cx - 8, baseY - beamH, 16, beamH);
+
+  for (let i = 0; i < n; i++) {
+    const item = layers[i];
+    const col = item.color || accent;
+    const cRgb = hexToRgbStr(col);
+    const appear = easeOutBack(clamp((t - i * 0.38) / 0.55, 0, 1));
+    const yBot = baseY - i * layerH - 8;
+    const yTop = baseY - (i + 1) * layerH + 10;
+    const wBot = maxW - (maxW - minW) * (i / n);
+    const wTop = maxW - (maxW - minW) * ((i + 0.85) / n);
+    const liftY = (1 - appear) * 45;
+
+    ctx.save();
+    ctx.globalAlpha = clamp(appear, 0, 1);
+    ctx.translate(0, liftY);
+
+    // 3D trapezoid tier
+    ctx.beginPath();
+    ctx.moveTo(cx - wBot * 0.5, yBot);
+    ctx.lineTo(cx + wBot * 0.5, yBot);
+    ctx.lineTo(cx + wTop * 0.5, yTop);
+    ctx.lineTo(cx - wTop * 0.5, yTop);
+    ctx.closePath();
+    const fillG = ctx.createLinearGradient(cx - wBot * 0.5, yTop, cx + wBot * 0.5, yBot);
+    fillG.addColorStop(0, "rgba(15, 29, 48, 0.94)");
+    fillG.addColorStop(1, "rgba(" + cRgb + ", 0.26)");
+    ctx.fillStyle = fillG;
+    ctx.fill();
+
+    const pulse = 0.65 + 0.35 * Math.sin(gt * 3.8 - i * 1.1);
+    ctx.strokeStyle = "rgba(" + cRgb + ", " + pulse.toFixed(3) + ")";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    // Tier badge & text inside trapezoid
+    const midY = (yBot + yTop) * 0.5;
+    ctx.textAlign = "center";
+    ctx.fillStyle = col;
+    ctx.font = "900 24px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(item.tier || ("LAYER " + (i + 1)), cx, midY - 26);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "900 34px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(item.title || "", cx, midY + 14);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 22px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(item.desc || "", cx, midY + 48);
+    ctx.restore();
+  }
+
+  // Right-side Trust vs Speed Meter Card
+  const rx = 1280, ry = 230, rw = 556, rh = 595;
+  const rAppear = easeOutQuart(clamp((t - 0.35) / 0.65, 0, 1));
+  ctx.save();
+  ctx.globalAlpha = rAppear;
+  ctx.beginPath();
+  ctx.roundRect(rx, ry, rw, rh, 26);
+  ctx.fillStyle = "rgba(11, 22, 38, 0.92)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(231, 182, 90, 0.45)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#e7b65a";
+  ctx.font = "900 26px 'Noto Sans CJK TC', sans-serif";
+  ctx.fillText("層級運作法則", rx + 34, ry + 56);
+
+  // Upward arrow: Speed & Counterparty Risk
+  ctx.fillStyle = "#f43f5e";
+  ctx.font = "800 28px 'Noto Sans CJK TC', sans-serif";
+  ctx.fillText("▲ 越往上層：流通越快，欠條風險越高", rx + 34, ry + 124);
+
+  ctx.fillStyle = "#f59e0b";
+  ctx.font = "800 28px 'Noto Sans CJK TC', sans-serif";
+  ctx.fillText("▼ 越往下層：結算越終極，信任依賴越低", rx + 34, ry + 178);
+
+  // Animated risk gradient bar
+  const barX = rx + 34, barY = ry + 225, barW = rw - 68, barH = 26;
+  const bgG = ctx.createLinearGradient(barX, barY, barX + barW, barY);
+  bgG.addColorStop(0, "#f59e0b");
+  bgG.addColorStop(0.5, "#38bdf8");
+  bgG.addColorStop(1, "#f43f5e");
+  ctx.beginPath();
+  ctx.roundRect(barX, barY, barW, barH, 13);
+  ctx.fillStyle = bgG;
+  ctx.fill();
+
+  const knobX = barX + barW * (0.15 + 0.72 * (0.5 + 0.5 * Math.sin(gt * 1.4)));
+  ctx.beginPath();
+  ctx.arc(knobX, barY + barH * 0.5, 16, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.strokeStyle = "#07111c";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Verdict callout inside right card
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "800 30px 'Noto Sans CJK TC', sans-serif";
+  drawWrappedText(params.verdict || "搞懂你的錢落在哪一層，才不會在擠兌時變韭菜！", rx + 34, ry + 325, rw - 68, 46, 5);
+  ctx.restore();
+  ctx.textAlign = "left";
+}
+
+function render_v9_balance_sheet_flow(t, gt, params) {
+  params = params || {};
+  const accent = params.accent || "#38bdf8";
+  const rgb = hexToRgbStr(accent);
+
+  ctx.fillStyle = "#07111c";
+  ctx.fillRect(0, 0, W, H);
+  drawContinuousMotionBg(gt, accent, rgb);
+  drawCleanV7Header(params.headline || "資產負債表：誰的資產，就是誰的欠條", accent, params.tag || "BALANCE SHEET｜T-ACCOUNT FLOW");
+
+  const leftTitle = params.left_title || "資產端 ASSETS（底層儲備）";
+  const rightTitle = params.right_title || "負債端 LIABILITIES（發出的欠條）";
+  const leftItems = params.left_items || [
+    { label: "美國短天期國債 (T-Bills)", value: "1,410 億美元", color: "#f59e0b" },
+    { label: "實體黃金／比特幣冷儲備", value: "Layer 1 硬資產", color: "#10b981" },
+  ];
+  const rightItems = params.right_items || [
+    { label: "流通穩定幣 / 銀行存款", value: "Layer 2 欠條", color: "#38bdf8" },
+    { label: "交易所帳面餘額 / ETF", value: "Layer 3 衍生憑證", color: "#f43f5e" },
+  ];
+
+  // Left T-Account Panel (Assets)
+  const lx = 86, ly = 210, pw = 760, ph = 580;
+  const rx = 1074;
+  const panelIn = easeOutQuart(clamp(t / 0.55, 0, 1));
+
+  function drawColumn(x, title, items, borderCol, delay) {
+    const a = easeOutQuart(clamp((t - delay) / 0.55, 0, 1));
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.translate(0, (1 - a) * 28);
+    ctx.beginPath();
+    ctx.roundRect(x, ly, pw, ph, 26);
+    ctx.fillStyle = "rgba(11, 22, 38, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = borderCol;
+    ctx.font = "900 30px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(title, x + 36, ly + 62);
+    ctx.beginPath();
+    ctx.moveTo(x + 30, ly + 86);
+    ctx.lineTo(x + pw - 30, ly + 86);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    items.slice(0, 3).forEach((it, idx) => {
+      const ip = easeOutBack(clamp((t - delay - 0.25 - idx * 0.22) / 0.45, 0, 1));
+      const iy = ly + 124 + idx * 142;
+      ctx.save();
+      ctx.globalAlpha = clamp(ip, 0, 1);
+      ctx.beginPath();
+      ctx.roundRect(x + 32, iy, pw - 64, 118, 18);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+      ctx.fill();
+      ctx.strokeStyle = it.color || borderCol;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 30px 'Noto Sans CJK TC', sans-serif";
+      ctx.fillText(it.label || "", x + 56, iy + 48);
+
+      ctx.fillStyle = it.color || borderCol;
+      ctx.font = "900 34px 'Noto Sans CJK TC', sans-serif";
+      ctx.fillText(it.value || "", x + 56, iy + 96);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  drawColumn(lx, leftTitle, leftItems, "#f59e0b", 0.05);
+  drawColumn(rx, rightTitle, rightItems, "#38bdf8", 0.25);
+
+  // Center Animated Flow Bridge (Assets -> Liabilities)
+  const bridgeX1 = lx + pw + 16;
+  const bridgeX2 = rx - 16;
+  const midY = ly + ph * 0.5;
+  ctx.save();
+  ctx.globalAlpha = panelIn;
+  ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(bridgeX1, midY);
+  ctx.lineTo(bridgeX2, midY);
+  ctx.stroke();
+
+  // Flowing glowing particles across the bridge
+  for (let i = 0; i < 6; i++) {
+    const prog = ((gt * 0.65 + i / 6) % 1);
+    const px = bridgeX1 + (bridgeX2 - bridgeX1) * prog;
+    ctx.beginPath();
+    ctx.arc(px, midY, 8 + 3 * Math.sin(gt * 6 + i), 0, Math.PI * 2);
+    ctx.fillStyle = prog < 0.5 ? "#f59e0b" : "#38bdf8";
+    ctx.fill();
+  }
+
+  // Center pill label
+  ctx.beginPath();
+  ctx.roundRect(W * 0.5 - 92, midY - 68, 184, 50, 14);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.96)";
+  ctx.fill();
+  ctx.strokeStyle = "#e7b65a";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fde047";
+  ctx.font = "900 24px 'Noto Sans CJK TC', sans-serif";
+  ctx.fillText(params.bridge_label || "包裝發行 ➔", W * 0.5, midY - 35);
+
+  // Bottom verdict strip (above subtitle band y<=865)
+  ctx.beginPath();
+  ctx.roundRect(86, 810, W - 172, 62, 16);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.90)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(" + rgb + ", 0.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "800 28px 'Noto Sans CJK TC', sans-serif";
+  ctx.fillText(params.verdict || "一張資產負債表，決定你的錢是硬資產還是別人的負債！", W * 0.5, 851);
+  ctx.restore();
+  ctx.textAlign = "left";
+}
+
+function render_v9_monetary_timeline(t, gt, params) {
+  params = params || {};
+  const D = Math.max(2.5, Number(params.shot_dur || 5.5));
+  const p = clamp(t / D, 0, 1);
+  const accent = params.accent || "#e7b65a";
+  const rgb = hexToRgbStr(accent);
+
+  ctx.fillStyle = "#07111c";
+  ctx.fillRect(0, 0, W, H);
+  drawContinuousMotionBg(gt, accent, rgb);
+  drawCleanV7Header(params.headline || "八百年貨幣分層演進史", accent, params.tag || "MONETARY TIMELINE｜1252 — 2026");
+
+  const events = params.events || [
+    { year: "1252", title: "佛羅倫斯金幣", sub: "歐洲第一代 Layer 1", color: "#f59e0b" },
+    { year: "1609", title: "阿姆斯特丹銀行", sub: "100%儲備到挪用破產", color: "#38bdf8" },
+    { year: "1913", title: "聯準會成立", sub: "四層現代金融金字塔", color: "#a78bfa" },
+    { year: "1971", title: "尼克森衝擊", sub: "黃金退場・美債篡位", color: "#f43f5e" },
+    { year: "2026", title: "美債穩定幣 & ETF", sub: "比特幣雙金字塔時代", color: "#10b981" },
+  ];
+
+  const trackY = 470;
+  const xStart = 160;
+  const xEnd = W - 160;
+  const span = xEnd - xStart;
+  const reveal = easeOutQuart(clamp(t / (D * 0.65), 0, 1));
+
+  // Base line
+  ctx.beginPath();
+  ctx.moveTo(xStart, trackY);
+  ctx.lineTo(xEnd, trackY);
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  // Animated progress line
+  ctx.beginPath();
+  ctx.moveTo(xStart, trackY);
+  ctx.lineTo(xStart + span * reveal, trackY);
+  const lg = ctx.createLinearGradient(xStart, trackY, xEnd, trackY);
+  lg.addColorStop(0, "#f59e0b");
+  lg.addColorStop(0.5, "#38bdf8");
+  lg.addColorStop(1, "#10b981");
+  ctx.strokeStyle = lg;
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  const n = events.length;
+  events.forEach((ev, idx) => {
+    const frac = n > 1 ? idx / (n - 1) : 0.5;
+    const nx = xStart + span * frac;
+    const ep = easeOutBack(clamp((reveal - frac * 0.78) / 0.25, 0, 1));
+    const col = ev.color || accent;
+    const isTop = (idx % 2 === 0);
+
+    ctx.save();
+    ctx.globalAlpha = clamp(ep, 0, 1);
+
+    // Glowing node
+    const pulseR = 20 + 4 * Math.sin(gt * 4.5 - idx);
+    ctx.beginPath();
+    ctx.arc(nx, trackY, pulseR, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(" + hexToRgbStr(col) + ", 0.28)";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(nx, trackY, 13, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+
+    // Connector stem
+    const cardW = 310, cardH = 165;
+    const cardX = clamp(nx - cardW * 0.5, 68, W - 68 - cardW);
+    const cardY = isTop ? (trackY - 215) : (trackY + 50);
+    ctx.beginPath();
+    ctx.moveTo(nx, isTop ? trackY - 14 : trackY + 14);
+    ctx.lineTo(nx, isTop ? cardY + cardH : cardY);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Milestone card
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 20);
+    ctx.fillStyle = "rgba(11, 22, 38, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = col;
+    ctx.font = "900 38px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(ev.year || "", cardX + cardW * 0.5, cardY + 50);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 28px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(ev.title || "", cardX + cardW * 0.5, cardY + 98);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 22px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(ev.sub || "", cardX + cardW * 0.5, cardY + 138);
+    ctx.restore();
+  });
+
+  // Bottom summary bar
+  if (params.verdict) {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "800 28px 'Noto Sans CJK TC', sans-serif";
+    ctx.fillText(params.verdict, W * 0.5, 845);
+  }
+  ctx.textAlign = "left";
+}

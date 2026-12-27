@@ -644,3 +644,430 @@ def select_mixed_30fps_clip(
 
     _, chosen = max(enumerate(candidates), key=_score)
     return chosen, forward_safe_max_dur(chosen), emo
+
+
+# ============================================================================
+# Upgraded Multi-Signal AnimationDirector (12 Emotions + Dual Two-Shot Listener
+# Reactions + Strict Anti-Repeat Cooldowns)
+# ============================================================================
+
+FORWARD_SAFE_MAX_DUR.update({
+    # Dual two-shot 30fps context-aware listener reaction clips (6.033s -> 5.5s safe)
+    "clip01_cat_welcome_dog_nod.mp4": 5.5,
+    "clip02_dog_roast_cat_laugh.mp4": 5.5,
+    "clip03_cat_shock_dog_smirk.mp4": 5.5,
+    "clip04_cat_point_explain_dog_think.mp4": 5.5,
+    "clip05_dog_hype_cat_wink.mp4": 5.5,
+    "clip06_duo_outro_wave.mp4": 5.5,
+    "dual_cat_talks_explain.mp4": 5.5,
+    "dual_cat_talks_roast.mp4": 5.5,
+    "dual_cat_talks_serious.mp4": 5.5,
+    "dual_dog_talks_excited.mp4": 5.5,
+    "dual_dog_talks_explain.mp4": 5.5,
+    "dual_dog_talks_warn.mp4": 5.5,
+    "cat_solo_shocked_mci30.mp4": 5.4,
+    "dual_cat_talks_roast_mci30.mp4": 5.4,
+    "dual_dog_talks_excited_mci30.mp4": 5.4,
+})
+
+RICH_EMOTIONS = (
+    "welcome_hook",
+    "setup_storytelling",
+    "deep_explain",
+    "data_reveal",
+    "shock_crisis",
+    "roast_sarcasm",
+    "punchline_laugh",
+    "warning_skepticism",
+    "excitement_hype",
+    "book_summary",
+    "subscribe_cta",
+    "warm_outro",
+)
+
+# Each entry: (relative_clip_path, framing_mode ["solo"|"dual"], listener_reaction)
+RICH_30FPS_LIBRARY: dict[str, dict[str, tuple[tuple[str, str, str], ...]]] = {
+    "meow": {
+        "welcome_hook": (
+            ("assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4", "dual", "dog_nod"),
+            ("assets/vtuber_v3/meow_v3_talk_excited.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4", "solo", "none"),
+        ),
+        "setup_storytelling": (
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4", "dual", "dog_listen"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4", "solo", "none"),
+            ("assets/vtuber_v3_clips/clip04_cat_point_explain_dog_think.mp4", "dual", "dog_think"),
+        ),
+        "deep_explain": (
+            ("assets/vtuber_v3_clips/clip04_cat_point_explain_dog_think.mp4", "dual", "dog_think"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4", "dual", "dog_listen"),
+        ),
+        "data_reveal": (
+            ("assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4", "solo", "none"),
+            ("assets/vtuber_v3_clips/clip04_cat_point_explain_dog_think.mp4", "dual", "dog_think"),
+            ("assets/vtuber_v3/meow_v3_talk_excited.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4", "dual", "dog_serious"),
+        ),
+        "shock_crisis": (
+            ("assets/vtuber_v3_clips/clip03_cat_shock_dog_smirk.mp4", "dual", "dog_smirk"),
+            ("assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_shocked.mp4", "solo", "none"),
+            ("assets/mci30_vtuber_clips/cat_solo_shocked_mci30.mp4", "solo", "none"),
+        ),
+        "roast_sarcasm": (
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4", "dual", "dog_react"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_roast.mp4", "solo", "none"),
+            ("assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4", "solo", "none"),
+            ("assets/vtuber_v3_clips/clip03_cat_shock_dog_smirk.mp4", "dual", "dog_smirk"),
+        ),
+        "punchline_laugh": (
+            ("assets/vtuber_v3_clips/clip03_cat_shock_dog_smirk.mp4", "dual", "dog_smirk"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_roast.mp4", "solo", "none"),
+            ("assets/vtuber_v3/meow_v3_talk_excited.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4", "dual", "dog_react"),
+        ),
+        "warning_skepticism": (
+            ("assets/vtuber_v3/meow_v3_talk_serious_warning.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4", "dual", "dog_serious"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4", "solo", "none"),
+        ),
+        "excitement_hype": (
+            ("assets/vtuber_v3/meow_v3_talk_excited.mp4", "solo", "none"),
+            ("assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4", "dual", "dog_nod"),
+            ("assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4", "solo", "none"),
+        ),
+        "book_summary": (
+            ("assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4", "dual", "dog_listen"),
+            ("assets/vtuber_v3/meow_v3_talk_warm_cta.mp4", "solo", "none"),
+        ),
+        "subscribe_cta": (
+            ("assets/vtuber_v3/meow_v3_talk_warm_cta.mp4", "solo", "none"),
+            ("assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4", "dual", "dog_nod"),
+            ("assets/vtuber_v3_clips/clip06_duo_outro_wave.mp4", "dual", "duo_wave"),
+        ),
+        "warm_outro": (
+            ("assets/vtuber_v3_clips/clip06_duo_outro_wave.mp4", "dual", "duo_wave"),
+            ("assets/vtuber_v3/meow_v3_talk_warm_cta.mp4", "solo", "none"),
+        ),
+    },
+    "woof": {
+        "welcome_hook": (
+            ("assets/vtuber_v3_clips/clip05_dog_hype_cat_wink.mp4", "dual", "cat_wink"),
+            ("assets/vtuber_v3/woof_v3_talk_confident.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4", "solo", "none"),
+        ),
+        "setup_storytelling": (
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4", "dual", "cat_listen"),
+            ("assets/vtuber_v3/woof_v3_talk_confident.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4", "solo", "none"),
+        ),
+        "deep_explain": (
+            ("assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4", "dual", "cat_listen"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4", "solo", "none"),
+        ),
+        "data_reveal": (
+            ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4", "solo", "none"),
+            ("assets/vtuber_v3/woof_v3_talk_confident.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4", "dual", "cat_react"),
+        ),
+        "shock_crisis": (
+            ("assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4", "dual", "cat_alert"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4", "solo", "none"),
+        ),
+        "roast_sarcasm": (
+            ("assets/vtuber_v3_clips/clip02_dog_roast_cat_laugh.mp4", "dual", "cat_laugh"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4", "solo", "none"),
+            ("assets/mci30_vtuber_clips/dog_solo_deadpan_mci30.mp4", "solo", "none"),
+            ("assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4", "solo", "none"),
+        ),
+        "punchline_laugh": (
+            ("assets/vtuber_v3_clips/clip02_dog_roast_cat_laugh.mp4", "dual", "cat_laugh"),
+            ("assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4", "solo", "none"),
+        ),
+        "warning_skepticism": (
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4", "dual", "cat_alert"),
+            ("assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4", "solo", "none"),
+        ),
+        "excitement_hype": (
+            ("assets/vtuber_v3_clips/clip05_dog_hype_cat_wink.mp4", "dual", "cat_wink"),
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4", "dual", "cat_react"),
+            ("assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4", "solo", "none"),
+            ("assets/vtuber_v3/woof_v3_talk_confident.mp4", "solo", "none"),
+        ),
+        "book_summary": (
+            ("assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4", "solo", "none"),
+            ("assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4", "dual", "cat_listen"),
+            ("assets/vtuber_v3/woof_v3_talk_confident.mp4", "solo", "none"),
+        ),
+        "subscribe_cta": (
+            ("assets/vtuber_v3_clips/clip05_dog_hype_cat_wink.mp4", "dual", "cat_wink"),
+            ("assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4", "solo", "none"),
+            ("assets/vtuber_v3_clips/clip06_duo_outro_wave.mp4", "dual", "duo_wave"),
+        ),
+        "warm_outro": (
+            ("assets/vtuber_v3_clips/clip06_duo_outro_wave.mp4", "dual", "duo_wave"),
+            ("assets/vtuber_v3/woof_v3_talk_cheerful_laugh.mp4", "solo", "none"),
+        ),
+    },
+}
+
+_RICH_LEXICON: dict[str, tuple[tuple[int, tuple[str, ...]], ...]] = {
+    "subscribe_cta": (
+        (5, ("按下訂閱", "訂閱", "小鈴鐺", "開啟小鈴鐺", "按讚", "留言區")),
+    ),
+    "warm_outro": (
+        (5, ("我們下集見", "掰掰", "謝謝收看", "以上就是今天", "留言區問問")),
+    ),
+    "welcome_hook": (
+        (4, ("先問大家", "超扎心", "歡迎回來", "大家好", "你真的以為")),
+    ),
+    "roast_sarcasm": (
+        (4, ("他喵的", "空氣千層派", "嘴硬", "吐槽", "搞笑", "荒唐", "雙標", "笑死", "打臉", "開外掛", "偷換概念", "偷吃步", "借殼")),
+        (2, ("哈哈", "難怪", "以為", "結果", "其實只是")),
+    ),
+    "punchline_laugh": (
+        (4, ("哈哈哈", "千層蛋糕", "甜點店", "冷笑話", "諧音", "偷笑", "太可愛", "開玩笑")),
+    ),
+    "shock_crisis": (
+        (4, ("擠兌", "破產", "崩盤", "危機", "沒收", "海嘯", "驚魂", "震撼", "爆炸", "瞬間卡關", "背後一涼", "篡位", "踢出", "掏空", "FTX", "歸零")),
+        (2, ("嚇", "竟然", "居然", "殘酷", "劇烈", "失控")),
+    ),
+    "warning_skepticism": (
+        (4, ("陷阱", "風控", "千萬別", "別偷懶", "風險", "警訊", "小心", "體檢表", "割肉", "脆弱", "交易對手風險", "信用風險", "違約")),
+        (2, ("提醒", "注意", "記著", "警惕", "代價")),
+    ),
+    "data_reveal": (
+        (3, ("億美元", "萬顆", "兆美元", "市佔", "儲備", "曝險", "利率", "通膨", "國債", "美債", "1,410", "77", "100%")),
+    ),
+    "deep_explain": (
+        (3, ("資產負債表", "金字塔", "第一層", "第二層", "第三層", "第四層", "Layer 1", "Layer 2", "最終結算", "負債", "欠條", "貼現", "清算", "儲備金", "回購市場", "Fedwire", "歐洲美元")),
+    ),
+    "setup_storytelling": (
+        (3, ("1252", "1609", "1694", "1913", "1933", "1971", "佛羅倫斯", "阿姆斯特丹", "安特衛普", "麥地奇", "金匠", "英格蘭銀行", "聯準會", "尼克森", "文藝復興", "當年", "故事")),
+    ),
+    "book_summary": (
+        (4, ("檢核清單", "三條", "三尺配置", "第一條", "第二條", "第三條", "核心啟發", "濃縮", "總結", "地圖", "截圖存下來")),
+    ),
+    "excitement_hype": (
+        (3, ("大大的讚", "天衣無縫", "大反轉", "突破", "文藝復興", "太猛", "精彩", "通電", "任督二脈", "自由", "底氣")),
+    ),
+}
+
+_EXPLICIT_TO_RICH: dict[str, str] = {
+    "welcome_hook": "welcome_hook",
+    "setup_storytelling": "setup_storytelling",
+    "deep_explain": "deep_explain",
+    "data_reveal": "data_reveal",
+    "shock_crisis": "shock_crisis",
+    "roast_sarcasm": "roast_sarcasm",
+    "punchline_laugh": "punchline_laugh",
+    "warning_skepticism": "warning_skepticism",
+    "excitement_hype": "excitement_hype",
+    "book_summary": "book_summary",
+    "subscribe_cta": "subscribe_cta",
+    "warm_outro": "warm_outro",
+    # Legacy aliases
+    "shocked_roast": "roast_sarcasm",
+    "shocked_drama": "shock_crisis",
+    "serious_warning": "warning_skepticism",
+    "serious_analysis": "deep_explain",
+    "confident": "deep_explain",
+    "excited": "excitement_hype",
+    "cheerful_laugh": "punchline_laugh",
+    "warm_cta": "subscribe_cta",
+}
+
+
+def classify_rich_emotion(
+    text: str,
+    character: str,
+    explicit: str | None = None,
+    chapter: str = "",
+    prev_speaker: str | None = None,
+) -> str:
+    """Multi-signal 12-category emotion & beat classifier for 30fps VTuber direction."""
+    scores: dict[str, float] = {k: 0.0 for k in RICH_EMOTIONS}
+    src = text or ""
+
+    # Signal 1: Explicit beat/line emotion tag (baseline bias, not blind override)
+    if explicit:
+        mapped = _EXPLICIT_TO_RICH.get(explicit.strip().lower())
+        if mapped:
+            scores[mapped] += 4.5
+
+    # Signal 2: Weighted Traditional Chinese semantic & crosstalk lexicon
+    for emo, groups in _RICH_LEXICON.items():
+        for weight, words in groups:
+            for w in words:
+                if w in src:
+                    scores[emo] += weight
+
+    # Signal 3: Numeric / data density boosts data_reveal
+    num_hits = len(re.findall(r"(?:[0-9]{2,}(?:,[0-9]{3})*(?:.[0-9]+)?s*(?:%|億|萬|兆|年|倍|顆|層))", src))
+    if num_hits >= 2:
+        scores["data_reveal"] += min(6.0, num_hits * 1.8)
+
+    # Signal 4: Punctuation & rhetorical energy
+    if src.count("？") + src.count("?") >= 2:
+        scores["roast_sarcasm"] += 1.6
+        scores["welcome_hook"] += 1.0
+    if src.count("！") + src.count("!") >= 2:
+        scores["excitement_hype"] += 1.6
+        scores["shock_crisis"] += 1.0
+
+    # Signal 5: Chapter role & speaker-switch crosstalk banter context
+    ch_low = (chapter or "").lower()
+    if ch_low == "cold_open":
+        scores["welcome_hook"] += 2.2
+    elif ch_low == "ch10":
+        scores["book_summary"] += 1.5
+    if prev_speaker and normalize_character(prev_speaker) != normalize_character(character):
+        if any(w in src for w in ("沒錯", "對啊", "哈哈", "他喵", "等等", "可是", "難怪", "重點來")):
+            scores["roast_sarcasm"] += 1.5
+
+    best = max(RICH_EMOTIONS, key=lambda k: scores[k])
+    if scores[best] <= 0.5:
+        return "deep_explain"
+    return best
+
+
+class AnimationDirector:
+    """Stateful 30fps VTuber clip director with strict anti-repeat cooldowns and
+    context-aware Solo vs. Dual Two-Shot listener-reaction framing.
+    """
+
+    def __init__(
+        self,
+        repo_root: str | Path,
+        char_cooldown: int = 4,
+        global_cooldown: int = 2,
+    ) -> None:
+        self.repo_root = Path(repo_root)
+        self.char_cooldown = max(1, int(char_cooldown))
+        self.global_cooldown = max(1, int(global_cooldown))
+        self._recent_by_char: dict[str, list[str]] = {"meow": [], "woof": []}
+        self._recent_global: list[str] = []
+        self._prev_speaker: str | None = None
+        self._last_framing: str = "solo"
+        self._history: list[dict[str, object]] = []
+
+    def select(
+        self,
+        character: str,
+        text: str,
+        required_dur: float,
+        explicit_emotion: str | None = None,
+        chapter: str = "",
+        prefer_framing: str | None = None,
+    ) -> tuple[Path, float, str, str, str]:
+        """Return (clip_path, safe_max_dur, rich_emotion, framing, listener_reaction)."""
+        ch = normalize_character(character)
+        emo = classify_rich_emotion(
+            text,
+            character=ch,
+            explicit=explicit_emotion,
+            chapter=chapter,
+            prev_speaker=self._prev_speaker,
+        )
+        pool = RICH_30FPS_LIBRARY[ch].get(emo) or RICH_30FPS_LIBRARY[ch]["deep_explain"]
+
+        # Expand fallback pool from adjacent emotions if needed so anti-repeat never starves
+        candidates: list[tuple[Path, str, str, int]] = []
+        seen_paths: set[str] = set()
+        for priority, (rel, framing, react) in enumerate(pool):
+            p = self.repo_root / rel
+            if p.exists() and rel not in seen_paths:
+                candidates.append((p, framing, react, priority))
+                seen_paths.add(rel)
+
+        # Add secondary compatible clips from the same character so we always have >4 options
+        for alt_emo in ("deep_explain", "setup_storytelling", "roast_sarcasm", "excitement_hype", "warning_skepticism"):
+            for rel, framing, react in RICH_30FPS_LIBRARY[ch].get(alt_emo, ()):
+                p = self.repo_root / rel
+                if p.exists() and rel not in seen_paths:
+                    candidates.append((p, framing, react, 10))
+                    seen_paths.add(rel)
+
+        # Filter by forward-safe duration
+        fitting = [c for c in candidates if forward_safe_max_dur(c[0]) >= required_dur - 1e-6]
+        if not fitting:
+            fitting = candidates
+
+        recent_char = self._recent_by_char[ch]
+        last_global = self._recent_global[-1] if self._recent_global else None
+        speaker_flipped = (self._prev_speaker is not None and self._prev_speaker != ch)
+
+        # Desired framing: alternate gracefully between Solo close-up and Dual two-shot listener reaction
+        desired_framing = prefer_framing
+        if desired_framing is None:
+            if emo in ("welcome_hook", "warm_outro", "roast_sarcasm", "punchline_laugh") and self._last_framing == "solo":
+                desired_framing = "dual"
+            elif speaker_flipped and self._last_framing == "solo":
+                desired_framing = "dual"
+            elif self._last_framing == "dual":
+                desired_framing = "solo"
+            else:
+                desired_framing = "dual"
+
+        def _rank(item: tuple[Path, str, str, int]) -> tuple[int, int, int, int, int]:
+            p, framing, _react, prio = item
+            name = p.name
+            not_immediate = 0 if (name == last_global) else 1
+            not_in_global_cd = 0 if (name in self._recent_global[-self.global_cooldown:]) else 1
+            not_in_char_cd = 0 if (name in recent_char[-self.char_cooldown:]) else 1
+            framing_match = 1 if (framing == desired_framing) else 0
+            cue_hits = sum(1 for w in CLIP_CONTENT_CUES.get(name, ()) if w in (text or ""))
+            # Priority: 1) never immediate repeat, 2) respect char cooldown, 3) primary pool match, 4) framing alternation, 5) cue hits
+            primary_match = 1 if prio < 10 else 0
+            return (not_immediate, not_in_char_cd, not_in_global_cd, primary_match * 2 + framing_match, cue_hits - prio)
+
+        chosen_p, chosen_framing, chosen_react, _ = max(fitting, key=_rank)
+        safe_max = forward_safe_max_dur(chosen_p)
+
+        # Update rolling state
+        self._recent_by_char[ch].append(chosen_p.name)
+        self._recent_global.append(chosen_p.name)
+        self._prev_speaker = ch
+        self._last_framing = chosen_framing
+        self._history.append({
+            "character": ch,
+            "clip": chosen_p.name,
+            "emotion": emo,
+            "framing": chosen_framing,
+            "listener_reaction": chosen_react,
+            "chapter": chapter,
+        })
+        return chosen_p, safe_max, emo, chosen_framing, chosen_react
+
+    def report(self) -> dict[str, object]:
+        clips = [str(h["clip"]) for h in self._history]
+        consec = sum(1 for a, b in zip(clips, clips[1:]) if a == b)
+        emo_dist: dict[str, int] = {}
+        framing_dist: dict[str, int] = {"solo": 0, "dual": 0}
+        react_dist: dict[str, int] = {}
+        for h in self._history:
+            e = str(h["emotion"])
+            emo_dist[e] = emo_dist.get(e, 0) + 1
+            f = str(h["framing"])
+            framing_dist[f] = framing_dist.get(f, 0) + 1
+            r = str(h["listener_reaction"])
+            if r != "none":
+                react_dist[r] = react_dist.get(r, 0) + 1
+        return {
+            "total_vtuber_shots": len(clips),
+            "unique_clips_used": len(set(clips)),
+            "unique_clip_names": sorted(set(clips)),
+            "consecutive_repeats": consec,
+            "framing_distribution": framing_dist,
+            "listener_reactions": react_dist,
+            "emotion_distribution": emo_dist,
+        }

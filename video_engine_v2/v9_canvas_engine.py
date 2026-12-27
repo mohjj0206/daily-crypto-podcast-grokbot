@@ -47,6 +47,9 @@ V9_SCENE_NAMES = [
     "v9_editorial_quote",
     "v9_native_16x9_outro",
     "v9_shorts_card",
+    "v9_layered_pyramid",
+    "v9_balance_sheet_flow",
+    "v9_monetary_timeline",
 ]
 
 
