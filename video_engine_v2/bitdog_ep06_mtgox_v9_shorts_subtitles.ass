@@ -8,6 +8,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H00120B08,&H90000000,-1,0,0,0,100,100,1,0,1,4.2,2.2,2,70,70,430,1
+Style: EndCard,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H30120B08,&H90000000,-1,0,0,0,100,100,1,0,3,10,0,5,70,70,430,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -30,7 +31,7 @@ Dialogue: 0,0:00:21.25,0:00:23.16,Default,,0,0,0,,折合美元反而大賺超過
 Dialogue: 0,0:00:24.12,0:00:26.28,Default,,0,0,0,,更扯的是，受託人最新公告，
 Dialogue: 0,0:00:26.29,0:00:27.32,Default,,0,0,0,,還款期限又延到
 Dialogue: 0,0:00:27.33,0:00:28.45,Default,,0,0,0,,二零二七年十月！
-Dialogue: 0,0:00:29.46,0:00:31.27,Default,,0,0,0,,想看怎麼抓出俄籍真兇和三條
-Dialogue: 0,0:00:31.28,0:00:31.95,Default,,0,0,0,,保命鐵律？
-Dialogue: 0,0:00:32.64,0:00:34.63,Default,,0,0,0,,點下方相關影片看完整版，
-Dialogue: 0,0:00:34.64,0:00:35.85,Default,,0,0,0,,記得訂閱幣圈報報！
+Dialogue: 0,0:00:29.46,0:00:31.27,EndCard,,0,0,0,,{\an5\pos(540,1300)}想看怎麼抓出俄籍真兇和三條
+Dialogue: 0,0:00:31.28,0:00:31.95,EndCard,,0,0,0,,{\an5\pos(540,1300)}保命鐵律？
+Dialogue: 0,0:00:32.64,0:00:34.63,EndCard,,0,0,0,,{\an5\pos(540,1300)}點下方相關影片看完整版，
+Dialogue: 0,0:00:34.64,0:00:35.85,EndCard,,0,0,0,,{\an5\pos(540,1300)}記得訂閱幣圈報報！

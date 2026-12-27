@@ -1150,6 +1150,56 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
     }
 
 
+def shorts_audio_gain(path: Path, target_lufs: float = -15.0) -> str:
+    """Apply linear gain to the Shorts mix without changing speech or timing."""
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(path), "-vn", "-af",
+         "loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    match = re.search(r'\{\s*"input_i".*?\}', result.stderr, re.S)
+    if not match:
+        raise RuntimeError(f"Could not measure audio loudness: {path}")
+    measured = float(json.loads(match.group(0))["input_i"])
+    return f"volume={target_lufs - measured:.2f}dB"
+
+
+def place_shorts_endcard_subtitles(ass_path: Path, endcard_start: float) -> None:
+    """Keep every spoken end-card cue in a separate band below the card graphics."""
+    def seconds(ts: str) -> float:
+        h, m, s = ts.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s)
+
+    def stamp(t: float) -> str:
+        cs = int(round(max(0.0, t) * 100))
+        h, cs = divmod(cs, 360000)
+        m, cs = divmod(cs, 6000)
+        s, cs = divmod(cs, 100)
+        return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+    boundary = stamp(endcard_start)
+    boundary_s = seconds(boundary)
+    out: list[str] = []
+    for line in ass_path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("Style: Default,"):
+            out.append(line)
+            # Middle-centered at y=1300; card graphics end by y=1160.
+            out.append(
+                "Style: EndCard,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H30120B08,&H90000000,"
+                "-1,0,0,0,100,100,1,0,3,10,0,5,70,70,430,1"
+            )
+            continue
+        if line.startswith("Dialogue: "):
+            parts = line[len("Dialogue: "):].split(",", 9)
+            end = seconds(parts[2])
+            if end > boundary_s:
+                parts[3] = "EndCard"
+                parts[9] = '{\\an5\\pos(540,1300)}' + parts[9]
+                line = "Dialogue: " + ",".join(parts)
+        out.append(line)
+    ass_path.write_text('\n'.join(out) + '\n', encoding="utf-8")
+
+
 def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, float, list[dict[str, Any]]]], scenes_html: Path) -> dict[str, Any]:
     t0 = time.time()
     sbeats = script["shorts_beats"]
@@ -1310,6 +1360,10 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
     cues = build_subtitle_cues(sbeats, placements, tts_map, max_units=13.0)
     shorts_sub_audit = verify_verbatim_subtitles(sbeats, cues, placements, "SHORTS")
     E.build_ass_subtitles(cues, ass_path, width=1080, height=1920, font_size=58, margin_v=430)
+    endcard_start = next(
+        sh["start"] for sh in shots if sh["id"] == f"sh{len(sbeats) - 1:02d}_html"
+    )
+    place_shorts_endcard_subtitles(ass_path, endcard_start)
     (REPO / "video_engine_v2" / "bitdog_ep06_mtgox_v9_shorts_subtitles.ass").write_text(
         ass_path.read_text(encoding="utf-8"), encoding="utf-8"
     )
@@ -1327,6 +1381,7 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
             "-r", str(E.FPS), "-fps_mode", "cfr",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
             "-color_range", "tv", "-movflags", "+faststart",
+            "-af", shorts_audio_gain(norm_wav, -15.0),
             "-c:a", "aac", "-b:a", "192k", "-ar", str(E.SR), "-ac", "2",
             "-shortest",
             str(final_mp4),
