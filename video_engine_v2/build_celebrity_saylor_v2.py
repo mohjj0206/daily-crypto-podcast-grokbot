@@ -689,9 +689,9 @@ PlayResY: 1920
 WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: SubY,Noto Sans CJK TC,62,&H0000D7FF,&H0000D7FF,&H00000000,&HB8000000,-1,0,0,0,100,100,1,0,1,5,2,2,64,64,250,1
-Style: SubW,Noto Sans CJK TC,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB8000000,-1,0,0,0,100,100,1,0,1,5,2,2,64,64,310,1
-Style: SubEnS,Noto Sans CJK TC,32,&H00D0DCF0,&H00FFFFFF,&H00000000,&HB8000000,0,0,0,0,100,100,0,0,1,3,1,2,64,64,248,1
+Style: SubY,Noto Sans CJK TC,58,&H0000D7FF,&H0000D7FF,&H14000000,&H14000000,-1,0,0,0,100,100,1,0,3,22,0,5,40,40,0,1
+Style: SubW,Noto Sans CJK TC,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB8000000,-1,0,0,0,100,100,1,0,1,5,2,5,40,40,0,1
+Style: SubEnS,Noto Sans CJK TC,34,&H00D0DCF0,&H00FFFFFF,&H00000000,&HB8000000,0,0,0,0,100,100,0,0,1,3,1,5,40,40,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -1011,31 +1011,33 @@ def make_shorts_narration_card(seg: dict, out_path: Path):
         d.text((90, y + 15), btxt, font=bf, fill=col)
         y += 92
 
-    # Cat studio frame in middle-bottom above subtitles (x=210..870, y=880..1540)
-    d.rounded_rectangle([(202, 872), (878, 1548)], radius=28, fill=(10, 14, 24, 235), outline=(232, 184, 110, 190), width=4)
-    # Dark subtitle safe zone at bottom
-    d.rectangle([(0, 1560), (SW, SH)], fill=(5, 8, 16, 215))
+    # Cat studio frame (x=250..830, y=748..1328) leaving room for the yellow subtitle pill beneath it
+    d.rounded_rectangle([(242, 740), (838, 1336)], radius=28, fill=(10, 14, 24, 235), outline=(232, 184, 110, 190), width=4)
+    # Subtle dark panel behind the raised yellow commentary subtitle pill (safe zone y~1360..1510)
+    d.rounded_rectangle([(40, 1356), (1040, 1512)], radius=30, fill=(5, 8, 16, 150))
     im.convert("RGB").save(out_path, quality=93)
+
+
+SH_IV_Y, SH_IV_H = 656, 608
 
 
 def make_shorts_interview_overlay(source_txt: str, out_path: Path):
     SW, SH = 1080, 1920
-    im = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    im = Image.new("RGBA", (SW, SH), (6, 9, 18, 255))
     d = ImageDraw.Draw(im)
-    # Top dark header scrim + badge
-    for yy in range(0, 320):
-        a = int(225 * (1.0 - yy / 320.0) ** 0.7)
-        d.line([(0, yy), (SW, yy)], fill=(6, 10, 18, a))
-    d.rounded_rectangle([(56, 92), (760, 158)], radius=14, fill=(10, 14, 24, 220), outline=(255, 255, 255, 175), width=2)
-    d.ellipse([(76, 116), (94, 134)], fill=(235, 52, 52, 255))
-    d.text((108, 106), f"原片直擊 ｜ {source_txt}", font=fnt(30, True), fill=(255, 255, 255))
-    d.text((58, 176), "麥可・塞勒親口承認賣出數千顆比特幣", font=fnt(44, True), fill=(255, 214, 68))
-
-    # Bottom dark scrim for clean white ZH + EN subs
-    for yy in range(1380, SH):
-        t = min(1.0, (yy - 1380) / 160.0)
-        a = int(242 * (t ** 0.85))
-        d.line([(0, yy), (SW, yy)], fill=(5, 8, 16, a))
+    # Transparent window for the full-width 16:9 broadcast frame (1080x608, y=656..1264)
+    d.rectangle([(0, SH_IV_Y), (SW, SH_IV_Y + SH_IV_H)], fill=(0, 0, 0, 0))
+    # Crisp frame border
+    d.rectangle([(0, SH_IV_Y - 4), (SW - 1, SH_IV_Y + SH_IV_H + 3)], outline=(232, 184, 110, 200), width=4)
+    # Top dark headline context
+    d.rounded_rectangle([(56, 150), (760, 216)], radius=14, fill=(10, 14, 24, 230), outline=(255, 255, 255, 175), width=2)
+    d.ellipse([(76, 174), (94, 192)], fill=(235, 52, 52, 255))
+    d.text((108, 164), f"原片直擊 ｜ {source_txt}", font=fnt(30, True), fill=(255, 255, 255))
+    d.text((58, 250), "麥可・塞勒親口承認賣出數千顆比特幣", font=fnt(52, True), fill=(255, 214, 68))
+    d.text((58, 330), "名人訪談 · 喵解讀", font=fnt(36, True), fill=(200, 210, 228))
+    # Clean dark bottom subtitle bar directly beneath the 16:9 frame (Bloomberg ticker stays fully inside the frame)
+    d.rectangle([(0, SH_IV_Y + SH_IV_H + 4), (SW, SH_IV_Y + SH_IV_H + 250)], fill=(4, 6, 12, 255))
+    d.line([(0, SH_IV_Y + SH_IV_H + 250), (SW, SH_IV_Y + SH_IV_H + 250)], fill=(232, 184, 110, 120), width=3)
     im.save(out_path)
 
 
@@ -1053,16 +1055,15 @@ def render_shorts(mask_path: Path) -> tuple[Path, float]:
                 ass = WORK / f"sh_sub_{sid}.ass"
                 ev = []
                 for a, b, zh, en in seg["subs"]:
-                    ev.append((a, b, "SubW", zh, 10))
-                    ev.append((a, b, "SubEnS", en, 9))
+                    ev.append((a, b, "SubW", "{\\an5\\pos(540,1348)}" + zh, 10))
+                    ev.append((a, b, "SubEnS", "{\\an5\\pos(540,1432)}" + en, 9))
                 write_ass_9x16(ass, ev)
-                # Center-crop Saylor cleanly from 1920x1080 into 1080x1920 vertical frame!
-                # First crop out Bloomberg bottom ticker (y=0..930), center on Saylor (x=480..1440 -> 960x930), place cleanly over blurred dark bg
+                # Full 16:9 broadcast frame: entire 1920x1080 source scaled to 1080x608 (ZERO left/right crop)
                 vf = (
-                    f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=18:2,eq=brightness=-0.25[bg];"
-                    f"[0:v]crop=960:920:480:0,scale=1080:1035[fg];"
-                    f"[bg][fg]overlay=0:340[comp];"
-                    f"[comp][1:v]overlay=0:0,ass={ass},fps={FPS},format=yuv420p[v]"
+                    f"[0:v]scale=1080:608,setsar=1[fg];"
+                    f"[1:v]format=rgba[ov];"
+                    f"[ov][fg]overlay=0:{SH_IV_Y}[comp];"
+                    f"[comp]ass={ass},fps={FPS},format=yuv420p[v]"
                 )
                 run([
                     "ffmpeg", "-y", "-v", "error",
@@ -1085,13 +1086,14 @@ def render_shorts(mask_path: Path) -> tuple[Path, float]:
                 make_shorts_narration_card(seg, card)
                 ass = WORK / f"sh_sub_{sid}.ass"
                 ev = build_verbatim_events(seg["text"], dur, bjson, max_chars=15, style="SubY")
+                ev = [(a, b, st, "{\\an5\\pos(540,1434)}" + tx, ly) for a, b, st, tx, ly in ev]
                 write_ass_9x16(ass, ev)
                 vf = (
                     f"[0:v]scale=1080:1920,fps={FPS}[bg];"
-                    f"[2:v]crop=1080:1080:420:0,scale=660:660,fps={FPS},format=rgba[catrgb];"
-                    f"[3:v]scale=660:660,format=gray[catm];"
+                    f"[2:v]crop=1080:1080:420:0,scale=580:580,fps={FPS},format=rgba[catrgb];"
+                    f"[3:v]scale=580:580,format=gray[catm];"
                     f"[catrgb][catm]alphamerge[cat];"
-                    f"[bg][cat]overlay=210:880:shortest=1,ass={ass},format=yuv420p[v]"
+                    f"[bg][cat]overlay=250:748:shortest=1,ass={ass},format=yuv420p[v]"
                 )
                 run([
                     "ffmpeg", "-y", "-v", "error",
@@ -1303,10 +1305,11 @@ def build_all(test_only: bool = False):
     ]
     run(cmd_m)
 
-    # 5 frames across Shorts 9:16
+    # 6 frames across Shorts 9:16, including the 2nd Saylor clip (~0:26-0:32) to verify zero cropped text
     sf_paths = []
-    for k, fr in enumerate([0.08, 0.28, 0.52, 0.76, 0.93]):
-        ts = max(0.3, min(shorts_dur - 0.5, shorts_dur * fr))
+    clip2_ts = sum((g["end"] - g["start"]) if g["kind"] == "I" else probe_dur(WORK / f"tts_{g['id']}_norm.m4a") for g in SHORTS_SEGMENTS[:2]) + 2.5
+    for k, ts in enumerate([shorts_dur * 0.08, 26.0, clip2_ts, shorts_dur * 0.52, shorts_dur * 0.80, shorts_dur * 0.93]):
+        ts = max(0.3, min(shorts_dur - 0.5, ts))
         fp = WORK / f"qa_s_{k:02d}.jpg"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts:.2f}", "-i", str(shorts_mp4), "-frames:v", "1", str(fp)])
         sf_paths.append(fp)
@@ -1314,7 +1317,7 @@ def build_all(test_only: bool = False):
     for fp in sf_paths:
         cmd_s += ["-i", str(fp)]
     cmd_s += [
-        "-filter_complex", "hstack=inputs=5,scale=1800:-1",
+        "-filter_complex", "hstack=inputs=6,scale=2160:-1",
         str(OUT / "qa_shorts_strip.jpg"),
     ]
     run(cmd_s)
@@ -1399,7 +1402,23 @@ def build_all(test_only: bool = False):
     # Archive reusable metadata + thumbnail to assets/celebrity_saylor_v2/
     (ASSETS_ARCHIVE / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     run(["cp", str(OUT / "thumbnail.jpg"), str(ASSETS_ARCHIVE / "thumbnail.jpg")])
+    assert_no_forbidden_chaijie()
     print("[DONE] All artifacts built and verified!")
+
+
+def assert_no_forbidden_chaijie():
+    """Hard assertion: the forbidden word must not appear in ANY rendered text artifact."""
+    bad = "拆" + "解"
+    checked = 0
+    for fp in sorted(WORK.glob("*")) + sorted(OUT.glob("*")):
+        if fp.is_file() and fp.suffix.lower() in {".ass", ".srt", ".json", ".txt", ".vtt"}:
+            txt = fp.read_text(encoding="utf-8", errors="ignore")
+            assert bad not in txt, f"Forbidden word found in {fp}"
+            checked += 1
+    for s_ in SCENES + SHORTS_SEGMENTS:
+        blob = json.dumps(s_, ensure_ascii=False)
+        assert bad not in blob, f"Forbidden word found in scene {s_['id']}"
+    print(f"[OK] Hard assertion passed: forbidden word absent from {checked} rendered text/subtitle/metadata files")
 
 
 if __name__ == "__main__":
