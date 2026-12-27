@@ -354,6 +354,134 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return out_ass
 
 
+def _ass_cs(sec: float) -> int:
+    return int(round(max(0.0, sec) * 100))
+
+
+def _cs_to_ass(cs: int) -> str:
+    h, rem = divmod(cs, 360000)
+    m, rem = divmod(rem, 6000)
+    s_, c = divmod(rem, 100)
+    return f"{h}:{m:02d}:{s_:02d}.{c:02d}"
+
+
+# Hand-checked natural phrase boundaries for the 9:16 Shorts (each cue <= 16 chars, never slicing a
+# word / number+unit). Relative split points inside a beat are proportional to spoken length.
+SHORTS_PHRASE_CUES: dict[str, list[str]] = {
+    "sh_01": [
+        "明明看對比特幣方向，",
+        "止損一設好卻在半夜三點",
+        "被一根針打掉，",
+        "三分鐘後價格直接飛上天？",
+    ],
+    "sh_02": [
+        "二零二五年二月三日，",
+        "全網單日爆倉飆破二十二億美元、",
+        "逾七十萬人強平，",
+        "這正是莊家的流動性掃蕩。",
+    ],
+    "sh_03": [
+        "開二十倍槓桿跌四點五趴就歸零，",
+        "開一百倍只要零點五趴的",
+        "三分鐘插針就直接收工！",
+    ],
+    "sh_04": [
+        "還有年化破百趴的資金費率陷阱！",
+        "三大手法與防身三招，",
+        "點擊下方關聯影片看完整版，",
+        "順手訂閱《幣圈報報》！",
+    ],
+}
+SHORTS_CUE_GAP_SEC = 0.06  # >= 0.04s required gap between consecutive cues
+
+
+def build_shorts_phrase_cues(
+    beat_spans: list[tuple[str, float, float, str]],
+    max_chars: int = 16,
+) -> list[tuple[float, float, str]]:
+    """Build strictly non-overlapping, phrase-boundary Shorts cues that stay 100% verbatim."""
+    cues: list[tuple[float, float, str]] = []
+    for bid, t0, t1, text in beat_spans:
+        phrases = SHORTS_PHRASE_CUES[bid]
+        assert "".join(phrases) == text.strip(), f"Shorts cues for {bid} are not verbatim: {phrases!r} vs {text!r}"
+        for ph in phrases:
+            assert len(ph) <= max_chars, f"Shorts cue too long ({len(ph)}): {ph}"
+        weights = [max(1, len(ph)) for ph in phrases]
+        total_w = sum(weights)
+        span = max(0.2, t1 - t0)
+        acc = 0
+        for i, ph in enumerate(phrases):
+            c_start = t0 + span * (acc / total_w)
+            acc += weights[i]
+            c_end = t1 if i == len(phrases) - 1 else t0 + span * (acc / total_w)
+            cues.append((c_start, c_end, ph))
+    # Enforce a hard gap: trim each cue end so cue[i].end <= cue[i+1].start - gap
+    fixed: list[tuple[float, float, str]] = []
+    for i, (a, b, ph) in enumerate(cues):
+        if i + 1 < len(cues):
+            b = min(b, cues[i + 1][0] - SHORTS_CUE_GAP_SEC)
+        assert b - a >= 0.35, f"Shorts cue too short after gap trim: {ph}"
+        fixed.append((a, b, ph))
+    assert_shorts_cues_non_overlapping(fixed)
+    return fixed
+
+
+def assert_shorts_cues_non_overlapping(cues: list[tuple[float, float, str]], min_gap: float = 0.04) -> int:
+    """Hard assertion: zero overlapping cue pairs (checked on centisecond-quantised ASS times)."""
+    overlaps = 0
+    for i in range(len(cues) - 1):
+        end_i = _ass_cs(cues[i][1])
+        start_n = _ass_cs(cues[i + 1][0])
+        if end_i > start_n - int(round(min_gap * 100)) + 1:  # tolerate 1cs rounding
+            overlaps += 1
+            print(f"    [SUB OVERLAP] {cues[i]} <-> {cues[i + 1]}")
+    for a, b, ph in cues:
+        assert _ass_cs(b) > _ass_cs(a), f"Non-positive cue duration: {(a, b, ph)}"
+    assert overlaps == 0, f"Shorts subtitles have {overlaps} overlapping cue pairs"
+    return overlaps
+
+
+def assert_ass_file_non_overlapping(ass_path: Path, min_gap: float = 0.04) -> int:
+    """Parse a written ASS file and assert zero overlapping Dialogue pairs."""
+    def parse(ts: str) -> int:
+        h, m, rest = ts.split(":")
+        s_, c = rest.split(".")
+        return ((int(h) * 60 + int(m)) * 60 + int(s_)) * 100 + int(c)
+    evs = []
+    for ln in ass_path.read_text(encoding="utf-8").splitlines():
+        if ln.startswith("Dialogue:"):
+            parts = ln.split(",", 9)
+            evs.append((parse(parts[1]), parse(parts[2]), parts[9]))
+    evs.sort()
+    overlaps = sum(1 for i in range(len(evs) - 1) if evs[i][1] > evs[i + 1][0] - int(round(min_gap * 100)) + 1)
+    assert overlaps == 0, f"{ass_path.name}: {overlaps} overlapping subtitle cue pairs"
+    return len(evs)
+
+
+def write_shorts_ass(cues: list[tuple[float, float, str]], out_ass: Path, font_size: int = 58, margin_v: int = 430) -> Path:
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans CJK TC,{font_size},&H0047E0FD,&H000000FF,&H000A0F1E,&HAA080D1A,-1,0,0,0,100,100,1,0,1,4.5,1.5,2,64,64,{margin_v},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = [header]
+    for a, b, ph in cues:
+        clean = ph.replace("{", "（").replace("}", "）")
+        lines.append(f"Dialogue: 0,{_cs_to_ass(_ass_cs(a))},{_cs_to_ass(_ass_cs(b))},Default,,0,0,0,,{clean}")
+    out_ass.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+    assert_ass_file_non_overlapping(out_ass)
+    return out_ass
+
+
 def read_wav_stereo(path: Path) -> np.ndarray:
     with wave.open(str(path), "rb") as wf:
         assert wf.getframerate() == SR and wf.getnchannels() == 2
@@ -766,12 +894,14 @@ def main():
     sh_manifest: list[dict[str, Any]] = []
     sh_shots: list[tuple[Path, float, str]] = []
     sh_subs: list[tuple[float, float, str]] = []
+    sh_spans: list[tuple[str, float, float, str]] = []
     sh_audio_ev: list[tuple[float, Path]] = []
 
     for idx, (sbid, stxt, svtype, starget, sparams) in enumerate(SHORTS_BEATS):
         wav_p, dur = tts_map[sbid]
         b_dur = dur + 0.22
         sh_subs.append((sh_t, sh_t + dur, stxt))
+        sh_spans.append((sbid, sh_t, sh_t + dur, stxt))
         sh_audio_ev.append((sh_t, wav_p))
         out_c = sh_clips_dir / f"sh_{idx:02d}_{sbid}.mp4"
         if svtype == "canvas":
@@ -823,7 +953,9 @@ def main():
     sh_lufs = two_pass_loudnorm(sh_raw_w, sh_norm_w, target_i=-14.5, target_tp=-1.5)
 
     shorts_ass = OUT_DIR / "meow_knows_crypto_v2_shorts.ass"
-    write_ass(sh_subs, shorts_ass, res_x=1080, res_y=1920, font_size=56, margin_v=430, primary_color="&H0047E0FD", max_chars_per_line=13)
+    shorts_cues = build_shorts_phrase_cues(sh_spans)
+    write_shorts_ass(shorts_cues, shorts_ass, font_size=58, margin_v=430)
+    print(f"    Shorts subtitles: {len(shorts_cues)} phrase cues, 0 overlapping pairs (asserted)")
 
     shorts_mp4 = OUT_DIR / "meow_knows_crypto_v2_shorts.mp4"
     sh_ass_esc = str(shorts_ass).replace(":", "\\:")

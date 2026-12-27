@@ -61,9 +61,9 @@
     "main_lufs": "-14.50",
     "main_true_peak_dbtp": "-1.50",
     "shorts_duration_sec": 36.6,
-    "shorts_size_mib": 8.36,
-    "shorts_lufs": "-14.49",
-    "shorts_true_peak_dbtp": "-2.32",
+    "shorts_size_mib": 8.75,
+    "shorts_lufs": "-14.50",
+    "shorts_true_peak_dbtp": "-2.10",
     "review_reel_duration_sec": 84.52
   },
   "assertions": {
@@ -72,5 +72,11 @@
     "zero_meta_words": true,
     "couplet_never_spoken": true,
     "zh_tw_voice_only": true
+  },
+  "shorts_fix": {
+    "subtitle_phrase_cues": 15,
+    "overlapping_cue_pairs": 0,
+    "min_cue_gap_sec": 0.06,
+    "cta_endcard_animated": "0:25.6-0:36.6 progressive 3-point reveal, pulsing CTA button with bouncing arrow, progress bar"
   }
 }
