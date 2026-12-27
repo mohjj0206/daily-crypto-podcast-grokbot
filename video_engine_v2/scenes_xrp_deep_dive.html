@@ -565,20 +565,20 @@ function render_xrp_shorts_paradox(W, H, t, dur, p) {
 }
 
 function render_xrp_shorts_cta(W, H, t, dur, p) {
-  drawShortsFrame(W, H, "完整 35 分鐘深度紀錄片", "#10b981");
+  drawShortsFrame(W, H, "32 分鐘完整深度紀錄片", "#10b981");
   drawWrapped("XRP 瑞波幣全解析", 70, 195, W - 140, 86, "900 72px " + FONT, "#ffffff", "left", 1);
   const pts = [
-    "✓ 3–5 秒 UNL 共識與 SWIFT 實戰對比",
-    "✓ 550 億鏈上託管與 RLUSD 商業真相",
-    "✓ 2020–2025 SEC 官司落幕與五問框架",
+    "✓ 3–5 秒 UNL 共識 × SWIFT 實戰對比",
+    "✓ 550 億鏈上託管 × RLUSD 商業真相",
+    "✓ 2020–2025 SEC 官司落幕 × 五問框架",
   ];
   pts.forEach((txt, i) => {
-    const e = easeOutExpo((t - i * 0.35) / 0.5), py = 335 + i * 145 + (1 - e) * 28;
+    const e = easeOutExpo((t - i * 0.25) / 0.45), py = 325 + i * 152 + (1 - e) * 24;
     ctx.save(); ctx.globalAlpha = e;
-    ctx.fillStyle = "rgba(15,23,42,0.92)"; ctx.strokeStyle = "rgba(56,189,248,0.65)"; ctx.lineWidth = 3;
-    rr(70, py, W - 140, 118, 18); ctx.fill(); ctx.stroke();
-    ctx.font = "800 34px " + FONT; ctx.fillStyle = "#e0f2fe"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-    ctx.fillText(txt, 108, py + 59);
+    ctx.fillStyle = "rgba(15,23,42,0.95)"; ctx.strokeStyle = "rgba(56,189,248,0.8)"; ctx.lineWidth = 4;
+    rr(62, py, W - 124, 128, 20); ctx.fill(); ctx.stroke();
+    ctx.font = "900 38px " + FONT; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(txt, 96, py + 64);
     ctx.restore();
   });
   const pulse = 1 + 0.032 * Math.sin(t * 5.2);
