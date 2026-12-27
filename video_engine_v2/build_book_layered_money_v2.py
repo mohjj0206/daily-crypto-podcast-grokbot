@@ -106,6 +106,8 @@ BROLL_ASSETS: dict[str, Path] = {
     "us_capitol_building": REPO / "assets/scene_library/photos/us_capitol_building.jpg",
     "us_dollar_banknotes": REPO / "assets/scene_library/photos/us_dollar_banknotes.jpg",
     "us_treasury_building": REPO / "assets/scene_library/photos/us_treasury_building.jpg",
+    "c10_coin_split_rails_3d": REPO / "assets/evolution_c10/c10_coin_split_rails_3d.mp4",
+    "c10_wallet_return_coins_3d": REPO / "assets/evolution_c10/c10_wallet_return_coins_3d.mp4",
     "c9_wallstreet_etf_tides_3d": REPO / "assets/evolution_c9/c9_wallstreet_etf_tides_3d.jpg",
     "c9_zoom_lens_macro_desk_3d": REPO / "assets/evolution_c9/c9_zoom_lens_macro_desk_3d.jpg",
 }
@@ -639,11 +641,10 @@ def render_broll_shot(
     img.save(ov_png)
     is_img = asset_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
     if is_img:
-        n_frames = max(30, int(round(dur * E.FPS)) + 4)
+        # Clean static framing for photos (NO fake Ken Burns slow-zoom per CHANNEL_SOUL_RULES_HUB)
         vf = (
-            f"[0:v]scale=2304:1296:force_original_aspect_ratio=increase,crop=2304:1296,"
-            f"zoompan=z='min(1.0+0.00055*on,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n_frames}:s={W}x{H}:fps={E.FPS},"
-            f"setsar=1,setdar=16/9[bg];"
+            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+            f"setsar=1,setdar=16/9,fps={E.FPS}[bg];"
             f"[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]"
         )
         run_cmd([
@@ -808,6 +809,30 @@ def build_main_video(
     sfx_events: list[tuple[float, str]] = []
     chapter_starts: dict[str, float] = {}
 
+    # ==================== V4 PRESTIGE DOCUMENTARY SCENE UPGRADES ====================
+    V4_BEAT_HTML_UPGRADE: dict[str, str] = {
+        "b03": "bm4_ch1_florin_pyramid",
+        "b12": "bm4_ch2_amsterdam_ftx",
+        "b19": "bm4_ch3_fedwire_pyramid",
+        "b25": "bm4_ch4_1971_nixon_shock",
+        "b33b": "bm4_ch5_eurodollar_repo",
+        "b37": "bm4_ch6_btc_renaissance",
+        "b43": "bm4_ch7_2021_vs_2026",
+        "b48": "bm4_ch8_dual_pyramid_2026",
+        "b55": "bm4_ch9_three_tier_matrix",
+        "b58": "bm4_ch10_checklist_kinetic",
+    }
+    V4_CHAPTER_SLATES: dict[str, dict[str, str]] = {
+        "b10": {"chapter_num": "CHAPTER 02 · 信用票據與擠兌危機", "chapter_title": "1609 阿姆斯特丹銀行破產啟示\n與 FTX 跨越 400 年的同一場騙局", "takeaway": "當託管機構偷挪客戶儲備，100% 承諾如何瞬間歸零？"},
+        "b18": {"chapter_num": "CHAPTER 03 · 央行體系誕生", "chapter_title": "英格蘭銀行到 1913 聯準會\nFedwire 與四層貨幣金字塔", "takeaway": "你的商業銀行存款，為何只是第三層欠條？"},
+        "b24": {"chapter_num": "CHAPTER 04 · 黃金退位與美債登基", "chapter_title": "1933 沒收黃金 → 1971 尼克森衝擊\n美國公債如何篡位當上 Layer 1？", "takeaway": "脫鉤黃金後，全球金融如何改以美國公債作為底層抵押品？"},
+        "b31": {"chapter_num": "CHAPTER 05 · 失修的美元大廈", "chapter_title": "歐洲美元影子系統、2008 海嘯\n與 2019 回購利率暴衝 10% 驚魂", "takeaway": "為什麼聯準會每隔幾年就被迫出手無限印鈔救市？"},
+        "b36": {"chapter_num": "CHAPTER 06 · 貨幣文藝復興", "chapter_title": "2,100 萬枚絕對稀缺上限\n比特幣如何成為新世代 Layer 1？", "takeaway": "零對手風險與每 10 分鐘最終結算的數位黃金架構"},
+        "b41": {"chapter_num": "CHAPTER 07 · 2021 書中 vs. 2026 現實", "chapter_title": "美國禁 CBDC、GENIUS Act 落地\n與 Tether 狂買 $1,410 億美債", "takeaway": "民間美元穩定幣如何逆轉劇本，成為美債最強輸血管？"},
+        "b47": {"chapter_num": "CHAPTER 08 · 2026 比特幣雙金字塔", "chapter_title": "貝萊德 IBIT 77 萬+ BTC 現貨 ETF\n對決主權自託管閃電網路 L2", "takeaway": "華爾街合規流動性 vs. 抗審查主權自託管的雙軌時代"},
+        "b54": {"chapter_num": "CHAPTER 09 · 實戰風控對談", "chapter_title": "普通投資人的跨層級資產盤點\n與「三尺配置法」防禦矩陣", "takeaway": "把核心資產留在 L1，永遠不替單一機構的破產買單"},
+    }
+
     cur_t = 0.0
     shot_seq = 0
     intro_inserted = False
@@ -842,9 +867,29 @@ def build_main_video(
         if b.get("sfx"):
             sfx_events.append((cur_t, b["sfx"]))
 
-        raw_slots = list(b.get("shots", []))
+        raw_slots = [dict(s) for s in b.get("shots", [])]
         if not raw_slots:
             raw_slots = [{"type": "vtuber", "kicker": "好書深潛", "headline": ""}]
+
+        # V4 Native 3D Animated Book Reveals (Cold Open, Ch1 Book Intro, Closing Book Recap)
+        bid = b["id"]
+        if bid == "b01" and raw_slots and raw_slots[0]["type"] == "broll":
+            raw_slots[0] = {"type": "html", "scene": "bm4_3d_book_reveal", "params": {"mode": "cold_open"}}
+        elif bid == "b03":
+            # Lead Ch1 with Native 3D Book Intro, then Ch1 Florin Pyramid infographic
+            raw_slots = [{"type": "html", "scene": "bm4_3d_book_reveal", "params": {"mode": "ch1_intro"}}] + raw_slots
+        elif bid == "b60":
+            raw_slots = [{"type": "html", "scene": "bm4_3d_book_reveal", "params": {"mode": "closing_recap"}}] + [s for s in raw_slots if s["type"] != "broll"]
+        elif bid in V4_CHAPTER_SLATES:
+            # Lead chapter with crisp Book-Page Editorial Chapter Slate
+            raw_slots = [{"type": "html", "scene": "bm4_chapter_slate", "params": V4_CHAPTER_SLATES[bid]}] + raw_slots
+
+        # Upgrade each chapter's flagship HTML slot to its bespoke bm4_ch* infographic
+        if bid in V4_BEAT_HTML_UPGRADE:
+            for _s in raw_slots:
+                if _s.get("type") == "html" and not str(_s.get("scene", "")).startswith("bm4_"):
+                    _s["scene"] = V4_BEAT_HTML_UPGRADE[bid]
+                    break
 
         speaker = b["speaker"]
         max_studio = 4.45
@@ -949,21 +994,15 @@ def build_main_video(
     })
     total_dur = outro_start + outro_dur
 
-    # Assign Book Cover Showcase modes on Cold Open, Chapter 1 Intro, and Closing Wrap-up
-    # (Fixed Intro & Fixed Outro strictly remain untouched!)
-    full_book_ids = {"m001_broll", "m012_vtuber", "m013_broll", "m419_broll"}
-    compact_book_ids = {
-        "m002_vtuber", "m004_vtuber", "m005_vtuber",
-        "m006_vtuber", "m007_broll", "m008_vtuber", "m009_vtuber", "m010_vtuber",
-        "m014_vtuber", "m016_vtuber", "m017_vtuber",
-        "m019_vtuber", "m020_vtuber",
-        "m420_vtuber", "m421_vtuber", "m422_vtuber", "m423_vtuber", "m424_vtuber", "m425_vtuber",
-    }
+    # V4 Book Showcase policy:
+    # - Cold Open, Ch1 Intro, and Closing Recap use NATIVE 30fps 3D animated hardcover book HTML5 Canvas scenes!
+    # - Sleek minimal translucent persistent book mini-badge appears ONLY on host/B-roll shots (97.8s..outro-25s)
+    # - ZERO pasted overlays on HTML5 Canvas diagrams, Fixed Intro, or Fixed Outro!
+    persist_t0 = intro_start + intro_dur + 24.0
+    persist_t1 = outro_start - 25.0
     for sh in shots:
-        if sh["id"] in full_book_ids:
-            sh["book_mode"] = "full"
-        elif sh["id"] in compact_book_ids:
-            sh["book_mode"] = "compact"
+        if sh["kind"] in ("vtuber", "broll") and persist_t0 <= sh["start"] <= persist_t1:
+            sh["book_mode"] = "persistent"
         else:
             sh["book_mode"] = None
 
@@ -984,12 +1023,13 @@ def build_main_video(
             "framing": sh.get("framing", ""),
             "params": sh.get("params", {}),
             "book_mode": sh.get("book_mode") or "",
+            "v4_broll": "static" if (sh["kind"] == "broll" and str(sh.get("asset", "")).lower().endswith((".jpg", ".jpeg", ".png", ".webp"))) else "",
         }
         new_plan[sh["id"]] = sig
         clip_p = CLIPS_MAIN / f"{sh['id']}.mp4"
         if prev_plan and prev_plan.get(sh["id"]) != sig:
             dirty_chunks.add(idx // chunk_size)
-            if sh["kind"] != "html" and clip_p.exists():
+            if clip_p.exists():
                 clip_p.unlink()
                 print(f"[MAIN] invalidated stale cached clip {clip_p.name}", flush=True)
         elif not clip_p.exists():
@@ -1144,22 +1184,17 @@ def build_main_video(
             "-ar", str(E.SR), "-ac", "2", "-c:a", "pcm_s16le", str(norm_wav),
         ])
 
-    # Persistent non-intrusive top-right book mini-badge (strictly OFF during Cold Open, Fixed Intro, Ch1 Showcase, Closing Showcase, and Fixed Outro!)
-    persist_png = OVERLAYS_MAIN / "persistent_book_badge.png"
-    B.build_persistent_badge_png(persist_png)
-    persist_start = next((sh["end"] for sh in shots if sh["id"] == "m020_vtuber"), intro_start + intro_dur + 38.0)
-    persist_end = next((sh["start"] for sh in shots if sh["id"] == "m419_broll"), outro_start - 30.0)
-
     # Final burn-in + size-capped encode (<= 480 MiB target ~420-460 MiB)
+    # Note: Persistent book mini-badge is already composited ONLY on host/B-roll shots (zero overlay on HTML5 diagrams, Intro, Outro)
     final_mp4 = OUT_DIR / "book_layered_money_v2_main.mp4"
     escaped_ass = str(ass_path).replace(":", r"\:")
     target_v_kbps = min(1900, max(1250, int((445 * 8192) / max(60.0, total_dur) - 128)))
-    print(f"[MAIN] Burning persistent book badge ({persist_start:.1f}s..{persist_end:.1f}s) + 100% verbatim subtitles (target ~{target_v_kbps}k -> <=480 MiB)...", flush=True)
+    print(f"[MAIN] Burning 100% verbatim subtitles (target ~{target_v_kbps}k -> <=480 MiB)...", flush=True)
     run_cmd([
         "ffmpeg", "-y", "-v", "error",
-        "-i", str(raw_video), "-i", str(norm_wav), "-i", str(persist_png),
-        "-filter_complex", f"[0:v][2:v]overlay=0:0:enable='between(t,{persist_start:.3f},{persist_end:.3f})',ass='{escaped_ass}',format=yuv420p[v]",
-        "-map", "[v]", "-map", "1:a:0",
+        "-i", str(raw_video), "-i", str(norm_wav),
+        "-vf", f"ass='{escaped_ass}',format=yuv420p",
+        "-map", "0:v:0", "-map", "1:a:0",
         "-r", "30", "-fps_mode", "cfr",
         "-c:v", "libx264", "-preset", "medium", "-crf", "23",
         "-maxrate", f"{target_v_kbps}k", "-bufsize", f"{target_v_kbps * 2}k",
@@ -1217,7 +1252,11 @@ def build_shorts_video(
     for sb in sbeats:
         _, dur, _ = tts_map[sb["id"]]
         placements[sb["id"]] = (cur_t, dur)
-        vis = sb.get("visual", {"type": "vtuber"})
+        vis = dict(sb.get("visual", {"type": "vtuber"}))
+        if sb["id"] == "sh01":
+            vis = {"type": "canvas", "scene": "bm4_3d_book_reveal_shorts", "params": {}}
+        elif sb["id"] == "sh02b":
+            vis = {"type": "canvas", "scene": "bm4_shorts_pyramid_vertical", "params": {}}
         out_p = CLIPS_SHORTS / f"{sb['id']}.mp4"
         item = {"sb": sb, "dur": dur, "vis": vis, "out": out_p}
         if vis["type"] == "canvas":
@@ -1351,6 +1390,10 @@ def main() -> int:
     thumb_jpg = OUT_DIR / "book_layered_money_v2_thumbnail.jpg"
     build_thumbnail(thumb_jpg)
 
+    if os.environ.get("GB46_SHORTS_ONLY") == "1":
+        shorts_res = build_shorts_video(script, tts_shorts, scenes_html)
+        print(json.dumps(shorts_res, ensure_ascii=False, indent=2))
+        return 0
     main_res = build_main_video(script, tts_main, scenes_html)
     shorts_res = build_shorts_video(script, tts_shorts, scenes_html)
     qa_frames = extract_qa_frames(

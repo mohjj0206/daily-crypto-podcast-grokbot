@@ -1,13 +1,17 @@
-"""Book Cover + Title + Author visual showcase helpers for 《好書深潛：分層貨幣 Layered Money》."""
+"""Cinema-Grade Book Cover + Title + Author editorial showcase helpers for 《好書深潛：分層貨幣 Layered Money》."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 REPO = Path("/workspace/daily-crypto-podcast-grokbot")
 BOOK_COVER_PATH = REPO / "assets/book_layered_money_v2/book_cover_layered_money.jpg"
+EDITORIAL_BG_PATH = REPO / "assets/book_layered_money_v2/editorial_studio_bg.jpg"
+
 FONT_BOLD = "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc"
 FONT_REG = "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc"
 if not Path(FONT_BOLD).exists():
@@ -19,10 +23,154 @@ if not Path(FONT_BOLD).exists():
         if Path(_cand).exists():
             FONT_BOLD = _cand
             break
+if not Path(FONT_REG).exists():
+    FONT_REG = FONT_BOLD
 
 
-def _font(size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(FONT_BOLD, size)
+def _font(size: int, regular: bool = False) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(FONT_REG if regular else FONT_BOLD, size)
+
+
+def _find_perspective_coeffs(dst_pts: list[tuple[float, float]], src_pts: list[tuple[float, float]]) -> list[float]:
+    """Compute PIL PERSPECTIVE coefficients mapping output (dst) -> input (src)."""
+    matrix = []
+    for p1, p2 in zip(dst_pts, src_pts):
+        matrix.append([p1[0], p1[1], 1, 0, 0, 0, -p2[0] * p1[0], -p2[0] * p1[1]])
+        matrix.append([0, 0, 0, p1[0], p1[1], 1, -p2[1] * p1[0], -p2[1] * p1[1]])
+    A = np.array(matrix, dtype=np.float64)
+    B = np.array([c for pt in src_pts for c in pt], dtype=np.float64)
+    res = np.linalg.solve(A, B)
+    return res.tolist()
+
+
+def render_physical_3d_hardcover(
+    cover_path: Path = BOOK_COVER_PATH,
+    target_h: int = 470,
+    tilt_factor: float = 0.065,
+    spine_w: int = 34,
+    page_w: int = 16,
+    rim_light: bool = True,
+) -> tuple[Image.Image, dict[str, int]]:
+    """Render a photorealistic 3D perspective hardcover book with spine, ivory pages, specular sheen, and rim light."""
+    assert cover_path.exists(), f"Missing real book cover: {cover_path}"
+    with Image.open(cover_path) as raw:
+        cov = raw.convert("RGBA")
+        # Slight editorial contrast & sharpness boost for crisp cover lettering
+        cov = ImageEnhance.Contrast(cov).enhance(1.06)
+        cov = ImageEnhance.Sharpness(cov).enhance(1.12)
+
+    orig_w, orig_h = cov.size
+    front_h = target_h
+    front_w = int(round(front_h * (orig_w / orig_h) * 0.92))
+
+    # Supersample 2x for ultra-clean antialiasing
+    S = 2
+    fh, fw = front_h * S, front_w * S
+    sw, pw = spine_w * S, page_w * S
+    pad = 40 * S
+
+    # Perspective geometry: left edge slightly closer/taller, right edge slightly receding
+    dy_top = int(fh * tilt_factor * 0.55)
+    dy_bot = int(fh * tilt_factor * 0.45)
+
+    # Front cover quad on supersampled canvas
+    fx0 = pad + sw
+    fy0 = pad
+    # TL, TR, BR, BL
+    f_tl = (fx0, fy0)
+    f_tr = (fx0 + fw, fy0 + dy_top)
+    f_br = (fx0 + fw, fy0 + fh - dy_bot)
+    f_bl = (fx0, fy0 + fh)
+
+    canvas_w = pad * 2 + sw + fw + pw + 20 * S
+    canvas_h = pad * 2 + fh + 20 * S
+    out = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+
+    # 1. Left 3D Hardcover Spine (angled away toward back-left)
+    sp_tl = (fx0 - sw, fy0 + int(dy_top * 0.55))
+    sp_bl = (fx0 - sw, fy0 + fh - int(dy_bot * 0.55))
+    # Sample left strip of cover for realistic color continuity on spine, darkened
+    left_strip = cov.crop((0, 0, max(12, orig_w // 10), orig_h))
+    left_strip = ImageEnhance.Brightness(left_strip).enhance(0.55)
+    sp_coeffs = _find_perspective_coeffs(
+        [sp_tl, f_tl, f_bl, sp_bl],
+        [(0, 0), (left_strip.width, 0), (left_strip.width, left_strip.height), (0, left_strip.height)],
+    )
+    spine_warped = left_strip.transform((canvas_w, canvas_h), Image.Transform.PERSPECTIVE, sp_coeffs, Image.Resampling.BICUBIC)
+    out = Image.alpha_composite(out, spine_warped)
+
+    # Spine shading gradient & subtle gold foil bands
+    d_sp = ImageDraw.Draw(out)
+    d_sp.polygon([sp_tl, f_tl, f_bl, sp_bl], fill=(6, 14, 28, 95))
+    # Subtle spine highlight along outer curve
+    d_sp.line([sp_tl, sp_bl], fill=(148, 197, 255, 70), width=2 * S)
+    # Book hinge groove shadow
+    d_sp.line([f_tl, f_bl], fill=(0, 0, 0, 170), width=3 * S)
+    d_sp.line([(f_tl[0] + 5 * S, f_tl[1] + 2 * S), (f_bl[0] + 5 * S, f_bl[1] - 2 * S)], fill=(255, 255, 255, 55), width=2 * S)
+
+    # 2. Right Ivory Page Block (visible behind front cover edge)
+    pg_tl = (f_tr[0] - 2 * S, f_tr[1] + 6 * S)
+    pg_tr = (f_tr[0] + pw, f_tr[1] + 10 * S)
+    pg_br = (f_br[0] + pw, f_br[1] - 10 * S)
+    pg_bl = (f_br[0] - 2 * S, f_br[1] - 6 * S)
+    d_pg = ImageDraw.Draw(out)
+    d_pg.polygon([pg_tl, pg_tr, pg_br, pg_bl], fill=(232, 226, 212, 250))
+    # Fine horizontal/vertical paper leaf striations
+    for i in range(1, 5):
+        frac = i / 5.0
+        lx = int(pg_tl[0] + (pg_tr[0] - pg_tl[0]) * frac)
+        ly0 = int(pg_tl[1] + (pg_tr[1] - pg_tl[1]) * frac)
+        ly1 = int(pg_bl[1] + (pg_br[1] - pg_bl[1]) * frac)
+        d_pg.line([(lx, ly0), (lx, ly1)], fill=(175, 165, 148, 150), width=S)
+    # Back hardcover lip sticking out slightly past pages
+    d_pg.line([(pg_tr[0] + 2 * S, pg_tr[1] - 3 * S), (pg_br[0] + 2 * S, pg_br[1] + 3 * S)], fill=(20, 32, 52, 240), width=3 * S)
+
+    # 3. Warped Front Cover
+    f_coeffs = _find_perspective_coeffs(
+        [f_tl, f_tr, f_br, f_bl],
+        [(0, 0), (orig_w, 0), (orig_w, orig_h), (0, orig_h)],
+    )
+    front_warped = cov.transform((canvas_w, canvas_h), Image.Transform.PERSPECTIVE, f_coeffs, Image.Resampling.BICUBIC)
+    out = Image.alpha_composite(out, front_warped)
+
+    # 4. Glossy Diagonal Studio Specular Sheen across front cover
+    sheen = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sheen)
+    # Soft warm-white specular band from upper-right toward middle-left
+    band_poly = [
+        (f_tl[0] + int(fw * 0.42), f_tl[1]),
+        (f_tr[0], f_tr[1]),
+        (f_tr[0], f_tr[1] + int(fh * 0.28)),
+        (f_tl[0], f_tl[1] + int(fh * 0.52)),
+        (f_tl[0], f_tl[1] + int(fh * 0.34)),
+    ]
+    sd.polygon(band_poly, fill=(255, 244, 214, 26))
+    sheen = sheen.filter(ImageFilter.GaussianBlur(radius=14 * S))
+    # Clip sheen strictly to front cover quad
+    fmask = Image.new("L", (canvas_w, canvas_h), 0)
+    ImageDraw.Draw(fmask).polygon([f_tl, f_tr, f_br, f_bl], fill=255)
+    sheen_clipped = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+    sheen_clipped.paste(sheen, (0, 0), fmask)
+    out = Image.alpha_composite(out, sheen_clipped)
+
+    # 5. Subtle Warm Golden Rim Light along top & right edges (matching studio spotlight)
+    if rim_light:
+        rim = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(rim)
+        rd.line([f_tl, f_tr], fill=(254, 240, 138, 195), width=3 * S)
+        rd.line([f_tr, f_br], fill=(251, 191, 36, 165), width=3 * S)
+        rim = rim.filter(ImageFilter.GaussianBlur(radius=2 * S))
+        out = Image.alpha_composite(out, rim)
+
+    # Downsample 2x with LANCZOS for razor-sharp edges
+    final = out.resize((canvas_w // S, canvas_h // S), Image.Resampling.LANCZOS)
+    meta = {
+        "w": final.width,
+        "h": final.height,
+        "bottom_y": (fy0 + fh) // S,
+        "center_x": (fx0 + fw // 2) // S,
+    }
+    return final, meta
 
 
 def paste_book_cover_3d(
@@ -33,9 +181,9 @@ def paste_book_cover_3d(
     cy: int,
     cover_path: Path = BOOK_COVER_PATH,
     glow_rgb: tuple[int, int, int] = (245, 158, 11),
-    glow_alpha: int = 115,
+    glow_alpha: int = 100,
     spine_px: int = 10,
-    border_width: int = 3,
+    border_width: int = 2,
 ) -> tuple[int, int, int, int]:
     """Composite the real book cover proportionally with 3D spine, golden aura glow, and drop shadow."""
     assert cover_path.exists(), f"Missing real book cover: {cover_path}"
@@ -45,197 +193,280 @@ def paste_book_cover_3d(
     x0 = cx - cw // 2
     y0 = cy - ch // 2
 
-    # Warm backlight glow behind book
     if glow_alpha > 0:
-        pad = max(24, int(min(cw, ch) * 0.16))
+        pad = max(20, int(min(cw, ch) * 0.15))
         glow = Image.new("RGBA", (cw + pad * 2, ch + pad * 2), (0, 0, 0, 0))
         gd = ImageDraw.Draw(glow)
-        gd.rounded_rectangle([pad - 6, pad - 6, pad + cw + 6, pad + ch + 6], radius=16, fill=(*glow_rgb, glow_alpha))
-        glow = glow.filter(ImageFilter.GaussianBlur(radius=max(10, pad // 2)))
+        gd.rounded_rectangle([pad - 4, pad - 4, pad + cw + 4, pad + ch + 4], radius=14, fill=(*glow_rgb, glow_alpha))
+        glow = glow.filter(ImageFilter.GaussianBlur(radius=max(8, pad // 2)))
         canvas.alpha_composite(glow, (x0 - pad, y0 - pad))
 
-    # Deep drop shadow
-    spad = max(16, int(min(cw, ch) * 0.08))
+    spad = max(14, int(min(cw, ch) * 0.08))
     sh = Image.new("RGBA", (cw + spad * 2 + spine_px, ch + spad * 2), (0, 0, 0, 0))
     sd = ImageDraw.Draw(sh)
-    sd.rounded_rectangle([spad + 6, spad + 10, spad + cw + spine_px + 6, spad + ch + 10], radius=10, fill=(0, 0, 0, 210))
+    sd.rounded_rectangle([spad + 6, spad + 10, spad + cw + spine_px + 6, spad + ch + 10], radius=10, fill=(0, 0, 0, 200))
     sh = sh.filter(ImageFilter.GaussianBlur(radius=max(8, spad // 2)))
     canvas.alpha_composite(sh, (x0 - spad, y0 - spad))
 
-    # Subtle 3D right-edge pages / thickness
     if spine_px > 0:
         d_sp = ImageDraw.Draw(canvas)
-        d_sp.rectangle([x0 + cw - 1, y0 + 4, x0 + cw + spine_px, y0 + ch - 4], fill=(226, 232, 240, 245))
+        d_sp.rectangle([x0 + cw - 1, y0 + 3, x0 + cw + spine_px, y0 + ch - 3], fill=(230, 226, 214, 245))
         for px in range(2, spine_px, 3):
-            d_sp.line([(x0 + cw + px, y0 + 6), (x0 + cw + px, y0 + ch - 6)], fill=(148, 163, 184, 165), width=1)
+            d_sp.line([(x0 + cw + px, y0 + 5), (x0 + cw + px, y0 + ch - 5)], fill=(158, 152, 138, 160), width=1)
 
-    # Paste real cover
     canvas.alpha_composite(cover.convert("RGBA"), (x0, y0))
-
-    # Left spine crease highlight + crisp outer rim
     d = ImageDraw.Draw(canvas)
-    if cw >= 100:
-        d.line([(x0 + 9, y0 + 2), (x0 + 9, y0 + ch - 2)], fill=(255, 255, 255, 70), width=2)
-        d.line([(x0 + 11, y0 + 2), (x0 + 11, y0 + ch - 2)], fill=(0, 0, 0, 80), width=1)
-    d.rounded_rectangle([x0 - 1, y0 - 1, x0 + cw + 1, y0 + ch + 1], radius=4, outline=(254, 240, 138, 235), width=border_width)
+    if cw >= 90:
+        d.line([(x0 + 8, y0 + 2), (x0 + 8, y0 + ch - 2)], fill=(255, 255, 255, 65), width=2)
+        d.line([(x0 + 10, y0 + 2), (x0 + 10, y0 + ch - 2)], fill=(0, 0, 0, 80), width=1)
+    if border_width > 0:
+        d.rounded_rectangle([x0 - 1, y0 - 1, x0 + cw + 1, y0 + ch + 1], radius=3, outline=(254, 240, 138, 200), width=border_width)
     return (x0, y0, x0 + cw, y0 + ch)
 
 
-def _stroke_text(d: ImageDraw.ImageDraw, pos: tuple[int, int], txt: str, font: Any, fill: Any, stroke: int = 4) -> None:
+def _draw_gradient_text(
+    canvas: Image.Image,
+    pos: tuple[int, int],
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    top_rgb: tuple[int, int, int],
+    bot_rgb: tuple[int, int, int],
+    shadow_offset: tuple[int, int] = (0, 6),
+    shadow_blur: int = 12,
+    shadow_alpha: int = 210,
+) -> tuple[int, int, int, int]:
+    """Render clean editorial typography with vertical metallic gradient and soft cinematic drop shadow."""
     x, y = pos
-    for dx, dy in ((-stroke, 0), (stroke, 0), (0, -stroke), (0, stroke), (-stroke + 1, -stroke + 1), (stroke - 1, stroke - 1)):
-        d.text((x + dx, y + dy), txt, font=font, fill=(5, 11, 22, 255))
-    d.text((x, y), txt, font=font, fill=fill)
+    tmp = ImageDraw.Draw(canvas)
+    bbox = tmp.textbbox((0, 0), text, font=font)
+    tw = bbox[2] - bbox[0] + 24
+    th = bbox[3] - bbox[1] + 24
+    ox = -bbox[0] + 12
+    oy = -bbox[1] + 12
+
+    # Soft cinematic shadow
+    sh_layer = Image.new("RGBA", (tw + shadow_blur * 4, th + shadow_blur * 4), (0, 0, 0, 0))
+    sh_d = ImageDraw.Draw(sh_layer)
+    sh_d.text((ox + shadow_blur * 2 + shadow_offset[0], oy + shadow_blur * 2 + shadow_offset[1]), text, font=font, fill=(0, 0, 0, shadow_alpha))
+    sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(radius=shadow_blur))
+    canvas.alpha_composite(sh_layer, (x - shadow_blur * 2 - 12, y - shadow_blur * 2 - 12))
+
+    # Text alpha mask
+    mask = Image.new("L", (tw, th), 0)
+    ImageDraw.Draw(mask).text((ox, oy), text, font=font, fill=255)
+
+    # Vertical gradient fill
+    grad = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    for row in range(th):
+        t = row / max(1, th - 1)
+        r = int(top_rgb[0] * (1 - t) + bot_rgb[0] * t)
+        g = int(top_rgb[1] * (1 - t) + bot_rgb[1] * t)
+        b = int(top_rgb[2] * (1 - t) + bot_rgb[2] * t)
+        gd.line([(0, row), (tw, row)], fill=(r, g, b, 255))
+
+    txt_img = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    txt_img.paste(grad, (0, 0), mask)
+    canvas.alpha_composite(txt_img, (x - 12, y - 12))
+    return (x, y, x + (bbox[2] - bbox[0]), y + (bbox[3] - bbox[1]))
 
 
 def build_layered_money_thumbnail(out_jpg: Path) -> Path:
-    """High-CTR 1280x720 thumbnail unmistakably showcasing Book Cover + Book Title + Author (ZERO EP05!)."""
+    """Cinema-grade 1280x720 editorial thumbnail: bespoke volumetric vault-studio backdrop + 3D hardcover book on pedestal + clean magazine typography."""
     W, H = 1280, 720
-    bg = Image.new("RGBA", (W, H), (7, 17, 28, 255))
+    if EDITORIAL_BG_PATH.exists():
+        bg = Image.open(EDITORIAL_BG_PATH).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+        # Slightly deepen contrast for rich cinema look
+        bg = ImageEnhance.Contrast(bg).enhance(1.08)
+        bg = bg.convert("RGBA")
+    else:
+        bg = Image.new("RGBA", (W, H), (8, 15, 28, 255))
 
-    # Atmospheric dark gold vault backdrop
-    vault_p = REPO / "assets/scene_library/images/gold_bullion_vault.jpg"
-    if vault_p.exists():
-        v = Image.open(vault_p).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
-        v = ImageEnhance.Brightness(v).enhance(0.24)
-        v = v.filter(ImageFilter.GaussianBlur(radius=3))
-        bg = Image.alpha_composite(bg, v.convert("RGBA"))
-
-    # Dark left editorial panel gradient for razor-sharp typography contrast
-    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grad)
-    for x in range(0, W):
-        if x < 790:
-            a = 215
-        elif x < 920:
-            a = int(215 * (1.0 - (x - 790) / 130.0))
+    # Subtle directional vignette: deepen left editorial zone smoothly without hard borders or flat color blocks
+    vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    vd = ImageDraw.Draw(vig)
+    for x in range(W):
+        if x < 560:
+            a = 175
+        elif x < 860:
+            frac = (x - 560) / 300.0
+            # smoothstep fade
+            s = frac * frac * (3 - 2 * frac)
+            a = int(175 * (1.0 - s))
         else:
-            a = 60
-        gd.line([(x, 0), (x, H)], fill=(6, 14, 26, a))
-    bg = Image.alpha_composite(bg, grad)
+            a = 0
+        if a > 0:
+            vd.line([(x, 0), (x, H)], fill=(5, 9, 18, a))
+    bg = Image.alpha_composite(bg, vig)
 
-    d = ImageDraw.Draw(bg)
+    # Warm golden volumetric aura behind the 3D book on the right pedestal
+    aura = Image.new("RGBA", (560, 620), (0, 0, 0, 0))
+    ad = ImageDraw.Draw(aura)
+    ad.ellipse([60, 50, 500, 540], fill=(245, 168, 38, 62))
+    aura = aura.filter(ImageFilter.GaussianBlur(radius=65))
+    bg.alpha_composite(aura, (690, 20))
 
-    # Subtle warm radial spotlight on right behind the real book cover
-    spot = Image.new("RGBA", (540, 680), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(spot)
-    sd.ellipse([40, 40, 500, 640], fill=(245, 158, 11, 75))
-    spot = spot.filter(ImageFilter.GaussianBlur(radius=55))
-    bg.alpha_composite(spot, (760, 20))
-
-    # HERO REAL BOOK COVER (Right Safe Zone: x=855..1225, y=56..630)
-    bx0, by0, bx1, by1 = paste_book_cover_3d(
-        bg, box_w=360, box_h=556, cx=1042, cy=338,
-        glow_rgb=(245, 158, 11), glow_alpha=130, spine_px=14, border_width=4,
+    # Render photorealistic 3D hardcover book standing ON the marble pedestal (x~960, bottom~572)
+    book_3d, bmeta = render_physical_3d_hardcover(
+        BOOK_COVER_PATH, target_h=488, tilt_factor=0.068, spine_w=34, page_w=16, rim_light=True
     )
-    # Subtle caption pill below book cover
-    f_cap = _font(22)
-    cap_txt = "Layered Money｜2021 金融經典"
-    ctb = d.textbbox((0, 0), cap_txt, font=f_cap)
-    cw = (ctb[2] - ctb[0]) + 32
-    cap_x = 1042 - cw // 2
-    d.rounded_rectangle([cap_x, by1 + 16, cap_x + cw, by1 + 54], radius=12, fill=(11, 22, 38, 230), outline=(245, 158, 11, 210), width=2)
-    d.text((cap_x + 16, by1 + 21), cap_txt, font=f_cap, fill=(254, 240, 138, 255))
+    book_cx = 966
+    pedestal_top_y = 576
+    bx = book_cx - bmeta["center_x"]
+    by = pedestal_top_y - bmeta["bottom_y"]
 
-    # LEFT HERO TYPOGRAPHY ZONE (x=46..815)
-    # 1. Series Badge (ZERO EP05!)
-    f_pill = _font(32)
-    d.rounded_rectangle([46, 38, 456, 98], radius=16, fill=(245, 158, 11, 255))
-    d.text((68, 47), "好書深潛｜金融必讀經典", font=f_pill, fill=(7, 17, 28, 255))
+    # 1. Subtle blurred mirror reflection of the book on the polished dark marble pedestal
+    refl = book_3d.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    # Crop top 75px of flipped book (which was the bottom) and fade alpha downward
+    refl_h = 85
+    refl_crop = refl.crop((0, 0, refl.width, min(refl_h, refl.height)))
+    r_arr = np.array(refl_crop, dtype=np.float32)
+    for row in range(r_arr.shape[0]):
+        fade = max(0.0, (1.0 - row / refl_h) ** 1.8) * 0.28
+        r_arr[row, :, 3] *= fade
+    refl_img = Image.fromarray(r_arr.astype(np.uint8), "RGBA").filter(ImageFilter.GaussianBlur(radius=3))
+    bg.alpha_composite(refl_img, (bx, pedestal_top_y - 42))
 
-    # 2. Book Title (Chinese + Original English)
-    f_title = _font(96)
-    f_en = _font(36)
-    _stroke_text(d, (32, 114), "《分層貨幣》", f_title, (254, 240, 138, 255), stroke=5)
-    _stroke_text(d, (54, 224), "Layered Money", f_en, (125, 211, 252, 255), stroke=3)
+    # 2. Grounded Ambient Occlusion contact shadow on marble pedestal
+    ao = Image.new("RGBA", (480, 120), (0, 0, 0, 0))
+    aod = ImageDraw.Draw(ao)
+    aod.ellipse([55, 28, 425, 86], fill=(0, 0, 0, 225))
+    aod.ellipse([105, 38, 375, 74], fill=(0, 0, 0, 245))
+    ao = ao.filter(ImageFilter.GaussianBlur(radius=18))
+    bg.alpha_composite(ao, (book_cx - 245, pedestal_top_y - 54))
 
-    # 3. Prominent Author Pill
-    f_auth = _font(30)
-    auth_txt = "作者：Nik Bhatia（尼克・巴提亞）"
-    atb = d.textbbox((0, 0), auth_txt, font=f_auth)
-    aw = (atb[2] - atb[0]) + 40
-    d.rounded_rectangle([46, 282, 46 + aw, 340], radius=14, fill=(15, 29, 48, 240), outline=(245, 158, 11, 225), width=3)
-    d.text((66, 292), auth_txt, font=f_auth, fill=(248, 250, 252, 255))
+    # 3. Composite the 3D hardcover book
+    bg.alpha_composite(book_3d, (bx, by))
 
-    # 4. Bold Curiosity Hook
-    f_hook = _font(66)
-    _stroke_text(d, (46, 366), "你的存款", f_hook, (255, 255, 255, 255), stroke=4)
-    _stroke_text(d, (318, 366), "只是銀行欠條？", f_hook, (244, 63, 94, 255), stroke=4)
+    # ==================== LEFT EDITORIAL TYPOGRAPHY (NO FRAMES, NO PILL BOXES) ====================
+    d = ImageDraw.Draw(bg)
+    L = 62  # Clean left editorial margin
 
-    # 5. Sub-hook strip
-    f_sub = _font(30)
-    sub_txt = "拆解貨幣金字塔：美債 × USDT × 比特幣ETF"
-    stb = d.textbbox((0, 0), sub_txt, font=f_sub)
-    sw_pill = (stb[2] - stb[0]) + 40
-    d.rounded_rectangle([46, 462, 46 + sw_pill, 520], radius=14, fill=(11, 22, 38, 232), outline=(56, 189, 248, 225), width=2)
-    d.text((66, 472), sub_txt, font=f_sub, fill=(224, 242, 254, 255))
+    # 1. Refined Editorial Series Eyebrow (vertical gold accent bar + crisp spaced text)
+    d.rectangle([L, 58, L + 6, 98], fill=(245, 185, 58, 255))
+    _draw_gradient_text(
+        bg, (L + 22, 57), "好書深潛  ·  深度說書",
+        _font(31), (254, 243, 199), (245, 178, 52),
+        shadow_offset=(0, 3), shadow_blur=6, shadow_alpha=190,
+    )
 
-    # 6. Bottom Brand Strip with 以太喵 × 比特汪 avatars
-    av_size = 104
-    for p_path, cx, ring in ((REPO / "cat_single.png", 98, (245, 158, 11, 255)), (REPO / "dog_single.png", 214, (56, 189, 248, 255))):
+    # 2. Massive Metallic Gold Hero Book Title
+    _draw_gradient_text(
+        bg, (L - 18, 120), "《分層貨幣》",
+        _font(106), (255, 251, 235), (245, 176, 48),
+        shadow_offset=(0, 8), shadow_blur=16, shadow_alpha=235,
+    )
+
+    # 3. Original English Title (clean editorial subhead)
+    _draw_gradient_text(
+        bg, (L + 6, 252), "LAYERED MONEY",
+        _font(34), (186, 230, 253), (96, 165, 250),
+        shadow_offset=(0, 4), shadow_blur=8, shadow_alpha=200,
+    )
+
+    # Thin editorial hairline divider
+    d.line([(L + 4, 308), (L + 480, 308)], fill=(245, 185, 58, 115), width=2)
+
+    # 4. Prominent Author Credit (unmistakably readable)
+    _draw_gradient_text(
+        bg, (L + 4, 324), "作者：Nik Bhatia（尼克・巴提亞）",
+        _font(32), (248, 250, 252), (203, 213, 225),
+        shadow_offset=(0, 4), shadow_blur=8, shadow_alpha=210,
+    )
+
+    # 5. High-CTR Curiosity Hook (two-tone stark visual pop)
+    f_hook = _font(58)
+    h1 = "你的存款"
+    h2 = "只是銀行欠條？"
+    r1 = _draw_gradient_text(
+        bg, (L + 2, 404), h1, f_hook,
+        (255, 255, 255), (226, 232, 240),
+        shadow_offset=(0, 6), shadow_blur=14, shadow_alpha=235,
+    )
+    _draw_gradient_text(
+        bg, (r1[2] + 10, 404), h2, f_hook,
+        (255, 145, 130), (244, 63, 94),
+        shadow_offset=(0, 6), shadow_blur=14, shadow_alpha=235,
+    )
+
+    # 6. Clean Editorial Sub-angle line (no box!)
+    _draw_gradient_text(
+        bg, (L + 4, 494), "拆解貨幣金字塔  ·  美債 × USDT × 比特幣ETF",
+        _font(27), (226, 232, 240), (148, 163, 184),
+        shadow_offset=(0, 3), shadow_blur=6, shadow_alpha=200,
+    )
+
+    # 7. Compact Bottom-Left Brand Mark (以太喵 × 比特汪)
+    av_s = 76
+    av_y = 594
+    for p_path, cx, ring in (
+        (REPO / "cat_single.png", L + 40, (245, 185, 58, 235)),
+        (REPO / "dog_single.png", L + 128, (96, 165, 250, 235)),
+    ):
         if p_path.exists():
-            av = Image.open(p_path).convert("RGBA").resize((av_size, av_size), Image.Resampling.LANCZOS)
-            mask = Image.new("L", (av_size, av_size), 0)
-            ImageDraw.Draw(mask).ellipse((2, 2, av_size - 2, av_size - 2), fill=255)
-            bg.paste(av, (cx - av_size // 2, 558), mask)
-            d.ellipse((cx - av_size // 2 - 3, 555, cx + av_size // 2 + 3, 558 + av_size + 3), outline=ring, width=4)
+            av = Image.open(p_path).convert("RGBA").resize((av_s, av_s), Image.Resampling.LANCZOS)
+            mask = Image.new("L", (av_s, av_s), 0)
+            ImageDraw.Draw(mask).ellipse((2, 2, av_s - 2, av_s - 2), fill=255)
+            # soft shadow under avatar
+            av_sh = Image.new("RGBA", (av_s + 16, av_s + 16), (0, 0, 0, 0))
+            ImageDraw.Draw(av_sh).ellipse((6, 8, av_s + 10, av_s + 12), fill=(0, 0, 0, 180))
+            av_sh = av_sh.filter(ImageFilter.GaussianBlur(radius=5))
+            bg.alpha_composite(av_sh, (cx - av_s // 2 - 8, av_y - 6))
+            bg.paste(av, (cx - av_s // 2, av_y), mask)
+            d = ImageDraw.Draw(bg)
+            d.ellipse((cx - av_s // 2 - 3, av_y - 3, cx + av_s // 2 + 3, av_y + av_s + 3), outline=ring, width=3)
 
-    f_brand1 = _font(32)
-    f_brand2 = _font(24)
-    d.text((286, 570), "幣圈報報｜以太喵 × 比特汪", font=f_brand1, fill=(254, 240, 138, 255))
-    d.text((286, 616), "30分鐘深度說書・2026 時事對照", font=f_brand2, fill=(203, 213, 225, 255))
+    _draw_gradient_text(
+        bg, (L + 184, av_y + 10), "幣圈報報｜以太喵 × 比特汪",
+        _font(28), (254, 240, 138), (245, 178, 52),
+        shadow_offset=(0, 3), shadow_blur=6, shadow_alpha=210,
+    )
+    _draw_gradient_text(
+        bg, (L + 186, av_y + 47), "30分鐘深度拆解 · 2026 現實對照",
+        _font(20, regular=True), (203, 213, 225), (148, 163, 184),
+        shadow_offset=(0, 2), shadow_blur=4, shadow_alpha=190,
+    )
 
-    # Outer gold brand frame
-    d.rectangle([6, 6, W - 7, H - 7], outline=(245, 158, 11, 230), width=6)
-    bg.convert("RGB").save(out_jpg, "JPEG", quality=94, optimize=True)
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    bg.convert("RGB").save(out_jpg, quality=96, subsampling=0)
     return out_jpg
 
 
-def draw_main_book_showcase(img: Image.Image, mode: str = "full") -> None:
-    """Draw book cover + title + author showcase on a 1920x1080 RGBA overlay."""
-    W, H = img.size
+def draw_main_book_showcase(img: Image.Image, mode: str = "persistent") -> None:
+    """Draw minimal translucent book mini-badge on 1920x1080 RGBA overlays (never blocks hosts or subtitles)."""
     d = ImageDraw.Draw(img)
-
-    if mode == "full":
-        # Prominent right-side glassmorphic Book Showcase Card (x=1260..1866, y=126..860)
-        # Strictly ABOVE the subtitle safe zone (y=890+) and CLEAR of left/center hosts!
-        x0, y0, x1, y1 = 1260, 126, 1866, 862
-        d.rounded_rectangle([x0, y0, x1, y1], radius=28, fill=(7, 17, 30, 232), outline=(245, 158, 11, 240), width=4)
-
-        # Top gold header ribbon inside card
-        f_tag = _font(26)
-        tag_txt = "好書深潛｜本期書單"
-        ttb = d.textbbox((0, 0), tag_txt, font=f_tag)
-        tw = (ttb[2] - ttb[0]) + 36
-        tx = (x0 + x1 - tw) // 2
-        d.rounded_rectangle([tx, y0 + 20, tx + tw, y0 + 64], radius=14, fill=(245, 158, 11, 255))
-        d.text((tx + 18, y0 + 27), tag_txt, font=f_tag, fill=(7, 17, 28, 255))
-
-        # Real 3D Book Cover
-        _, _, _, by1 = paste_book_cover_3d(
-            img, box_w=260, box_h=395, cx=(x0 + x1) // 2 - 4, cy=y0 + 286,
-            glow_rgb=(245, 158, 11), glow_alpha=115, spine_px=10, border_width=3,
+    if mode == "persistent":
+        # Ultra-sleek, minimal, semi-transparent glassmorphic top-right book pill (x=1620..1876, y=104..186)
+        x0, y0, x1, y1 = 1620, 104, 1876, 186
+        d.rounded_rectangle([x0, y0, x1, y1], radius=14, fill=(8, 15, 28, 178), outline=(245, 185, 58, 135), width=2)
+        paste_book_cover_3d(
+            img, box_w=40, box_h=62, cx=x0 + 30, cy=(y0 + y1) // 2,
+            glow_rgb=(245, 158, 11), glow_alpha=0, spine_px=2, border_width=1,
         )
-
-        # Book Title + Original Title + Author + Bio
+        d.text((x0 + 62, y0 + 13), "《分層貨幣》", font=_font(21), fill=(254, 243, 199, 245))
+        d.text((x0 + 66, y0 + 45), "Nik Bhatia", font=_font(16, regular=True), fill=(186, 230, 253, 225))
+    elif mode == "hero":
+        x0, y0, x1, y1 = 1320, 104, 1868, 760
+        d.rounded_rectangle([x0, y0, x1, y1], radius=24, fill=(8, 15, 28, 224), outline=(245, 185, 58, 215), width=3)
+        _, _, _, by1 = paste_book_cover_3d(
+            img, box_w=272, box_h=416, cx=(x0 + x1) // 2 - 4, cy=y0 + 236,
+            glow_rgb=(245, 158, 11), glow_alpha=110, spine_px=10, border_width=3,
+        )
         cx_mid = (x0 + x1) // 2
-        rows = [
+        for txt, ry, font, col in (
             ("《分層貨幣》", by1 + 20, _font(44), (254, 240, 138, 255)),
             ("Layered Money", by1 + 78, _font(28), (125, 211, 252, 255)),
             ("作者：Nik Bhatia（尼克・巴提亞）", by1 + 124, _font(27), (248, 250, 252, 255)),
             ("前華爾街美債交易員｜2021 金融經典", by1 + 168, _font(22), (203, 213, 225, 255)),
-        ]
-        for txt, ry, font, col in rows:
+        ):
             tb = d.textbbox((0, 0), txt, font=font)
             d.text((cx_mid - (tb[2] - tb[0]) // 2, ry), txt, font=font, fill=col)
-
     elif mode == "compact":
-        # Sleek floating right-edge card (x=1624..1868, y=108..438) — never blocks dual VTubers or subtitles
         x0, y0, x1, y1 = 1662, 106, 1882, 396
-        d.rounded_rectangle([x0, y0, x1, y1], radius=18, fill=(7, 17, 30, 226), outline=(245, 158, 11, 225), width=3)
+        d.rounded_rectangle([x0, y0, x1, y1], radius=18, fill=(8, 15, 28, 210), outline=(245, 185, 58, 185), width=2)
         _, _, _, by1 = paste_book_cover_3d(
             img, box_w=114, box_h=176, cx=(x0 + x1) // 2 - 2, cy=y0 + 102,
-            glow_rgb=(245, 158, 11), glow_alpha=75, spine_px=5, border_width=2,
+            glow_rgb=(245, 158, 11), glow_alpha=65, spine_px=5, border_width=2,
         )
         cx_mid = (x0 + x1) // 2
         for txt, ry, font, col in (
@@ -246,38 +477,39 @@ def draw_main_book_showcase(img: Image.Image, mode: str = "full") -> None:
             tb = d.textbbox((0, 0), txt, font=font)
             d.text((cx_mid - (tb[2] - tb[0]) // 2, ry), txt, font=font, fill=col)
 
-    elif mode == "persistent":
-        # Non-intrusive top-right persistent mini-badge (x=1596..1868, y=106..196), right below host tag
-        x0, y0, x1, y1 = 1596, 106, 1868, 196
-        d.rounded_rectangle([x0, y0, x1, y1], radius=16, fill=(7, 17, 30, 218), outline=(245, 158, 11, 200), width=2)
-        paste_book_cover_3d(
-            img, box_w=46, box_h=72, cx=x0 + 35, cy=(y0 + y1) // 2,
-            glow_rgb=(245, 158, 11), glow_alpha=0, spine_px=3, border_width=2,
-        )
-        d.text((x0 + 72, y0 + 13), "《分層貨幣》", font=_font(23), fill=(254, 240, 138, 255))
-        d.text((x0 + 76, y0 + 49), "Nik Bhatia", font=_font(18), fill=(186, 230, 253, 255))
-
 
 def build_persistent_badge_png(out_png: Path) -> Path:
-    """Save full 1920x1080 transparent RGBA PNG with only the persistent top-right book mini-badge."""
+    """Save full 1920x1080 transparent RGBA PNG with only the sleek persistent top-right book mini-badge."""
     img = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
     draw_main_book_showcase(img, mode="persistent")
     img.save(out_png)
     return out_png
 
 
-def draw_shorts_book_showcase(img: Image.Image, mode: str = "hero") -> None:
-    """Draw book cover + title + author showcase on a 1080x1920 Shorts RGBA overlay."""
+def draw_shorts_book_showcase(img: Image.Image, mode: str = "mini") -> None:
+    """Draw sleek book cover + title + author showcase on 1080x1920 Shorts overlays."""
     W, H = img.size
     d = ImageDraw.Draw(img)
-
-    if mode == "hero":
-        # Centered prominent Book Showcase Card (y=215..1025), strictly ABOVE Shorts subtitles (y=1300+)
+    if mode == "mini":
+        x0, y0, x1, y1 = 804, 206, 1030, 508
+        d.rounded_rectangle([x0, y0, x1, y1], radius=20, fill=(8, 15, 28, 198), outline=(245, 185, 58, 180), width=2)
+        _, _, _, by1 = paste_book_cover_3d(
+            img, box_w=120, box_h=186, cx=(x0 + x1) // 2 - 2, cy=y0 + 108,
+            glow_rgb=(245, 158, 11), glow_alpha=65, spine_px=5, border_width=2,
+        )
+        cx_mid = (x0 + x1) // 2
+        for txt, ry, font, col in (
+            ("《分層貨幣》", by1 + 12, _font(24), (254, 240, 138, 255)),
+            ("Nik Bhatia", by1 + 46, _font(19, regular=True), (186, 230, 253, 240)),
+        ):
+            tb = d.textbbox((0, 0), txt, font=font)
+            d.text((cx_mid - (tb[2] - tb[0]) // 2, ry), txt, font=font, fill=col)
+    elif mode == "hero":
         x0, y0, x1, y1 = 104, 215, W - 104, 1030
-        d.rounded_rectangle([x0, y0, x1, y1], radius=32, fill=(7, 17, 30, 232), outline=(245, 158, 11, 245), width=4)
+        d.rounded_rectangle([x0, y0, x1, y1], radius=32, fill=(8, 15, 28, 224), outline=(245, 185, 58, 215), width=3)
         _, _, _, by1 = paste_book_cover_3d(
             img, box_w=345, box_h=528, cx=W // 2 - 5, cy=y0 + 298,
-            glow_rgb=(245, 158, 11), glow_alpha=125, spine_px=12, border_width=4,
+            glow_rgb=(245, 158, 11), glow_alpha=110, spine_px=12, border_width=3,
         )
         for txt, ry, font, col in (
             ("《分層貨幣 Layered Money》", by1 + 24, _font(44), (254, 240, 138, 255)),
@@ -287,85 +519,81 @@ def draw_shorts_book_showcase(img: Image.Image, mode: str = "hero") -> None:
             tb = d.textbbox((0, 0), txt, font=font)
             d.text(((W - (tb[2] - tb[0])) // 2, ry), txt, font=font, fill=col)
 
-    elif mode == "mini":
-        # Floating upper-right mini showcase (x=794..1026, y=206..518) below top tag, clear of host face
-        x0, y0, x1, y1 = 794, 206, 1026, 522
-        d.rounded_rectangle([x0, y0, x1, y1], radius=22, fill=(7, 17, 30, 228), outline=(245, 158, 11, 230), width=3)
-        _, _, _, by1 = paste_book_cover_3d(
-            img, box_w=126, box_h=194, cx=(x0 + x1) // 2 - 2, cy=y0 + 114,
-            glow_rgb=(245, 158, 11), glow_alpha=75, spine_px=6, border_width=2,
-        )
-        cx_mid = (x0 + x1) // 2
-        for txt, ry, font, col in (
-            ("《分層貨幣》", by1 + 12, _font(25), (254, 240, 138, 255)),
-            ("Nik Bhatia", by1 + 48, _font(20), (186, 230, 253, 255)),
-        ):
-            tb = d.textbbox((0, 0), txt, font=font)
-            d.text((cx_mid - (tb[2] - tb[0]) // 2, ry), txt, font=font, fill=col)
-
 
 def build_shorts_endcard_frame(out_png: Path) -> Path:
-    """9:16 Shorts end-card with prominent Real Book Cover + Title + Author ABOVE dedicated subtitle box."""
+    """Cinema-grade 9:16 Shorts end-card with 3D physical hardcover book ABOVE dedicated non-overlapping subtitle box."""
     W, H = 1080, 1920
-    img = Image.new("RGBA", (W, H), (7, 17, 28, 255))
-    d = ImageDraw.Draw(img)
+    if EDITORIAL_BG_PATH.exists():
+        raw_bg = Image.open(EDITORIAL_BG_PATH).convert("RGB")
+        # Crop center-right vertical slice with warm vault bokeh
+        rw, rh = raw_bg.size
+        crop_w = int(rh * (W / H))
+        cx0 = max(0, rw - crop_w - 60)
+        bg = raw_bg.crop((cx0, 0, cx0 + crop_w, rh)).resize((W, H), Image.Resampling.LANCZOS)
+        bg = ImageEnhance.Brightness(bg).enhance(0.55).convert("RGBA")
+    else:
+        bg = Image.new("RGBA", (W, H), (8, 15, 28, 255))
 
-    for x in range(0, W, 90):
-        d.line([(x, 0), (x, H)], fill=(16, 36, 53, 255), width=1)
-    for y in range(0, H, 90):
-        d.line([(0, y), (W, y)], fill=(16, 36, 53, 255), width=1)
+    # Smooth dark gradient for editorial readability
+    ov = Image.new("RGBA", (W, H), (6, 12, 24, 135))
+    bg = Image.alpha_composite(bg, ov)
+    d = ImageDraw.Draw(bg)
 
-    # Top series badge
-    d.rounded_rectangle([90, 102, W - 90, 188], radius=24, fill=(15, 29, 48, 255), outline=(231, 182, 90, 255), width=4)
-    f_top = _font(38)
-    t_top = "幣圈報報｜好書深潛"
-    tb = d.textbbox((0, 0), t_top, font=f_top)
-    d.text(((W - (tb[2] - tb[0])) // 2, 124), t_top, font=f_top, fill=(254, 240, 138, 255))
-
-    # Main CTA Card (y=222..1160, strictly ABOVE dedicated subtitle box y=1370..1635)
-    d.rounded_rectangle([64, 222, W - 64, 1160], radius=34, fill=(11, 22, 38, 255), outline=(56, 189, 248, 255), width=4)
-
-    # Left side of CTA card: Real 3D Book Cover
-    paste_book_cover_3d(
-        img, box_w=268, box_h=414, cx=264, cy=488,
-        glow_rgb=(245, 158, 11), glow_alpha=110, spine_px=10, border_width=3,
+    # Top sleek series eyebrow
+    d.rectangle([380, 118, 700, 122], fill=(245, 185, 58, 200))
+    _draw_gradient_text(
+        bg, (318, 134), "幣圈報報  ·  好書深潛",
+        _font(40), (254, 243, 199), (245, 178, 52),
+        shadow_offset=(0, 4), shadow_blur=8, shadow_alpha=210,
     )
 
-    # Right side of CTA card: Book Title, Author, Mini Host Avatars
-    rx = 446
-    d.text((rx, 282), "《分層貨幣》", font=_font(62), fill=(254, 240, 138, 255))
-    d.text((rx + 8, 362), "Layered Money", font=_font(34), fill=(125, 211, 252, 255))
-    d.rounded_rectangle([rx + 4, 422, W - 102, 534], radius=16, fill=(15, 29, 48, 255), outline=(245, 158, 11, 220), width=2)
-    d.text((rx + 22, 436), "作者：Nik Bhatia", font=_font(30), fill=(248, 250, 252, 255))
-    d.text((rx + 22, 482), "（尼克・巴提亞）", font=_font(26), fill=(203, 213, 225, 255))
+    # Glassmorphic Hero CTA Stage (y=218..1195, strictly ABOVE dedicated subtitle box y=1370..1635)
+    stage = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(stage)
+    sd.rounded_rectangle([58, 218, W - 58, 1195], radius=34, fill=(9, 17, 32, 215), outline=(245, 185, 58, 165), width=3)
+    bg = Image.alpha_composite(bg, stage)
 
-    # Mini circular mascots on right side below author
-    av_s = 128
-    for p_path, cx, ring in ((REPO / "cat_single.png", rx + 76, (245, 158, 11, 255)), (REPO / "dog_single.png", rx + 230, (56, 189, 248, 255))):
+    # Left side of CTA stage: photorealistic 3D hardcover book
+    book_3d, bmeta = render_physical_3d_hardcover(BOOK_COVER_PATH, target_h=410, tilt_factor=0.065, spine_w=28, page_w=13)
+    bg.alpha_composite(book_3d, (268 - bmeta["center_x"], 260))
+
+    # Right side of CTA stage: Editorial title, author, mascots
+    rx = 445
+    _draw_gradient_text(bg, (rx - 10, 274), "《分層貨幣》", _font(68), (255, 251, 235), (245, 176, 48), shadow_blur=10)
+    _draw_gradient_text(bg, (rx + 4, 364), "LAYERED MONEY", _font(30), (186, 230, 253), (96, 165, 250), shadow_blur=6)
+    _draw_gradient_text(bg, (rx + 4, 424), "作者：Nik Bhatia", _font(31), (248, 250, 252), (203, 213, 225), shadow_blur=6)
+    _draw_gradient_text(bg, (rx + 4, 468), "（尼克・巴提亞）", _font(26, regular=True), (203, 213, 225), (148, 163, 184), shadow_blur=5)
+
+    av_s = 122
+    for p_path, cx, ring in ((REPO / "cat_single.png", rx + 76, (245, 185, 58, 240)), (REPO / "dog_single.png", rx + 226, (96, 165, 250, 240))):
         if p_path.exists():
             av = Image.open(p_path).convert("RGBA").resize((av_s, av_s), Image.Resampling.LANCZOS)
             mask = Image.new("L", (av_s, av_s), 0)
             ImageDraw.Draw(mask).ellipse((2, 2, av_s - 2, av_s - 2), fill=255)
-            img.paste(av, (cx - av_s // 2, 566), mask)
-            d.ellipse((cx - av_s // 2 - 4, 562, cx + av_s // 2 + 4, 566 + av_s + 4), outline=ring, width=5)
+            bg.paste(av, (cx - av_s // 2, 540), mask)
+            ImageDraw.Draw(bg).ellipse((cx - av_s // 2 - 4, 536, cx + av_s // 2 + 4, 540 + av_s + 4), outline=ring, width=4)
 
-    # Summary lines across full card width
-    for txt, ry, font, col in (
-        ("30分鐘深度拆解貨幣金字塔", 748, _font(44), (248, 250, 252, 255)),
-        ("美債 × USDT × 比特幣ETF真相", 822, _font(40), (125, 211, 252, 255)),
+    # Full-width editorial summary
+    for txt, ry, sz, c1, c2 in (
+        ("30分鐘深度拆解貨幣金字塔", 756, 44, (255, 255, 255), (226, 232, 240)),
+        ("美債 × USDT × 比特幣ETF真相", 832, 40, (186, 230, 253), (96, 165, 250)),
     ):
-        tb = d.textbbox((0, 0), txt, font=font)
-        d.text(((W - (tb[2] - tb[0])) // 2, ry), txt, font=font, fill=col)
+        f = _font(sz)
+        tb = ImageDraw.Draw(bg).textbbox((0, 0), txt, font=f)
+        _draw_gradient_text(bg, ((W - (tb[2] - tb[0])) // 2, ry), txt, f, c1, c2, shadow_blur=8)
 
-    # CTA Button inside card (y=930..1068)
-    d.rounded_rectangle([120, 932, W - 120, 1066], radius=28, fill=(245, 158, 11, 255), outline=(254, 240, 138, 255), width=4)
+    # High-contrast golden CTA pill (y=948..1084)
+    d = ImageDraw.Draw(bg)
+    d.rounded_rectangle([118, 948, W - 118, 1084], radius=28, fill=(245, 178, 48, 255), outline=(254, 243, 199, 255), width=3)
     f_cta = _font(42)
     cta_txt = "▼ 點擊下方關聯影片看完整版 ▼"
     tbc = d.textbbox((0, 0), cta_txt, font=f_cta)
-    d.text(((W - (tbc[2] - tbc[0])) // 2, 974), cta_txt, font=f_cta, fill=(7, 17, 28, 255))
+    d.text(((W - (tbc[2] - tbc[0])) // 2, 990), cta_txt, font=f_cta, fill=(8, 15, 28, 255))
 
     # Dedicated Non-Overlapping Subtitle Frame (y=1370..1635)
-    d.rounded_rectangle([64, 1370, W - 64, 1635], radius=26, fill=(7, 17, 28, 255), outline=(231, 182, 90, 255), width=3)
+    sub_box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sub_box).rounded_rectangle([64, 1370, W - 64, 1635], radius=26, fill=(7, 15, 26, 235), outline=(245, 185, 58, 185), width=3)
+    bg = Image.alpha_composite(bg, sub_box)
 
-    img.convert("RGB").save(out_png, quality=95)
+    bg.convert("RGB").save(out_png, quality=96)
     return out_png

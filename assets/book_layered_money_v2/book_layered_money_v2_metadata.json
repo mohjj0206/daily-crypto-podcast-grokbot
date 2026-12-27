@@ -44,7 +44,7 @@
     "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_thumbnail.jpg",
     "file": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_main.mp4",
     "duration_s": 1864.87,
-    "size_mib": 428.15,
+    "size_mib": 404.64,
     "lufs": -15.14,
     "intro_start_s": 45.83,
     "outro_start_s": 1852.85,
@@ -52,16 +52,16 @@
       "cold_open": 0.0,
       "ch1": 55.982,
       "ch2": 239.81399999999988,
-      "ch3": 435.8099999999997,
-      "ch4": 618.0380000000004,
-      "ch5": 825.7220000000005,
-      "ch6": 970.8361460000009,
+      "ch3": 435.8099999999998,
+      "ch4": 618.0380000000002,
+      "ch5": 825.7220000000003,
+      "ch6": 970.8361460000007,
       "ch7": 1160.5281460000017,
-      "ch8": 1366.2365210000016,
-      "ch9": 1594.962979000002,
-      "ch10": 1780.5749790000034
+      "ch8": 1366.2365210000023,
+      "ch9": 1594.9629790000026,
+      "ch10": 1780.574979000004
     },
-    "broll_unique_count": 41,
+    "broll_unique_count": 39,
     "subtitle_audit": {
       "label": "MAIN",
       "chars": 10408,
@@ -69,9 +69,10 @@
       "verbatim_match_pct": 100.0
     },
     "animation_report": {
-      "total_vtuber_shots": 356,
-      "unique_clips_used": 30,
+      "total_vtuber_shots": 347,
+      "unique_clips_used": 31,
       "unique_clip_names": [
+        "c11_duo_dog_serious_30fps.mp4",
         "cat_solo_curious.mp4",
         "cat_solo_emphasize.mp4",
         "cat_solo_explain.mp4",
@@ -105,34 +106,34 @@
       ],
       "consecutive_repeats": 0,
       "framing_distribution": {
-        "solo": 194,
-        "dual": 162
+        "solo": 181,
+        "dual": 166
       },
       "listener_reactions": {
         "dog_nod": 18,
-        "cat_laugh": 27,
-        "cat_listen": 30,
-        "dog_think": 29,
-        "dog_listen": 11,
-        "cat_wink": 10,
-        "cat_alert": 4,
+        "cat_laugh": 18,
+        "cat_listen": 48,
+        "dog_think": 25,
+        "dog_listen": 12,
+        "cat_alert": 5,
+        "dog_serious": 10,
         "dog_react": 10,
-        "dog_serious": 8,
         "dog_smirk": 9,
+        "cat_react": 6,
         "duo_wave": 4,
-        "cat_react": 2
+        "cat_wink": 1
       },
       "emotion_distribution": {
         "welcome_hook": 3,
-        "punchline_laugh": 13,
-        "excitement_hype": 58,
-        "deep_explain": 123,
-        "setup_storytelling": 37,
-        "shock_crisis": 14,
-        "warning_skepticism": 39,
-        "roast_sarcasm": 35,
+        "punchline_laugh": 18,
+        "excitement_hype": 56,
+        "deep_explain": 104,
+        "setup_storytelling": 19,
+        "shock_crisis": 13,
+        "warning_skepticism": 43,
+        "roast_sarcasm": 33,
+        "data_reveal": 32,
         "subscribe_cta": 14,
-        "data_reveal": 8,
         "book_summary": 12
       }
     }
@@ -142,7 +143,7 @@
     "description": "你的銀行存款，其實只是金融金字塔的「第二層欠條」？\n點擊下方關聯影片看 30 分鐘完整版《好書深潛：分層貨幣 Layered Money》！\n\n👉 台灣合法台幣入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n👉 全球頂級交易所 OKX（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#好書深潛 #分層貨幣 #比特幣 #穩定幣 #USDT #現貨ETF #幣圈報報 #Shorts",
     "file": "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/book_layered_money_v2_shorts.mp4",
     "duration_s": 45.57,
-    "size_mib": 21.84,
+    "size_mib": 16.5,
     "lufs": -15.58,
     "subtitle_audit": {
       "label": "SHORTS",
@@ -175,5 +176,5 @@
     "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_main_outro.jpg",
     "/workspace/daily-crypto-podcast-grokbot/out_book_layered_money_v2/qa/qa_shorts_endcard.jpg"
   ],
-  "elapsed_s": 1418.4
+  "elapsed_s": 2219.8
 }

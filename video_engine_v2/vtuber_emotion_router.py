@@ -766,6 +766,7 @@ RICH_30FPS_LIBRARY: dict[str, dict[str, tuple[tuple[str, str, str], ...]]] = {
             ("assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4", "solo", "none"),
         ),
         "deep_explain": (
+            ("assets/evolution_c11/c11_duo_dog_serious_30fps.mp4", "dual", "cat_listen"),
             ("assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4", "solo", "none"),
             ("assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4", "dual", "cat_listen"),
             ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4", "solo", "none"),
@@ -911,18 +912,25 @@ def classify_rich_emotion(
                 if w in src:
                     scores[emo] += weight
 
-    # Signal 3: Numeric / data density boosts data_reveal
-    num_hits = len(re.findall(r"(?:[0-9]{2,}(?:,[0-9]{3})*(?:.[0-9]+)?s*(?:%|億|萬|兆|年|倍|顆|層))", src))
-    if num_hits >= 2:
-        scores["data_reveal"] += min(6.0, num_hits * 1.8)
+    # Signal 3: Numeric / data density boosts data_reveal (fixed regex)
+    num_hits = len(re.findall(r"(?:[0-9]{2,}(?:,[0-9]{3})*(?:\.[0-9]+)?\s*(?:%|億|萬|兆|年|倍|顆|層|美元|美債|BTC))", src))
+    if num_hits >= 1:
+        scores["data_reveal"] += min(6.5, num_hits * 2.1)
 
-    # Signal 4: Punctuation & rhetorical energy
-    if src.count("？") + src.count("?") >= 2:
-        scores["roast_sarcasm"] += 1.6
-        scores["welcome_hook"] += 1.0
-    if src.count("！") + src.count("!") >= 2:
-        scores["excitement_hype"] += 1.6
-        scores["shock_crisis"] += 1.0
+    # Signal 4: Punctuation, warning & rhetorical energy
+    q_cnt = src.count("？") + src.count("?")
+    e_cnt = src.count("！") + src.count("!")
+    if q_cnt >= 1:
+        scores["roast_sarcasm"] += 1.2 * min(3, q_cnt)
+        scores["welcome_hook"] += 0.8
+    if e_cnt >= 1:
+        scores["excitement_hype"] += 1.1 * min(3, e_cnt)
+        scores["shock_crisis"] += 0.9
+    if any(w in src for w in ("破產", "歸零", "擠兌", "崩盤", "挪用", "危機", "暴衝", "陷阱", "風險")):
+        scores["warning_skepticism"] += 2.2
+        scores["shock_crisis"] += 1.8
+    if any(w in src for w in ("哈哈", "笑死", "他喵的", "傻眼", "吐槽", "開玩笑")):
+        scores["punchline_laugh"] += 2.6
 
     # Signal 5: Chapter role & speaker-switch crosstalk banter context
     ch_low = (chapter or "").lower()

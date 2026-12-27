@@ -50,6 +50,21 @@ V9_SCENE_NAMES = [
     "v9_layered_pyramid",
     "v9_balance_sheet_flow",
     "v9_monetary_timeline",
+] + [
+    "bm4_3d_book_reveal",
+    "bm4_3d_book_reveal_shorts",
+    "bm4_chapter_slate",
+    "bm4_ch1_florin_pyramid",
+    "bm4_ch2_amsterdam_ftx",
+    "bm4_ch3_fedwire_pyramid",
+    "bm4_ch4_1971_nixon_shock",
+    "bm4_ch5_eurodollar_repo",
+    "bm4_ch6_btc_renaissance",
+    "bm4_ch7_2021_vs_2026",
+    "bm4_ch8_dual_pyramid_2026",
+    "bm4_ch9_three_tier_matrix",
+    "bm4_ch10_checklist_kinetic",
+    "bm4_shorts_pyramid_vertical",
 ]
 
 
@@ -94,6 +109,9 @@ def build_v9_scenes_html(out_html: Path) -> Path:
     """Inject scenes_v9_templates.js into scenes_evolution_v8.html and register all v9 scenes."""
     src_html = (ENGINE_DIR / "scenes_evolution_v8.html").read_text(encoding="utf-8")
     addon_js = (ENGINE_DIR / "scenes_v9_templates.js").read_text(encoding="utf-8")
+    bm4_path = ENGINE_DIR / "scenes_book_layered_money_v4.js"
+    if bm4_path.exists():
+        addon_js = addon_js + "\n\n" + bm4_path.read_text(encoding="utf-8")
     marker = "const SCENES = {"
     if marker not in src_html:
         raise RuntimeError("SCENES marker not found in scenes_evolution_v8.html")
