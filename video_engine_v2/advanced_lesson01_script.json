@@ -249,6 +249,11 @@
      "type": "vtuber",
      "kicker": "委託簿判讀",
      "headline": "每一檔的數量都不一樣"
+    },
+    {
+     "type": "broll",
+     "asset": "crossborder_city",
+     "headline": "每一檔的數量都不一樣"
     }
    ]
   },
@@ -349,6 +354,36 @@
    ]
   },
   {
+   "id": "b57",
+   "chapter": "ch2",
+   "speaker": "dog",
+   "emotion": "deep_explain",
+   "tts": "還有一種成本常常被忽略，就是買賣價差本身。就算沒有吃穿好幾檔，市價買入也是從賣價成交；如果之後立刻市價賣出，就會從買價成交。在這組教學示範假設裡，一來一回光是跨過 40 USDT 的價差，每一顆比特幣就可能先少掉這段差距。",
+   "shots": [
+    {
+     "type": "html",
+     "scene": "adv_orderbook",
+     "params": {
+      "mode": "spread"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b58",
+   "chapter": "ch2",
+   "speaker": "cat",
+   "emotion": "deep_explain",
+   "tts": "所以價差、深度和手續費要一起看。價差是進出場的門口成本，深度決定你會不會一路吃到更差的價格，手續費則是交易所另外收取的費用。",
+   "shots": [
+    {
+     "type": "vtuber",
+     "kicker": "市價單與滑價",
+     "headline": "價差・深度・手續費，要一起看"
+    }
+   ]
+  },
+  {
    "id": "b19",
    "chapter": "ch2",
    "speaker": "dog",
@@ -435,6 +470,36 @@
      "params": {
       "mode": "rest"
      }
+    }
+   ]
+  },
+  {
+   "id": "b59",
+   "chapter": "ch3",
+   "speaker": "cat",
+   "emotion": "deep_explain",
+   "tts": "限價單的價格，也可以掛得比對手盤更好。例如在教學示範假設裡，你想買進，卻把買價掛在 99,950 USDT，而不是追到 100,020 USDT。成交之前，你付出的是等待，換來的是比較可以控制的價格。",
+   "shots": [
+    {
+     "type": "html",
+     "scene": "adv_limit_maker",
+     "params": {
+      "mode": "rest"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b60",
+   "chapter": "ch3",
+   "speaker": "dog",
+   "emotion": "serious_explain",
+   "tts": "但如果行情一直往上走，這張限價買單就可能一直等不到成交。這不是誰比較貴的問題，而是限價單本來就不保證成交。想要價格可控，就要接受可能等不到的情況。",
+   "shots": [
+    {
+     "type": "broll",
+     "asset": "bank_vault",
+     "headline": "限價單：價格可控，但不保證成交"
     }
    ]
   },
@@ -557,6 +622,11 @@
      "type": "vtuber",
      "kicker": "Post-Only",
      "headline": "保護掛單身分，但不保證成交"
+    },
+    {
+     "type": "broll",
+     "asset": "wallstreet_vault",
+     "headline": "Post-Only：保護掛單身分，但不保證成交"
     }
    ]
   },
@@ -668,6 +738,22 @@
      "scene": "adv_stop_chart",
      "params": {
       "mode": "unfilled"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b61",
+   "chapter": "ch4",
+   "speaker": "dog",
+   "emotion": "deep_explain",
+   "tts": "換句話說，止損限價單幫你守住了價格下限，卻不保證一定賣得掉；止損市價單幫你提高成交的機會，卻不保證成交在哪個價格。先想清楚自己比較在意哪一個，再決定要用哪一種。",
+   "shots": [
+    {
+     "type": "html",
+     "scene": "adv_stop_compare",
+     "params": {
+      "mode": "tradeoff"
      }
     }
    ]
@@ -906,7 +992,7 @@
    "id": "sh01",
    "speaker": "cat",
    "emotion": "welcome_hook",
-   "tag": "按「市價買入」一直在多付隱形學費？",
+   "tag": "委託簿・滑價・手續費",
    "tts": "按「市價買入」，其實一直在多付隱形學費？",
    "visual": {
     "type": "canvas",
@@ -918,7 +1004,7 @@
    "speaker": "dog",
    "emotion": "deep_explain",
    "tag": "市價單會一路吃穿多檔賣價",
-   "tts": "市價單會從最佳賣價開始，一檔一檔往上吃。深度薄的時候，平均成交價就會變貴。",
+   "tts": "市價單會從最佳賣價開始往上吃，深度薄就容易買貴。",
    "visual": {
     "type": "broll",
     "asset": "phone_trading_btc"
@@ -929,7 +1015,7 @@
    "speaker": "cat",
    "emotion": "data_reveal",
    "tag": "教學示範假設｜滑價怎麼產生",
-   "tts": "教學示範假設裡，市價買入 0.50 顆，平均成交價比最佳賣價高了大約 34.8 USDT，這就是滑價。",
+   "tts": "教學示範假設裡，平均成交價比最佳賣價高了大約 34.8 USDT，這就是滑價。",
    "visual": {
     "type": "canvas",
     "scene": "adv_shorts_slippage"
@@ -940,7 +1026,7 @@
    "speaker": "dog",
    "emotion": "deep_explain",
    "tag": "限價掛單 Maker vs 吃單 Taker",
-   "tts": "限價單如果沒有立刻成交，通常是掛單 Maker；直接吃掉對手單，就是吃單 Taker。",
+   "tts": "限價單沒立刻成交，通常是掛單 Maker；直接吃掉對手單，就是吃單 Taker。",
    "visual": {
     "type": "broll",
     "asset": "trading_screens_heatmap"
@@ -951,7 +1037,7 @@
    "speaker": "cat",
    "emotion": "data_reveal",
    "tag": "教學示範費率｜實際依交易所公告",
-   "tts": "教學示範費率中，Maker 大約 0.08%，Taker 大約 0.10% 到 0.15%，不想誤變吃單，可以用 Post-Only。",
+   "tts": "教學示範費率中，Maker 大約 0.08%，Taker 大約 0.10% 到 0.15%。",
    "visual": {
     "type": "canvas",
     "scene": "adv_shorts_fee"
@@ -962,7 +1048,7 @@
    "speaker": "dog",
    "emotion": "warm_cta",
    "tag": "完整版在下方關聯影片",
-   "tts": "委託簿、滑價和止損單的完整說明，都在下方關聯影片。歡迎訂閱幣圈報報！",
+   "tts": "完整說明在下方關聯影片，歡迎訂閱幣圈報報！",
    "visual": {
     "type": "endcard"
    }
