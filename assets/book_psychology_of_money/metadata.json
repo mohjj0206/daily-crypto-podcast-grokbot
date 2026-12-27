@@ -1,0 +1,193 @@
+{
+  "episode_id": "book_psychology_of_money",
+  "playlist": "好書深潛",
+  "visibility": "unlisted",
+  "uploaded": false,
+  "voices": {
+    "cat": {
+      "name": "以太喵",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+8%",
+      "engine": "Azure Speech zh-TW 48kHz"
+    },
+    "dog": {
+      "name": "比特汪",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+8%",
+      "engine": "Azure Speech zh-TW 48kHz"
+    }
+  },
+  "book": {
+    "title_zh": "致富心態",
+    "title_en": "The Psychology of Money",
+    "author": "摩根・豪瑟 Morgan Housel",
+    "cover": "assets/book_psychology_of_money/book_cover_psychology_of_money_zh.jpg",
+    "edition": "天下文化繁體中文版《致富心態》"
+  },
+  "main": {
+    "title": "【好書深潛】為什麼賺到錢的人，最後卻守不住？《致富心態 The Psychology of Money》摩根・豪瑟：運氣、複利與活下來的幣圈現貨心法",
+    "description": "為什麼有些人明明賺到了錢，最後卻守不住？\n今天《好書深潛》，以太喵 × 比特汪一起讀摩根・豪瑟（Morgan Housel）的《致富心態 The Psychology of Money》，並把書中的金錢心理，帶回幣圈長期現貨的角度：不槓桿、不短線，先學會活下來。\n\n本集從書中的核心觀念出發：\n✅ 沒有人是瘋子：每個人的金錢觀，都來自不同的人生經驗\n✅ 運氣與風險：清潔工羅納德·瑞德留下約 800 萬美元，華爾街高管理查·福斯康納卻聲請破產\n✅ 永遠不夠：比較心如何讓目標一直往前移動\n✅ 複利與時間：書中所載巴菲特約 845 億美元身家，其中約 842 億美元在 65 歲之後累積\n✅ 致富與守住財富：活下來，才有資格談複利\n✅ 長尾效應、自由、安全邊際，以及「合理勝過理性」\n✅ 幣圈長期現貨的五個紀律\n\n書中觀點與幣圈現況的連結，是本集從長期現貨角度延伸的整理，並非投資建議。\n\n📌 本集章節時間軸：\n00:00 開場：為什麼賺到錢的人，最後卻守不住？\n01:10 第一章：沒有人是瘋子——每個人看到的錢，都來自不同的人生\n02:28 第二章：運氣與風險——清潔工留下八百萬美元，華爾街高管卻聲請破產\n03:56 第三章：永遠不夠——為什麼有錢人還會為了更多去冒險？\n05:28 第四章：複利的魔力——巴菲特845億美元身家，842億來自65歲之後\n06:50 第五章：致富與守住財富——活下來，才有資格談複利\n08:05 第六章：長尾效應——少數幾次大漲，決定了大部分報酬\n09:26 第七章：財富是你沒花掉的錢，自由是能掌握自己的時間\n10:29 第八章：安全邊際——替「你不知道的事」預留空間\n11:40 第九章：合理勝過理性，以及波動其實是一筆費用\n12:43 第十章：把《致富心態》帶回幣圈——長期現貨的五個紀律\n\n━━━━━━━━━━━━━━━━━━━━━━\n🔥 幣圈報報專屬安全開戶連結（支援繁體中文）\n👉 台灣合法合規台幣入金首選｜MAX 交易所（推薦碼 31497255）：\nhttps://max.maicoin.com/signup?r=31497255\n👉 全球頂級流動性交易所｜OKX 歐易（推薦碼 56XJG5YH）：\nhttps://www.okx.com/join/56XJG5YH\n━━━━━━━━━━━━━━━━━━━━━━\n\n⚠️ 免責聲明：本頻道所有內容皆為書籍導讀與金融科普分享，不構成任何投資建議。加密貨幣市場波動劇烈，投資前請務必獨立思考並評估自身風險承受能力。\n\n#好書深潛 #致富心態 #ThePsychologyOfMoney #摩根豪瑟 #比特幣 #長期投資 #幣圈報報 #以太喵 #比特汪",
+    "tags": [
+      "好書深潛",
+      "致富心態",
+      "The Psychology of Money",
+      "摩根豪瑟",
+      "Morgan Housel",
+      "比特幣",
+      "Bitcoin",
+      "長期投資",
+      "現貨",
+      "複利",
+      "安全邊際",
+      "投資心理",
+      "幣圈報報",
+      "以太喵",
+      "比特汪",
+      "加密貨幣說書"
+    ],
+    "thumbnail": "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/thumbnail.jpg",
+    "chapters": [
+      "00:00 開場：為什麼賺到錢的人，最後卻守不住？",
+      "01:10 第一章：沒有人是瘋子——每個人看到的錢，都來自不同的人生",
+      "02:28 第二章：運氣與風險——清潔工留下八百萬美元，華爾街高管卻聲請破產",
+      "03:56 第三章：永遠不夠——為什麼有錢人還會為了更多去冒險？",
+      "05:28 第四章：複利的魔力——巴菲特845億美元身家，842億來自65歲之後",
+      "06:50 第五章：致富與守住財富——活下來，才有資格談複利",
+      "08:05 第六章：長尾效應——少數幾次大漲，決定了大部分報酬",
+      "09:26 第七章：財富是你沒花掉的錢，自由是能掌握自己的時間",
+      "10:29 第八章：安全邊際——替「你不知道的事」預留空間",
+      "11:40 第九章：合理勝過理性，以及波動其實是一筆費用",
+      "12:43 第十章：把《致富心態》帶回幣圈——長期現貨的五個紀律"
+    ],
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/book_psychology_of_money_main.mp4",
+    "duration_s": 852.03,
+    "size_mib": 181.32,
+    "lufs": -14.48,
+    "intro_start_s": 60.06,
+    "outro_start_s": 840.02,
+    "chapter_starts": {
+      "cold_open": 0.0,
+      "ch1": 70.21406300000002,
+      "ch2": 148.48158399999997,
+      "ch3": 236.0986679999999,
+      "ch4": 327.51208499999973,
+      "ch5": 409.76531399999953,
+      "ch6": 484.6786259999993,
+      "ch7": 565.5062089999998,
+      "ch8": 628.9731679999998,
+      "ch9": 699.5725629999998,
+      "ch10": 762.6806260000001
+    },
+    "broll_unique_count": 11,
+    "subtitle_audit": {
+      "label": "MAIN",
+      "chars": 4125,
+      "cues": 403,
+      "verbatim_match_pct": 100.0
+    },
+    "animation_report": {
+      "total_vtuber_shots": 151,
+      "unique_clips_used": 30,
+      "unique_clip_names": [
+        "c11_duo_dog_serious_30fps.mp4",
+        "cat_solo_curious.mp4",
+        "cat_solo_emphasize.mp4",
+        "cat_solo_explain.mp4",
+        "cat_solo_roast.mp4",
+        "cat_solo_shocked.mp4",
+        "clip01_cat_welcome_dog_nod.mp4",
+        "clip02_dog_roast_cat_laugh.mp4",
+        "clip03_cat_shock_dog_smirk.mp4",
+        "clip04_cat_point_explain_dog_think.mp4",
+        "clip05_dog_hype_cat_wink.mp4",
+        "dog_solo_analyze.mp4",
+        "dog_solo_deadpan.mp4",
+        "dog_solo_deadpan_mci30.mp4",
+        "dog_solo_excited.mp4",
+        "dog_solo_summarize.mp4",
+        "dual_cat_talks_explain.mp4",
+        "dual_cat_talks_roast.mp4",
+        "dual_cat_talks_serious.mp4",
+        "dual_dog_talks_excited.mp4",
+        "dual_dog_talks_explain.mp4",
+        "dual_dog_talks_warn.mp4",
+        "meow_v3_talk_excited.mp4",
+        "meow_v3_talk_serious_warning.mp4",
+        "meow_v3_talk_shocked_roast.mp4",
+        "meow_v3_talk_warm_cta.mp4",
+        "woof_v3_talk_cheerful_laugh.mp4",
+        "woof_v3_talk_confident.mp4",
+        "woof_v3_talk_serious_analysis.mp4",
+        "woof_v3_talk_shocked_drama.mp4"
+      ],
+      "consecutive_repeats": 0,
+      "framing_distribution": {
+        "solo": 87,
+        "dual": 64
+      },
+      "listener_reactions": {
+        "dog_react": 4,
+        "dog_smirk": 3,
+        "cat_react": 4,
+        "dog_nod": 3,
+        "cat_laugh": 9,
+        "dog_think": 13,
+        "dog_listen": 11,
+        "cat_wink": 2,
+        "cat_alert": 5,
+        "cat_listen": 6,
+        "dog_serious": 4
+      },
+      "emotion_distribution": {
+        "roast_sarcasm": 24,
+        "data_reveal": 10,
+        "welcome_hook": 3,
+        "punchline_laugh": 13,
+        "deep_explain": 47,
+        "excitement_hype": 4,
+        "warning_skepticism": 26,
+        "shock_crisis": 7,
+        "setup_storytelling": 8,
+        "subscribe_cta": 4,
+        "book_summary": 5
+      }
+    },
+    "true_peak_dbtp": -2.83
+  },
+  "shorts": {
+    "title": "巴菲特845億美元身家，842億是65歲後才累積？37秒看懂《致富心態》複利與活下來 #好書深潛 #致富心態 #比特幣 #Shorts",
+    "description": "巴菲特大約 845 億美元的身家，為什麼約 842 億美元是 65 歲之後才累積的？\n點擊下方關聯影片，觀看約 14 分鐘完整版《好書深潛》：《致富心態 The Psychology of Money》摩根・豪瑟！\n\n👉 台灣合法台幣入金 MAX 交易所（推薦碼 31497255）：https://max.maicoin.com/signup?r=31497255\n👉 全球頂級交易所 OKX（推薦碼 56XJG5YH）：https://www.okx.com/join/56XJG5YH\n\n#好書深潛 #致富心態 #比特幣 #長期投資 #幣圈報報 #Shorts",
+    "duration_wording": "Shorts 約 37 秒；完整版約 14 分鐘",
+    "file": "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/book_psychology_of_money_shorts.mp4",
+    "duration_s": 36.53,
+    "size_mib": 8.07,
+    "lufs": -14.49,
+    "subtitle_audit": {
+      "label": "SHORTS",
+      "chars": 151,
+      "cues": 18,
+      "verbatim_match_pct": 100.0
+    },
+    "animation_report": {
+      "total_vtuber_shots": 0,
+      "unique_clips_used": 0,
+      "unique_clip_names": [],
+      "consecutive_repeats": 0,
+      "framing_distribution": {
+        "solo": 0,
+        "dual": 0
+      },
+      "listener_reactions": {},
+      "emotion_distribution": {}
+    },
+    "true_peak_dbtp": -2.5
+  },
+  "qa_frames": [
+    "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/qa/qa_main_intro.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/qa/qa_main_pyramid.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/qa/qa_main_timeline_or_vtuber.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/qa/qa_main_outro.jpg",
+    "/workspace/daily-crypto-podcast-grokbot/out_book_psychology_of_money/qa/qa_shorts_endcard.jpg"
+  ],
+  "elapsed_s": 846.3
+}

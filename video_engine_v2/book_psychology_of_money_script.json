@@ -1,0 +1,1254 @@
+{
+  "episode_id": "book_psychology_of_money",
+  "series": "好書深潛",
+  "title": "【好書深潛】為什麼賺到錢的人，最後卻守不住？《致富心態 The Psychology of Money》摩根・豪瑟：運氣、複利與活下來的幣圈現貨心法",
+  "shorts_title": "巴菲特845億美元身家，842億是65歲後才累積？37秒看懂《致富心態》複利與活下來 #好書深潛 #致富心態 #比特幣 #Shorts",
+  "chapters": [
+    {
+      "id": "cold_open",
+      "title": "開場：為什麼賺到錢的人，最後卻守不住？",
+      "start_beat": "b01"
+    },
+    {
+      "id": "ch1",
+      "title": "第一章：沒有人是瘋子——每個人看到的錢，都來自不同的人生",
+      "start_beat": "b05"
+    },
+    {
+      "id": "ch2",
+      "title": "第二章：運氣與風險——清潔工留下八百萬美元，華爾街高管卻聲請破產",
+      "start_beat": "b11"
+    },
+    {
+      "id": "ch3",
+      "title": "第三章：永遠不夠——為什麼有錢人還會為了更多去冒險？",
+      "start_beat": "b17"
+    },
+    {
+      "id": "ch4",
+      "title": "第四章：複利的魔力——巴菲特845億美元身家，842億來自65歲之後",
+      "start_beat": "b23"
+    },
+    {
+      "id": "ch5",
+      "title": "第五章：致富與守住財富——活下來，才有資格談複利",
+      "start_beat": "b30"
+    },
+    {
+      "id": "ch6",
+      "title": "第六章：長尾效應——少數幾次大漲，決定了大部分報酬",
+      "start_beat": "b36"
+    },
+    {
+      "id": "ch7",
+      "title": "第七章：財富是你沒花掉的錢，自由是能掌握自己的時間",
+      "start_beat": "b42"
+    },
+    {
+      "id": "ch8",
+      "title": "第八章：安全邊際——替「你不知道的事」預留空間",
+      "start_beat": "b47"
+    },
+    {
+      "id": "ch9",
+      "title": "第九章：合理勝過理性，以及波動其實是一筆費用",
+      "start_beat": "b53"
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：把《致富心態》帶回幣圈——長期現貨的五個紀律",
+      "start_beat": "b58"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "cold_open",
+      "speaker": "cat",
+      "emotion": "shocked_roast",
+      "tts": "你有沒有想過，為什麼有些人明明賺到了錢，最後卻什麼都沒留下？行情漲的時候人人都像天才，可是真正決定你能走多遠的，往往不是你賺得多快，而是你能不能一直留在場上。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_book_reveal",
+          "params": {
+            "mode": "cold_open"
+          }
+        }
+      ],
+      "sfx": "impact"
+    },
+    {
+      "id": "b02",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tts": "汪！書裡有一個超震撼的數字：巴菲特的身家大約八百四十五億美元，其中大約八百四十二億美元，是他六十五歲之後才累積的！重點根本不是他多會挑股票，而是他從十歲開始投資，而且從來沒有被市場掃地出門。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_buffett_compound",
+          "params": {
+            "compact": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "chapter": "cold_open",
+      "speaker": "cat",
+      "emotion": "welcome_hook",
+      "tts": "今天的《好書深潛》，以太喵和比特汪要一起讀摩根・豪瑟的《致富心態》，英文原名 The Psychology of Money。這本書談的不是怎麼選股，而是人在面對金錢時，心裡到底在想什麼。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_book_reveal",
+          "params": {
+            "mode": "ch1_intro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "punchline_laugh",
+      "tts": "我們會把書裡的觀念，帶回幣圈長期持有現貨的角度來看。先說好，比特汪我絕對不會承認，上次看到別人曬獲利，就差點手癢想開槓桿！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "長期現貨視角：不槓桿、不短線，先學會活下來"
+        },
+        {
+          "type": "broll",
+          "asset": "manhattan_aerial",
+          "headline": "《致富心態 The Psychology of Money》摩根・豪瑟：金錢決策，八成是心理戰",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b05",
+      "chapter": "ch1",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "第一章的標題叫做「沒有人是瘋子」。豪瑟說，每個人做金錢決定的時候，都覺得自己很合理。因為每個人看到的世界，是由自己的成長經驗、家庭背景，還有經歷過的年代拼出來的。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第一章 · 沒有人是瘋子",
+            "chapter_title": "每個人看到的錢\n都來自不同的人生",
+            "takeaway": "別人的金錢決定，放在他的經歷裡往往說得通"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "所以在高通膨年代長大的人，跟在低利率年代長大的人，對「存錢」和「冒險」的感覺完全不一樣。就算看同一張走勢圖，兩個人腦中的故事也可能完全不同！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第一章 · 沒有人是瘋子",
+            "title": "同一張走勢圖，兩種人生經驗",
+            "left_kind": "two_worlds",
+            "bullets": [
+              "成長年代不同：對通膨與風險的記憶不同",
+              "家庭背景不同：對存錢與冒險的安全感不同",
+              "經歷的漲跌不同：同一張圖看出不同故事",
+              "《致富心態》第一章：沒有人是瘋子"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "chapter": "ch1",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "放到幣圈也一樣。經歷過好幾輪大跌還抱著現貨的老手，看到下跌可能只是嘆口氣；第一次買幣就遇到大跌的新手，可能覺得天要塌了。兩個人都沒有瘋，只是經驗不同。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "phone_trading_btc",
+          "headline": "同一段下跌：老手嘆口氣，新手覺得天塌了",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b08",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "難怪網路上一吵架，大家都覺得對方瘋了。原來不是瘋，是每個人的「金錢說明書」版本不一樣！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪吐槽",
+          "headline": "不是瘋了，是每個人的金錢說明書版本不同"
+        }
+      ]
+    },
+    {
+      "id": "b09",
+      "chapter": "ch1",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "哈哈，比特汪，你的說明書搞不好還是汪星語版的。所以讀這本書的第一步，是先理解：別人的選擇，放在他的人生裡，可能很合理。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "先理解別人的經驗，再檢查自己的判斷"
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "chapter": "ch1",
+      "speaker": "dog",
+      "emotion": "serious_explain",
+      "tts": "對！理解不代表照抄。別人敢衝，是因為他的條件跟你不同。真正重要的是，搞清楚自己能承受什麼，再用自己的節奏做決定。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第一章 · 幣圈現貨角度",
+            "title": "理解別人，不等於照抄別人",
+            "left_kind": "copy_vs_own",
+            "bullets": [
+              "別人敢衝：可能有不同的收入與承受力",
+              "別人停損：可能有不同的資金用途",
+              "現貨長期族：先確認自己睡得著的部位",
+              "《致富心態》第一章：用自己的節奏決定"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tts": "第二章談運氣與風險。書裡講了兩個對比鮮明的故事。第一位是羅納德·瑞德，美國佛蒙特州的加油站員工和清潔工，二零一四年過世時，留下了大約八百萬美元的財產。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第二章 · 運氣與風險",
+            "chapter_title": "清潔工留下八百萬美元\n華爾街高管卻聲請破產",
+            "takeaway": "成功有運氣，失敗有風險，兩者是同一件事的兩面"
+          }
+        }
+      ],
+      "sfx": "impact"
+    },
+    {
+      "id": "b12",
+      "chapter": "ch2",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "瑞德生活節儉，把省下來的錢買進績優股，然後長期抱著。另一位是理查·福斯康納，哈佛畢業的美林證券高階主管，擁有豪宅，最後卻因為財務危機聲請破產。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_luck_risk",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "豪瑟提醒我們，成功裡面有運氣，失敗裡面有風險。瑞德可能剛好買到長期表現好的公司，福斯康納也可能遇到他控制不了的環境。所以看到別人成功，不要急著全部歸因於能力。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "wall_street_nyse_street",
+          "headline": "成功裡有運氣，失敗裡有風險：別把結果全部歸因於能力",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "chapter": "ch2",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "書裡還提到比爾·蓋茲的故事。蓋茲念的湖濱中學，在一九六八年就有電腦可以用，這在當時全世界的高中裡非常罕見。這是運氣。但他的好友肯特·伊凡斯同樣聰明，卻在登山意外中喪生，沒能一起創業。這就是風險。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第二章 · 比爾·蓋茲與肯特·伊凡斯",
+            "title": "同一個起點，運氣與風險各走一邊",
+            "left_kind": "gates",
+            "bullets": [
+              "運氣：湖濱中學 1968 年就有電腦可用",
+              "風險：好友肯特·伊凡斯因登山意外喪生",
+              "豪瑟：運氣與風險是同一件事的兩面",
+              "《致富心態》第二章：運氣與風險"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "chapter": "ch2",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "所以下次我買的幣剛好大漲，我要記得說：謝謝運氣！不要說：謝謝我英明神武的比特汪大腦！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪自嘲",
+          "headline": "大漲的時候，記得替運氣留一個位置"
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "chapter": "ch2",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "很好，難得你這麼謙虛。豪瑟的建議是，看別人的時候，多看普遍的模式，少看極端的個案；看自己的時候，也要承認運氣和風險的存在。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第二章 · 幣圈現貨角度",
+            "title": "少看極端個案，多看普遍模式",
+            "left_kind": "pattern",
+            "bullets": [
+              "極端暴富故事：很難複製，常含大量運氣",
+              "普遍模式：節儉、長期持有、避免出局",
+              "承認運氣：賺錢時不自大",
+              "承認風險：虧損時不絕望",
+              "《致富心態》第二章：運氣與風險"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "chapter": "ch3",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "第三章叫做「永遠不夠」。豪瑟說，最難的理財技能，是讓財富的目標停止移動。當你賺得更多，身邊比較的對象也跟著升級，原本覺得足夠的生活，很快又變得不夠。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第三章 · 永遠不夠",
+            "chapter_title": "最難的理財技能\n是讓目標停止移動",
+            "takeaway": "比較心讓終點一直往前跑，貪婪讓人押上已經擁有的東西"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "shocked_roast",
+      "tts": "書裡提到拉傑特·古普塔，曾經是麥肯錫的全球董事總經理，身家據說有一億美元，卻因為內線交易被判刑。還有基金經理人拉傑·拉賈拉特南，已經非常富有，還是鋌而走險。他們為什麼還要更多？",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_never_enough",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "chapter": "ch3",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "因為「夠了」這條線，會隨著比較一直往前跑。豪瑟引用了一個很有名的故事：作家庫特·馮內果對朋友約瑟夫·海勒說，那位避險基金經理人一天賺的錢，比你一輩子的版稅還多。海勒回答：是啊，但我有一樣東西他永遠不會有，那就是「夠了」。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "nyse_columns",
+          "headline": "約瑟夫·海勒：我有一樣東西他永遠不會有——「夠了」",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b20",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "汪！這句話太狠了。幣圈版本就是：別人曬一百倍，你就覺得自己的兩倍很丟臉，然後開始研究一百倍槓桿。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪吐槽",
+          "headline": "別人曬一百倍，就覺得自己的兩倍很丟臉？"
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "chapter": "ch3",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "對，這就是「永遠不夠」最危險的地方。豪瑟說，當你已經擁有很多，卻為了得到更多，去冒可能失去一切的風險，這是一件非常不划算的事。已經擁有的自由和安全，價值遠比想像中高。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第三章 · 永遠不夠",
+            "title": "為了更多，押上已經擁有的一切？",
+            "left_kind": "enough",
+            "bullets": [
+              "比較心：目標線一直往前移動",
+              "社群曬單：放大「別人更多」的錯覺",
+              "為了更多而冒險：可能失去已擁有的一切",
+              "《致富心態》第三章：知道什麼叫「夠了」"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "chapter": "ch3",
+      "speaker": "dog",
+      "emotion": "warm_cta",
+      "tts": "如果你也常常被「還不夠」的感覺追著跑，歡迎訂閱幣圈報報，讓以太喵和比特汪陪你一起練習，把注意力放回自己的節奏。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "訂閱幣圈報報",
+          "headline": "把注意力放回自己的節奏"
+        }
+      ]
+    },
+    {
+      "id": "b23",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tts": "第四章談複利。豪瑟說，巴菲特真正厲害的地方，不只是報酬率高，而是他投資的時間非常長。他十歲就買了人生第一張股票，之後幾十年一直持續投資。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第四章 · 複利的魔力",
+            "chapter_title": "巴菲特 845 億美元身家\n842 億來自 65 歲之後",
+            "takeaway": "複利的關鍵不是單年報酬最高，而是好成績維持得夠久"
+          }
+        }
+      ],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "b24",
+      "chapter": "ch4",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "書中寫道，如果巴菲特三十歲才開始投資，然後六十歲就退休，他的成就可能不會被全世界記住。因為複利最驚人的部分，往往出現在很後面。時間，才是複利真正的燃料。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_buffett_compound",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "這就好像滾雪球。剛開始雪球很小，看起來沒什麼；可是只要雪地夠長，雪球滾得夠久，後面每滾一圈增加的雪，都比前面多很多。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "washington_dc_timelapse",
+          "headline": "複利像滾雪球：雪地夠長、時間夠久，後面每一圈都更大",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b26",
+      "chapter": "ch4",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "放到幣圈長期現貨，意思不是期待短期暴衝，而是用自己能承受的方式，持續持有、持續累積，並且避免因為一次衝動，就把累積了很久的時間中斷掉。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第四章 · 幣圈現貨角度",
+            "title": "時間是複利的燃料",
+            "left_kind": "snowball",
+            "bullets": [
+              "巴菲特：10 歲開始投資，持續數十年",
+              "書中假設：30 歲才開始、60 歲退休，成就可能不一樣",
+              "長期現貨：持續累積，不讓一次衝動中斷時間",
+              "《致富心態》第四章：令人費解的複利"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b27",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "punchline_laugh",
+      "tts": "所以我每天盯盤盯到眼睛變熊貓，其實不是在加速複利，是在加速我的黑眼圈！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪自嘲",
+          "headline": "盯盤不會加速複利，只會加速黑眼圈"
+        }
+      ]
+    },
+    {
+      "id": "b28",
+      "chapter": "ch4",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "哈哈，熊貓比特汪。豪瑟也提醒，一般人對複利的直覺常常是線性的，所以會低估時間的力量，也容易失去耐心。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "人的直覺是線性的，所以容易低估時間"
+        }
+      ]
+    },
+    {
+      "id": "b29",
+      "chapter": "ch4",
+      "speaker": "dog",
+      "emotion": "serious_explain",
+      "tts": "所以耐心本身就是一種優勢。不是每個人都能忍受長時間看起來沒有變化的過程，但願意等的人，才有機會看到雪球變大。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第四章 · 耐心",
+            "title": "耐心，本身就是一種優勢",
+            "left_kind": "patience",
+            "bullets": [
+              "線性直覺：低估後期的成長",
+              "失去耐心：在雪球變大前就離場",
+              "願意等待：讓時間替你工作",
+              "《致富心態》第四章：複利與時間"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b30",
+      "chapter": "ch5",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "第五章的主題是：致富，和守住財富，是兩種不同的能力。致富需要冒險、樂觀，敢把自己放在機會前面。但守住財富，需要的是謙虛、節儉，還有一點點對世界的擔心。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第五章 · 致富與守住財富",
+            "chapter_title": "賺錢需要勇氣\n守住財富需要謙虛",
+            "takeaway": "好的理財，是持續不犯致命錯誤"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tts": "書裡提到一位傳奇交易員傑西·李佛摩。一九二九年股市崩盤時，他靠放空大賺，身家一度超過一億美元。可是後來他又重倉投入，最後破產，一九四零年結束了自己的生命。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "ticker_board",
+          "headline": "傑西·李佛摩：1929 年大賺，後來重倉失利、破產",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b32",
+      "chapter": "ch5",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "豪瑟用這個故事說明，賺到錢的方法，不一定能幫你守住錢。守住財富最核心的一件事，就是活下來。只要你沒有被市場淘汰，時間就還站在你這邊。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_survival",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b33",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "這就像玩大富翁，重點不是第一輪買最多地，而是不要在半路就直接宣告破產離場！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪比喻",
+          "headline": "大富翁的重點：不要半路就破產離場"
+        }
+      ]
+    },
+    {
+      "id": "b34",
+      "chapter": "ch5",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "比喻得很生活。豪瑟說，好的投資不一定是做出最多正確決定，而是持續不要犯下致命的錯誤。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第五章 · 致富與守財",
+            "title": "兩種能力，兩套心態",
+            "left_kind": "two_skills",
+            "bullets": [
+              "致富：冒險、樂觀、把握機會",
+              "守財：謙虛、節儉、保留安全",
+              "核心：活下來，不被市場淘汰",
+              "《致富心態》第五章：致富與守住財富"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b35",
+      "chapter": "ch5",
+      "speaker": "dog",
+      "emotion": "serious_explain",
+      "tts": "在幣圈，這代表不用槓桿把自己逼到被迫出場的位置。現貨就算遇到大跌，帳面很難看，但只要你沒有被迫賣出，你就還在場上，還有機會等到下一輪。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "trading_screens_heatmap",
+          "headline": "現貨遇到大跌：帳面難看，但沒有被迫出場，就還在場上",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b36",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tts": "第六章叫做「長尾效應」。意思是，少數幾次極端的結果，往往決定了大部分的總成果。豪瑟提到藝術收藏家海因茨·貝格魯恩，他收藏了大量作品，但真正讓收藏價值驚人的，是其中少數幾件畢卡索、布拉克的代表作。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第六章 · 長尾效應",
+            "chapter_title": "少數幾次大漲\n決定了大部分報酬",
+            "takeaway": "大部分嘗試可能普通甚至失敗，關鍵是留在場上等到尾部出現"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b37",
+      "chapter": "ch6",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "投資也一樣。指數裡大部分公司表現普通，少數公司貢獻了大部分漲幅。創投更明顯，很多投資案失敗，但只要少數幾個案子成功，就可能撐起整個基金的報酬。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_tails",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b38",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "所以就算你常常判斷錯誤，只要少數幾次對的時候你還在場上，而且部位還在，結果仍然可能很好。反過來說，如果你在最重要的那段上漲之前就離場，就錯過了長尾。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "wall_street_sign",
+          "headline": "錯過最關鍵的少數上漲，就錯過了長尾",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b39",
+      "chapter": "ch6",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "這對長期現貨持有者很重要。幣圈的歷史裡，很多報酬集中在少數時間。沒有人能準確知道那些時間什麼時候來，所以比較實際的做法，是不要因為短期波動，就把自己整個洗出場。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第六章 · 幣圈現貨角度",
+            "title": "留在場上，才接得到長尾",
+            "left_kind": "tails_spot",
+            "bullets": [
+              "多數時間：表現普通，甚至令人挫折",
+              "少數時間：貢獻大部分報酬",
+              "沒人能精準預測：所以重點是不要被洗出場",
+              "《致富心態》第六章：長尾效應"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b40",
+      "chapter": "ch6",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "原來我不是每次都要猜對，我只要不要每次都自己嚇自己下車就好！這個難度好像比較適合我。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪自嘲",
+          "headline": "不用每次猜對，只要不要每次嚇自己下車"
+        }
+      ]
+    },
+    {
+      "id": "b41",
+      "chapter": "ch6",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "對，比特汪，降低難度不等於不用紀律。留在場上的前提，是你的部位本來就讓你睡得著。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "留在場上的前提：部位讓你睡得著"
+        }
+      ]
+    },
+    {
+      "id": "b42",
+      "chapter": "ch7",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "第七章談自由。豪瑟說，金錢能帶來的最高價值，是讓你掌握自己的時間：你可以選擇什麼時候工作、跟誰工作、做多久，以及為什麼而做。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第七章 · 自由與看不見的財富",
+            "chapter_title": "財富是你沒有花掉的錢\n自由是能掌握自己的時間",
+            "takeaway": "真正的財富，是還沒被花掉、能換來選擇權的資產"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b43",
+      "chapter": "ch7",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "第九章又說，財富是你沒有看到的東西。開名車、戴名錶，代表的是「花掉的錢」；真正的財富，是沒有買車、沒有炫耀，而是存下來、投資下去的那些錢。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第七章 · 自由與看不見的財富",
+            "title": "看起來有錢，不等於真的富有",
+            "left_kind": "seen_wealth",
+            "bullets": [
+              "看得見的：名車、名錶、炫耀性消費",
+              "看不見的：存款、投資、沒花掉的收入",
+              "自由：能選擇時間與生活方式",
+              "《致富心態》第七、九章：自由與財富"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b44",
+      "chapter": "ch7",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "書裡還有一個「車上的人悖論」：當你看到別人開名車，你很少羨慕那個人本身，你通常是在想像自己開那台車會多風光。可是路人注意的是車，不是駕駛。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "車上的人悖論",
+          "headline": "路人注意的是車，不是駕駛"
+        }
+      ]
+    },
+    {
+      "id": "b45",
+      "chapter": "ch7",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "所以我如果開跑車上路，大家其實是在看車，不是在看我這隻帥氣的比特汪？這也太傷狗心了！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪吐槽",
+          "headline": "路人看的是車，不是駕駛"
+        }
+      ]
+    },
+    {
+      "id": "b46",
+      "chapter": "ch7",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "放心，我們看的是你。放到幣圈，與其追求讓別人羨慕的帳面數字，不如追求讓自己有選擇權的財務狀態：不用被迫在最低點賣出，也不用為了生活壓力做出後悔的決定。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第七章 · 幣圈現貨角度",
+            "title": "追求選擇權，不是追求羨慕",
+            "left_kind": "freedom",
+            "bullets": [
+              "帳面數字：容易變成比較的工具",
+              "選擇權：不用被迫在低點賣出",
+              "生活預備金：讓投資不被生活壓力打斷",
+              "《致富心態》：金錢最高的價值是自由"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b47",
+      "chapter": "ch8",
+      "speaker": "dog",
+      "emotion": "serious_explain",
+      "tts": "第十三章談安全邊際，也就是替錯誤預留空間。豪瑟說，未來最重要的事，往往是你現在想不到的事。所以計畫裡一定要留餘裕，因為你不可能把所有風險都列出來。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第八章 · 安全邊際",
+            "chapter_title": "替「你不知道的事」\n預留空間",
+            "takeaway": "安全邊際的核心，是承認未來會有意料之外的事"
+          }
+        }
+      ],
+      "sfx": "impact"
+    },
+    {
+      "id": "b48",
+      "chapter": "ch8",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "安全邊際不是悲觀，而是承認自己會看錯。房子的樑柱設計，會承受比平常更大的重量；橋也不會只照平均車流量去蓋。投資也一樣，要讓自己在判斷錯誤時，還能繼續走下去。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_margin",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b49",
+      "chapter": "ch8",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "書裡也提到，儲蓄本身就是一種安全邊際。你不一定要知道存錢是為了哪一個特定目標，因為未來的意外，本來就很難事先命名。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "federal_reserve_dallas",
+          "headline": "儲蓄本身就是安全邊際：未來的意外很難事先命名",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b50",
+      "chapter": "ch8",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "在幣圈，安全邊際可以很具體：不要把短期要用的生活費拿去買幣，保留緊急預備金，也不要用借來的錢加槓桿。這樣就算市場走勢跟你想的不一樣，你也不會被迫在最糟的時候做決定。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第八章 · 幣圈現貨角度",
+            "title": "讓判斷錯誤時，還能繼續走下去",
+            "left_kind": "margin_spot",
+            "bullets": [
+              "生活費與投資分開：不拿短期用錢冒險",
+              "緊急預備金：應付意料之外的支出",
+              "不加槓桿：避免被強制出場",
+              "《致富心態》第十三章：預留容錯空間"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b51",
+      "chapter": "ch8",
+      "speaker": "dog",
+      "emotion": "punchline_laugh",
+      "tts": "懂了！安全邊際就像冬天多帶一件外套，平常覺得累贅，寒流一來就覺得自己根本是天才。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪比喻",
+          "headline": "安全邊際像冬天多帶的外套"
+        }
+      ]
+    },
+    {
+      "id": "b52",
+      "chapter": "ch8",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "而且這件外套，最好在寒流來之前就準備好。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "在寒流來之前，就把外套準備好"
+        }
+      ]
+    },
+    {
+      "id": "b53",
+      "chapter": "ch9",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "第十一章說，合理，勝過理性。豪瑟認為，最理想的理財策略，不一定是試算表上報酬最高的那個，而是你能長期堅持下去的那個。因為人不是機器，半夜看到大跌還能完全冷靜的人並不多。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_chapter_slate",
+          "params": {
+            "chapter_num": "第九章 · 合理勝過理性",
+            "chapter_title": "做得到的策略\n才是好策略",
+            "takeaway": "能長期堅持的合理做法，勝過紙上最完美卻做不到的理性做法"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b54",
+      "chapter": "ch9",
+      "speaker": "dog",
+      "emotion": "curious",
+      "tts": "第十五章又說，任何東西都有代價。投資的代價不是手續費而已，而是波動、懷疑和不確定。很多人把下跌看成罰款，好像自己做錯了什麼，於是急著逃跑。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第九章 · 合理與代價",
+            "title": "波動不是罰款，而是門票",
+            "left_kind": "fee",
+            "bullets": [
+              "合理勝過理性：能堅持，比紙上最佳更重要",
+              "波動、懷疑、不確定：持有資產的代價",
+              "把下跌當罰款：容易在低點逃跑",
+              "《致富心態》第十一、十五章"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b55",
+      "chapter": "ch9",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "豪瑟建議，把波動看成一張門票，而不是一張罰單。你想得到長期報酬，就要接受過程中的上下起伏。重點是，這張門票的價格，必須是你付得起的。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "us_capitol_dome",
+          "headline": "把波動看成門票，而不是罰單：前提是價格你付得起",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b56",
+      "chapter": "ch9",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tts": "門票付得起很重要！如果你買的是自己會失眠的部位，那不是看演唱會，是整晚被演唱會的重低音轟炸。",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪吐槽",
+          "headline": "部位大到失眠，就不是在聽演唱會了"
+        }
+      ]
+    },
+    {
+      "id": "b57",
+      "chapter": "ch9",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "所以合理的現貨做法，是選擇一個讓你在大跌時仍然睡得著、仍然能照原本計畫生活的部位。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_left_right",
+          "params": {
+            "tag": "第九章 · 幣圈現貨角度",
+            "title": "付得起的門票，才拿得住",
+            "left_kind": "sleep",
+            "bullets": [
+              "部位大小：以大跌時仍睡得著為準",
+              "策略：選自己能長期堅持的做法",
+              "心態：把波動當成本，而不是懲罰",
+              "《致富心態》：合理勝過理性"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b58",
+      "chapter": "ch10",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tts": "最後，我們把《致富心態》帶回幣圈長期現貨，整理成五個紀律。第一，承認運氣與風險，賺錢不自大，虧錢不絕望。第二，知道什麼叫夠了，不因為比較心去冒失去一切的風險。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_book_reveal",
+          "params": {
+            "mode": "closing_recap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b59",
+      "chapter": "ch10",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tts": "第三，尊重時間，讓複利有機會發揮。第四，把活下來放在第一位，守住財富跟賺到財富一樣重要。第五，保留安全邊際，讓自己在看錯的時候，還能繼續留在場上。",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_checklist",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "b60",
+      "chapter": "ch10",
+      "speaker": "dog",
+      "emotion": "serious_explain",
+      "tts": "這五件事聽起來都不刺激，沒有百倍幣的故事，也沒有一夜致富的爽感。可是豪瑟想說的正是：理財的勝負，常常不是由最精彩的那一天決定，而是由你能不能一直不出局決定。",
+      "shots": [
+        {
+          "type": "broll",
+          "asset": "server_room",
+          "headline": "勝負不由最精彩的一天決定，而由你能不能一直不出局決定",
+          "accent": [
+            245,
+            158,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b61",
+      "chapter": "ch10",
+      "speaker": "cat",
+      "emotion": "warm_smile",
+      "tts": "比特汪，你聽完之後，有沒有覺得自己比較像清潔工瑞德，還是比較像愛冒險的交易員？",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "以太喵 × 比特汪",
+          "headline": "你比較像長期累積的瑞德，還是愛冒險的交易員？"
+        }
+      ]
+    },
+    {
+      "id": "b62",
+      "chapter": "ch10",
+      "speaker": "dog",
+      "emotion": "punchline_laugh",
+      "tts": "我比較像瑞德家的狗！每天省一根肉骨頭，長期下來也能存成一箱，而且我保證不加槓桿去借肉骨頭！",
+      "shots": [
+        {
+          "type": "vtuber",
+          "kicker": "比特汪自嘲",
+          "headline": "每天省一根肉骨頭，長期也能存成一箱"
+        }
+      ]
+    },
+    {
+      "id": "b63",
+      "chapter": "ch10",
+      "speaker": "cat",
+      "emotion": "warm_cta",
+      "tts": "如果你喜歡這樣用一本書，陪你把幣圈的長期心態慢慢建立起來，歡迎訂閱幣圈報報，也把這集分享給正在學習長期投資的朋友。我們下次《好書深潛》再見！",
+      "shots": [
+        {
+          "type": "html",
+          "scene": "pom_checklist",
+          "params": {
+            "closing": true
+          }
+        }
+      ]
+    }
+  ],
+  "shorts_beats": [
+    {
+      "id": "sh01",
+      "speaker": "cat",
+      "emotion": "welcome_hook",
+      "tag": "好書深潛｜致富心態",
+      "tts": "巴菲特大約八百四十五億美元身家，為什麼約八百四十二億是六十五歲後才累積？",
+      "visual": {
+        "type": "canvas",
+        "scene": "pom_shorts_book"
+      }
+    },
+    {
+      "id": "sh02",
+      "speaker": "dog",
+      "emotion": "data_reveal",
+      "tag": "《致富心態》複利與時間",
+      "tts": "《致富心態》說，關鍵是他十歲開始投資，而且一直沒被市場淘汰！",
+      "visual": {
+        "type": "broll",
+        "asset": "wall_street_nyse_street"
+      }
+    },
+    {
+      "id": "sh03",
+      "speaker": "cat",
+      "emotion": "serious_explain",
+      "tag": "守財比賺錢更難",
+      "tts": "賺錢和守住財富是兩種能力。只要不出局，時間才會站在你這邊。",
+      "visual": {
+        "type": "canvas",
+        "scene": "pom_shorts_insight"
+      }
+    },
+    {
+      "id": "sh04",
+      "speaker": "dog",
+      "emotion": "roast_sarcasm",
+      "tag": "長期現貨：先活下來",
+      "tts": "放到幣圈，就是現貨長期持有、不加槓桿，保留安全邊際。",
+      "visual": {
+        "type": "broll",
+        "asset": "phone_trading_btc"
+      }
+    },
+    {
+      "id": "sh05",
+      "speaker": "cat",
+      "emotion": "warm_cta",
+      "tag": "完整版在關聯影片",
+      "tts": "想看完整導讀？點下方關聯影片，看完整版。也歡迎訂閱幣圈報報！",
+      "visual": {
+        "type": "endcard"
+      }
+    }
+  ]
+}

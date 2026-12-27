@@ -1,0 +1,33 @@
+[Script Info]
+Title: Book Deep Dive Layered Money Shorts
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortSub,Noto Sans CJK TC,58,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,72,72,410,1
+Style: EndCardSub,Noto Sans CJK TC,48,&H00FEF08A,&H0000FFFF,&H0008111E,&HD807111C,-1,0,0,0,100,100,1,0,3,3,0,2,88,88,335,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.60,0:00:00.75,ShortSub,,0,0,0,,巴菲特
+Dialogue: 0,0:00:00.75,0:00:02.91,ShortSub,,0,0,0,,大約八百四十五億美元身家，
+Dialogue: 0,0:00:02.92,0:00:04.77,ShortSub,,0,0,0,,為什麼約八百四十二億是
+Dialogue: 0,0:00:04.78,0:00:06.32,ShortSub,,0,0,0,,六十五歲後才累積？
+Dialogue: 0,0:00:07.43,0:00:08.84,ShortSub,,0,0,0,,《致富心態》說，
+Dialogue: 0,0:00:08.85,0:00:10.52,ShortSub,,0,0,0,,關鍵是他十歲開始投資，
+Dialogue: 0,0:00:10.53,0:00:11.79,ShortSub,,0,0,0,,而且一直沒被市場淘汰！
+Dialogue: 0,0:00:12.91,0:00:15.39,ShortSub,,0,0,0,,賺錢和守住財富是兩種能力。
+Dialogue: 0,0:00:16.21,0:00:17.11,ShortSub,,0,0,0,,只要不出局，
+Dialogue: 0,0:00:17.47,0:00:18.97,ShortSub,,0,0,0,,時間才會站在你這邊。
+Dialogue: 0,0:00:20.04,0:00:21.05,ShortSub,,0,0,0,,放到幣圈，
+Dialogue: 0,0:00:21.06,0:00:22.65,ShortSub,,0,0,0,,就是現貨長期持有、
+Dialogue: 0,0:00:22.66,0:00:23.53,ShortSub,,0,0,0,,不加槓桿，
+Dialogue: 0,0:00:23.54,0:00:24.38,ShortSub,,0,0,0,,保留安全邊際。
+Dialogue: 0,0:00:25.51,0:00:26.83,EndCardSub,,0,0,0,,想看完整導讀？
+Dialogue: 0,0:00:27.59,0:00:28.93,EndCardSub,,0,0,0,,點下方關聯影片，
+Dialogue: 0,0:00:29.35,0:00:30.01,EndCardSub,,0,0,0,,看完整版。
+Dialogue: 0,0:00:30.93,0:00:32.37,EndCardSub,,0,0,0,,也歡迎訂閱幣圈報報！

@@ -65,6 +65,18 @@ V9_SCENE_NAMES = [
     "bm4_ch9_three_tier_matrix",
     "bm4_ch10_checklist_kinetic",
     "bm4_shorts_pyramid_vertical",
+    "pom_book_reveal",
+    "pom_chapter_slate",
+    "pom_left_right",
+    "pom_buffett_compound",
+    "pom_luck_risk",
+    "pom_never_enough",
+    "pom_survival",
+    "pom_tails",
+    "pom_margin",
+    "pom_checklist",
+    "pom_shorts_book",
+    "pom_shorts_insight",
 ]
 
 
@@ -112,6 +124,9 @@ def build_v9_scenes_html(out_html: Path) -> Path:
     bm4_path = ENGINE_DIR / "scenes_book_layered_money_v4.js"
     if bm4_path.exists():
         addon_js = addon_js + "\n\n" + bm4_path.read_text(encoding="utf-8")
+    pom_path = ENGINE_DIR / "scenes_book_psychology_of_money.js"
+    if pom_path.exists():
+        addon_js = addon_js + "\n\n" + pom_path.read_text(encoding="utf-8")
     marker = "const SCENES = {"
     if marker not in src_html:
         raise RuntimeError("SCENES marker not found in scenes_evolution_v8.html")
