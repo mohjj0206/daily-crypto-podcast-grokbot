@@ -762,8 +762,10 @@ def build_advanced_thumbnail(out_jpg: Path) -> Path:
     d.text((70, 46), badge, font=fb, fill=(28, 25, 23, 255))
     # headline
     d.text((48, 128), "一鍵市價買入", font=ImageFont.truetype(E.FONT_BOLD, 92), fill=(248, 250, 252, 255), stroke_width=4, stroke_fill=(0, 0, 0))
-    d.text((48, 236), "正在多付", font=ImageFont.truetype(E.FONT_BOLD, 104), fill=(248, 113, 113, 255), stroke_width=4, stroke_fill=(0, 0, 0))
-    d.text((330, 236), "手續費？", font=ImageFont.truetype(E.FONT_BOLD, 104), fill=(251, 191, 36, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    f_line2 = ImageFont.truetype(E.FONT_BOLD, 86)
+    d.text((48, 244), "正在多付", font=f_line2, fill=(248, 113, 113, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    x_next = d.textbbox((48, 244), "正在多付", font=f_line2, stroke_width=4)[2] + 4
+    d.text((x_next, 244), "手續費？", font=f_line2, fill=(251, 191, 36, 255), stroke_width=4, stroke_fill=(0, 0, 0))
     d.text((50, 372), "看懂委託簿・限價／市價／止損單", font=ImageFont.truetype(E.FONT_BOLD, 44), fill=(186, 230, 253, 255), stroke_width=3, stroke_fill=(0, 0, 0))
     d.text((50, 432), "Maker 掛單 vs Taker 吃單", font=ImageFont.truetype(E.FONT_BOLD, 40), fill=(226, 232, 240, 255), stroke_width=3, stroke_fill=(0, 0, 0))
     # hosts bottom-left
