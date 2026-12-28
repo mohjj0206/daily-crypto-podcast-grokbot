@@ -127,7 +127,7 @@ def build(beats, placements, ass_path, vertical=False, max_units=19.0):
                 print("MISMATCH", tag, spoken[max(0,i1-10):i2+10], "||", subs[max(0,j1-10):j2+10])
         raise SystemExit("verbatim mismatch")
     if vertical:
-        style = "Style: Sub,Noto Sans CJK TC,60,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,60,150,420,1"
+        style = "Style: Sub,Noto Sans CJK TC,60,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC8050B16,-1,0,0,0,100,100,1,0,3,3,0,2,60,150,470,1"
         res = "PlayResX: 1080\nPlayResY: 1920"
     else:
         style = "Style: Sub,Noto Sans CJK TC,54,&H00FFFFFF,&H0000FFFF,&H0008111E,&HC0050B16,-1,0,0,0,100,100,1,0,3,3,0,2,110,110,48,1"

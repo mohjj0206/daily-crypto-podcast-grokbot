@@ -330,8 +330,9 @@ def render_evidence(bg, out, dur, panels, bg_ss=0.5, kicker="", title="", note="
     if title:
         d.text((hx, 30), title, font=font(46), fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 220))
 
+    bottom_scrim(base, 860, 225)
     top = 112
-    bottom_limit = 770 if notes else 900
+    bottom_limit = 755 if notes else 865
     avail_h = bottom_limit - top
     n = len(panels)
     gap = 26
@@ -355,6 +356,7 @@ def render_evidence(bg, out, dur, panels, bg_ss=0.5, kicker="", title="", note="
     x = side + max(0, (avail_w - used_w) / 2)
     for (p, im, origin), sc in zip(loaded, scales):
         nw, nh = max(2, int(round(im.width * sc))), max(2, int(round(im.height * sc)))
+        assert abs((nw / nh) - (im.width / im.height)) < 0.025, f"Aspect distortion detected: {(im.width, im.height)} -> {(nw, nh)}"
         rim = im.resize((nw, nh), Image.Resampling.LANCZOS)
         rim = rim.filter(ImageFilter.UnsharpMask(radius=1.3, percent=150, threshold=2))
         y = top + (avail_h - nh) // 2
@@ -444,7 +446,7 @@ def render_evidence(bg, out, dur, panels, bg_ss=0.5, kicker="", title="", note="
                     row_w = 0
                 rows[-1].append(c)
                 row_w += c[2] + 16
-            cy = 786 if len(rows) == 1 else 772
+            cy = 772 if len(rows) == 1 else 760
             for row in rows:
                 total_cw = sum(c[2] for c in row) + 16 * (len(row) - 1)
                 cx = max(24, (W - total_cw) / 2)
@@ -472,6 +474,7 @@ def render_steps(bg, out, dur, kicker, title, steps, bg_ss=0.5, cols=1):
     """Flow / checklist over moving footage; steps appear one by one."""
     W, H = 1920, 1080
     base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bottom_scrim(base, 860, 225)
     d = ImageDraw.Draw(base)
     series_pill(d)
     if kicker:
@@ -490,7 +493,7 @@ def render_steps(bg, out, dur, kicker, title, steps, bg_ss=0.5, cols=1):
         dd = ImageDraw.Draw(ov)
         if cols == 1:
             y0 = 290
-            bh = min(110, int((860 - y0) / n) - 14)
+            bh = min(110, int((845 - y0) / n) - 14)
             for k, st in enumerate(steps):
                 t_app = 0.3 + k * max(0.6, (dur - 1.2) / n)
                 if t < t_app:
@@ -541,6 +544,7 @@ def render_url_compare(bg, out, dur, kicker="真假網址解剖", title="只看�
     """Split-screen Real .gov.tw vs. Fake -gov.com URL anatomy comparison over live B-roll."""
     W, H = 1920, 1080
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bottom_scrim(ov, 860, 225)
     d = ImageDraw.Draw(ov)
     series_pill(d)
     hx = 250
@@ -550,7 +554,7 @@ def render_url_compare(bg, out, dur, kicker="真假網址解剖", title="只看�
     d.text((hx, 30), title, font=font(44), fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 220))
 
     # Left card: REAL .gov.tw (emerald green)
-    lx, rx, cy, cw, ch = 64, 988, 150, 868, 690
+    lx, rx, cy, cw, ch = 64, 988, 148, 868, 685
     d.rounded_rectangle([lx, cy, lx + cw, cy + ch], radius=26, fill=(7, 25, 24, 232), outline=(34, 197, 94, 255), width=6)
     pill(d, lx + 34, cy + 32, "✓ 官方真網址", font(36), (22, 163, 74, 255), (255, 255, 255, 255), h=60)
     d.text((lx + 36, cy + 124), "政府機關專用網域", font=font(40), fill=(187, 247, 208, 255))

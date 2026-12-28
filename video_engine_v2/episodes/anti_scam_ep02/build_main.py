@@ -70,7 +70,7 @@ idx = 0
 for item in timeline:
     if item["kind"] == "intro":
         outp = CL / f"c{idx:03d}_intro.mp4"
-        if not ("--vtuber-only" in sys.argv and outp.exists()):
+        if not (("--vtuber-only" in sys.argv or "--graphics-only" in sys.argv) and outp.exists()):
             run(["ffmpeg", "-y", "-v", "error", "-i", str(INTRO), "-vf", f"scale=1920:1080:flags=lanczos,fps={FPS},setsar=1,tpad=stop_mode=clone:stop_duration=0.5",
              "-t", f"{item['dur']:.3f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(outp)])
         clip_paths.append(outp); manifest.append(dict(clip=outp.name, kind="intro", start=round(item["start"], 2), dur=round(item["dur"], 2)))
@@ -78,7 +78,8 @@ for item in timeline:
         continue
     if item["kind"] == "outro":
         outp = CL / f"c{idx:03d}_outro.mp4"
-        render_outro(outp, item["dur"])
+        if not ("--graphics-only" in sys.argv and outp.exists()):
+            render_outro(outp, item["dur"])
         clip_paths.append(outp); manifest.append(dict(clip=outp.name, kind="outro", start=round(item["start"], 2), dur=round(item["dur"], 2)))
         idx += 1
         continue
@@ -88,12 +89,14 @@ for item in timeline:
     for sh in shots:
         outp = CL / f"c{idx:03d}_{b['id']}.mp4"
         vtuber_only = "--vtuber-only" in sys.argv
+        graphics_only = "--graphics-only" in sys.argv
         if sh["kind"] == "host":
             cspec = sh["clip"]
-            render_host(cspec, outp, seg, b["speaker"], sh.get("kicker", ""), sh.get("headline", ""))
+            if not (graphics_only and outp.exists()):
+                render_host(cspec, outp, seg, b["speaker"], sh.get("kicker", ""), sh.get("headline", ""))
             src = cspec if isinstance(cspec, str) else "+".join(x[0] for x in cspec)
         elif sh["kind"] == "broll":
-            if not (vtuber_only and outp.exists()):
+            if not ((vtuber_only or graphics_only) and outp.exists()):
                 render_broll(BROLL[sh["src"]], outp, seg, sh.get("ss", 0.5), sh.get("kicker", ""), sh.get("headline", ""))
             src = sh["src"]
         elif sh["kind"] == "evidence":
@@ -102,7 +105,8 @@ for item in timeline:
             src = sh["bg"] + "+" + ",".join(p["img"] for p in sh["panels"])
         elif sh["kind"] == "pip":
             cspec = sh["clip"]
-            render_pip(BROLL[sh["src"]], cspec, outp, seg, b["speaker"], sh.get("kicker", ""), sh.get("headline", ""), sh.get("ss", 0.4), sh.get("side", "right"))
+            if not (graphics_only and outp.exists()):
+                render_pip(BROLL[sh["src"]], cspec, outp, seg, b["speaker"], sh.get("kicker", ""), sh.get("headline", ""), sh.get("ss", 0.4), sh.get("side", "right"))
             src = sh["src"] + "+" + (cspec if isinstance(cspec, str) else "+".join(x[0] for x in cspec))
         elif sh["kind"] == "steps":
             if not (vtuber_only and outp.exists()):

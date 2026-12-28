@@ -31,6 +31,11 @@ def base_overlay(kicker, title_lines, accent=(250, 204, 21, 255)):
         f = font(76)
         d.text((50, y), ln, font=f, fill=col, stroke_width=5, stroke_fill=(0, 0, 0, 230))
         y += 96
+    # Subtle dark scrim behind Shorts safe-zone subtitles (y=1300..1580)
+    for sy in range(1280, 1600):
+        dist = abs(sy - 1440) / 160.0
+        a = int(175 * max(0.0, 1.0 - dist * dist))
+        d.line([(0, sy), (W, sy)], fill=(5, 11, 22, a))
     return ov
 
 def paste_round(base, im, xy, r=30, outline=(248, 113, 113, 255)):

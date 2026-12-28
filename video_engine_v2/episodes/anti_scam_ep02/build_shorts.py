@@ -38,7 +38,9 @@ def shot_image(path, crop=None, max_w=940, max_h=740, bright=1.08):
     if crop:
         im = im.crop(crop)
     sc = min(max_w / im.width, max_h / im.height)
-    im = im.resize((max(2, int(im.width * sc)), max(2, int(im.height * sc))), Image.Resampling.LANCZOS)
+    nw, nh = max(2, int(round(im.width * sc))), max(2, int(round(im.height * sc)))
+    assert abs((nw / nh) - (im.width / im.height)) < 0.025, f"Shorts aspect distortion: {(im.width, im.height)} -> {(nw, nh)}"
+    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
     im = ImageEnhance.Brightness(im).enhance(bright)
     im = ImageEnhance.Sharpness(im).enhance(1.35)
     return im
@@ -74,18 +76,18 @@ assert total_dur <= 45.0, f"Shorts too long: {total_dur:.2f}s > 45s!"
 
 # Scene 1: sh01 (cat shocked — real phishing SMS screenshot)
 ov1 = base_overlay("刑事局警示", [("普發1萬元假簡訊！", (255, 255, 255, 255)), ("有 gov 千萬別點", (250, 204, 21, 255))])
-im1 = shot_image(SHOTS["sms_side"], crop=(10, 15, 455, 620), max_w=720, max_h=780)
-paste_round(ov1, im1, ((W - im1.width)//2, 500))
+im1 = shot_image(SHOTS["sms_side"], crop=(10, 15, 455, 620), max_w=720, max_h=740)
+paste_round(ov1, im1, ((W - im1.width)//2, 480))
 c1 = render_clip("sh01", durs["sh01"] + GAP, BROLL["mixkit_39780_messages_arrive_phone"], ov1, ss=0.5)
 
-# Scene 2: sh02 (dog warning — stern dual_dog_warn + CIB card)
+# Scene 2: sh02 (dog warning — stern dual_dog_warn)
 ov2 = base_overlay("別慌，先停下來", [("網址有 gov", (255, 255, 255, 255)), ("照樣可能是假的！", (248, 113, 113, 255))])
-c2 = render_clip("sh02", durs["sh02"] + GAP, BROLL["mixkit_22970_hacker_dark_room"], ov2, host_clip="dual_dog_warn", ss=0.4, host_y=640)
+c2 = render_clip("sh02", durs["sh02"] + GAP, BROLL["mixkit_22970_hacker_dark_room"], ov2, host_clip="dual_dog_warn", ss=0.4, host_y=580)
 
 # Scene 3: sh03 (cat serious — fake cdic-gov.com/tw credit card page)
 ov3 = base_overlay("真實釣魚網站", [("cdic-gov.com", (248, 113, 113, 255)), ("結尾是 .com 不是 .gov.tw", (250, 204, 21, 255))])
-im3 = shot_image(SHOTS["sms_side"], crop=(465, 15, 920, 880), max_w=700, max_h=780)
-paste_round(ov3, im3, ((W - im3.width)//2, 500))
+im3 = shot_image(SHOTS["sms_side"], crop=(465, 15, 920, 880), max_w=680, max_h=740)
+paste_round(ov3, im3, ((W - im3.width)//2, 480))
 c3 = render_clip("sh03", durs["sh03"] + GAP, BROLL["mixkit_23466_phone_with_credit_card"], ov3, ss=0.5)
 
 # Scene 4: sh04 (dog emphasize — 2 bright-line rules)
@@ -97,15 +99,20 @@ y4 = note_card(d4, 60, y4, 960, 2, "官網結尾一定是 .gov.tw", (34, 197, 94
 y4 = note_card(d4, 60, y4, 960, 3, "要卡號／CVC／OTP＝100%詐騙", (248, 113, 113, 255))
 c4 = render_clip("sh04", durs["sh04"] + GAP, BROLL["mixkit_4827_hands_typing_laptop"], ov4, ss=0.4)
 
-# Scene 5: sh05 (cat explain — official MOF 2027 timeline card)
+# Scene 5: sh05 (cat explain — zoomed 3-column MOF timeline + bold mobile callout cards)
 ov5 = base_overlay("財政部官方時程", [("1/20 才開放預登記", (255, 255, 255, 255)), ("一路領到 8/31 不用急", (134, 239, 172, 255))])
-im5 = shot_image(SHOTS["mof_card"], max_w=960, max_h=620)
-paste_round(ov5, im5, ((W - im5.width)//2, 540), outline=(34, 197, 94, 255))
+im5 = shot_image(SHOTS["mof_card"], crop=(530, 840, 3740, 2110), max_w=1000, max_h=430)
+paste_round(ov5, im5, ((W - im5.width)//2, 480), outline=(34, 197, 94, 255))
+d5 = ImageDraw.Draw(ov5)
+y5 = 480 + im5.height + 28
+y5 = note_card(d5, 50, y5, 980, 1, "1/20預登記・2/15 ATM・2/22郵局", (34, 197, 94, 255), h=92)
+y5 = note_card(d5, 50, y5, 980, 2, "政府絕不會發簡訊附連結", (250, 204, 21, 255), h=92)
+y5 = note_card(d5, 50, y5, 980, 3, "官方網址結尾認明 .gov.tw", (125, 211, 252, 255), h=92)
 c5 = render_clip("sh05", durs["sh05"] + GAP, BROLL["mixkit_18263_counting_coins"], ov5, ss=0.5)
 
-# Scene 6: sh06 (dog welcome — stop card + 165 + duo_wave)
+# Scene 6: sh06 (dog emergency warning — stern dual_dog_warn, NEVER smiling/waving)
 ov6 = base_overlay("誤填卡號止血 SOP", [("打卡片背面停卡＋165", (250, 204, 21, 255)), ("訂閱幣圈報報看完整版", (125, 211, 252, 255))])
-c6 = render_clip("sh06", durs["sh06"] + 0.45, BROLL["mixkit_27317_friends_sharing_text"], ov6, host_clip="duo_wave", ss=0.5, host_y=640)
+c6 = render_clip("sh06", durs["sh06"] + 0.45, BROLL["mixkit_27317_friends_sharing_text"], ov6, host_clip="dual_dog_warn", ss=0.5, host_y=580)
 
 # Concat video
 lst = SW / "shorts_concat.txt"
