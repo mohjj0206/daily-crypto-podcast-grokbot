@@ -4,7 +4,7 @@
 
 Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-28 (Asia/Taipei)
 
-Total files: **532** · Total size: **851.6 MB** (JSON catalog: 532 files / 851,648,550 bytes, incl. Cycle 6, Cycle 9, Cycle 10, Cycle 11, Cycle 12 & Cycle 13 archives)
+Total files: **536** · Total size: **864.3 MB** (JSON catalog: 536 files / 864,346,632 bytes, incl. Cycle 6, Cycle 9, Cycle 10, Cycle 11, Cycle 12 & Cycle 13 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -59,7 +59,7 @@ Total files: **532** · Total size: **851.6 MB** (JSON catalog: 532 files / 851,
 | `assets/vtuber_v2/poses` | 20 | 10.99 | png | VTuber v2 pose sprites |
 | `assets/vtuber_v3_clips` | 8 | 26.49 | json, mp4, png | VTuber v3 dual-host studio clips + anchor |
 | `assets/vtuber_v3_showcase_sources` | 7 | 38.11 | jpg, mp4 | VTuber v3 showcase source clips (6) + raw duo anchor image |
-| `assets/evolution_c13` | 10 | 35.55 | jpg, webm | Cycle 13 licensed real footage and photography |
+| `assets/evolution_c13` | 14 | 48.25 | jpg, webm | Cycle 13 licensed real footage and photography |
 
 ## File listing
 
@@ -718,3 +718,7 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/evolution_c13/mixkit_23524_separating_money.webm (2,651,364 bytes, 1280×720, 30fps, 17.5s) — 男子將現金分配到不同預算的實拍；適用於資金分配與風險控管｜來源：https://mixkit.co/free-stock-video/man-separating-money-for-different-budgets-23524/｜授權：Mixkit Stock Video Free License
 - assets/evolution_c13/hehuan_mountain_trail.jpg (707,924 bytes, 1920×1440) — 合歡山主峰山徑真實照片；適用於登山、回升困難的比喻｜來源：https://commons.wikimedia.org/wiki/File:Hehuan_Mountain_Main_Peak_Trails-qwop11714-001.jpg｜授權：CC BY-SA 4.0｜作者：qwop11714
 - assets/evolution_c13/mixkit_16119_mountain_ridge.webm (12,399,343 bytes, 1280×720, 30fps, 21.9s) — 登山者沿山脊步行的實拍；適用於長期行走、旅程結尾｜來源：https://mixkit.co/free-stock-video/climber-with-poles-hikes-on-mountain-ridge-16119/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_50929_indoor_rock_climbing.webm (3,729,134 bytes, 1280×720, 30fps, 22.2s) — 女子攀爬室內彩色岩點岩壁的實拍；適用於困難的回升過程｜來源：https://mixkit.co/free-stock-video/a-young-woman-rock-climbing-on-an-indoor-rock-wall-50929/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_43148_couple_walking_forest.webm (1,453,875 bytes, 1280×720, 30fps, 7.3s) — 兩人沿森林山徑行走的實拍；適用於雙人對話、登山比喻｜來源：https://mixkit.co/free-stock-video/couple-walking-in-the-forest-43148/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/dual_dog_talks_excited_mask.webm (4,487,930 bytes, 960×540, 30fps, 2.5s) — 雙人主持去背遮罩；僅供合成實拍背景，不作獨立素材｜來源：assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4｜授權：頻道既有主播素材衍生
+- assets/evolution_c13/dual_cat_talks_roast_mask.webm (3,027,143 bytes, 960×540, 30fps, 2.2s) — 雙人主持去背遮罩；僅供合成實拍背景，不作獨立素材｜來源：assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4｜授權：頻道既有主播素材衍生

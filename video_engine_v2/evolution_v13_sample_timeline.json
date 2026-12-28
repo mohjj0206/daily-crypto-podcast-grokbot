@@ -298,14 +298,14 @@
       "media_source": "https://mixkit.co/free-stock-video/young-woman-walking-down-the-stairs-770/",
       "scene": "v13_footage_callout",
       "selection": {
-        "offset": 9.5,
-        "score": 15.311,
-        "median_motion": 7.453,
+        "offset": 2.0,
+        "score": 0,
+        "median_motion": 4.842,
         "active_ratio": 1.0,
         "cuts": [],
         "dark_ratio": 0.0
       },
-      "offset": 9.5,
+      "offset": 2.0,
       "host": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
       "host_crop": [
         0.245,
@@ -321,7 +321,7 @@
             "kind": "text",
             "text": "假設一枚幣的價格",
             "dy": 0,
-            "size": 82,
+            "size": 76,
             "color": "white",
             "at": 0,
             "until": 0.9433
@@ -330,15 +330,15 @@
             "kind": "text",
             "text": "原本 100 元",
             "dy": 0,
-            "size": 82,
+            "size": 76,
             "color": "white",
             "at": 0.9433
           },
           {
             "kind": "text",
             "text": "跌幅 −50%",
-            "dy": 125,
-            "size": 150,
+            "dy": 155,
+            "size": 124,
             "color": "red",
             "at": 2.8833
           },
@@ -363,28 +363,44 @@
                 "changed_display": "50 元"
               }
             ],
-            "dy": 350,
+            "dy": 370,
             "max": 100,
-            "label_width": 180,
-            "value_width": 180
+            "label_width": 175,
+            "value_width": 165,
+            "width": 800,
+            "row_height": 120,
+            "label_size": 40,
+            "value_size": 44
           }
         ],
         "credit": "示意實拍：Mixkit",
-        "region": "right",
+        "region": "left",
         "source": {
           "who": "教學假設（同一枚幣）",
           "period": "下跌前至回到原價",
           "unit": "元／枚、漲跌幅 %"
         },
         "text_region": {
-          "x": 790,
-          "y": 90,
-          "w": 1050,
-          "h": 570,
+          "x": 80,
+          "y": 100,
+          "w": 800,
+          "h": 650,
           "cost": 27.061,
           "reason": "sampled luminance and edges"
-        }
-      }
+        },
+        "subject_boxes": [
+          [
+            0.475,
+            0.1,
+            0.665,
+            0.89
+          ]
+        ],
+        "source_x": 80,
+        "source_y": 900,
+        "source_size": 25
+      },
+      "host_side": "right"
     },
     {
       "id": "s3",
@@ -1058,16 +1074,31 @@
             "speaker": "dog",
             "at": 0,
             "host": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
-            "offset": 0
+            "offset": 0,
+            "mask": "assets/evolution_c13/dual_dog_talks_excited_mask.webm"
           },
           {
             "speaker": "cat",
             "at": 2.466666666666667,
             "host": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
-            "offset": 0
+            "offset": 0,
+            "mask": "assets/evolution_c13/dual_cat_talks_roast_mask.webm"
           }
-        ]
-      }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "duo_scale": 0.88
+      },
+      "media": "assets/evolution_c13/mixkit_43148_couple_walking_forest.webm",
+      "media_source": "https://mixkit.co/free-stock-video/couple-walking-in-the-forest-43148/",
+      "selection": {
+        "offset": 0.0,
+        "score": 18.296,
+        "median_motion": 10.296,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 0.0
     },
     {
       "id": "s7",
@@ -1221,8 +1252,8 @@
           {
             "kind": "text",
             "text": "−80%",
-            "dy": 170,
-            "size": 210,
+            "dy": 190,
+            "size": 126,
             "color": "red",
             "at": 2.3833,
             "underline": true
@@ -1348,18 +1379,18 @@
       "start": 24.6,
       "speaker": "cat",
       "emotion": "驚訝強調",
-      "media": "assets/evolution_c13/mixkit_43300_vertical_climb.webm",
-      "media_source": "https://mixkit.co/free-stock-video/alpinist-climbing-a-vertical-rock-43300/",
+      "media": "assets/evolution_c13/mixkit_50929_indoor_rock_climbing.webm",
+      "media_source": "https://mixkit.co/free-stock-video/a-young-woman-rock-climbing-on-an-indoor-rock-wall-50929/",
       "scene": "v13_footage_callout",
       "selection": {
-        "offset": 7.0,
-        "score": 15.611,
-        "median_motion": 7.716,
+        "offset": 15.0,
+        "score": 0,
+        "median_motion": 2.384,
         "active_ratio": 1.0,
         "cuts": [],
         "dark_ratio": 0.0
       },
-      "offset": 7.0,
+      "offset": 15.0,
       "host": "assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4",
       "host_crop": [
         0.27,
@@ -1375,23 +1406,23 @@
             "kind": "text",
             "text": "20 元 → 100 元",
             "dy": 0,
-            "size": 76,
+            "size": 70,
             "color": "white",
             "at": 0
           },
           {
             "kind": "text",
             "text": "需要上漲",
-            "dy": 105,
-            "size": 52,
+            "dy": 95,
+            "size": 46,
             "color": "white",
             "at": 1.7633
           },
           {
             "kind": "text",
             "text": "+400%",
-            "dy": 175,
-            "size": 140,
+            "dy": 165,
+            "size": 128,
             "color": "yellow",
             "at": 2.0633,
             "underline": true
@@ -1405,14 +1436,24 @@
           "unit": "元／枚、漲跌幅 %"
         },
         "text_region": {
-          "x": 80,
-          "y": 65,
-          "w": 1050,
-          "h": 570,
+          "x": 1280,
+          "y": 120,
+          "w": 760,
+          "h": 350,
           "cost": 39.178,
-          "reason": "sampled luminance and edges"
+          "reason": "right side, clear of climber"
         },
-        "source_x": 700
+        "source_x": 1080,
+        "source_y": 900,
+        "source_size": 24,
+        "subject_boxes": [
+          [
+            0.27,
+            0.27,
+            0.64,
+            0.66
+          ]
+        ]
       }
     },
     {
@@ -1734,7 +1775,21 @@
             "max": 400,
             "label_width": 210,
             "value_width": 260,
-            "row_height": 145
+            "row_height": 145,
+            "animate_initial": true
+          },
+          {
+            "kind": "annotation",
+            "text": "合歡山主峰山徑",
+            "x": 1400,
+            "y": 170,
+            "target": [
+              1230,
+              565
+            ],
+            "size": 42,
+            "color": "white",
+            "at": 0.35
           }
         ],
         "credit": "照片：qwop11714／Wikimedia Commons／CC BY-SA 4.0",

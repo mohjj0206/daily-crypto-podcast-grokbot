@@ -7,6 +7,7 @@ Independent implementation inspired by PySceneDetect, auto-editor and ShortGPT.
 """
 from __future__ import annotations
 
+import copy
 import math
 import re
 import subprocess
@@ -45,6 +46,9 @@ RETIRED_V13 = list(previous.RETIRED_V12) + [
     "Starting every stock clip at its first frame without checking motion or internal cuts",
     "Fixed overlay positions that ignore the brightness and detail of the footage",
     "Artificial pitch shifts on the two host voices",
+    "Zoom, pan and Ken Burns motion applied to static photos",
+    "Two-host dialogue scenes without live-action background footage",
+    "Overlays placed over the main subject in the footage",
 ]
 WHITE = (255, 255, 255, 255)
 YELLOW = (255, 216, 74, 255)
@@ -239,9 +243,12 @@ class FrameReader:
             self.proc.wait()
 
 
-def host_box(speaker: str) -> tuple[int, int, int, int]:
+def host_box(speaker: str, side: str | None = None) -> tuple[int, int, int, int]:
     w, h = 370, 400
-    x = 64 if speaker == "cat" else W - 64 - w
+    side = side or ("left" if speaker == "cat" else "right")
+    if side not in {"left", "right"}:
+        raise ValueError(f"Invalid host side: {side}")
+    x = 64 if side == "left" else W - 64 - w
     return x, 478, x + w, 478 + h
 
 
@@ -261,7 +268,8 @@ def choose_text_region(shot: dict[str, Any]) -> dict[str, Any]:
     elif p.get("region") == "right":
         xs = [W - 80 - width]
     elif shot.get("host"):
-        xs = [W - 100 - width] if speaker == "cat" else [100]
+        host_side = shot.get("host_side") or ("left" if speaker == "cat" else "right")
+        xs = [W - 100 - width] if host_side == "left" else [100]
     else:
         xs = [100, W - 100 - width]
     candidates = [(x, y) for x in xs for y in (90, 170, 250)]
@@ -333,14 +341,16 @@ def _draw_bars(layer: Image.Image, el: dict[str, Any], x: int, y: int, t: float,
     value_w = int(el.get("value_width", 190))
     track = width - label_w - value_w
     row_h = int(el.get("row_height", 112))
+    label_size = int(el.get("label_size", 43))
+    value_size = int(el.get("value_size", 48))
     for i, b in enumerate(bars):
         at = float(b.get("at", 0))
         if t < at:
             continue
-        q = ease((t - at) / .45) if at > 0 else 1.0
+        q = ease((t - at) / .45) if at > 0 or el.get("animate_initial") else 1.0
         yy = y + i * row_h
         color = COLORS[b.get("color", "cyan")]
-        _text(d, (x, yy + 30), b["label"], 43, WHITE, anchor="lm")
+        _text(d, (x, yy + 30), b["label"], label_size, WHITE, anchor="lm")
         bx = x + label_w
         d.rounded_rectangle((bx, yy + 5, bx + track, yy + 57), radius=8, fill=(8, 14, 24, 165))
         start = float(b.get("from", 0))
@@ -357,7 +367,7 @@ def _draw_bars(layer: Image.Image, el: dict[str, Any], x: int, y: int, t: float,
             d.rounded_rectangle((bx, yy + 5, bx + bw, yy + 57), radius=8, fill=color)
         shown = b.get("changed_display", b["display"]) if changed else b["display"]
         # Show the final value immediately at the spoken cue; only the bar interpolates.
-        _text(d, (bx + track + 22, yy + 30), shown, 48, color, anchor="lm")
+        _text(d, (bx + track + 22, yy + 30), shown, value_size, color, anchor="lm")
 
 
 def _draw_element(base: Image.Image, el: dict[str, Any], t: float, region: dict[str, Any]) -> None:
@@ -374,6 +384,23 @@ def _draw_element(base: Image.Image, el: dict[str, Any], t: float, region: dict[
     anchor = el.get("anchor", "la")
     if kind == "bars":
         _draw_bars(layer, el, x, y, t, int(el.get("width", region["w"])))
+    elif kind == "annotation":
+        # Only the annotation draws in; the underlying photo remains fixed.
+        size = int(el.get("size", 40))
+        color = COLORS[el.get("color", "white")]
+        bb = d.textbbox((x, y), el["text"], font=font(size), anchor=anchor, stroke_width=3)
+        tx, ty = [float(v) for v in el["target"]]
+        sx = min(max(tx, bb[0]), bb[2])
+        sy = bb[3] + 14 if ty > bb[3] else bb[1] - 14
+        progress = ease((t - at) / .5)
+        ex, ey = sx + (tx - sx) * progress, sy + (ty - sy) * progress
+        d.line((sx, sy, ex, ey), fill=(8, 13, 22, 220), width=9)
+        d.line((sx, sy, ex, ey), fill=color, width=4)
+        if progress >= 1:
+            d.ellipse((tx - 10, ty - 10, tx + 10, ty + 10), fill=color, outline=(8, 13, 22, 240), width=3)
+        d.rounded_rectangle((bb[0] - 16, bb[1] - 12, bb[2] + 16, bb[3] + 12),
+                            radius=10, fill=(8, 13, 22, 190))
+        _text(d, (x, y), el["text"], size, color, anchor=anchor, stroke=2)
     else:
         _text(d, (x, y), el["text"], int(el.get("size", 64)),
               COLORS[el.get("color", "white")], anchor=anchor,
@@ -391,8 +418,8 @@ def _draw_element(base: Image.Image, el: dict[str, Any], t: float, region: dict[
     base.alpha_composite(layer)
 
 
-def _paste_host(base: Image.Image, frame: Image.Image, speaker: str) -> None:
-    x0, y0, x1, y1 = host_box(speaker)
+def _paste_host(base: Image.Image, frame: Image.Image, speaker: str, side: str | None = None) -> None:
+    x0, y0, x1, y1 = host_box(speaker, side)
     mask = Image.new("L", frame.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, frame.width - 1, frame.height - 1), radius=22, fill=255)
     base.paste(frame, (x0, y0), mask)
@@ -404,10 +431,187 @@ def _paste_host(base: Image.Image, frame: Image.Image, speaker: str) -> None:
     d.text((x0 + 75, y1 + 32), name, font=font(32), fill=color, anchor="mm")
 
 
+PHOTO_MOTION_KEYS = {
+    "zoom", "zoompan", "zoom_pan", "ken_burns", "kenburns", "ken-burns",
+    "pan", "photo_zoom", "photo_motion", "camera_motion", "scale_start",
+    "scale_end", "zoom_start", "zoom_end", "push_in",
+}
+
+
+def reject_photo_motion(shot: dict[str, Any]) -> None:
+    """Static photos are displayed at a fixed crop; only informational overlays animate."""
+    paths = [shot.get(k) for k in ("media", "media2") if shot.get(k)]
+    if not any(is_photo(m) for m in paths):
+        return
+
+    def walk(value: Any) -> None:
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if str(k).lower() in PHOTO_MOTION_KEYS and v not in (None, False, 0, "", "none", "static"):
+                    raise ValueError(f'{shot["id"]}: static photo motion is forbidden ({k})')
+                walk(v)
+        elif isinstance(value, (list, tuple)):
+            for v in value:
+                walk(v)
+        elif isinstance(value, str) and "zoompan" in value.lower():
+            raise ValueError(f'{shot["id"]}: zoompan on a static photo is forbidden')
+
+    walk({k: v for k, v in shot.items() if k != "beats"})
+
+
+def source_identities(path: str | Path, source: str | None = None) -> set[str]:
+    """Identify the same stock source even when it was re-encoded or renamed."""
+    ids: set[str] = set()
+    name = Path(path).name
+    m = re.search(r"mixkit[_-](d+)(?:[_-]|$)", name, re.I)
+    if m:
+        ids.add("mixkit:" + m.group(1))
+    if source:
+        m = re.search(r"mixkit.co/free-stock-video/(?:[^?#]*-)?(d+)/?(?:[?#].*)?$", source)
+        if not m:
+            m = re.search(r"assets.mixkit.co/videos/(d+)/", source)
+        ids.add("mixkit:" + m.group(1) if m else source.split("#")[0].split("?")[0].rstrip("/"))
+    return ids
+
+
+def _intersects(a: tuple | list, b: tuple | list, pad: int = 0) -> bool:
+    return a[0] < b[2] + pad and a[2] > b[0] - pad and a[1] < b[3] + pad and a[3] > b[1] - pad
+
+
+def _subject_boxes(shot: dict[str, Any]) -> list[tuple[int, int, int, int]]:
+    boxes = []
+    for box in shot.get("params", {}).get("subject_boxes", []):
+        if len(box) != 4 or not (0 <= box[0] < box[2] <= 1 and 0 <= box[1] < box[3] <= 1):
+            raise ValueError(f'{shot["id"]}: subject_boxes must be normalized [x0, y0, x1, y1]')
+        boxes.append((round(box[0] * W), round(box[1] * H), round(box[2] * W), round(box[3] * H)))
+    return boxes
+
+
+def _element_box(el: dict[str, Any], region: dict[str, Any], dur: float) -> tuple[int, int, int, int] | None:
+    times = {float(el.get("at", 0)) + .6}
+    for b in el.get("bars", []):
+        times.add(float(b.get("at", 0)) + .6)
+        if "change_at" in b:
+            times.add(float(b["change_at"]) + .7)
+    # Include the final visible moment before an element disappears.
+    times.add(min(dur, float(el.get("until", dur))) - 1 / FPS)
+    union = None
+    for t in sorted(times):
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _draw_element(layer, el, t, region)
+        bb = layer.getchannel("A").getbbox()
+        if bb:
+            union = bb if union is None else (
+                min(union[0], bb[0]), min(union[1], bb[1]),
+                max(union[2], bb[2]), max(union[3], bb[3]))
+    return union
+
+
+def _source_box(p: dict[str, Any], x: int, y: int) -> tuple[int, int, int, int]:
+    src = p["source"]
+    label = f'{src["who"]}｜{src["period"]}｜單位：{src["unit"]}'
+    return ImageDraw.Draw(Image.new("RGB", (1, 1))).textbbox(
+        (x, y), label, font=font(int(p.get("source_size", 28))), stroke_width=3)
+
+
+def resolve_subject_layout(shot: dict[str, Any]) -> dict[str, Any]:
+    """Move the overlay group to a stable position that leaves the subject visible.
+
+    subject_boxes describe the union of the subject's positions throughout the
+    selected footage window, so the overlay does not jump between frames.
+    """
+    subjects = _subject_boxes(shot)
+    if not subjects or shot.get("scene") != "v13_footage_callout":
+        return shot
+    result = copy.deepcopy(shot)
+    p = result.setdefault("params", {})
+    region = p.get("text_region") or dict(x=100, y=100, w=1050, h=570)
+    obstacles = list(subjects)
+    if shot.get("host"):
+        hx0, hy0, hx1, hy1 = host_box(shot["speaker"], shot.get("host_side"))
+        obstacles.append((hx0, hy0, hx1, hy1 + 58))
+
+    elements = p.get("elements", [])
+    boxes = [_element_box(el, region, float(shot["dur"])) for el in elements]
+    present = [b for b in boxes if b]
+    if present:
+        union = (min(b[0] for b in present), min(b[1] for b in present),
+                 max(b[2] for b in present), max(b[3] for b in present))
+
+        def clear(dx: int, dy: int) -> bool:
+            moved = (union[0] + dx, union[1] + dy, union[2] + dx, union[3] + dy)
+            if moved[0] < 40 or moved[1] < 40 or moved[2] > W - 40 or moved[3] > 890:
+                return False
+            for b in present:
+                mb = (b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy)
+                if any(_intersects(mb, o, 20) for o in obstacles):
+                    return False
+            return True
+
+        if not clear(0, 0):
+            candidates = []
+            xs = {40, W - 40 - (union[2] - union[0])}
+            xs.update(range(60, W - 40, 40))
+            ys = {60}
+            ys.update(range(60, 891, 40))
+            for left in xs:
+                for top in ys:
+                    dx, dy = int(left - union[0]), int(top - union[1])
+                    if clear(dx, dy):
+                        # Prefer upper areas and shorter moves for stable reading.
+                        cost = abs(dx) * .35 + abs(dy) * .5 + max(0, top - 60) * .6
+                        candidates.append((cost, dx, dy))
+            if not candidates:
+                raise ValueError(f'{shot["id"]}: no overlay position avoids the subject; reduce overlay size')
+            _, dx, dy = min(candidates)
+            region = dict(region)
+            region["x"] = int(region["x"]) + dx
+            region["y"] = int(region["y"]) + dy
+            for el in elements:
+                if "x" in el:
+                    el["x"] = int(el["x"]) + dx
+                if "y" in el:
+                    el["y"] = int(el["y"]) + dy
+                if "target" in el:
+                    raise ValueError(f'{shot["id"]}: anchored annotation overlaps the subject')
+            region["reason"] = "moved away from subject"
+            p["text_region"] = region
+            boxes = [None if b is None else (b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy) for b in boxes]
+
+    if p.get("source"):
+        sx = int(p.get("source_x", region["x"]))
+        sy = int(p.get("source_y", 900))
+
+        def source_clear(x: int, y: int) -> bool:
+            bb = _source_box(p, x, y)
+            if bb[0] < 40 or bb[2] > W - 40 or bb[1] < 40 or bb[3] > 945:
+                return False
+            return not any(_intersects(bb, o, 12) for o in obstacles + [b for b in boxes if b])
+
+        if not source_clear(sx, sy):
+            bb = _source_box(p, 0, 0)
+            sw = bb[2] - bb[0]
+            found = None
+            for y in [900, 850, 800, 60, 750, 700, 650, 600, 550, 500, 450, 400, 350, 300, 250, 200, 150, 100]:
+                for x in [int(region["x"]), 60, W - 60 - sw, *range(60, W - 40, 80)]:
+                    if source_clear(x, y):
+                        found = (x, y)
+                        break
+                if found:
+                    break
+            if not found:
+                raise ValueError(f'{shot["id"]}: no source-label position avoids the subject')
+            p["source_x"], p["source_y"] = found
+    return result
+
+
 def validate_shots(shots: list[dict[str, Any]]) -> None:
     seen: dict[str, str] = {}
+    seen_sources: dict[str, str] = {}
     for s in shots:
         sid = s["id"]
+        reject_photo_motion(s)
+        _subject_boxes(s)
         previous._check_content(s, sid)
         if s.get("scene") not in SCENES:
             raise ValueError(f"{sid}: unknown scene")
@@ -443,6 +647,17 @@ def validate_shots(shots: list[dict[str, Any]]) -> None:
                     raise ValueError(f"{sid}: duo speaker mismatch")
                 end = turns[i + 1]["at"] if i + 1 < len(turns) else dur
                 media.append((turn["host"], float(turn.get("offset", 0)), end - turn["at"]))
+            if not s.get("media"):
+                raise ValueError(f"{sid}: duo scene requires live-action background footage")
+            if is_photo(s["media"]):
+                raise ValueError(f"{sid}: duo background must be real video footage")
+            media.append((s["media"], float(s.get("offset", 0)), dur))
+            for turn in turns:
+                if not turn.get("mask"):
+                    raise ValueError(f"{sid}: duo turn requires a foreground mask for the live background")
+                mask_path = resolve_media(turn["mask"])
+                if not mask_path.exists():
+                    raise FileNotFoundError(mask_path)
         else:
             if not s.get("media"):
                 raise ValueError(f"{sid}: missing media")
@@ -461,6 +676,12 @@ def validate_shots(shots: list[dict[str, Any]]) -> None:
             seen[digest] = sid
             if not is_photo(path) and probe_duration(path) - off + .002 < need:
                 raise ValueError(f"{sid}: {m} too short; looping forbidden")
+        for key, source_key in (("media", "media_source"), ("media2", "media2_source")):
+            if s.get(key):
+                for identity in source_identities(s[key], s.get(source_key)):
+                    if identity in seen_sources:
+                        raise ValueError(f"Duplicate media source in {seen_sources[identity]} and {sid}: {identity}")
+                    seen_sources[identity] = sid
         visible = " ".join(previous._visible_strings(p.get("elements", [])))
         has_bars = any(e.get("kind") == "bars" for e in p.get("elements", []))
         numeric = any(re.search(r"\d", str(e.get("text", ""))) for e in p.get("elements", []))
@@ -474,7 +695,8 @@ def validate_shots(shots: list[dict[str, Any]]) -> None:
 
 
 def validate_source_positions(shots: list[dict[str, Any]]) -> None:
-    for s in shots:
+    for original in shots:
+        s = resolve_subject_layout(original)
         p = s.get("params", {})
         if not p.get("source") or not s.get("host"):
             continue
@@ -483,8 +705,8 @@ def validate_source_positions(shots: list[dict[str, Any]]) -> None:
         region = p.get("text_region") or dict(x=100)
         x = int(p.get("source_x", region["x"]))
         y = int(p.get("source_y", 900))
-        bb = ImageDraw.Draw(Image.new("RGB", (1, 1))).textbbox((x, y), label, font=font(28), stroke_width=3)
-        x0, y0, x1, y1 = host_box(s["speaker"])
+        bb = _source_box(p, x, y)
+        x0, y0, x1, y1 = host_box(s["speaker"], s.get("host_side"))
         host = (x0, y0, x1, y1 + 58)
         overlap = bb[0] < host[2] and bb[2] > host[0] and bb[1] < host[3] and bb[3] > host[1]
         if overlap or bb[0] < 0 or bb[2] > W or bb[3] > 950:
@@ -493,6 +715,8 @@ def validate_source_positions(shots: list[dict[str, Any]]) -> None:
 
 def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] | None = None,
             preview_dir: Path | None = None) -> str:
+    reject_photo_motion(shot)
+    shot = resolve_subject_layout(shot)
     dur = float(shot["dur"])
     n = round(dur * FPS)
     p = shot.get("params", {})
@@ -505,6 +729,11 @@ def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] |
             for i, tr in enumerate(turns):
                 end = turns[i + 1]["at"] if i + 1 < len(turns) else dur
                 readers[f"turn{i}"] = FrameReader(tr["host"], end - tr["at"], float(tr.get("offset", 0)))
+                if shot.get("media"):
+                    readers[f"mask{i}"] = FrameReader(tr["mask"], end - tr["at"], 0)
+            if shot.get("media"):
+                readers["main"] = FrameReader(shot["media"], dur, float(shot.get("offset", 0)),
+                                              focus=float(shot.get("focus", .5)))
         elif scene == "v13_split_footage":
             readers["main"] = FrameReader(shot["media"], dur, float(shot.get("offset", 0)), (956, 1080),
                                           focus=float(shot.get("focus", .5)))
@@ -514,7 +743,7 @@ def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] |
             readers["main"] = FrameReader(shot["media"], dur, float(shot.get("offset", 0)),
                                           focus=float(shot.get("focus", .5)))
         if shot.get("host"):
-            hb = host_box(shot["speaker"])
+            hb = host_box(shot["speaker"], shot.get("host_side"))
             readers["host"] = FrameReader(shot["host"], dur, float(shot.get("host_offset", 0)),
                                           (hb[2] - hb[0], hb[3] - hb[1]), crop=shot.get("host_crop"))
         enc = None
@@ -538,7 +767,19 @@ def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] |
             t = i / FPS
             if scene == "v13_duo":
                 ti = max(j for j, tr in enumerate(p["turns"]) if t + 1e-6 >= tr["at"])
-                frame = readers[f"turn{ti}"].read().convert("RGBA")
+                hosts = readers[f"turn{ti}"].read().convert("RGBA")
+                if "main" in readers:
+                    frame = readers["main"].read().convert("RGBA")
+                    mask = readers[f"mask{ti}"].read().convert("L")
+                    scale = float(p.get("duo_scale", 1.0))
+                    if scale != 1.0:
+                        size = (round(W * scale), round(H * scale))
+                        hosts = hosts.resize(size, Image.Resampling.LANCZOS)
+                        mask = mask.resize(size, Image.Resampling.LANCZOS)
+                    pos = ((W - hosts.width) // 2, 950 - round(hosts.height * 950 / H))
+                    frame.paste(hosts, pos, mask)
+                else:
+                    frame = hosts
             elif scene == "v13_split_footage":
                 a = readers["main"].read()
                 b = readers["second"].read()
@@ -550,7 +791,7 @@ def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] |
                 frame = readers["main"].read().convert("RGBA")
             frame.alpha_composite(shade)
             if "host" in readers:
-                _paste_host(frame, readers["host"].read(), shot["speaker"])
+                _paste_host(frame, readers["host"].read(), shot["speaker"], shot.get("host_side"))
             for el in p.get("elements", []):
                 _draw_element(frame, el, t, region)
             d = ImageDraw.Draw(frame)
@@ -559,6 +800,8 @@ def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] |
                 sp = p["turns"][ti]["speaker"]
                 name = "以太喵" if sp == "cat" else "比特汪"
                 cx = 650 if sp == "cat" else 1270
+                scale = float(p.get("duo_scale", 1.0))
+                cx = round(W / 2 + (cx - W / 2) * scale)
                 d.rounded_rectangle((cx - 90, 878, cx + 90, 930), radius=10, fill=(8, 13, 22, 225))
                 d.text((cx, 903), name, font=font(32), fill=CYAN if sp == "cat" else YELLOW, anchor="mm")
             if p.get("source"):
@@ -566,7 +809,7 @@ def _render(shot: dict[str, Any], out: Path | None, preview_times: list[float] |
                 label = f'{src["who"]}｜{src["period"]}｜單位：{src["unit"]}'
                 sx = int(p.get("source_x", region["x"]))
                 sy = int(p.get("source_y", 900))
-                _text(d, (sx, sy), label, 28, WHITE, stroke=3)
+                _text(d, (sx, sy), label, int(p.get("source_size", 28)), WHITE, stroke=3)
             if p.get("credit"):
                 _text(d, (W - 40, 28), p["credit"], 23, WHITE, anchor="ra", stroke=2)
             # Dedicated subtitle reserve; subtitles themselves are burned in last.

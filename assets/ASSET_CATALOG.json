@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-28 08:38 UTC+8",
+  "generated": "2026-12-28 08:55 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 532,
-  "total_bytes": 851648550,
+  "total_files": 536,
+  "total_bytes": 864346632,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4963,6 +4963,82 @@
       "source": "https://mixkit.co/free-stock-video/climber-with-poles-hikes-on-mountain-ridge-16119/",
       "license": "Mixkit Stock Video Free License",
       "original_sha256": "850c65a2394c70d86c8a76a48c7d84bf4bdb9b7779ef8a7e84a809f2532ce286"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_50929_indoor_rock_climbing.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 3729134,
+      "sha256": "908d3ecf94e8f932ad435a47a8446355bd68308acbd9bde20b062af2413425be",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 22.233,
+      "description": "女子攀爬室內彩色岩點岩壁的實拍；適用於困難的回升過程",
+      "tags": [
+        "回升",
+        "攀爬",
+        "室內攀岩"
+      ],
+      "source": "https://mixkit.co/free-stock-video/a-young-woman-rock-climbing-on-an-indoor-rock-wall-50929/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "e3db863a55b2161f455132d62e7377ecac8fa76dcad76bc5df8e30d009e1e972"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_43148_couple_walking_forest.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 1453875,
+      "sha256": "b05a4c25ebd38b09d7fae52ff55df622a89ee647b8f2f792635af86583ebb38a",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 7.266,
+      "description": "兩人沿森林山徑行走的實拍；適用於雙人對話、登山比喻",
+      "tags": [
+        "山路",
+        "同行",
+        "登山"
+      ],
+      "source": "https://mixkit.co/free-stock-video/couple-walking-in-the-forest-43148/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "a7a12ce19b1fb5fc9538f52663af57516b2492eed6e460cdc019b5b126617b6e"
+    },
+    {
+      "path": "assets/evolution_c13/dual_dog_talks_excited_mask.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 4487930,
+      "sha256": "280c43ca7c679c39f32013218c46a88f9a9debdda4cc4059e57c4df2c8c6f94e",
+      "width": 960,
+      "height": 540,
+      "fps": 30.0,
+      "duration_s": 2.533,
+      "description": "雙人主持去背遮罩；僅供合成實拍背景，不作獨立素材",
+      "tags": [
+        "遮罩",
+        "雙人主持"
+      ],
+      "source": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+      "license": "頻道既有主播素材衍生"
+    },
+    {
+      "path": "assets/evolution_c13/dual_cat_talks_roast_mask.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 3027143,
+      "sha256": "5d4c1301976e14fac56634521dec5df02289e2faf7584a2ef6afca6f9593db2d",
+      "width": 960,
+      "height": 540,
+      "fps": 30.0,
+      "duration_s": 2.166,
+      "description": "雙人主持去背遮罩；僅供合成實拍背景，不作獨立素材",
+      "tags": [
+        "遮罩",
+        "雙人主持"
+      ],
+      "source": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+      "license": "頻道既有主播素材衍生"
     }
   ]
 }
