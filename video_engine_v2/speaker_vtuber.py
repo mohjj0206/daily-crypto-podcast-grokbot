@@ -25,7 +25,8 @@ CLIP_REGISTRY: dict[tuple[Speaker, Framing, str], str] = {
     ("cat", "solo", "roast"): "cat_solo_roast.mp4",
     ("cat", "solo", "emphasize"): "cat_solo_emphasize.mp4",
     ("dog", "solo", "analyze"): "dog_solo_analyze.mp4",
-    ("dog", "solo", "warn"): "dog_solo_warn.mp4",
+    # dog_solo_warn.mp4 is deceptive (smiles & waves from ~3s): serious warnings use the stern dual clip.
+    ("dog", "solo", "warn"): "dual_dog_talks_warn.mp4",
     ("dog", "solo", "excited"): "dog_solo_excited.mp4",
     ("dog", "solo", "deadpan"): "dog_solo_deadpan.mp4",
     ("dog", "solo", "summarize"): "dog_solo_summarize.mp4",
@@ -182,15 +183,10 @@ def render_speaker_vtuber_shot(
         header_rgb = ov_arr[:, :, :3]
         header_alpha = (ov_arr[:, :, 3:4] / 255.0)
 
-    dec_cmd = [
-        "ffmpeg", "-v", "error",
-        "-stream_loop", "-1",
-        "-i", str(src),
-        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},setsar=1",
-        "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-frames:v", str(total_frames),
-        "-",
-    ]
+    # Semantic binding: one bound clip; longer shots ping-pong the SAME clip
+    # (no jump loop, no chaining to other emotions).
+    from .vtuber_semantic_binding import decode_bound_frames
+    bound_frames = decode_bound_frames(src, total_frames, w, h, emotion=emotion, fps=fps)
     enc_cmd = [
         "ffmpeg", "-y", "-v", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -200,16 +196,12 @@ def render_speaker_vtuber_shot(
         str(out_path),
     ]
 
-    dec = subprocess.Popen(dec_cmd, stdout=subprocess.PIPE)
     enc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE)
     frame_bytes = w * h * 3
 
     try:
-        for i in range(total_frames):
-            raw = dec.stdout.read(frame_bytes)
-            if len(raw) < frame_bytes:
-                break
-            arr = np.frombuffer(raw, dtype=np.uint8).reshape((h, w, 3))
+        for i in range(min(total_frames, len(bound_frames))):
+            arr = bound_frames[i]
 
             if push_in > 0.001:
                 p = i / max(1.0, float(total_frames - 1))
@@ -236,11 +228,8 @@ def render_speaker_vtuber_shot(
             out_u8 = np.clip(f_arr, 0, 255).astype(np.uint8)
             enc.stdin.write(out_u8.tobytes())
     finally:
-        if dec.stdout:
-            dec.stdout.close()
         if enc.stdin:
             enc.stdin.close()
-        dec.wait()
         ret = enc.wait()
         if ret != 0:
             raise RuntimeError(f"FFmpeg encode failed for speaker_vtuber shot {out_path} (exit {ret})")

@@ -114,34 +114,15 @@ def _resolve_clip(speaker: str, framing: str, emotion: str) -> Path:
 
 
 def _decode_clip_frames(clip_path: Path, n_needed: int) -> list[np.ndarray]:
-    cmd = [
-        "ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(clip_path),
-        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
-        "-frames:v", str(n_needed),
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
-    ]
-    raw = subprocess.check_output(cmd)
-    frame_bytes = W * H * 3
-    n_got = len(raw) // frame_bytes
-    arr = np.frombuffer(raw[: n_got * frame_bytes], dtype=np.uint8).reshape((n_got, H, W, 3))
-    frames = [arr[i].copy() for i in range(n_got)]
-    while len(frames) < n_needed:
-        frames.append(frames[-1].copy())
-    return frames
-
-
+    # Semantic binding: ping-pong the SAME bound clip instead of jump-looping.
+    from video_engine_v2.vtuber_semantic_binding import decode_bound_frames
+    return decode_bound_frames(clip_path, n_needed, W, H)
 
 def _stream_clip_frames(clip_path: Path, n_needed: int):
-    cmd=["ffmpeg","-v","error","-stream_loop","-1","-i",str(clip_path),
-         "-vf",f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
-         "-frames:v",str(n_needed),"-f","rawvideo","-pix_fmt","rgb24","-"]
-    proc=subprocess.Popen(cmd,stdout=subprocess.PIPE)
-    fb=W*H*3; last=np.zeros((H,W,3),dtype=np.uint8)
-    for _ in range(n_needed):
-        raw=proc.stdout.read(fb) if proc.stdout else b""
-        if len(raw)==fb: last=np.frombuffer(raw,dtype=np.uint8).reshape((H,W,3)).copy()
-        yield last
-    proc.wait()
+    # Semantic binding: ping-pong the SAME bound clip instead of jump-looping.
+    from video_engine_v2.vtuber_semantic_binding import decode_bound_frames
+    for fr in decode_bound_frames(clip_path, n_needed, W, H):
+        yield fr
 
 def _decode_laomo_frames(n_needed: int) -> list[np.ndarray]:
     cmd = [

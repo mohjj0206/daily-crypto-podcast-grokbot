@@ -90,3 +90,10 @@
   3. 底部「教學假設」小字離主字幕太近，畫面顯得擁擠。
 - **素材補記**：本輪最終收錄 11 支 Mixkit 實拍、1 張 Wikimedia Commons 合歡山照片，以及 2 個雙人主持去背素材。
 - **引擎狀態**：v2.13 維持實驗版，v2.12 仍為預設基準。
+
+## VTuber 語意綁定升級 — 2026-12-28（Asia/Taipei）
+
+- **來源**：「防詐騙宣導」第一集重做版（頻道主確認可用）。頻道主要求其他影片也用同樣方式修正 VTuber 動畫自己輪播的問題。
+- **淘汰做法**：`HOST_FOLLOW` / `host_chain` 盲目串接；AnimationDirector 的防重複冷卻、相鄰情緒備援、構圖交替；因長度換動作或改用 fallback；把一句長台詞拆成多個輪播子鏡頭（`% len(pool)`）；主持動作 `-stream_loop` 跳接循環。
+- **新做法**：一句台詞綁定一支符合說話者與情緒的動作；長句對同一支動作無縫 ping-pong；只有腳本明確寫出帶時間碼的語氣轉換時才換動作。共用模組為 `video_engine_v2/vtuber_semantic_binding.py`。
+- **畫面稽核**：`dog_solo_warn.mp4` 約 3 秒後微笑揮手，嚴肅警告改用 `dual_dog_talks_warn.mp4`。2026-12-27 新增的 13 支動作（v3 單人 10 支、c11 1 支、c12 2 支）已逐支看過並登記風格與情緒，詳見 `docs/VTUBER_SEMANTIC_BINDING.md`。

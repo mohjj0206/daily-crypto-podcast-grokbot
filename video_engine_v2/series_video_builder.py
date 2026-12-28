@@ -73,29 +73,20 @@ def ensure_natural_subscribe_cta(beats: list[dict[str, Any]], series_id: str) ->
 
 
 def decode_vtuber_frames(clip_path: Path, n_frames: int, target_w: int, target_h: int) -> list[Image.Image]:
-    """Decode n_frames real 30fps RGB frames from a speaker-bound VTuber MP4 clip."""
-    vf = f"scale={target_w}:{target_h}:force_original_aspect_ratio=increase,crop={target_w}:{target_h},fps={FPS}"
-    cmd = [
-        "ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(clip_path),
-        "-vf", vf, "-frames:v", str(max(1, n_frames)),
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
-    ]
-    res = subprocess.run(cmd, check=True, capture_output=True)
-    frame_bytes = target_w * target_h * 3
-    raw = res.stdout
-    frames: list[Image.Image] = []
-    for i in range(n_frames):
-        start = i * frame_bytes
-        chunk = raw[start:start + frame_bytes]
-        if len(chunk) < frame_bytes:
-            break
-        frames.append(Image.frombytes("RGB", (target_w, target_h), chunk))
+    """Decode n_frames real 30fps RGB frames from ONE speaker-bound VTuber MP4 clip.
+
+    Semantic binding (2026-12-28): longer requests ping-pong the SAME clip instead
+    of jump-looping (stream_loop) and never chain a different clip.
+    """
+    from .vtuber_semantic_binding import decode_bound_frames
+
+    arrs = decode_bound_frames(clip_path, n_frames, target_w, target_h)
+    frames = [Image.fromarray(a) for a in arrs]
     if not frames:
         raise RuntimeError(f"Decoded 0 frames from VTuber clip {clip_path}")
     while len(frames) < n_frames:
         frames.append(frames[-1])
     return frames
-
 
 def _write_stereo_wav(wav_path: Path, dur_s: float, cue_hz: float = 220.0) -> None:
     """Generate clean NaN-safe subtle stereo cue/room-tone WAV for smoke/offline builds."""

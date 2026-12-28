@@ -119,29 +119,10 @@ def _resolve_clip(speaker: str, framing: str, emotion: str) -> Path:
 
 
 def _iter_clip_frames(clip_path: Path, n_needed: int):
-    """Stream 1920x1080 RGB24 frames one at a time (~6 MB RAM instead of multi-GB buffering)."""
-    cmd = [
-        "ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(clip_path),
-        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
-        "-frames:v", str(n_needed),
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
-    ]
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
-    assert proc.stdout is not None
-    frame_bytes = W * H * 3
-    last_frame: np.ndarray | None = None
-    try:
-        for _ in range(n_needed):
-            buf = proc.stdout.read(frame_bytes)
-            if len(buf) == frame_bytes:
-                last_frame = np.frombuffer(buf, dtype=np.uint8).reshape((H, W, 3)).copy()
-            elif last_frame is None:
-                last_frame = np.zeros((H, W, 3), dtype=np.uint8)
-            yield last_frame
-    finally:
-        proc.stdout.close()
-        proc.wait()
-
+    """Yield 1920x1080 RGB frames of ONE bound clip; longer shots ping-pong the SAME clip."""
+    from video_engine_v2.vtuber_semantic_binding import decode_bound_frames
+    for fr in decode_bound_frames(clip_path, n_needed, W, H):
+        yield fr
 
 def _iter_laomo_frames(n_needed: int):
     """Stream scaled Laomo RGB24 frames one at a time (~1.5 MB RAM)."""

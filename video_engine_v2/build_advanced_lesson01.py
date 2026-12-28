@@ -41,6 +41,7 @@ sys.path.insert(0, str(REPO))
 
 from video_engine_v2 import v9_canvas_engine as E
 from video_engine_v2.vtuber_emotion_router import AnimationDirector
+from video_engine_v2.vtuber_semantic_binding import bound_playback_source
 
 SCRIPT_PATH = REPO / "video_engine_v2" / "advanced_lesson01_script.json"
 OUT_DIR = REPO / "out_advanced_lesson01"
@@ -468,7 +469,9 @@ def render_studio_vtuber_shot(
     book_mode: str | None = None,
 ) -> Path:
     W, H = 1920, 1080
-    eff_dur = min(dur, safe_max)
+    # Semantic binding: long lines ping-pong the SAME bound clip (no freeze, no clip swap).
+    clip_path = bound_playback_source(clip_path, dur, overlays_dir)
+    eff_dur = dur
     ov_png = overlays_dir / f"{out_mp4.stem}_ov.png"
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -702,6 +705,9 @@ def render_vertical_shorts_clip(
     d.text(((W - (tb[2] - tb[0])) // 2, 122), label, font=f, fill=(254, 240, 138, 255))
     ov.save(ov_png)
 
+    if not is_broll:
+        # Semantic binding: a long Shorts host line ping-pongs the SAME bound clip.
+        src_path = bound_playback_source(src_path, dur, overlays_dir)
     is_img = src_path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
     n_frames = max(1, int(round(dur * E.FPS)))
     if is_img:
@@ -935,7 +941,8 @@ def build_main_video(
             raw_slots = [{"type": "vtuber", "kicker": "幣圈進階 10 堂課", "headline": ""}]
 
         speaker = b["speaker"]
-        max_studio = 4.45
+        # One spoken line keeps ONE bound studio clip; never split a line into rotating clips.
+        max_studio = 1e6
         default_kicker = next((s.get("kicker") for s in raw_slots if s.get("kicker")), "幣圈進階 10 堂課")
         default_hl = next((s.get("headline") for s in raw_slots if s.get("headline")), "")
 
@@ -1018,7 +1025,7 @@ def build_main_video(
                     "headline": rs.get("headline", default_hl),
                     "start": cur_t,
                     "end": cur_t + sd,
-                    "dur": min(sd + E.XFADE_DUR, safe_max),
+                    "dur": sd + E.XFADE_DUR,
                     "xfade": "fade",
                 })
             cur_t += sd

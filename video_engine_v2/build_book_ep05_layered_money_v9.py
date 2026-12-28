@@ -33,6 +33,7 @@ REPO = Path("/workspace/daily-crypto-podcast-grokbot")
 sys.path.insert(0, str(REPO))
 
 from video_engine_v2 import v9_canvas_engine as E
+from video_engine_v2.vtuber_semantic_binding import bound_playback_source
 from video_engine_v2.vtuber_emotion_router import (
     forward_safe_max_dur,
     select_mixed_30fps_clip,
@@ -250,7 +251,12 @@ def render_studio_shot_ffmpeg(
 ) -> Path:
     is_laomo = (speaker == "laomo")
     safe_max = LAOMO_FORWARD_SAFE_MAX.get(clip_path.name, 3.55) if is_laomo else forward_safe_max_dur(clip_path)
-    actual_dur = min(dur, safe_max)
+    if is_laomo:
+        actual_dur = min(dur, safe_max)
+    else:
+        # Semantic binding: long lines ping-pong the SAME bound clip (no truncation, no swap).
+        clip_path = bound_playback_source(clip_path, dur, overlays_dir)
+        actual_dur = dur
     ov_png = overlays_dir / f"{out_mp4.stem}_ov.png"
     build_studio_overlay_png(ov_png, kicker, headline, speaker=speaker, width=width, height=height)
 
@@ -362,7 +368,10 @@ def render_vertical_shorts_clip(
         d.line([(0, y), (sw, y)], fill=(5, 8, 18, alpha))
     img.save(ov_png)
 
-    safe_dur = dur if is_broll else min(dur, forward_safe_max_dur(src_path))
+    if not is_broll:
+        # Semantic binding: long Shorts host lines ping-pong the SAME bound clip.
+        src_path = bound_playback_source(src_path, dur, overlays_dir)
+    safe_dur = dur
     vf = (
         f"[0:v]split=2[bg0][fg0];"
         f"[bg0]scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh},boxblur=24:4,eq=brightness=-0.16[bg];"
@@ -727,7 +736,8 @@ def build_main_video(
         # and fill all remaining time with forward-only VTuber or Laomo studio shots!
         speaker = b["speaker"]
         is_laomo = (speaker == "laomo")
-        max_studio = 3.35 if is_laomo else 4.25
+        # One spoken line keeps ONE bound studio clip (no rotating sub-shots).
+        max_studio = 3.35 if is_laomo else 1e6
         default_kicker = next((s.get("kicker") for s in raw_slots if s.get("kicker")), b["chapter"].upper())
         default_hl = next((s.get("headline") for s in raw_slots if s.get("headline")), b.get("display_sub", "")[:34])
 
@@ -821,9 +831,7 @@ def build_main_video(
                     clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx_dog, explicit=b.get("emotion"), repo_root=REPO)
                     vt_idx_dog += 1
                     fallback = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
-                if sd + E.XFADE_DUR > safe_max:
-                    clip_p = fallback
-                    safe_max = forward_safe_max_dur(clip_p)
+                # Duration never swaps the bound clip; long lines ping-pong the same clip.
                 used_vtuber_clips.add(clip_p.name)
                 shots.append({
                     "id": next_id("vt"),
@@ -1080,7 +1088,8 @@ def build_shorts_video(
             sfx_events.append((cur_t, b["sfx"]))
         vis = b["visual"]
         if vis["type"] == "vtuber":
-            n_sub = max(1, int(math.ceil(beat_dur / 4.0)))
+            # Retired: splitting a Shorts line into rotating sub-shots. One bound clip, ping-pong.
+            n_sub = 1
             sub_d = beat_dur / n_sub
             for k in range(n_sub):
                 char_key = "meow" if b["speaker"] == "cat" else "woof"
@@ -1092,8 +1101,7 @@ def build_shorts_video(
                     clip_p, safe_max, _ = select_mixed_30fps_clip("woof", b["tts"], shot_index=vt_idx_dog, explicit=b.get("emotion"), repo_root=REPO)
                     vt_idx_dog += 1
                     fb = REPO / "assets/vtuber_v3/woof_v3_talk_confident.mp4"
-                if sub_d + E.XFADE_DUR > safe_max:
-                    clip_p = fb
+                # Duration never swaps the bound clip; long lines ping-pong the same clip.
                 shots.append({
                     "id": f"sh{idx:02d}_{k}_vt",
                     "kind": "vtuber",

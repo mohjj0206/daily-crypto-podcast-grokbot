@@ -15,6 +15,8 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Iterable, Sequence
 
+from .vtuber_semantic_binding import enforce_verified_clip
+
 CHARACTERS = ("meow", "woof")
 
 # Canonical emotion keys used by the clip library.
@@ -487,7 +489,6 @@ MIXED_30FPS_POOLS: dict[str, dict[str, tuple[str, ...]]] = {
         "shocked_drama": (
             "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
             "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
-            "assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4",
         ),
         "sarcastic_roast": (
             "assets/vtuber_speaker_bound_clips/dog_solo_deadpan.mp4",
@@ -497,8 +498,10 @@ MIXED_30FPS_POOLS: dict[str, dict[str, tuple[str, ...]]] = {
             "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
             "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
         ),
+        # dog_solo_warn.mp4 REMOVED: visually audited 2026-12-28 — it smiles and waves
+        # from ~3s. Serious warnings use dual_dog_talks_warn.mp4 (stern, furrowed brows).
         "serious_warning": (
-            "assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4",
+            "assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4",
             "assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4",
             "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
         ),
@@ -561,7 +564,8 @@ CLIP_CONTENT_CUES: dict[str, tuple[str, ...]] = {
     "woof_v3_talk_serious_analysis.mp4": (
         "法庭", "版本控制", "官方公告", "小林信明", "還款期限", "二零二七", "審理", "結構", "紀錄", "冷靜", "合規",
     ),
-    "dog_solo_warn.mp4": (
+    # dog_solo_warn.mp4 intentionally NOT keyed here (deceptive filename: smiles & waves).
+    "dual_dog_talks_warn.mp4": (
         "Not your keys", "冷錢包", "私鑰", "保命鐵律", "大到不能倒", "警告", "小心", "千萬不要", "風險",
     ),
     "dog_solo_summarize.mp4": (
@@ -607,40 +611,30 @@ def select_mixed_30fps_clip(
     else:
         emo = classify_emotion(text, character=ch, explicit=explicit)
 
-    # 1. Explicit per-shot clip override (when safe for required_dur)
+    # 1. Explicit per-shot binding always wins. Duration never overrides it:
+    #    a longer line ping-pongs the SAME bound clip (vtuber_semantic_binding).
     if preferred_clip:
-        pref_path = Path(preferred_clip)
-        if not pref_path.is_absolute():
-            pref_path = root / pref_path
+        pref_path = enforce_verified_clip(preferred_clip, emotion=explicit or emo, repo_root=root)
         if pref_path.exists():
-            pref_max = forward_safe_max_dur(pref_path)
-            if required_dur is None or required_dur <= pref_max + 1e-6:
-                return pref_path, pref_max, emo
+            return pref_path, forward_safe_max_dur(pref_path), emo
 
     pool = MIXED_30FPS_POOLS[ch].get(emo) or MIXED_30FPS_POOLS[ch]["excited"]
-    existing = [root / rel for rel in pool if (root / rel).exists()]
+    existing = [enforce_verified_clip(root / rel, emotion=emo, repo_root=root) for rel in pool if (root / rel).exists()]
     if not existing:
         fallback = root / "assets" / "vtuber_v3" / lookup_clip(ch, emo, state=state)
         return fallback, forward_safe_max_dur(fallback), emo
 
-    # 2. Filter strictly by forward-safe duration when required_dur is given
-    if required_dur is not None:
-        fitting = [p for p in existing if forward_safe_max_dur(p) >= required_dur - 1e-6]
-        candidates = fitting if fitting else [max(existing, key=forward_safe_max_dur)]
-    else:
-        candidates = existing
-
-    # 3. Content-driven scoring (body-language match + avoid immediate back-to-back repeat)
+    # 2. Semantic binding: candidates are NOT filtered/swapped by duration and the
+    #    choice does NOT depend on shot_index or the previous clip (no rotation).
+    candidates = existing
     src = text or ""
-    prev_name = Path(prev_clip).name if prev_clip else None
 
-    def _score(idx_p: tuple[int, Path]) -> tuple[int, int, int]:
+    def _score(idx_p: tuple[int, Path]) -> tuple[int, int]:
         pos, p = idx_p
         cues = CLIP_CONTENT_CUES.get(p.name, ())
         cue_hits = sum(1 for w in cues if w in src)
-        not_repeat = 0 if (prev_name and p.name == prev_name and len(candidates) > 1) else 1
-        # Primary: semantic body-language hits; Secondary: avoid immediate repeat; Tertiary: pool priority
-        return (cue_hits, not_repeat, -pos)
+        # Primary: semantic body-language hits; Secondary: pool priority.
+        return (cue_hits, -pos)
 
     _, chosen = max(enumerate(candidates), key=_score)
     return chosen, forward_safe_max_dur(chosen), emo
@@ -796,7 +790,7 @@ RICH_30FPS_LIBRARY: dict[str, dict[str, tuple[tuple[str, str, str], ...]]] = {
             ("assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4", "dual", "cat_alert"),
             ("assets/vtuber_v3/woof_v3_talk_serious_analysis.mp4", "solo", "none"),
             ("assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4", "solo", "none"),
-            ("assets/vtuber_speaker_bound_clips/dog_solo_warn.mp4", "solo", "none"),
+            # dog_solo_warn.mp4 removed: deceptive filename (smiles & waves from ~3s).
         ),
         "excitement_hype": (
             ("assets/vtuber_v3_clips/clip05_dog_hype_cat_wink.mp4", "dual", "cat_wink"),
@@ -949,8 +943,12 @@ def classify_rich_emotion(
 
 
 class AnimationDirector:
-    """Stateful 30fps VTuber clip director with strict anti-repeat cooldowns and
-    context-aware Solo vs. Dual Two-Shot listener-reaction framing.
+    """Stateful 30fps VTuber clip director.
+
+    Since 2026-12-28 the director binds each line to the clip that matches its
+    emotion and speaker. Anti-repeat cooldowns, adjacent-emotion fallbacks and
+    solo/dual framing alternation were retired because they rotated clips
+    regardless of narration content.
     """
 
     def __init__(
@@ -988,57 +986,37 @@ class AnimationDirector:
         )
         pool = RICH_30FPS_LIBRARY[ch].get(emo) or RICH_30FPS_LIBRARY[ch]["deep_explain"]
 
-        # Expand fallback pool from adjacent emotions if needed so anti-repeat never starves
         candidates: list[tuple[Path, str, str, int]] = []
         seen_paths: set[str] = set()
         for priority, (rel, framing, react) in enumerate(pool):
-            p = self.repo_root / rel
-            if p.exists() and rel not in seen_paths:
-                candidates.append((p, framing, react, priority))
+            cp = self.repo_root / rel
+            if cp.exists() and rel not in seen_paths:
+                candidates.append((cp, framing, react, priority))
                 seen_paths.add(rel)
+        if not candidates:
+            for priority, (rel, framing, react) in enumerate(RICH_30FPS_LIBRARY[ch]["deep_explain"]):
+                cp = self.repo_root / rel
+                if cp.exists():
+                    candidates.append((cp, framing, react, priority))
 
-        # Add secondary compatible clips from the same character so we always have >4 options
-        for alt_emo in ("deep_explain", "setup_storytelling", "roast_sarcasm", "excitement_hype", "warning_skepticism"):
-            for rel, framing, react in RICH_30FPS_LIBRARY[ch].get(alt_emo, ()):
-                p = self.repo_root / rel
-                if p.exists() and rel not in seen_paths:
-                    candidates.append((p, framing, react, 10))
-                    seen_paths.add(rel)
+        # Semantic binding (2026-12-28): NO adjacent-emotion fallback pool, NO
+        # anti-repeat cooldown rotation, NO framing alternation, NO duration-based
+        # swap. The clip is chosen only by emotion/body-language match for THIS
+        # line; a line longer than the clip ping-pongs the SAME clip.
+        if prefer_framing is not None:
+            framed = [c for c in candidates if c[1] == prefer_framing]
+            if framed:
+                candidates = framed
+        fitting = candidates
 
-        # Filter by forward-safe duration
-        fitting = [c for c in candidates if forward_safe_max_dur(c[0]) >= required_dur - 1e-6]
-        if not fitting:
-            fitting = candidates
-
-        recent_char = self._recent_by_char[ch]
-        last_global = self._recent_global[-1] if self._recent_global else None
-        speaker_flipped = (self._prev_speaker is not None and self._prev_speaker != ch)
-
-        # Desired framing: alternate gracefully between Solo close-up and Dual two-shot listener reaction
-        desired_framing = prefer_framing
-        if desired_framing is None:
-            if emo in ("welcome_hook", "warm_outro", "roast_sarcasm", "punchline_laugh") and self._last_framing == "solo":
-                desired_framing = "dual"
-            elif speaker_flipped and self._last_framing == "solo":
-                desired_framing = "dual"
-            elif self._last_framing == "dual":
-                desired_framing = "solo"
-            else:
-                desired_framing = "dual"
-
-        def _rank(item: tuple[Path, str, str, int]) -> tuple[int, int, int, int, int]:
-            p, framing, _react, prio = item
-            name = p.name
-            not_immediate = 0 if (name == last_global) else 1
-            not_in_global_cd = 0 if (name in self._recent_global[-self.global_cooldown:]) else 1
-            not_in_char_cd = 0 if (name in recent_char[-self.char_cooldown:]) else 1
-            framing_match = 1 if (framing == desired_framing) else 0
-            cue_hits = sum(1 for w in CLIP_CONTENT_CUES.get(name, ()) if w in (text or ""))
-            # Priority: 1) never immediate repeat, 2) respect char cooldown, 3) primary pool match, 4) framing alternation, 5) cue hits
-            primary_match = 1 if prio < 10 else 0
-            return (not_immediate, not_in_char_cd, not_in_global_cd, primary_match * 2 + framing_match, cue_hits - prio)
+        def _rank(item: tuple[Path, str, str, int]) -> tuple[int, int]:
+            p, _framing, _react, prio = item
+            cue_hits = sum(1 for w in CLIP_CONTENT_CUES.get(p.name, ()) if w in (text or ""))
+            # Primary: semantic body-language hits; Secondary: pool priority.
+            return (cue_hits, -prio)
 
         chosen_p, chosen_framing, chosen_react, _ = max(fitting, key=_rank)
+        chosen_p = enforce_verified_clip(chosen_p, emotion=emo, repo_root=self.repo_root)
         safe_max = forward_safe_max_dur(chosen_p)
 
         # Update rolling state

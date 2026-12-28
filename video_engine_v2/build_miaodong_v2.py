@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO_ROOT / "video_engine_v2"))
 
 from miaodong_v2_script import EPISODE_META, MAIN_BEATS, SHORTS_BEATS, validate_script
 import v9_canvas_engine as v9
+from video_engine_v2.vtuber_semantic_binding import bound_playback_source  # noqa: E402
 
 OUT_DIR = REPO_ROOT / "out_meow_knows_crypto_v2"
 WORK_DIR = OUT_DIR / "work"
@@ -186,7 +187,8 @@ def render_studio_shot(
 ) -> Path:
     if out_mp4.exists() and out_mp4.stat().st_size > 20000:
         return out_mp4
-    v9.assert_no_vtuber_loop_jump(dur, max_dur=5.6)
+    # Long beats ping-pong the SAME bound clip (seamless), so no duration cap.
+    clip_path = bound_playback_source(clip_path, dur, overlay_dir)
     ov_png = overlay_dir / f"ov_{out_mp4.stem}.png"
     build_couplet_overlay_center_top(ov_png, couplets, kicker, headline)
     n_frames = max(1, int(round(dur * FPS)))
@@ -239,6 +241,8 @@ def render_shorts_studio_vertical(clip_path: Path, out_mp4: Path, dur: float, he
     ov_p.parent.mkdir(parents=True, exist_ok=True)
     ov.save(ov_p)
 
+    # Long Shorts beats ping-pong the SAME bound clip instead of freezing/splitting.
+    clip_path = bound_playback_source(clip_path, dur, overlay_dir)
     # Center-crop 16:9 cat studio clip to 9:16 cleanly with subtle motion
     fc = (
         f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=0.4,"
@@ -729,18 +733,15 @@ def main():
                 "transition": "fade",
             })
         else:
-            # Split >5.0s studio beats into <=4.8s sub-shots with ZERO consecutive clip repeats!
-            n_sub = max(1, math.ceil(beat_dur / 4.8))
-            sub_d = beat_dur / n_sub
-            alts = EMOTION_ALTS.get(target, CLIP_POOL)
+            # Semantic binding (2026-12-28): one beat keeps its ONE content-matched clip
+            # (``target``); no split into alternating clips. Longer beats ping-pong it.
+            n_sub = 1
+            sub_d = beat_dur
             for si in range(n_sub):
                 shot_idx += 1
-                chosen = None
-                for cand in alts + CLIP_POOL:
-                    if cand != last_studio_clip and (SOLO_DIR / f"{cand}.mp4").exists():
-                        chosen = cand
-                        break
-                assert chosen is not None
+                chosen = target if (SOLO_DIR / f"{target}.mp4").exists() else None
+                if chosen is None:
+                    chosen = next(c for c in EMOTION_ALTS.get(target, CLIP_POOL) if (SOLO_DIR / f"{c}.mp4").exists())
                 last_studio_clip = chosen
                 out_mp4 = clips_dir / f"s{shot_idx:03d}_{bid}_{si}.mp4"
                 studio_jobs.append((
@@ -914,14 +915,9 @@ def main():
                 "out": str(out_c),
             })
         else:
-            if b_dur > 5.2:
-                c1 = sh_clips_dir / f"sh_{idx:02d}_a.mp4"
-                c2 = sh_clips_dir / f"sh_{idx:02d}_b.mp4"
-                half = b_dur / 2.0
-                render_shorts_studio_vertical(SOLO_DIR / "shock_react_30.mp4", c1, half + 0.2, "單日爆倉 22 億美元真相！", sh_ov_dir)
-                render_shorts_studio_vertical(SOLO_DIR / "serious_explain_30.mp4", c2, half + 0.2, "70 萬人同時被洗下車！", sh_ov_dir)
-                sh_shots.append((c1, half, False))
-                sh_shots.append((c2, half, False))
+            # Retired 2026-12-28: long Shorts beats were split into shock -> serious clips.
+            if False:
+                pass
             else:
                 render_shorts_studio_vertical(SOLO_DIR / f"{starget}.mp4", out_c, b_dur + 0.2, "單日爆倉 22 億美元真相！", sh_ov_dir)
                 sh_shots.append((out_c, b_dur, False))

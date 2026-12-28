@@ -31,6 +31,7 @@ REPO = Path("/workspace/daily-crypto-podcast-grokbot")
 sys.path.insert(0, str(REPO))
 
 from video_engine_v2 import v9_canvas_engine as E
+from video_engine_v2.vtuber_semantic_binding import bound_playback_source
 from video_engine_v2.vtuber_emotion_router import (
     forward_safe_max_dur,
     select_mixed_30fps_clip,
@@ -268,9 +269,8 @@ def render_studio_shot_ffmpeg(
     fps: int = E.FPS,
 ) -> Path:
     """Render 30fps VTuber studio shot strictly within forward-safe duration (ZERO loop jumps)."""
-    safe_max = forward_safe_max_dur(clip_path)
-    if dur > safe_max + 0.05:
-        raise ValueError(f"Shot dur {dur:.3f}s exceeds forward-safe max {safe_max:.3f}s for {clip_path.name}")
+    # Semantic binding: lines longer than the clip ping-pong the SAME bound clip.
+    clip_path = bound_playback_source(clip_path, dur, overlay_dir)
     ov_png = overlay_dir / f"ov_{out_mp4.stem}.png"
     build_bitdog_studio_overlay_png(ov_png, kicker, headline, width=width, height=height)
     n_frames = max(1, int(round(dur * fps)))
@@ -368,9 +368,8 @@ def render_vertical_shorts_clip(
     """Render 1080x1920 @ 30fps vertical clip (forward-half safe for VTuber!) with safe-zone header."""
     W, H = 1080, 1920
     if not is_broll:
-        safe_max = forward_safe_max_dur(src)
-        if dur > safe_max + 0.05:
-            raise ValueError(f"Shorts VTuber dur {dur:.2f}s > safe max {safe_max:.2f}s for {src.name}")
+        # Semantic binding: long Shorts host lines ping-pong the SAME bound clip.
+        src = bound_playback_source(src, dur, overlay_dir)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     for y in range(290):
@@ -878,23 +877,8 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
                 break
             final_slots = nxt
 
-        # Pre-check if any shocked_drama vtuber slot exceeds its 4.60s forward-safe max; split cleanly instead of changing emotion!
-        if len(final_slots) > 0:
-            est_dur = beat_dur / len(final_slots) + E.XFADE_DUR
-            if est_dur > 4.55 and any(
-                rs["type"] == "vtuber" and (rs.get("vtuber_clip", "").endswith("woof_v3_talk_shocked_drama.mp4") or rs.get("emotion", b.get("emotion")) == "shocked_drama")
-                for rs in final_slots
-            ):
-                expanded: list[dict[str, Any]] = []
-                for rs in final_slots:
-                    if rs["type"] == "vtuber" and (rs.get("vtuber_clip", "").endswith("woof_v3_talk_shocked_drama.mp4") or rs.get("emotion", b.get("emotion")) == "shocked_drama"):
-                        expanded.append(dict(rs))
-                        alt = dict(rs)
-                        alt["vtuber_clip"] = "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4"
-                        expanded.append(alt)
-                    else:
-                        expanded.append(rs)
-                final_slots = expanded
+        # Retired 2026-12-28: long shocked_drama lines are no longer split and chained to
+        # dog_solo_excited.mp4; the bound clip ping-pongs instead.
 
         slot_dur = beat_dur / max(1, len(final_slots))
         for rs in final_slots:
@@ -915,8 +899,7 @@ def build_main_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, floa
                     prev_clip=prev_clip_name,
                 )
                 vtuber_idx += 1
-                if render_dur > safe_max + 1e-6:
-                    raise RuntimeError(f"VTuber shot {b['id']} dur {render_dur:.2f}s > safe_max {safe_max:.2f}s for {clip_p.name}")
+                # Long lines are allowed: renderer ping-pongs the same bound clip.
                 used_vtuber_clips.append(clip_p.name)
                 sid = next_shot_id("vtuber")
                 vtuber_audit_rows.append({
@@ -1221,7 +1204,7 @@ def build_shorts_video(script: dict[str, Any], tts_map: dict[str, tuple[Path, fl
         vis = b["visual"]
         pref_list = vis.get("vtuber_clips") or []
         # Split long VTuber beat (>4.35s) into 2 content-matched old+new 30fps shots!
-        if vis["type"] == "vtuber" and (beat_dur + E.XFADE_DUR > 4.45 or (len(pref_list) >= 2 and beat_dur > 3.6)):
+        if vis["type"] == "vtuber" and False:  # retired 2026-12-28: no mid-line split/emotion swap; one bound clip ping-pongs
             sub_dur = beat_dur / 2.0
             for k in range(2):
                 pref = pref_list[k] if k < len(pref_list) else None

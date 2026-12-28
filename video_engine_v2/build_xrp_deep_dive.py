@@ -34,6 +34,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO = Path("/workspace/daily-crypto-podcast-grokbot")
 sys.path.insert(0, str(REPO / "video_engine_v2"))
+sys.path.insert(0, str(REPO))
+from video_engine_v2.vtuber_semantic_binding import bound_playback_source  # noqa: E402
 
 from xrp_deep_dive_script import (
     BROLL_PATHS,
@@ -368,7 +370,8 @@ def render_clip_with_overlay(clip_path: Path, out_mp4: Path, dur: float, overlay
 def render_studio_beat(beat: dict[str, Any], dur: float, seg_dir: Path, ov_dir: Path) -> list[Path]:
     """Render dual-host VTuber studio beat in <=5.4s emotion-matched sub-shots (ZERO loop jumps)."""
     primary = beat["visual_ref"]
-    pool = [primary] + [c for c in SPEAKER_STUDIO_POOLS[beat["speaker"]] if c != primary]
+    # Semantic binding (2026-12-28): one beat keeps its ONE bound clip; no pool rotation.
+    pool = [primary]
     params = beat.get("visual_params", {})
     ov_png = make_editorial_overlay(
         ov_dir / f"ov_{beat['id']}.png",
@@ -377,13 +380,14 @@ def render_studio_beat(beat: dict[str, Any], dur: float, seg_dir: Path, ov_dir: 
         accent=(56, 189, 248) if beat["speaker"] == "meow" else (250, 204, 21),
     )
 
-    # Split into <=5.4s segments so no 6s/8s VTuber clip ever loops or jumps!
-    n_sub = max(1, int(math.ceil(dur / 5.4)))
+    # Retired split+rotate: the bound clip ping-pongs seamlessly for the whole beat.
+    n_sub = 1
     sub_dur = dur / n_sub
     out_paths: list[Path] = []
     for idx in range(n_sub):
         clip_key = pool[idx % len(pool)]
         clip_path = STUDIO_CLIPS[clip_key]
+        clip_path = bound_playback_source(clip_path, sub_dur, seg_dir)
         out_mp4 = seg_dir / f"{beat['id']}_st{idx:02d}.mp4"
         render_clip_with_overlay(clip_path, out_mp4, sub_dur, ov_png, start_offset=0.0)
         out_paths.append(out_mp4)
