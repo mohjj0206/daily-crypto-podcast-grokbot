@@ -99,7 +99,7 @@
       "chapter": "part1",
       "speaker": "dog",
       "emotion": "warn",
-      "tts": "真正的蝦皮購物官方 LINE，ID 是小老鼠 shopee，而且有認證盾牌。這種一串亂碼的 ID，就是假客服。"
+      "tts": "一句話就能秒判：蝦皮官方不會用陌生信箱發 iMessage 通知盜刷，更不會叫你加不明 LINE 帳號。真正的蝦皮購物官方 LINE，ID 是小老鼠 shopee，而且有認證盾牌。"
     },
     {
       "id": "b15",
@@ -316,7 +316,7 @@
       "chapter": "part3",
       "speaker": "cat",
       "emotion": "warn",
-      "tts": "記住一句話：絕不從簡訊或 iMessage 加入 LINE 客服。真正的客服，會在官方 App 裡等你。"
+      "tts": "再記一句：Apple 沒有 LINE 客服帳號，叫你加 LINE 的一定是假的。台灣事實查核中心查證過，Apple 官方客服管道只有網頁和電話，不包含 LINE。"
     },
     {
       "id": "b46",
@@ -393,7 +393,7 @@
       "chapter": "wrap",
       "speaker": "dog",
       "emotion": "summarize",
-      "tts": "四個步驟串起來。收到嚇人的訊息，不用慌張，先停下來。看寄件人、看期限、看金額、看它要你加誰。自己開官方 App 查證，絕不從陌生訊息加入 LINE。"
+      "tts": "收到詐騙不用慌張，先停下來。記住兩句話：蝦皮不會用陌生信箱通知盜刷，也不會叫你加不明 LINE。Apple 沒有 LINE 客服，叫你加 LINE 的一定是假的。"
     },
     {
       "id": "b57",
@@ -428,7 +428,7 @@
       "id": "sh02",
       "speaker": "dog",
       "emotion": "warn",
-      "tts": "看四個紅旗：陌生信箱寄件人、今晚到期的恐嚇期限、三十五張購物卡的異常高額，還有一串亂碼的假客服 LINE。"
+      "tts": "一句話秒判：蝦皮不會用陌生信箱通知盜刷，也不會叫你加不明 LINE。Apple 沒有 LINE 客服，叫你加 LINE 的一定是假的。"
     },
     {
       "id": "sh03",
