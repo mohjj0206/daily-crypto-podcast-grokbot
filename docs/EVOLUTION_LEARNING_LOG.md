@@ -197,3 +197,11 @@
 3. s3 的數字靠近移動中的鈔票，s8c 的同刻度長條因兩價格接近而不易看出差距；可加入標示差額的括線。
 4. s6、s7 連續兩個海邊畫面，雖一為平視、一為空拍，仍可增加場景差異。
 5. 依獨立 videoReview 結果決定是否收編 v2.14；正式集使用 Azure AI Speech。
+
+### Cycle 14 第二版 — 2026-12-28（獨立 videoReview 65/100 後複查）
+- 舊版另存為 `/workspace/daily_evolution/20261228_13/sample_v1.mp4`，第二版完整重渲染並覆寫 `sample.mp4`；音軌與舊版完全相同。
+- 複查舊版未能重現審片指出的四項問題：6.50–10.60 秒使用 `dual_cat_talks_explain.mp4`，以太喵開口、比特汪聆聽；31.97–36.23 秒使用 `dual_dog_talks_warn.mp4`，比特汪皺眉、沒有揮手；全片沒有黑幀；兩張照片在轉場後保持固定。因此保留這兩段已驗證的主持片段，不將審片結果歸因於不存在的引擎錯誤。
+- 依偏好將 22.80–26.27 秒改為單一投資人查看行情的實拍 `assets/evolution_c14/mixkit_47214_man_analyzing_the_stock_market_in_real_time.webm`，文字移至左上避免遮住人物；29.13–31.97 秒改為行情螢幕實拍 `assets/evolution_c13/mixkit_47212_crypto_chart.webm`。全片背景現為 40.50 秒實拍影片。
+- 引擎預防性加固：`video_engine_v2/evolution_templates_v14.py` 原先只信任分鏡內自行填寫的主持審核資料，未使用已匯入的共用 `vtuber_semantic_binding`。現在交叉比對獨立驗證紀錄與檔案雜湊，拒絕錯配說話者、聆聽片段及改名後的揮手片段；檢查字幕說話者，並在渲染遇到單一黑幀時停止。測試：`tests/test_evolution_templates_v14_guards.py`。
+- 第二版檢查：1215 幀、40.50 秒、1920×1080、30fps；兩段主持共 251 幀逐幀檢視。`blackdetect=d=0:pix_th=0.10:pic_th=0.98` 未偵測到黑幀，逐幀亮度亦無黑幀。放寬 blackdetect 閾值會把偏暗但可見的交易螢幕實拍標為黑畫面。
+- 心得：審片意見先以成片逐幀與原始素材比對再修改；不要為了符合錯誤回報而更換原本正確的主持片段。

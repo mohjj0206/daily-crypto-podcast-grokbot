@@ -4,7 +4,7 @@
 
 Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-28 (Asia/Taipei)
 
-Total files: **548** · Total size: **930.9 MB** (JSON catalog: 548 files / 930,913,927 bytes, incl. Cycle 6 and Cycle 9–14 archives)
+Total files: **549** · Total size: **931.6 MB** (JSON catalog: 549 files / 931,617,020 bytes, incl. Cycle 6 and Cycle 9–14 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -60,7 +60,7 @@ Total files: **548** · Total size: **930.9 MB** (JSON catalog: 548 files / 930,
 | `assets/vtuber_v3_clips` | 8 | 26.49 | json, mp4, png | VTuber v3 dual-host studio clips + anchor |
 | `assets/vtuber_v3_showcase_sources` | 7 | 38.11 | jpg, mp4 | VTuber v3 showcase source clips (6) + raw duo anchor image |
 | `assets/evolution_c13` | 14 | 48.25 | jpg, webm | Cycle 13 licensed real footage and photography |
-| `assets/evolution_c14` | 12 | 66.57 | jpg, webm | Cycle 14 licensed real footage and photography |
+| `assets/evolution_c14` | 13 | 67.27 | jpg, webm | Cycle 14 licensed real footage and photography |
 
 ## File listing
 
@@ -738,3 +738,4 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/evolution_c14/commons_aerial_sea_waves.webm (19,761,864 bytes, 1920×1080, 30fps, 10.0s) — 空拍海浪沖上沙灘的實拍；適用於海邊情境｜來源：https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm｜授權：CC BY 3.0｜作者：Nature video, HD - 4K
 - assets/evolution_c14/commons_twse_investors.jpg (650,677 bytes, 1920×1280) — 2016 年臺灣證券交易所投資人參考室照片；固定呈現｜來源：https://commons.wikimedia.org/wiki/File:Taiwan_Stock_Exchange_Investors_Reference_Room_in_3rd_Floor,_Taipei_101_20160422.jpg｜授權：CC0｜作者：玄史生
 - assets/evolution_c14/commons_twse_market_data.jpg (696,776 bytes, 1920×1218) — 2021 年臺灣證券交易所行情看板照片；歷史畫面，不代表本片數據｜來源：https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg｜授權：CC BY 2.0｜作者：​中華民國總統府
+- assets/evolution_c14/mixkit_47214_man_analyzing_the_stock_market_in_real_time.webm (703,093 bytes, 1280×720, 30fps, 6.0s) — 單一投資人查看行情螢幕的實拍；適用於個別交易者與市場情境｜來源：https://mixkit.co/free-stock-video/man-analyzing-the-stock-market-in-real-time-47214/｜授權：Mixkit Stock Video Free License

@@ -242,6 +242,74 @@ def identity(media: dict[str, Any]) -> set[str]:
     return ids
 
 
+# Independent visual records for the studio clips used by this renderer.
+# Plan-local audit metadata must not be able to override these observations.
+STUDIO_VISUALS = {
+    "dual_dog_talks_explain.mp4": ("dog", "dual"),
+    "cat_solo_explain.mp4": ("cat", "solo"),
+    "dual_cat_talks_explain.mp4": ("cat", "dual"),
+    "dog_solo_analyze.mp4": ("dog", "solo"),
+    "cat_solo_emphasize.mp4": ("cat", "solo"),
+    "dual_dog_talks_excited.mp4": ("dog", "dual"),
+    "dual_cat_talks_roast.mp4": ("cat", "dual"),
+    "dual_dog_talks_warn.mp4": ("dog", "dual"),
+    "dog_solo_warn.mp4": ("dog", "solo"),
+}
+WARNING_EMOTIONS = {"serious_warning", "warning", "warn", "嚴肅提醒", "嚴肅警告"}
+
+
+@lru_cache(maxsize=128)
+def _cached_hash(path: str, size: int, mtime_ns: int) -> str:
+    return v13.sha256(Path(path))
+
+
+def _file_hash(path: Path) -> str:
+    st = path.stat()
+    return _cached_hash(str(path), st.st_size, st.st_mtime_ns)
+
+
+def check_independent_host(ln: dict[str, Any], path: Path) -> None:
+    """Reject incorrect speakers and deceptive warnings even if the plan mislabels them."""
+    lid, sp = ln["id"], ln["speaker"]
+    audit = ln.get("host", {})
+    known: dict[str, dict[str, Any]] = {}
+    for name, (speaker, framing) in STUDIO_VISUALS.items():
+        known["assets/vtuber_speaker_bound_clips/" + name] = dict(speaker=speaker, framing=framing)
+    for rel, meta in binding.VERIFIED_CLIP_MANIFEST.items():
+        known.setdefault(rel, {}).update(meta)
+    digest = _file_hash(path)
+    matches = []
+    for rel, meta in known.items():
+        ref = v13.resolve_media(rel)
+        if ref.exists() and (ref == path or (ref.stat().st_size == path.stat().st_size and _file_hash(ref) == digest)):
+            matches.append((rel, meta))
+    for rel, meta in matches:
+        speaker = meta.get("speaker")
+        if speaker in ("cat", "dog") and speaker != sp:
+            raise ValueError(f"{lid}: verified clip speaker is {speaker}, not {sp}: {rel}")
+        if meta.get("framing") and meta["framing"] != audit.get("framing"):
+            raise ValueError(f"{lid}: verified clip framing mismatch: {rel}")
+        if meta.get("mouth_state") == "closed_listening":
+            raise ValueError(f"{lid}: listening clip cannot be used for a speaking line: {rel}")
+        emotion = str(ln.get("emotion", ""))
+        if meta.get("serious_warning_ok") is False and emotion not in binding.NON_WARNING_KEEP:
+            raise ValueError(f"{lid}: smiling waving clip is forbidden for this line: {rel}")
+        if emotion in meta.get("avoid_for", ()):
+            raise ValueError(f"{lid}: verified clip is unsuitable for {emotion}: {rel}")
+    if str(ln.get("emotion", "")) in WARNING_EMOTIONS:
+        if binding.is_deceptive_warning_clip(path):
+            raise ValueError(f"{lid}: waving dog cannot be used for a serious warning")
+        if any(meta.get("serious_warning_ok") is False for _, meta in matches):
+            raise ValueError(f"{lid}: waving dog cannot be used for a serious warning")
+
+
+def is_black_frame(frame: Image.Image) -> bool:
+    """Detect an almost entirely black frame, including a single transition frame."""
+    a = np.asarray(frame.convert("RGB").resize((192, 108), Image.Resampling.BOX), dtype=np.float32)
+    y = a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722
+    return bool(y.mean() < 12 or (y < 26).mean() >= .95)
+
+
 def validate(plan: dict[str, Any], check_layout: bool = True) -> dict[str, Any]:
     bad = CHAIN_KEYS.intersection(_walk_keys(plan))
     if bad:
@@ -278,6 +346,9 @@ def validate(plan: dict[str, Any], check_layout: bool = True) -> dict[str, Any]:
             listener = "dog" if sp == "cat" else "cat"
             if audit.get("listener") != listener or audit.get("listener_state") != "calm_listening":
                 raise ValueError(f"{lid}: dual shot listener is not verified")
+        if audit.get("verified_visually") is not True:
+            raise ValueError(f"{lid}: host clip has not been visually verified")
+        check_independent_host(ln, path)
         if ln.get("emotion") == "serious_warning" and path.name == "dog_solo_warn.mp4":
             raise ValueError(f"{lid}: waving dog cannot be used for a serious warning")
         if META.search(h["clip"]):
@@ -398,6 +469,10 @@ def validate(plan: dict[str, Any], check_layout: bool = True) -> dict[str, Any]:
     subs = plan.get("subtitles", [])
     if "".join(q["text"] for q in subs) != "".join(ln["text"] for ln in plan["lines"]):
         raise ValueError("Burned subtitles must exactly match the script")
+    for q in subs:
+        ln = lines.get(q.get("line"))
+        if ln is None or q.get("speaker") != ln["speaker"]:
+            raise ValueError("Subtitle speaker differs from its spoken line")
     return dict(duration=round(cursor, 4), shots=report)
 
 
@@ -590,6 +665,7 @@ def render_shot(plan: dict[str, Any], index: int, work: Path, preview: bool = Fa
                     except RuntimeError:
                         pass  # Previous source ended; retain its last visible frame briefly.
                 frame = transition_frame(prev_frame, frame, (i + 1) / (trans_n + 1), transition)
+            visible_background = frame
             if shade is not None:
                 starts = [float(el.get("at", 0)) for el in s.get("elements", [])]
                 if not starts or t + 1e-6 >= min(starts):
@@ -635,6 +711,8 @@ def render_shot(plan: dict[str, Any], index: int, work: Path, preview: bool = Fa
                 v13._text(d, (W - 40, 20), credit, 23, WHITE, anchor="ra", stroke=2)
             draw_subtitle(frame, plan["subtitles"], absolute)
             rgb = frame.convert("RGB")
+            if is_black_frame(visible_background) or is_black_frame(rgb):
+                raise RuntimeError(f'{s["id"]}: black frame at local frame {i} ({absolute:.3f}s)')
             if enc is not None:
                 enc.stdin.write(rgb.tobytes())
             if preview and i in wanted:

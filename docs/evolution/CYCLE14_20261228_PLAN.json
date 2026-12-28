@@ -1766,19 +1766,19 @@
       "dur": 3.466667,
       "layout": "full",
       "media": {
-        "path": "assets/evolution_c14/commons_twse_investors.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Taiwan_Stock_Exchange_Investors_Reference_Room_in_3rd_Floor,_Taipei_101_20160422.jpg",
-        "offset": 0,
+        "path": "assets/evolution_c14/mixkit_47214_man_analyzing_the_stock_market_in_real_time.webm",
+        "source": "https://mixkit.co/free-stock-video/man-analyzing-the-stock-market-in-real-time-47214/",
+        "offset": 1,
         "focus": 0.5,
-        "credit": "照片：玄史生／Wikimedia Commons／CC0"
+        "credit": "示意實拍：Mixkit"
       },
-      "category": "empty_room",
+      "category": "solo_investor",
       "elements": [
         {
           "kind": "text",
           "text": "買賣的人比較少",
-          "x": 650,
-          "y": 130,
+          "x": 100,
+          "y": 110,
           "size": 88,
           "color": "white",
           "at": 0
@@ -1786,9 +1786,9 @@
         {
           "kind": "text",
           "text": "價差往往變大",
-          "x": 650,
-          "y": 270,
-          "size": 112,
+          "x": 100,
+          "y": 255,
+          "size": 100,
           "color": "yellow",
           "at": 1.6484,
           "cue": "價差",
@@ -1798,10 +1798,18 @@
       ],
       "transition": "dissolve",
       "shade_box": [
-        647,
-        153,
-        1323,
-        427
+        97,
+        133,
+        717,
+        397
+      ],
+      "subject_boxes": [
+        [
+          0.6,
+          0.3,
+          1.0,
+          0.88
+        ]
       ]
     },
     {
@@ -1865,13 +1873,13 @@
       "dur": 2.833333,
       "layout": "full",
       "media": {
-        "path": "assets/evolution_c14/commons_twse_market_data.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
-        "offset": 0,
+        "path": "assets/evolution_c13/mixkit_47212_crypto_chart.webm",
+        "source": "https://mixkit.co/free-stock-video/online-graphs-of-cryptocurrency-47212/",
+        "offset": 1,
         "focus": 0.5,
-        "credit": "照片：​中華民國總統府／Wikimedia Commons／CC BY 2.0"
+        "credit": "示意實拍：Mixkit"
       },
-      "category": "exchange_photo",
+      "category": "crypto_chart",
       "elements": [
         {
           "kind": "text",

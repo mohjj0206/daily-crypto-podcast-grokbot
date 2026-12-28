@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-28 13:25 UTC+8",
+  "generated": "2026-12-28 13:45 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 548,
-  "total_bytes": 930913927,
+  "total_files": 549,
+  "total_bytes": 931617020,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -5283,6 +5283,26 @@
       "original_sha256": "b41c3fabbcae0d9a1e11ab00cddbd3ced862822b6fa42e642b2d5feaeae099af",
       "artist": "​中華民國總統府",
       "title": "File:Market data on display at Taiwan Stock Exchange 20210208.jpg"
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_47214_man_analyzing_the_stock_market_in_real_time.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 703093,
+      "sha256": "8f4113391b81451af36e22a2cffdf840ddc80c61b4827d8a1c6eea09cdbc42bc",
+      "width": 1280,
+      "height": 720,
+      "description": "單一投資人查看行情螢幕的實拍；適用於個別交易者與市場情境",
+      "tags": [
+        "交易",
+        "投資人",
+        "行情"
+      ],
+      "source": "https://mixkit.co/free-stock-video/man-analyzing-the-stock-market-in-real-time-47214/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "fbff01a06db6e60bb47d9d594c80ac1391b7faa73cc7b8718c49c2ba08b1f2ff",
+      "fps": 30.0,
+      "duration_s": 6.0
     }
   ]
 }
