@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-28 08:55 UTC+8",
+  "generated": "2026-12-28 13:25 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 536,
-  "total_bytes": 864346632,
+  "total_files": 548,
+  "total_bytes": 930913927,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -5039,6 +5039,250 @@
       ],
       "source": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
       "license": "頻道既有主播素材衍生"
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_45708_investor_checking_stock_prices_on_a_tablet_screen.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 1240895,
+      "sha256": "16cb7baf263f87d1039ce9ff9737cc9ecce27e1b8ba0cb741cdabdc2da34caf4",
+      "width": 1280,
+      "height": 720,
+      "description": "投資人用平板查看價格走勢的實拍；僅作交易情境",
+      "tags": [
+        "交易",
+        "平板",
+        "價格"
+      ],
+      "source": "https://mixkit.co/free-stock-video/investor-checking-stock-prices-on-a-tablet-screen-45708/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "d1817f6044a19c79c83212a0b6c27aa582f485830fc9928a620799fb52493378",
+      "fps": 30.0,
+      "duration_s": 12.0
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_33476_woman_buying_tomatoes_in_the_market.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 4715621,
+      "sha256": "a2b9a2ad0a4919df657c478236ca0c9fb30c94c9a0b62e2d9187baaa114a7ee4",
+      "width": 1280,
+      "height": 720,
+      "description": "女子在市場挑選番茄的實拍；適用於購買、挑選商品",
+      "tags": [
+        "市場",
+        "購買",
+        "消費"
+      ],
+      "source": "https://mixkit.co/free-stock-video/woman-buying-tomatoes-in-the-market-33476/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "8c5ac6eb3ad4a5195a44d4b44ad2f5807fe43492237e21564fd505b409496ed9",
+      "fps": 30.0,
+      "duration_s": 12.0
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_4452_tokyos_busy_outdoor_market.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 13257726,
+      "sha256": "40b4ce09aae16ba07bfe01779b82b28fed8957064aefb11fd1057f7acd644d17",
+      "width": 1920,
+      "height": 1080,
+      "description": "東京戶外市集人群流動的實拍；適用於市場交易與買賣情境",
+      "tags": [
+        "市集",
+        "人群",
+        "東京"
+      ],
+      "source": "https://mixkit.co/free-stock-video/tokyos-busy-outdoor-market-4452/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "98c5b1b35309084fb4f57c9bac29ce64a01542e5f29a0ebddc6e0a81ec63b5d1",
+      "fps": 30.0,
+      "duration_s": 8.6
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_47014_falling_coins_over_a_calculator.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 2694621,
+      "sha256": "ecac2f00b3d86519ccecca024e8df5caa257433df80d1d1e853fa799f3b596de",
+      "width": 1280,
+      "height": 720,
+      "description": "硬幣落在計算機上的實拍；適用於計算差額",
+      "tags": [
+        "計算",
+        "硬幣",
+        "差額"
+      ],
+      "source": "https://mixkit.co/free-stock-video/falling-coins-over-a-calculator-47014/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "6ef2054969f82dfc7e9f490f63944a7047beb771a05346ae1d4050d20cc0f983",
+      "fps": 30.0,
+      "duration_s": 12.0
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_24354_woman_counting_dollars.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 4215855,
+      "sha256": "d62abecac7e559ffef2f7203bb9035d77c3bf79aa75a06e8ea7ee7b9aa2a4fda",
+      "width": 1280,
+      "height": 720,
+      "description": "雙手數鈔票的實拍；適用於收款、賣出與現金",
+      "tags": [
+        "現金",
+        "收款",
+        "賣出"
+      ],
+      "source": "https://mixkit.co/free-stock-video/woman-counting-dollars-24354/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "85157d224d8bad574d4c13574f623b64cc6e75208922cdb8a13d4ab5dde54d7f",
+      "fps": 30.0,
+      "duration_s": 12.0
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_31969_fruits_with_price_tags_in_the_supermarket_trays.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 2909863,
+      "sha256": "1df2bf04af1ddbb0676471f267bf068dd899387ea6b8bb6e5f9d472ff63243a7",
+      "width": 1280,
+      "height": 720,
+      "description": "超市內附有價格標籤的水果實拍；適用於比較價格",
+      "tags": [
+        "超市",
+        "價格",
+        "比較"
+      ],
+      "source": "https://mixkit.co/free-stock-video/fruits-with-price-tags-in-the-supermarket-trays-31969/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "19a7fd462f81c5d14986210dad9e8fea9ce11ce32c22c1017c5ae98620420ec4",
+      "fps": 30.0,
+      "duration_s": 9.3
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_30954_the_inside_of_a_tokyo_shopping_center_time_lapse.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 4327060,
+      "sha256": "74880a02c9a5df2d7485a154fb8dadecd504668f8a3009ea636724e7e5984b63",
+      "width": 1280,
+      "height": 720,
+      "description": "購物中心內部人群流動的實拍；適用於日常消費與市場",
+      "tags": [
+        "購物中心",
+        "消費",
+        "日常"
+      ],
+      "source": "https://mixkit.co/free-stock-video/the-inside-of-a-tokyo-shopping-center-time-lapse-30954/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "e0127d872ef985fb06c24f4955d0b44db04889b5715b0d5aa0d050acf328f1fd",
+      "fps": 30.0,
+      "duration_s": 8.066
+    },
+    {
+      "path": "assets/evolution_c14/mixkit_18264_man_transaction_card.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 2123586,
+      "sha256": "d6595e959b4cde81500bb6df1a2b361b032f2343681d32d409a96b81c038bd1c",
+      "width": 1920,
+      "height": 1080,
+      "description": "手持信用卡與手機付款的實拍；適用於付款與手續費",
+      "tags": [
+        "付款",
+        "信用卡",
+        "手續費"
+      ],
+      "source": "https://assets.mixkit.co/videos/18264/18264-720.mp4",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "67ff56852889b762ff58bbb4dfa2e60c5c66aa4fe9aa463b200833c635de3010",
+      "fps": 30.0,
+      "duration_s": 10.0
+    },
+    {
+      "path": "assets/evolution_c14/commons_beach_drone.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 9972751,
+      "sha256": "d9ce42869df121fba48b7cbc011bbf4ea75258f93902276fdd0b7f9604b05f10",
+      "width": 1920,
+      "height": 1080,
+      "description": "陽光下的海灘與海浪實拍；適用於曬太陽、悠閒情境",
+      "tags": [
+        "海灘",
+        "陽光",
+        "海浪"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Beach_filmed_with_a_drone.webm",
+      "license": "CC BY 2.0",
+      "original_sha256": "a0d8c9db66c722b157350cec605696e240d040abe2014fdb438c215e58978906",
+      "fps": 30.0,
+      "duration_s": 9.666,
+      "artist": "Nicolas de Camaret",
+      "title": "File:Beach filmed with a drone.webm"
+    },
+    {
+      "path": "assets/evolution_c14/commons_aerial_sea_waves.webm",
+      "folder": "evolution_c14",
+      "file_type": "webm",
+      "size_bytes": 19761864,
+      "sha256": "4aa25cc1989fc7b3fc3cb10099a95d4f27cb0853835ac8170dd0d65364fd2d6b",
+      "width": 1920,
+      "height": 1080,
+      "description": "空拍海浪沖上沙灘的實拍；適用於海邊情境",
+      "tags": [
+        "海浪",
+        "空拍",
+        "海邊"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm",
+      "license": "CC BY 3.0",
+      "original_sha256": "8a3022a97edee929ecb45dfd90f58cf6d3b9e6dc3ae75843ffdb8ddbd15b6417",
+      "fps": 30.0,
+      "duration_s": 10.0,
+      "artist": "Nature video, HD - 4K",
+      "title": "File:Aerial view of sand beach. Top view sea waves. Drone footage.webm"
+    },
+    {
+      "path": "assets/evolution_c14/commons_twse_investors.jpg",
+      "folder": "evolution_c14",
+      "file_type": "jpg",
+      "size_bytes": 650677,
+      "sha256": "3cd2852d6d260a1182666f22c0ad6c7a2a38b10d548f4204a722ea6080614005",
+      "width": 1920,
+      "height": 1280,
+      "description": "2016 年臺灣證券交易所投資人參考室照片；固定呈現",
+      "tags": [
+        "臺灣證券交易所",
+        "投資人",
+        "照片"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Taiwan_Stock_Exchange_Investors_Reference_Room_in_3rd_Floor,_Taipei_101_20160422.jpg",
+      "license": "CC0",
+      "original_sha256": "982c29317824f603b1929de07fe9190e2fad9938b0577a37a56680fb9405c715",
+      "artist": "玄史生",
+      "title": "File:Taiwan Stock Exchange Investors Reference Room in 3rd Floor, Taipei 101 20160422.jpg"
+    },
+    {
+      "path": "assets/evolution_c14/commons_twse_market_data.jpg",
+      "folder": "evolution_c14",
+      "file_type": "jpg",
+      "size_bytes": 696776,
+      "sha256": "2caedb76558696c6eed55e4847468a29ba30abc5aabd848dd74da3ce68d3fca8",
+      "width": 1920,
+      "height": 1218,
+      "description": "2021 年臺灣證券交易所行情看板照片；歷史畫面，不代表本片數據",
+      "tags": [
+        "臺灣證券交易所",
+        "行情",
+        "照片"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
+      "license": "CC BY 2.0",
+      "original_sha256": "b41c3fabbcae0d9a1e11ab00cddbd3ced862822b6fa42e642b2d5feaeae099af",
+      "artist": "​中華民國總統府",
+      "title": "File:Market data on display at Taiwan Stock Exchange 20210208.jpg"
     }
   ]
 }

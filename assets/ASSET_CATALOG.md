@@ -4,7 +4,7 @@
 
 Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-28 (Asia/Taipei)
 
-Total files: **536** · Total size: **864.3 MB** (JSON catalog: 536 files / 864,346,632 bytes, incl. Cycle 6, Cycle 9, Cycle 10, Cycle 11, Cycle 12 & Cycle 13 archives)
+Total files: **548** · Total size: **930.9 MB** (JSON catalog: 548 files / 930,913,927 bytes, incl. Cycle 6 and Cycle 9–14 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -60,6 +60,7 @@ Total files: **536** · Total size: **864.3 MB** (JSON catalog: 536 files / 864,
 | `assets/vtuber_v3_clips` | 8 | 26.49 | json, mp4, png | VTuber v3 dual-host studio clips + anchor |
 | `assets/vtuber_v3_showcase_sources` | 7 | 38.11 | jpg, mp4 | VTuber v3 showcase source clips (6) + raw duo anchor image |
 | `assets/evolution_c13` | 14 | 48.25 | jpg, webm | Cycle 13 licensed real footage and photography |
+| `assets/evolution_c14` | 12 | 66.57 | jpg, webm | Cycle 14 licensed real footage and photography |
 
 ## File listing
 
@@ -722,3 +723,18 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/evolution_c13/mixkit_43148_couple_walking_forest.webm (1,453,875 bytes, 1280×720, 30fps, 7.3s) — 兩人沿森林山徑行走的實拍；適用於雙人對話、登山比喻｜來源：https://mixkit.co/free-stock-video/couple-walking-in-the-forest-43148/｜授權：Mixkit Stock Video Free License
 - assets/evolution_c13/dual_dog_talks_excited_mask.webm (4,487,930 bytes, 960×540, 30fps, 2.5s) — 雙人主持去背遮罩；僅供合成實拍背景，不作獨立素材｜來源：assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4｜授權：頻道既有主播素材衍生
 - assets/evolution_c13/dual_cat_talks_roast_mask.webm (3,027,143 bytes, 960×540, 30fps, 2.2s) — 雙人主持去背遮罩；僅供合成實拍背景，不作獨立素材｜來源：assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4｜授權：頻道既有主播素材衍生
+
+## evolution_c14 (Cycle 14 Real Footage and Photography, 2026-12-28)
+
+- assets/evolution_c14/mixkit_45708_investor_checking_stock_prices_on_a_tablet_screen.webm (1,240,895 bytes, 1280×720, 30fps, 12.0s) — 投資人用平板查看價格走勢的實拍；僅作交易情境｜來源：https://mixkit.co/free-stock-video/investor-checking-stock-prices-on-a-tablet-screen-45708/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_33476_woman_buying_tomatoes_in_the_market.webm (4,715,621 bytes, 1280×720, 30fps, 12.0s) — 女子在市場挑選番茄的實拍；適用於購買、挑選商品｜來源：https://mixkit.co/free-stock-video/woman-buying-tomatoes-in-the-market-33476/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_4452_tokyos_busy_outdoor_market.webm (13,257,726 bytes, 1920×1080, 30fps, 8.6s) — 東京戶外市集人群流動的實拍；適用於市場交易與買賣情境｜來源：https://mixkit.co/free-stock-video/tokyos-busy-outdoor-market-4452/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_47014_falling_coins_over_a_calculator.webm (2,694,621 bytes, 1280×720, 30fps, 12.0s) — 硬幣落在計算機上的實拍；適用於計算差額｜來源：https://mixkit.co/free-stock-video/falling-coins-over-a-calculator-47014/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_24354_woman_counting_dollars.webm (4,215,855 bytes, 1280×720, 30fps, 12.0s) — 雙手數鈔票的實拍；適用於收款、賣出與現金｜來源：https://mixkit.co/free-stock-video/woman-counting-dollars-24354/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_31969_fruits_with_price_tags_in_the_supermarket_trays.webm (2,909,863 bytes, 1280×720, 30fps, 9.3s) — 超市內附有價格標籤的水果實拍；適用於比較價格｜來源：https://mixkit.co/free-stock-video/fruits-with-price-tags-in-the-supermarket-trays-31969/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_30954_the_inside_of_a_tokyo_shopping_center_time_lapse.webm (4,327,060 bytes, 1280×720, 30fps, 8.1s) — 購物中心內部人群流動的實拍；適用於日常消費與市場｜來源：https://mixkit.co/free-stock-video/the-inside-of-a-tokyo-shopping-center-time-lapse-30954/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/mixkit_18264_man_transaction_card.webm (2,123,586 bytes, 1920×1080, 30fps, 10.0s) — 手持信用卡與手機付款的實拍；適用於付款與手續費｜來源：https://assets.mixkit.co/videos/18264/18264-720.mp4｜授權：Mixkit Stock Video Free License
+- assets/evolution_c14/commons_beach_drone.webm (9,972,751 bytes, 1920×1080, 30fps, 9.7s) — 陽光下的海灘與海浪實拍；適用於曬太陽、悠閒情境｜來源：https://commons.wikimedia.org/wiki/File:Beach_filmed_with_a_drone.webm｜授權：CC BY 2.0｜作者：Nicolas de Camaret
+- assets/evolution_c14/commons_aerial_sea_waves.webm (19,761,864 bytes, 1920×1080, 30fps, 10.0s) — 空拍海浪沖上沙灘的實拍；適用於海邊情境｜來源：https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm｜授權：CC BY 3.0｜作者：Nature video, HD - 4K
+- assets/evolution_c14/commons_twse_investors.jpg (650,677 bytes, 1920×1280) — 2016 年臺灣證券交易所投資人參考室照片；固定呈現｜來源：https://commons.wikimedia.org/wiki/File:Taiwan_Stock_Exchange_Investors_Reference_Room_in_3rd_Floor,_Taipei_101_20160422.jpg｜授權：CC0｜作者：玄史生
+- assets/evolution_c14/commons_twse_market_data.jpg (696,776 bytes, 1920×1218) — 2021 年臺灣證券交易所行情看板照片；歷史畫面，不代表本片數據｜來源：https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg｜授權：CC BY 2.0｜作者：​中華民國總統府

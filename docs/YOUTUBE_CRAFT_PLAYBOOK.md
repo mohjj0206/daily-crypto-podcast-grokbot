@@ -1,26 +1,22 @@
 # 幣圈報報｜YouTube 製片工藝黃金手冊（YouTube Craft Playbook）
 
-> **維護原則**：每輪研究 10 支未研究新片，只提出 2–3 項升級；通過 `videoReview` 才正式收編，並刪除過時或衝突規則。
+> **維護原則**：每輪研究未研究過的新來源，提出少量升級；通過 `videoReview` 才正式收編，並刪除過時或衝突規則。頻道核心規則以 `docs/CHANNEL_SOUL_RULES_HUB.md` 為準。
 > **最新基準版本**：`video_engine_v2` **v2.12**（Cycle 12，2026-12-27 晚間場）｜**最新基準評分**：自評 **7.4 / 10**。
-> **本輪實驗版**：v2.13（Cycle 13，2026-12-28 早場）｜自評 **8.8 / 10**，尚未經獨立 `videoReview`，保留 v2.12 為預設基準。
+> **本輪實驗版**：v2.14（Cycle 14，2026-12-28 午場）｜評分：待 videoReview。v2.13 亦維持實驗版。
 > **收編紀錄**：v2.12 三個引擎檔已收編至 `video_engine_v2/`，commit `c3d7cf9` 已推送至 `feat/vtuber-30fps-engine-v2`。
 
 ---
 
 ## 最新整合版製片黃金法則（精煉固定版）
 
-1. **直接入題**：第一幀就有主題畫面與文字，第一句提出觀眾會遇到的具體問題；不先自我介紹，禁用黑畫面。
-2. **實景優先**：以 2–5 秒、符合旁白的實拍 B-roll 為主，穿插真實照片；先查素材庫並以雜湊去重。選取有自然動作、沒有內部跳切的片段，不循環、不對靜態圖做假慢推。
-3. **數字直接疊在影像上**：關鍵數字對齊口播出現，標明來源、期間與單位；比較使用相同刻度。文字避開人物、主體與主播，先抽樣判斷畫面亮度與細節，再人工檢查。
-4. **只有以太喵與比特汪主持**：貓左狗右，依台詞情緒挑選動畫，只讓說話者開口；裁切須保留完整耳朵與臉。使用頻道原本的台灣中文聲音與語速，不改變音調。
-5. **逐字字幕與有目的的音效**：燒錄字幕與口播 100% 逐字一致並同步；只修剪語音外側多餘靜音，保留笑點前的短暫停頓。保留各系列原有結構；不使用 EP 集數，禁用後設語。
-6. **交付標準**：1920×1080 @ 30fps、-14 LUFS（±1）、0 黑幀；動態畫面／數據運動 ≥70%。禁用無意義裝飾動畫。完整渲染前逐段檢查預覽，修正後複檢。
+1. **直接入題**：第一幀就是主題實景與文字；前 15 秒提出觀眾遇到的具體問題，可用兩個對照情境或數字帶出概念。不先自我介紹，不用黑畫面。
+2. **實景優先**：以 2–5 秒、符合旁白的實拍為主，穿插固定的真實照片；相鄰鏡頭更換場景類型。先查素材庫並去重，檢查整段是否有跳切或路人遮擋。實拍不循環，靜態照片不做假慢推。
+3. **數字跟著口播出現**：少量關鍵數字直接疊在影像上，說到才出現，旁白改變數值時同步更新；來源、期間、單位緊貼數字。比較使用相同刻度。分割畫面兩側各自加局部陰影，避開人物與主播。
+4. **一句台詞綁定一個主持片段**：只有以太喵與比特汪主持，貓左狗右。每句明確指定一支經實際抽幀確認、說話者與情緒相符的片段，不依檔名判斷；禁止自動輪播、串接或備援換片。超過 6 秒只用同一片段正放再倒放；背景換鏡不重啟主持動作。雙人畫面中只有說話者開口，另一人安靜聆聽。嚴肅警告使用 `dual_dog_talks_warn.mp4`，不用微笑揮手的 `dog_solo_warn.mp4`。
+5. **原聲、逐字字幕與音效**：使用頻道原本的台灣中文聲音與語速，不改變音調。字幕與原稿逐字一致，依字詞時間逐字標示，放在獨立底部區域。背景音樂在人聲下壓低；音效只用在轉場、數字或笑點，笑點前後留短暫停頓。
+6. **交付標準**：1920×1080 @ 30fps、-14 LUFS（±1）、0 黑幀；動態畫面／數據運動 ≥70%。轉場以直接切換為主，少量使用不經過黑畫面的短擦除或溶解。禁用無意義裝飾動畫與後設語；保留各系列原有結構，不使用 EP 集數。完整渲染前逐段檢查，成片再抽幀複檢；未達 90/100 不交付。
 
-### Cycle 13 新整合升級與淘汰規則
-- **新整合（v2.13 實驗版）**：依語意標籤配對 B-roll；自動選取有動作且無內部跳切的片段；在實拍上直接疊加大字與同刻度長條；依畫面內容選擇文字區域。
-- **淘汰**：新小樣不再強制每鏡 4–6 秒；不再一律從素材開頭截取；不再以大量純色背景圖解為主；主播配音不再加人為音調偏移。
-
-## 已研究 YouTube 影片去重索引（共 140 支，另有腦哥專項 2 支新片，合計 142）
+## 已研究 YouTube 影片去重索引（共 149 支，另有腦哥專項 2 支新片，合計 151）
 
 ### Baseline（Rounds 1–10，2026-12-19，詳見 `/workspace/evolution_10x/evolution_log.md`）
 - `iKsO0ZlK5GM` — 一起學投資 | Investors TW
@@ -199,6 +195,17 @@
 - `0n6gREnvixo` — 邦妮區塊鏈 Bonnie Blockchain｜《19分鐘看完美元歷史！戰爭、黃金、石油、比特幣、穩定幣！下一步是...？【邦妮區塊鏈】》 https://www.youtube.com/watch?v=0n6gREnvixo
 - `rinJ2Sb9OdA` — 腦哥 Chill塊鏈｜《下跌時最強！比特幣定期定額全網最完整攻略｜獲利細節、風險控制、配置比例、出場機制》 https://www.youtube.com/watch?v=rinJ2Sb9OdA
 - `uaOeOw0ZnKw` — 腦哥 Chill塊鏈｜《量子電腦對比特幣的真正威脅》 https://www.youtube.com/watch?v=uaOeOw0ZnKw
+
+### Cycle 14（2026-12-28 午場，9 支全新影片）
+- `YxEa_SpL_Fs` — Vox｜《Why are weddings so damn expensive?》 https://www.youtube.com/watch?v=YxEa_SpL_Fs
+- `eody-H_X44A` — CNBC｜《Is Gold A Good Investment?》 https://www.youtube.com/watch?v=eody-H_X44A
+- `gonVHW_X79U` — Half as Interesting｜《The US' Terrible Mistake of Selling $1 Coins for $1》 https://www.youtube.com/watch?v=gonVHW_X79U
+- `KEgOmklwjfQ` — Economics Explained｜《The Economics of Bitcoin》 https://www.youtube.com/watch?v=KEgOmklwjfQ
+- `5tt7y0gesyo` — The Economist｜《Crypto: will the bitcoin dream succeed?》 https://www.youtube.com/watch?v=5tt7y0gesyo
+- `8XJ1MSTEuU0` — Finematics｜《What Is IMPERMANENT LOSS? DEFI Explained - Uniswap, Curve, Balancer, Bancor》 https://www.youtube.com/watch?v=8XJ1MSTEuU0
+- `Bsucy-s-kB8` — 柴鼠兄弟 ZRBros｜《認識股票籌碼 先來說一個飄飄漁村的故事～ | 柴鼠兄弟FQ48 投資理財》 https://www.youtube.com/watch?v=Bsucy-s-kB8
+- `y0wPgKCQ_Fw` — 志祺七七｜《韓國房價狂漲20年，為何突然暴跌？台灣會是下一個嗎？｜志祺七七》 https://www.youtube.com/watch?v=y0wPgKCQ_Fw
+- `jYsGdbA4RHA` — 邦妮區塊鏈 Bonnie Blockchain｜《怎麼投資加密貨幣？全網最完整の新手教戰守則！【邦妮區塊鏈】》 https://www.youtube.com/watch?v=jYsGdbA4RHA
 
 ---
 

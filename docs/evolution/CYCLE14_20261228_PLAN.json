@@ -1,0 +1,3069 @@
+{
+  "version": "2.14",
+  "status": "experimental",
+  "topic": "買賣價差",
+  "lines": [
+    {
+      "id": "s1",
+      "speaker": "dog",
+      "text": "剛買的幣馬上賣掉，為什麼錢就變少了？",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0671,
+          "w": "剛"
+        },
+        {
+          "t": 0.1471,
+          "dur": 0.1094,
+          "w": "買"
+        },
+        {
+          "t": 0.2565,
+          "dur": 0.1094,
+          "w": "的"
+        },
+        {
+          "t": 0.3658,
+          "dur": 0.0729,
+          "w": "幣"
+        },
+        {
+          "t": 0.4387,
+          "dur": 0.1042,
+          "w": "馬"
+        },
+        {
+          "t": 0.5429,
+          "dur": 0.1042,
+          "w": "上"
+        },
+        {
+          "t": 0.6471,
+          "dur": 0.276,
+          "w": "賣"
+        },
+        {
+          "t": 0.9231,
+          "dur": 0.276,
+          "w": "掉"
+        },
+        {
+          "t": 1.2929,
+          "dur": 0.0972,
+          "w": "為"
+        },
+        {
+          "t": 1.3901,
+          "dur": 0.0972,
+          "w": "什"
+        },
+        {
+          "t": 1.4874,
+          "dur": 0.0972,
+          "w": "麼"
+        },
+        {
+          "t": 1.5846,
+          "dur": 0.2188,
+          "w": "錢"
+        },
+        {
+          "t": 1.8033,
+          "dur": 0.0938,
+          "w": "就"
+        },
+        {
+          "t": 1.8971,
+          "dur": 0.1042,
+          "w": "變"
+        },
+        {
+          "t": 2.0013,
+          "dur": 0.1458,
+          "w": "少"
+        },
+        {
+          "t": 2.1471,
+          "dur": 0.1629,
+          "w": "了"
+        }
+      ],
+      "start": 0,
+      "dur": 2.8,
+      "local": 0.1,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "question",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4",
+        "speaker": "dog",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "speech_dur": 2.51,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s2",
+      "speaker": "cat",
+      "text": "因為同一時間，買進價和賣出價本來就不同。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0388,
+          "w": "因"
+        },
+        {
+          "t": 0.1188,
+          "dur": 0.1178,
+          "w": "為"
+        },
+        {
+          "t": 0.2571,
+          "dur": 0.1332,
+          "w": "同"
+        },
+        {
+          "t": 0.3903,
+          "dur": 0.1332,
+          "w": "一"
+        },
+        {
+          "t": 0.544,
+          "dur": 0.2049,
+          "w": "時"
+        },
+        {
+          "t": 0.7489,
+          "dur": 0.2049,
+          "w": "間"
+        },
+        {
+          "t": 1.1792,
+          "dur": 0.123,
+          "w": "買"
+        },
+        {
+          "t": 1.3022,
+          "dur": 0.123,
+          "w": "進"
+        },
+        {
+          "t": 1.5174,
+          "dur": 0.1844,
+          "w": "價"
+        },
+        {
+          "t": 1.7223,
+          "dur": 0.1435,
+          "w": "和"
+        },
+        {
+          "t": 1.8658,
+          "dur": 0.123,
+          "w": "賣"
+        },
+        {
+          "t": 2.0194,
+          "dur": 0.1332,
+          "w": "出"
+        },
+        {
+          "t": 2.1936,
+          "dur": 0.1332,
+          "w": "價"
+        },
+        {
+          "t": 2.3473,
+          "dur": 0.1332,
+          "w": "本"
+        },
+        {
+          "t": 2.4805,
+          "dur": 0.1332,
+          "w": "來"
+        },
+        {
+          "t": 2.6547,
+          "dur": 0.0922,
+          "w": "就"
+        },
+        {
+          "t": 2.7571,
+          "dur": 0.1844,
+          "w": "不"
+        },
+        {
+          "t": 2.9415,
+          "dur": 0.1844,
+          "w": "同"
+        }
+      ],
+      "start": 2.8,
+      "dur": 3.7,
+      "local": 0.1,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "explain",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+        "speaker": "cat",
+        "framing": "solo",
+        "crop": [
+          0.245,
+          0,
+          0.455,
+          0.875
+        ]
+      },
+      "speech_dur": 3.41,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s3",
+      "speaker": "cat",
+      "text": "假設你花一百零二元買進，立刻賣出只拿回一百元。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.09,
+          "w": "假"
+        },
+        {
+          "t": 0.17,
+          "dur": 0.169,
+          "w": "設"
+        },
+        {
+          "t": 0.3391,
+          "dur": 0.1025,
+          "w": "你"
+        },
+        {
+          "t": 0.4723,
+          "dur": 0.1742,
+          "w": "花"
+        },
+        {
+          "t": 0.6465,
+          "dur": 0.1229,
+          "w": "一"
+        },
+        {
+          "t": 0.7694,
+          "dur": 0.1229,
+          "w": "百"
+        },
+        {
+          "t": 0.8924,
+          "dur": 0.1229,
+          "w": "零"
+        },
+        {
+          "t": 1.0153,
+          "dur": 0.1229,
+          "w": "二"
+        },
+        {
+          "t": 1.169,
+          "dur": 0.1127,
+          "w": "元"
+        },
+        {
+          "t": 1.292,
+          "dur": 0.1947,
+          "w": "買"
+        },
+        {
+          "t": 1.4866,
+          "dur": 0.1947,
+          "w": "進"
+        },
+        {
+          "t": 1.958,
+          "dur": 0.1332,
+          "w": "立"
+        },
+        {
+          "t": 2.0911,
+          "dur": 0.1332,
+          "w": "刻"
+        },
+        {
+          "t": 2.2243,
+          "dur": 0.1486,
+          "w": "賣"
+        },
+        {
+          "t": 2.3729,
+          "dur": 0.1486,
+          "w": "出"
+        },
+        {
+          "t": 2.5727,
+          "dur": 0.082,
+          "w": "只"
+        },
+        {
+          "t": 2.6854,
+          "dur": 0.1435,
+          "w": "拿"
+        },
+        {
+          "t": 2.8391,
+          "dur": 0.1332,
+          "w": "回"
+        },
+        {
+          "t": 2.9928,
+          "dur": 0.1708,
+          "w": "一"
+        },
+        {
+          "t": 3.1636,
+          "dur": 0.1708,
+          "w": "百"
+        },
+        {
+          "t": 3.3343,
+          "dur": 0.1708,
+          "w": "元"
+        }
+      ],
+      "start": 6.5,
+      "dur": 4.1,
+      "local": 0.1,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "explain",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+        "speaker": "cat",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "speech_dur": 3.82,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s4",
+      "speaker": "dog",
+      "text": "中間差了兩元，這筆錢算是什麼？",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.09,
+          "w": "中"
+        },
+        {
+          "t": 0.17,
+          "dur": 0.16,
+          "w": "間"
+        },
+        {
+          "t": 0.33,
+          "dur": 0.16,
+          "w": "差"
+        },
+        {
+          "t": 0.49,
+          "dur": 0.06,
+          "w": "了"
+        },
+        {
+          "t": 0.55,
+          "dur": 0.14,
+          "w": "兩"
+        },
+        {
+          "t": 0.69,
+          "dur": 0.2,
+          "w": "元"
+        },
+        {
+          "t": 1.25,
+          "dur": 0.12,
+          "w": "這"
+        },
+        {
+          "t": 1.37,
+          "dur": 0.1,
+          "w": "筆"
+        },
+        {
+          "t": 1.47,
+          "dur": 0.14,
+          "w": "錢"
+        },
+        {
+          "t": 1.61,
+          "dur": 0.12,
+          "w": "算"
+        },
+        {
+          "t": 1.73,
+          "dur": 0.0867,
+          "w": "是"
+        },
+        {
+          "t": 1.8167,
+          "dur": 0.0867,
+          "w": "什"
+        },
+        {
+          "t": 1.9033,
+          "dur": 0.0867,
+          "w": "麼"
+        }
+      ],
+      "start": 10.6,
+      "dur": 2.6,
+      "local": 0.1,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "question",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+        "speaker": "dog",
+        "framing": "solo",
+        "crop": [
+          0.16,
+          0,
+          0.68,
+          0.95
+        ]
+      },
+      "speech_dur": 2.31,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "faster-whisper forced mapping"
+    },
+    {
+      "id": "s5",
+      "speaker": "cat",
+      "text": "這叫買賣價差，而且交易手續費還要另外計算。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0645,
+          "w": "這"
+        },
+        {
+          "t": 0.1547,
+          "dur": 0.1229,
+          "w": "叫"
+        },
+        {
+          "t": 0.2776,
+          "dur": 0.1229,
+          "w": "買"
+        },
+        {
+          "t": 0.4006,
+          "dur": 0.1229,
+          "w": "賣"
+        },
+        {
+          "t": 0.5645,
+          "dur": 0.2305,
+          "w": "價"
+        },
+        {
+          "t": 0.795,
+          "dur": 0.2305,
+          "w": "差"
+        },
+        {
+          "t": 1.1792,
+          "dur": 0.1383,
+          "w": "而"
+        },
+        {
+          "t": 1.3176,
+          "dur": 0.1383,
+          "w": "且"
+        },
+        {
+          "t": 1.4866,
+          "dur": 0.1025,
+          "w": "交"
+        },
+        {
+          "t": 1.5891,
+          "dur": 0.1025,
+          "w": "易"
+        },
+        {
+          "t": 1.7223,
+          "dur": 0.181,
+          "w": "手"
+        },
+        {
+          "t": 1.9033,
+          "dur": 0.181,
+          "w": "續"
+        },
+        {
+          "t": 2.0843,
+          "dur": 0.181,
+          "w": "費"
+        },
+        {
+          "t": 2.337,
+          "dur": 0.1435,
+          "w": "還"
+        },
+        {
+          "t": 2.4908,
+          "dur": 0.1127,
+          "w": "要"
+        },
+        {
+          "t": 2.6137,
+          "dur": 0.1691,
+          "w": "另"
+        },
+        {
+          "t": 2.7828,
+          "dur": 0.1691,
+          "w": "外"
+        },
+        {
+          "t": 2.9518,
+          "dur": 0.1691,
+          "w": "計"
+        },
+        {
+          "t": 3.1209,
+          "dur": 0.1691,
+          "w": "算"
+        }
+      ],
+      "start": 13.2,
+      "dur": 3.9,
+      "local": 0.1,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "emphasize",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
+        "speaker": "cat",
+        "framing": "solo",
+        "crop": [
+          0.26,
+          0,
+          0.455,
+          0.875
+        ]
+      },
+      "speech_dur": 3.59,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s6",
+      "speaker": "dog",
+      "text": "我只是把幣拿出來曬個太陽耶。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0575,
+          "w": "我"
+        },
+        {
+          "t": 0.1375,
+          "dur": 0.1406,
+          "w": "只"
+        },
+        {
+          "t": 0.2781,
+          "dur": 0.1406,
+          "w": "是"
+        },
+        {
+          "t": 0.4187,
+          "dur": 0.1354,
+          "w": "把"
+        },
+        {
+          "t": 0.5542,
+          "dur": 0.0833,
+          "w": "幣"
+        },
+        {
+          "t": 0.6375,
+          "dur": 0.1493,
+          "w": "拿"
+        },
+        {
+          "t": 0.7868,
+          "dur": 0.1493,
+          "w": "出"
+        },
+        {
+          "t": 0.9361,
+          "dur": 0.1493,
+          "w": "來"
+        },
+        {
+          "t": 1.0854,
+          "dur": 0.1354,
+          "w": "曬"
+        },
+        {
+          "t": 1.2208,
+          "dur": 0.0625,
+          "w": "個"
+        },
+        {
+          "t": 1.2833,
+          "dur": 0.125,
+          "w": "太"
+        },
+        {
+          "t": 1.4083,
+          "dur": 0.125,
+          "w": "陽"
+        },
+        {
+          "t": 1.5333,
+          "dur": 0.2167,
+          "w": "耶"
+        }
+      ],
+      "start": 17.1,
+      "dur": 2.6,
+      "local": 0.1,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "joke",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+        "speaker": "dog",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "speech_dur": 1.95,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s7",
+      "speaker": "cat",
+      "text": "曬完太陽，價差還是照收喔。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.1059,
+          "w": "曬"
+        },
+        {
+          "t": 0.2064,
+          "dur": 0.1127,
+          "w": "完"
+        },
+        {
+          "t": 0.3498,
+          "dur": 0.2049,
+          "w": "太"
+        },
+        {
+          "t": 0.5547,
+          "dur": 0.2049,
+          "w": "陽"
+        },
+        {
+          "t": 1.0056,
+          "dur": 0.1742,
+          "w": "價"
+        },
+        {
+          "t": 1.1798,
+          "dur": 0.1742,
+          "w": "差"
+        },
+        {
+          "t": 1.3847,
+          "dur": 0.1332,
+          "w": "還"
+        },
+        {
+          "t": 1.5179,
+          "dur": 0.1332,
+          "w": "是"
+        },
+        {
+          "t": 1.6715,
+          "dur": 0.1639,
+          "w": "照"
+        },
+        {
+          "t": 1.8355,
+          "dur": 0.1639,
+          "w": "收"
+        },
+        {
+          "t": 2.0097,
+          "dur": 0.2357,
+          "w": "喔"
+        }
+      ],
+      "start": 19.7,
+      "dur": 3.1,
+      "local": 0.1,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "tease",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+        "speaker": "cat",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "speech_dur": 2.48,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s8",
+      "speaker": "cat",
+      "text": "買賣的人比較少時，價差往往會變大。假設買進價變成一百一十元，賣出價還是一百元，價差就擴大到十元。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0544,
+          "w": "買"
+        },
+        {
+          "t": 0.1344,
+          "dur": 0.1434,
+          "w": "賣"
+        },
+        {
+          "t": 0.2779,
+          "dur": 0.1434,
+          "w": "的"
+        },
+        {
+          "t": 0.4213,
+          "dur": 0.1332,
+          "w": "人"
+        },
+        {
+          "t": 0.5955,
+          "dur": 0.123,
+          "w": "比"
+        },
+        {
+          "t": 0.7185,
+          "dur": 0.123,
+          "w": "較"
+        },
+        {
+          "t": 0.8516,
+          "dur": 0.2408,
+          "w": "少"
+        },
+        {
+          "t": 1.0924,
+          "dur": 0.2408,
+          "w": "時"
+        },
+        {
+          "t": 1.5484,
+          "dur": 0.1434,
+          "w": "價"
+        },
+        {
+          "t": 1.6918,
+          "dur": 0.1434,
+          "w": "差"
+        },
+        {
+          "t": 1.8558,
+          "dur": 0.1178,
+          "w": "往"
+        },
+        {
+          "t": 1.9736,
+          "dur": 0.1178,
+          "w": "往"
+        },
+        {
+          "t": 2.1119,
+          "dur": 0.123,
+          "w": "會"
+        },
+        {
+          "t": 2.2553,
+          "dur": 0.2049,
+          "w": "變"
+        },
+        {
+          "t": 2.4602,
+          "dur": 0.2049,
+          "w": "大"
+        },
+        {
+          "t": 3.3734,
+          "dur": 0.1639,
+          "w": "假"
+        },
+        {
+          "t": 3.5373,
+          "dur": 0.1639,
+          "w": "設"
+        },
+        {
+          "t": 3.7012,
+          "dur": 0.123,
+          "w": "買"
+        },
+        {
+          "t": 3.8242,
+          "dur": 0.123,
+          "w": "進"
+        },
+        {
+          "t": 4.0291,
+          "dur": 0.1537,
+          "w": "價"
+        },
+        {
+          "t": 4.2238,
+          "dur": 0.1332,
+          "w": "變"
+        },
+        {
+          "t": 4.3569,
+          "dur": 0.1332,
+          "w": "成"
+        },
+        {
+          "t": 4.5107,
+          "dur": 0.1306,
+          "w": "一"
+        },
+        {
+          "t": 4.6413,
+          "dur": 0.1306,
+          "w": "百"
+        },
+        {
+          "t": 4.7719,
+          "dur": 0.1306,
+          "w": "一"
+        },
+        {
+          "t": 4.9026,
+          "dur": 0.1306,
+          "w": "十"
+        },
+        {
+          "t": 5.0435,
+          "dur": 0.2664,
+          "w": "元"
+        },
+        {
+          "t": 5.5762,
+          "dur": 0.123,
+          "w": "賣"
+        },
+        {
+          "t": 5.7197,
+          "dur": 0.123,
+          "w": "出"
+        },
+        {
+          "t": 5.8938,
+          "dur": 0.1742,
+          "w": "價"
+        },
+        {
+          "t": 6.0885,
+          "dur": 0.1127,
+          "w": "還"
+        },
+        {
+          "t": 6.2012,
+          "dur": 0.1127,
+          "w": "是"
+        },
+        {
+          "t": 6.3139,
+          "dur": 0.1844,
+          "w": "一"
+        },
+        {
+          "t": 6.4983,
+          "dur": 0.1844,
+          "w": "百"
+        },
+        {
+          "t": 6.6828,
+          "dur": 0.1844,
+          "w": "元"
+        },
+        {
+          "t": 7.1541,
+          "dur": 0.1537,
+          "w": "價"
+        },
+        {
+          "t": 7.3078,
+          "dur": 0.1537,
+          "w": "差"
+        },
+        {
+          "t": 7.4615,
+          "dur": 0.082,
+          "w": "就"
+        },
+        {
+          "t": 7.5947,
+          "dur": 0.1434,
+          "w": "擴"
+        },
+        {
+          "t": 7.7381,
+          "dur": 0.1434,
+          "w": "大"
+        },
+        {
+          "t": 7.8815,
+          "dur": 0.1127,
+          "w": "到"
+        },
+        {
+          "t": 8.0045,
+          "dur": 0.1435,
+          "w": "十"
+        },
+        {
+          "t": 8.1787,
+          "dur": 0.2562,
+          "w": "元"
+        }
+      ],
+      "start": 22.8,
+      "dur": 9.166666666666666,
+      "local": 0.1,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "explain",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+        "speaker": "cat",
+        "framing": "solo",
+        "crop": [
+          0.245,
+          0,
+          0.455,
+          0.875
+        ]
+      },
+      "speech_dur": 8.76,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    },
+    {
+      "id": "s9",
+      "speaker": "dog",
+      "text": "所以下單前，一定要把買進價、賣出價和手續費都看清楚。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0,
+          "w": "所"
+        },
+        {
+          "t": 0.08,
+          "dur": 0.15,
+          "w": "以"
+        },
+        {
+          "t": 0.23,
+          "dur": 0.18,
+          "w": "下"
+        },
+        {
+          "t": 0.41,
+          "dur": 0.1,
+          "w": "單"
+        },
+        {
+          "t": 0.51,
+          "dur": 0.22,
+          "w": "前"
+        },
+        {
+          "t": 1.11,
+          "dur": 0.06,
+          "w": "一"
+        },
+        {
+          "t": 1.17,
+          "dur": 0.06,
+          "w": "定"
+        },
+        {
+          "t": 1.23,
+          "dur": 0.06,
+          "w": "要"
+        },
+        {
+          "t": 1.29,
+          "dur": 0.14,
+          "w": "把"
+        },
+        {
+          "t": 1.43,
+          "dur": 0.16,
+          "w": "買"
+        },
+        {
+          "t": 1.59,
+          "dur": 0.1,
+          "w": "進"
+        },
+        {
+          "t": 1.69,
+          "dur": 0.2,
+          "w": "價"
+        },
+        {
+          "t": 2.21,
+          "dur": 0.14,
+          "w": "賣"
+        },
+        {
+          "t": 2.35,
+          "dur": 0.12,
+          "w": "出"
+        },
+        {
+          "t": 2.47,
+          "dur": 0.14,
+          "w": "價"
+        },
+        {
+          "t": 2.61,
+          "dur": 0.14,
+          "w": "和"
+        },
+        {
+          "t": 2.75,
+          "dur": 0.16,
+          "w": "手"
+        },
+        {
+          "t": 2.91,
+          "dur": 0.14,
+          "w": "續"
+        },
+        {
+          "t": 3.05,
+          "dur": 0.14,
+          "w": "費"
+        },
+        {
+          "t": 3.19,
+          "dur": 0.12,
+          "w": "都"
+        },
+        {
+          "t": 3.31,
+          "dur": 0.1,
+          "w": "看"
+        },
+        {
+          "t": 3.41,
+          "dur": 0.1,
+          "w": "清"
+        },
+        {
+          "t": 3.51,
+          "dur": 0.1,
+          "w": "楚"
+        }
+      ],
+      "start": 31.966667,
+      "dur": 4.266666666666667,
+      "local": 0.1,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "serious_warning",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4",
+        "speaker": "dog",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "speech_dur": 3.98,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "faster-whisper forced mapping"
+    },
+    {
+      "id": "s10",
+      "speaker": "cat",
+      "text": "想看懂更多幣圈交易細節，歡迎訂閱幣圈報報。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0749,
+          "w": "想"
+        },
+        {
+          "t": 0.2062,
+          "dur": 0.1434,
+          "w": "看"
+        },
+        {
+          "t": 0.3496,
+          "dur": 0.1434,
+          "w": "懂"
+        },
+        {
+          "t": 0.5647,
+          "dur": 0.082,
+          "w": "更"
+        },
+        {
+          "t": 0.6877,
+          "dur": 0.1127,
+          "w": "多"
+        },
+        {
+          "t": 0.8107,
+          "dur": 0.123,
+          "w": "幣"
+        },
+        {
+          "t": 0.9336,
+          "dur": 0.123,
+          "w": "圈"
+        },
+        {
+          "t": 1.1078,
+          "dur": 0.0922,
+          "w": "交"
+        },
+        {
+          "t": 1.2,
+          "dur": 0.0922,
+          "w": "易"
+        },
+        {
+          "t": 1.3332,
+          "dur": 0.2254,
+          "w": "細"
+        },
+        {
+          "t": 1.5586,
+          "dur": 0.2254,
+          "w": "節"
+        },
+        {
+          "t": 2.0299,
+          "dur": 0.1127,
+          "w": "歡"
+        },
+        {
+          "t": 2.1426,
+          "dur": 0.1127,
+          "w": "迎"
+        },
+        {
+          "t": 2.3168,
+          "dur": 0.123,
+          "w": "訂"
+        },
+        {
+          "t": 2.4397,
+          "dur": 0.123,
+          "w": "閱"
+        },
+        {
+          "t": 2.5832,
+          "dur": 0.0717,
+          "w": "幣"
+        },
+        {
+          "t": 2.6857,
+          "dur": 0.1537,
+          "w": "圈"
+        },
+        {
+          "t": 2.8701,
+          "dur": 0.1332,
+          "w": "報"
+        },
+        {
+          "t": 3.0135,
+          "dur": 0.2357,
+          "w": "報"
+        }
+      ],
+      "start": 36.233334,
+      "dur": 4.266666666666667,
+      "local": 0.1,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "warm",
+      "host": {
+        "clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
+        "speaker": "cat",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "speech_dur": 3.5,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary"
+    }
+  ],
+  "host_audits": {
+    "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4": {
+      "sha256": "bbd8d09a55937fd78918d1c29ad16114d21ad8d6f383b81d7d9f688bd60eb763",
+      "speaker": "dog",
+      "framing": "dual",
+      "emotions": [
+        "question"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪開口提問並比手勢，以太喵安靜聆聽",
+      "listener": "cat",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4": {
+      "sha256": "a415a62b7ce5f0c109ab880c97db9020cb56cbddd7c4931a456bb178ad63904d",
+      "speaker": "cat",
+      "framing": "solo",
+      "emotions": [
+        "explain"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵平靜開口解釋，手勢自然"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4": {
+      "sha256": "93b2b8fff5f4dbce84e3d639d32a27037565fee8e55d64552a4fc56ca9acbd4c",
+      "speaker": "cat",
+      "framing": "dual",
+      "emotions": [
+        "explain"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵開口解釋，比特汪閉嘴聆聽",
+      "listener": "dog",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4": {
+      "sha256": "4488ff7f24d72e3cace5d1c893d4ccd10ed20496d8741465aecb5bf8ef4ad0e4",
+      "speaker": "dog",
+      "framing": "solo",
+      "emotions": [
+        "question"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪開口追問，攤手表示疑惑"
+    },
+    "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4": {
+      "sha256": "eb6334c551f432df74119b91e7b06ad6bde57396e69fa0c72c557cb94b8f2f97",
+      "speaker": "cat",
+      "framing": "solo",
+      "emotions": [
+        "emphasize"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵開口強調，並以手勢指向前方"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4": {
+      "sha256": "ad945e77b98aa9c01310a1d714aa9198b0e55cb3ce93bae52f6314e1f7bd132e",
+      "speaker": "dog",
+      "framing": "dual",
+      "emotions": [
+        "joke"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪開心打趣，以太喵平靜聆聽",
+      "listener": "cat",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4": {
+      "sha256": "01636498dba395cb649c65882df27c64e2be08ff57045ea9b6766bc9755a4cf6",
+      "speaker": "cat",
+      "framing": "dual",
+      "emotions": [
+        "tease"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵開口吐槽，比特汪聽她說話",
+      "listener": "dog",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4": {
+      "sha256": "1f559b92773fc479b436ea4065535e507a8ad3647df74bf85877201967ae81a7",
+      "speaker": "dog",
+      "framing": "dual",
+      "emotions": [
+        "serious_warning"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪皺眉嚴肅提醒，沒有揮手；以太喵安靜聆聽",
+      "listener": "cat",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4": {
+      "sha256": "6e74d6db89af2eec8a83fb127f999c030c47f10ea97ae2070ded8dc47d03a3ec",
+      "speaker": "cat",
+      "framing": "dual",
+      "emotions": [
+        "warm"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵親切微笑說話，比特汪點頭聆聽",
+      "listener": "dog",
+      "listener_state": "calm_listening"
+    }
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "line": "s1",
+      "start": 0.0,
+      "dur": 2.8,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_45708_investor_checking_stock_prices_on_a_tablet_screen.webm",
+        "source": "https://mixkit.co/free-stock-video/investor-checking-stock-prices-on-a-tablet-screen-45708/",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "trading",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "剛買就賣",
+          "x": 100,
+          "y": 100,
+          "size": 100,
+          "color": "white",
+          "at": 0
+        },
+        {
+          "kind": "text",
+          "text": "錢為什麼變少？",
+          "x": 100,
+          "y": 235,
+          "size": 112,
+          "color": "yellow",
+          "at": 1.3929,
+          "cue": "為什麼",
+          "occurrence": 0,
+          "underline": true
+        }
+      ],
+      "host_side": "right",
+      "transition": "cut",
+      "shade_box": [
+        98,
+        126,
+        885,
+        392
+      ]
+    },
+    {
+      "id": "s2",
+      "line": "s2",
+      "start": 2.8,
+      "dur": 3.7,
+      "layout": "split",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_4452_tokyos_busy_outdoor_market.webm",
+        "source": "https://mixkit.co/free-stock-video/tokyos-busy-outdoor-market-4452/",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "market",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "買進價",
+          "x": 1860,
+          "y": 100,
+          "size": 100,
+          "color": "yellow",
+          "at": 1.2792,
+          "cue": "買進價",
+          "occurrence": 0,
+          "anchor": "ra"
+        },
+        {
+          "kind": "text",
+          "text": "你要付出的價格",
+          "x": 1860,
+          "y": 230,
+          "size": 58,
+          "color": "white",
+          "at": 1.2792,
+          "cue": "買進價",
+          "occurrence": 0,
+          "anchor": "ra"
+        },
+        {
+          "kind": "text",
+          "text": "賣出價",
+          "x": 480,
+          "y": 100,
+          "size": 100,
+          "color": "cyan",
+          "at": 1.9658,
+          "cue": "賣出價",
+          "occurrence": 0,
+          "anchor": "ma"
+        },
+        {
+          "kind": "text",
+          "text": "你能拿回的價格",
+          "x": 480,
+          "y": 230,
+          "size": 58,
+          "color": "white",
+          "at": 1.9658,
+          "cue": "賣出價",
+          "occurrence": 0,
+          "anchor": "ma"
+        }
+      ],
+      "transition": "wipe",
+      "media2": {
+        "path": "assets/evolution_c14/mixkit_33476_woman_buying_tomatoes_in_the_market.webm",
+        "source": "https://mixkit.co/free-stock-video/woman-buying-tomatoes-in-the-market-33476/",
+        "offset": 2,
+        "focus": 0.18,
+        "credit": "示意實拍：Mixkit"
+      },
+      "shade_box": [
+        273,
+        126,
+        1864,
+        308
+      ]
+    },
+    {
+      "id": "s3",
+      "line": "s3",
+      "start": 6.5,
+      "dur": 4.1,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_24354_woman_counting_dollars.webm",
+        "source": "https://mixkit.co/free-stock-video/woman-counting-dollars-24354/",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "cash",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "買進",
+          "x": 100,
+          "y": 90,
+          "size": 64,
+          "color": "white",
+          "at": 0
+        },
+        {
+          "kind": "text",
+          "text": "102 元",
+          "x": 430,
+          "y": 72,
+          "size": 108,
+          "color": "yellow",
+          "at": 0.7465,
+          "cue": "一百零二元",
+          "occurrence": 0
+        },
+        {
+          "kind": "text",
+          "text": "立刻賣出",
+          "x": 100,
+          "y": 235,
+          "size": 64,
+          "color": "white",
+          "at": 2.058,
+          "cue": "立刻",
+          "occurrence": 0
+        },
+        {
+          "kind": "text",
+          "text": "100 元",
+          "x": 430,
+          "y": 217,
+          "size": 108,
+          "color": "cyan",
+          "at": 3.0928,
+          "cue": "一百元",
+          "occurrence": 0
+        }
+      ],
+      "transition": "cut",
+      "host_side": "right",
+      "source": {
+        "who": "教學假設（同一枚幣）",
+        "period": "同一時間買賣",
+        "unit": "元／枚"
+      },
+      "source_pos": [
+        100,
+        380
+      ],
+      "shade_box": [
+        97,
+        106,
+        775,
+        419
+      ]
+    },
+    {
+      "id": "s4",
+      "line": "s4",
+      "start": 10.6,
+      "dur": 2.6,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_47014_falling_coins_over_a_calculator.webm",
+        "source": "https://mixkit.co/free-stock-video/falling-coins-over-a-calculator-47014/",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "calculation",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "102 元 − 100 元",
+          "x": 100,
+          "y": 120,
+          "size": 88,
+          "color": "white",
+          "at": 0
+        },
+        {
+          "kind": "text",
+          "text": "相差 2 元",
+          "x": 100,
+          "y": 260,
+          "size": 128,
+          "color": "yellow",
+          "at": 0.65,
+          "cue": "兩元",
+          "occurrence": 0,
+          "underline": true
+        }
+      ],
+      "transition": "cut",
+      "host_box": [
+        1306,
+        500,
+        1866,
+        936
+      ],
+      "source": {
+        "who": "教學假設（同一枚幣）",
+        "period": "同一時間買賣",
+        "unit": "元／枚"
+      },
+      "source_pos": [
+        100,
+        455
+      ],
+      "shade_box": [
+        97,
+        150,
+        775,
+        494
+      ]
+    },
+    {
+      "id": "s5",
+      "line": "s5",
+      "start": 13.2,
+      "dur": 3.9,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_18264_man_transaction_card.webm",
+        "source": "https://assets.mixkit.co/videos/18264/18264-720.mp4",
+        "offset": 0.5,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "payment",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "買賣價差",
+          "x": 650,
+          "y": 100,
+          "size": 120,
+          "color": "yellow",
+          "at": 0.3776,
+          "cue": "買賣價差",
+          "occurrence": 0,
+          "underline": true
+        },
+        {
+          "kind": "text",
+          "text": "交易手續費另外算",
+          "x": 650,
+          "y": 290,
+          "size": 82,
+          "color": "white",
+          "at": 1.5866,
+          "cue": "交易手續費",
+          "occurrence": 0
+        }
+      ],
+      "transition": "wipe",
+      "shade_box": [
+        649,
+        132,
+        1307,
+        399
+      ]
+    },
+    {
+      "id": "s6",
+      "line": "s6",
+      "start": 17.1,
+      "dur": 2.6,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/commons_beach_drone.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach_filmed_with_a_drone.webm",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "實拍：Nicolas de Camaret／Wikimedia Commons／CC BY 2.0"
+      },
+      "category": "beach",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "把幣拿出來曬太陽？",
+          "x": 960,
+          "y": 150,
+          "size": 100,
+          "color": "yellow",
+          "at": 0,
+          "anchor": "ma"
+        }
+      ],
+      "transition": "dissolve",
+      "host_side": "center",
+      "shade_box": [
+        508,
+        174,
+        1390,
+        281
+      ]
+    },
+    {
+      "id": "s7",
+      "line": "s7",
+      "start": 19.7,
+      "dur": 3.1,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/commons_aerial_sea_waves.webm",
+        "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "實拍：Nature video, HD - 4K／Wikimedia Commons／CC BY 3.0"
+      },
+      "category": "aerial_ocean",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "曬完太陽",
+          "x": 960,
+          "y": 120,
+          "size": 84,
+          "color": "white",
+          "at": 0,
+          "anchor": "ma"
+        },
+        {
+          "kind": "text",
+          "text": "價差還是照收",
+          "x": 960,
+          "y": 240,
+          "size": 108,
+          "color": "cyan",
+          "at": 1.1056,
+          "cue": "價差",
+          "occurrence": 0,
+          "anchor": "ma"
+        }
+      ],
+      "transition": "cut",
+      "host_side": "center",
+      "shade_box": [
+        633,
+        141,
+        1286,
+        381
+      ]
+    },
+    {
+      "id": "s8a",
+      "line": "s8",
+      "start": 22.8,
+      "dur": 3.466667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/commons_twse_investors.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Taiwan_Stock_Exchange_Investors_Reference_Room_in_3rd_Floor,_Taipei_101_20160422.jpg",
+        "offset": 0,
+        "focus": 0.5,
+        "credit": "照片：玄史生／Wikimedia Commons／CC0"
+      },
+      "category": "empty_room",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "買賣的人比較少",
+          "x": 650,
+          "y": 130,
+          "size": 88,
+          "color": "white",
+          "at": 0
+        },
+        {
+          "kind": "text",
+          "text": "價差往往變大",
+          "x": 650,
+          "y": 270,
+          "size": 112,
+          "color": "yellow",
+          "at": 1.6484,
+          "cue": "價差",
+          "occurrence": 0,
+          "underline": true
+        }
+      ],
+      "transition": "dissolve",
+      "shade_box": [
+        647,
+        153,
+        1323,
+        427
+      ]
+    },
+    {
+      "id": "s8b",
+      "line": "s8",
+      "start": 26.266667,
+      "dur": 2.866667,
+      "layout": "full",
+      "media": {
+        "path": "assets/scene_library/videos/phone_trading_btc.mp4",
+        "source": "https://www.pexels.com/video/person-using-smartphone-7580281/",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "實拍：Tima Miroshnichenko／Pexels"
+      },
+      "category": "trading",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "買進價 110 元",
+          "x": 650,
+          "y": 110,
+          "size": 104,
+          "color": "yellow",
+          "at": 1.144,
+          "cue": "一百一十元",
+          "occurrence": 0
+        },
+        {
+          "kind": "text",
+          "text": "假設交易變得冷清",
+          "x": 650,
+          "y": 110,
+          "size": 88,
+          "color": "white",
+          "at": 0,
+          "until": 1.144
+        }
+      ],
+      "transition": "cut",
+      "source": {
+        "who": "教學假設（同一枚幣）",
+        "period": "同一時間買賣",
+        "unit": "元／枚"
+      },
+      "source_pos": [
+        650,
+        270
+      ],
+      "shade_box": [
+        647,
+        133,
+        1356,
+        309
+      ]
+    },
+    {
+      "id": "s8c",
+      "line": "s8",
+      "start": 29.133333,
+      "dur": 2.833333,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/commons_twse_market_data.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
+        "offset": 0,
+        "focus": 0.5,
+        "credit": "照片：​中華民國總統府／Wikimedia Commons／CC BY 2.0"
+      },
+      "category": "exchange_photo",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "買進價 110 元",
+          "x": 650,
+          "y": 110,
+          "size": 104,
+          "color": "yellow",
+          "at": 0,
+          "until": 0.0806
+        },
+        {
+          "kind": "price_gap",
+          "x": 650,
+          "y": 120,
+          "width": 1100,
+          "buy": 110,
+          "sell": 100,
+          "at": 0.0806,
+          "cue": "一百元"
+        },
+        {
+          "kind": "text",
+          "text": "價差擴大",
+          "x": 650,
+          "y": 360,
+          "size": 88,
+          "color": "white",
+          "at": 0.9208,
+          "cue": "價差",
+          "occurrence": 1,
+          "until": 1.7712
+        },
+        {
+          "kind": "text",
+          "text": "價差 10 元",
+          "x": 650,
+          "y": 350,
+          "size": 128,
+          "color": "red",
+          "at": 1.7712,
+          "cue": "十元",
+          "occurrence": 1,
+          "underline": true
+        }
+      ],
+      "transition": "cut",
+      "source": {
+        "who": "教學假設（同一枚幣）",
+        "period": "同一時間買賣",
+        "unit": "元／枚"
+      },
+      "source_pos": [
+        650,
+        550
+      ],
+      "shade_box": [
+        647,
+        127,
+        1742,
+        589
+      ]
+    },
+    {
+      "id": "s9",
+      "line": "s9",
+      "start": 31.966667,
+      "dur": 4.266667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_31969_fruits_with_price_tags_in_the_supermarket_trays.webm",
+        "source": "https://mixkit.co/free-stock-video/fruits-with-price-tags-in-the-supermarket-trays-31969/",
+        "offset": 2,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "supermarket",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "下單前看清楚",
+          "x": 100,
+          "y": 100,
+          "size": 100,
+          "color": "yellow",
+          "at": 0,
+          "underline": true
+        },
+        {
+          "kind": "checklist",
+          "x": 110,
+          "y": 300,
+          "items": [
+            {
+              "text": "買進價",
+              "at": 1.53,
+              "cue": "買進價"
+            },
+            {
+              "text": "賣出價",
+              "at": 2.31,
+              "cue": "賣出價"
+            },
+            {
+              "text": "交易手續費",
+              "at": 2.85,
+              "cue": "手續費"
+            }
+          ],
+          "size": 76,
+          "step": 140
+        }
+      ],
+      "transition": "cut",
+      "host_side": "right",
+      "shade_box": [
+        100,
+        126,
+        702,
+        681
+      ]
+    },
+    {
+      "id": "s10",
+      "line": "s10",
+      "start": 36.233334,
+      "dur": 4.266667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c14/mixkit_30954_the_inside_of_a_tokyo_shopping_center_time_lapse.webm",
+        "source": "https://mixkit.co/free-stock-video/the-inside-of-a-tokyo-shopping-center-time-lapse-30954/",
+        "offset": 1,
+        "focus": 0.5,
+        "credit": "示意實拍：Mixkit"
+      },
+      "category": "shopping_center",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "看懂每一次交易",
+          "x": 960,
+          "y": 110,
+          "size": 88,
+          "color": "white",
+          "at": 0,
+          "anchor": "ma"
+        },
+        {
+          "kind": "text",
+          "text": "訂閱幣圈報報",
+          "x": 960,
+          "y": 235,
+          "size": 112,
+          "color": "cyan",
+          "at": 2.1299,
+          "cue": "歡迎",
+          "occurrence": 0,
+          "anchor": "ma",
+          "underline": true
+        }
+      ],
+      "transition": "dissolve",
+      "host_side": "center",
+      "shade_box": [
+        624,
+        133,
+        1299,
+        392
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "text": "剛買的幣馬上賣掉，為什麼錢就變少了？",
+      "start": 0.18,
+      "end": 2.9,
+      "speaker": "dog",
+      "line": "s1",
+      "chars": [
+        [
+          0.18,
+          0.2471
+        ],
+        [
+          0.2471,
+          0.3565
+        ],
+        [
+          0.3565,
+          0.4659
+        ],
+        [
+          0.4658,
+          0.5387
+        ],
+        [
+          0.5387,
+          0.6429
+        ],
+        [
+          0.6429,
+          0.7471
+        ],
+        [
+          0.7471,
+          1.0231
+        ],
+        [
+          1.0231,
+          1.2991
+        ],
+        [
+          1.2991,
+          1.2991
+        ],
+        [
+          1.3929,
+          1.4901
+        ],
+        [
+          1.4901,
+          1.5873
+        ],
+        [
+          1.5874,
+          1.6846
+        ],
+        [
+          1.6846,
+          1.9034
+        ],
+        [
+          1.9033,
+          1.9971
+        ],
+        [
+          1.9971,
+          2.1013
+        ],
+        [
+          2.1013,
+          2.2471
+        ],
+        [
+          2.2471,
+          2.41
+        ],
+        [
+          2.41,
+          2.41
+        ]
+      ]
+    },
+    {
+      "text": "因為同一時間，買進價和賣出價本來就不同。",
+      "start": 2.98,
+      "end": 6.6,
+      "speaker": "cat",
+      "line": "s2",
+      "chars": [
+        [
+          2.98,
+          3.0188
+        ],
+        [
+          3.0188,
+          3.1366
+        ],
+        [
+          3.1571,
+          3.2903
+        ],
+        [
+          3.2903,
+          3.4235
+        ],
+        [
+          3.444,
+          3.6489
+        ],
+        [
+          3.6489,
+          3.8538
+        ],
+        [
+          3.8538,
+          3.8538
+        ],
+        [
+          4.0792,
+          4.2022
+        ],
+        [
+          4.2022,
+          4.3252
+        ],
+        [
+          4.4174,
+          4.6018
+        ],
+        [
+          4.6223,
+          4.7658
+        ],
+        [
+          4.7658,
+          4.8888
+        ],
+        [
+          4.9194,
+          5.0526
+        ],
+        [
+          5.0936,
+          5.2268
+        ],
+        [
+          5.2473,
+          5.3805
+        ],
+        [
+          5.3805,
+          5.5137
+        ],
+        [
+          5.5547,
+          5.6469
+        ],
+        [
+          5.6571,
+          5.8415
+        ],
+        [
+          5.8415,
+          6.0259
+        ],
+        [
+          6.0259,
+          6.0259
+        ]
+      ]
+    },
+    {
+      "text": "假設你花一百零二元買進，",
+      "start": 6.68,
+      "end": 8.558,
+      "speaker": "cat",
+      "line": "s3",
+      "chars": [
+        [
+          6.68,
+          6.77
+        ],
+        [
+          6.77,
+          6.939
+        ],
+        [
+          6.9391,
+          7.0416
+        ],
+        [
+          7.0723,
+          7.2465
+        ],
+        [
+          7.2465,
+          7.3694
+        ],
+        [
+          7.3694,
+          7.4923
+        ],
+        [
+          7.4924,
+          7.6153
+        ],
+        [
+          7.6153,
+          7.7382
+        ],
+        [
+          7.769,
+          7.8817
+        ],
+        [
+          7.892,
+          8.0867
+        ],
+        [
+          8.0866,
+          8.2813
+        ],
+        [
+          8.2813,
+          8.2813
+        ]
+      ]
+    },
+    {
+      "text": "立刻賣出只拿回一百元。",
+      "start": 8.558,
+      "end": 10.7,
+      "speaker": "cat",
+      "line": "s3",
+      "chars": [
+        [
+          8.558,
+          8.6912
+        ],
+        [
+          8.6911,
+          8.8243
+        ],
+        [
+          8.8243,
+          8.9729
+        ],
+        [
+          8.9729,
+          9.1215
+        ],
+        [
+          9.1727,
+          9.2547
+        ],
+        [
+          9.2854,
+          9.4289
+        ],
+        [
+          9.4391,
+          9.5723
+        ],
+        [
+          9.5928,
+          9.7636
+        ],
+        [
+          9.7636,
+          9.9344
+        ],
+        [
+          9.9343,
+          10.1051
+        ],
+        [
+          10.1051,
+          10.1051
+        ]
+      ]
+    },
+    {
+      "text": "中間差了兩元，這筆錢算是什麼？",
+      "start": 10.78,
+      "end": 13.3,
+      "speaker": "dog",
+      "line": "s4",
+      "chars": [
+        [
+          10.78,
+          10.87
+        ],
+        [
+          10.87,
+          11.03
+        ],
+        [
+          11.03,
+          11.19
+        ],
+        [
+          11.19,
+          11.25
+        ],
+        [
+          11.25,
+          11.39
+        ],
+        [
+          11.39,
+          11.59
+        ],
+        [
+          11.59,
+          11.59
+        ],
+        [
+          11.95,
+          12.07
+        ],
+        [
+          12.07,
+          12.17
+        ],
+        [
+          12.17,
+          12.31
+        ],
+        [
+          12.31,
+          12.43
+        ],
+        [
+          12.43,
+          12.5167
+        ],
+        [
+          12.5167,
+          12.6034
+        ],
+        [
+          12.6033,
+          12.69
+        ],
+        [
+          12.69,
+          12.69
+        ]
+      ]
+    },
+    {
+      "text": "這叫買賣價差，",
+      "start": 13.38,
+      "end": 14.4792,
+      "speaker": "cat",
+      "line": "s5",
+      "chars": [
+        [
+          13.38,
+          13.4445
+        ],
+        [
+          13.4547,
+          13.5776
+        ],
+        [
+          13.5776,
+          13.7005
+        ],
+        [
+          13.7006,
+          13.8235
+        ],
+        [
+          13.8645,
+          14.095
+        ],
+        [
+          14.095,
+          14.3255
+        ],
+        [
+          14.3255,
+          14.3255
+        ]
+      ]
+    },
+    {
+      "text": "而且交易手續費還要另外計算。",
+      "start": 14.4792,
+      "end": 17.2,
+      "speaker": "cat",
+      "line": "s5",
+      "chars": [
+        [
+          14.4792,
+          14.6175
+        ],
+        [
+          14.6176,
+          14.7559
+        ],
+        [
+          14.7866,
+          14.8891
+        ],
+        [
+          14.8891,
+          14.9916
+        ],
+        [
+          15.0223,
+          15.2033
+        ],
+        [
+          15.2033,
+          15.3843
+        ],
+        [
+          15.3843,
+          15.5653
+        ],
+        [
+          15.637,
+          15.7805
+        ],
+        [
+          15.7908,
+          15.9035
+        ],
+        [
+          15.9137,
+          16.0828
+        ],
+        [
+          16.0828,
+          16.2519
+        ],
+        [
+          16.2518,
+          16.4209
+        ],
+        [
+          16.4209,
+          16.59
+        ],
+        [
+          16.59,
+          16.59
+        ]
+      ]
+    },
+    {
+      "text": "我只是把幣拿出來曬個太陽耶。",
+      "start": 17.28,
+      "end": 19.8,
+      "speaker": "dog",
+      "line": "s6",
+      "chars": [
+        [
+          17.28,
+          17.3375
+        ],
+        [
+          17.3375,
+          17.4781
+        ],
+        [
+          17.4781,
+          17.6187
+        ],
+        [
+          17.6187,
+          17.7541
+        ],
+        [
+          17.7542,
+          17.8375
+        ],
+        [
+          17.8375,
+          17.9868
+        ],
+        [
+          17.9868,
+          18.1361
+        ],
+        [
+          18.1361,
+          18.2854
+        ],
+        [
+          18.2854,
+          18.4208
+        ],
+        [
+          18.4208,
+          18.4833
+        ],
+        [
+          18.4833,
+          18.6083
+        ],
+        [
+          18.6083,
+          18.7333
+        ],
+        [
+          18.7333,
+          18.95
+        ],
+        [
+          18.95,
+          18.95
+        ]
+      ]
+    },
+    {
+      "text": "曬完太陽，價差還是照收喔。",
+      "start": 19.88,
+      "end": 22.9,
+      "speaker": "cat",
+      "line": "s7",
+      "chars": [
+        [
+          19.88,
+          19.9859
+        ],
+        [
+          20.0064,
+          20.1191
+        ],
+        [
+          20.1498,
+          20.3547
+        ],
+        [
+          20.3547,
+          20.5596
+        ],
+        [
+          20.5596,
+          20.5596
+        ],
+        [
+          20.8056,
+          20.9798
+        ],
+        [
+          20.9798,
+          21.154
+        ],
+        [
+          21.1847,
+          21.3179
+        ],
+        [
+          21.3179,
+          21.4511
+        ],
+        [
+          21.4715,
+          21.6354
+        ],
+        [
+          21.6355,
+          21.7994
+        ],
+        [
+          21.8097,
+          22.0454
+        ],
+        [
+          22.0454,
+          22.0454
+        ]
+      ]
+    },
+    {
+      "text": "買賣的人比較少時，價差往往會變大。",
+      "start": 22.98,
+      "end": 26.2734,
+      "speaker": "cat",
+      "line": "s8",
+      "chars": [
+        [
+          22.98,
+          23.0344
+        ],
+        [
+          23.0344,
+          23.1778
+        ],
+        [
+          23.1779,
+          23.3213
+        ],
+        [
+          23.3213,
+          23.4545
+        ],
+        [
+          23.4955,
+          23.6185
+        ],
+        [
+          23.6185,
+          23.7415
+        ],
+        [
+          23.7516,
+          23.9924
+        ],
+        [
+          23.9924,
+          24.2332
+        ],
+        [
+          24.2332,
+          24.2332
+        ],
+        [
+          24.4484,
+          24.5918
+        ],
+        [
+          24.5918,
+          24.7352
+        ],
+        [
+          24.7558,
+          24.8736
+        ],
+        [
+          24.8736,
+          24.9914
+        ],
+        [
+          25.0119,
+          25.1349
+        ],
+        [
+          25.1553,
+          25.3602
+        ],
+        [
+          25.3602,
+          25.5651
+        ],
+        [
+          25.5651,
+          25.5651
+        ]
+      ]
+    },
+    {
+      "text": "假設買進價變成一百一十元，",
+      "start": 26.2734,
+      "end": 28.4762,
+      "speaker": "cat",
+      "line": "s8",
+      "chars": [
+        [
+          26.2734,
+          26.4373
+        ],
+        [
+          26.4373,
+          26.6012
+        ],
+        [
+          26.6012,
+          26.7242
+        ],
+        [
+          26.7242,
+          26.8472
+        ],
+        [
+          26.9291,
+          27.0828
+        ],
+        [
+          27.1238,
+          27.257
+        ],
+        [
+          27.2569,
+          27.3901
+        ],
+        [
+          27.4107,
+          27.5413
+        ],
+        [
+          27.5413,
+          27.6719
+        ],
+        [
+          27.6719,
+          27.8025
+        ],
+        [
+          27.8026,
+          27.9332
+        ],
+        [
+          27.9435,
+          28.2099
+        ],
+        [
+          28.2099,
+          28.2099
+        ]
+      ]
+    },
+    {
+      "text": "賣出價還是一百元，價差就擴大到十元。",
+      "start": 28.4762,
+      "end": 32.0667,
+      "speaker": "cat",
+      "line": "s8",
+      "chars": [
+        [
+          28.4762,
+          28.5992
+        ],
+        [
+          28.6197,
+          28.7427
+        ],
+        [
+          28.7938,
+          28.968
+        ],
+        [
+          28.9885,
+          29.1012
+        ],
+        [
+          29.1012,
+          29.2139
+        ],
+        [
+          29.2139,
+          29.3983
+        ],
+        [
+          29.3983,
+          29.5827
+        ],
+        [
+          29.5828,
+          29.7672
+        ],
+        [
+          29.7672,
+          29.7672
+        ],
+        [
+          30.0541,
+          30.2078
+        ],
+        [
+          30.2078,
+          30.3615
+        ],
+        [
+          30.3615,
+          30.4435
+        ],
+        [
+          30.4947,
+          30.6381
+        ],
+        [
+          30.6381,
+          30.7815
+        ],
+        [
+          30.7815,
+          30.8942
+        ],
+        [
+          30.9045,
+          31.048
+        ],
+        [
+          31.0787,
+          31.3349
+        ],
+        [
+          31.3349,
+          31.3349
+        ]
+      ]
+    },
+    {
+      "text": "所以下單前，",
+      "start": 32.1467,
+      "end": 33.1767,
+      "speaker": "dog",
+      "line": "s9",
+      "chars": [
+        [
+          32.1467,
+          32.1467
+        ],
+        [
+          32.1467,
+          32.2967
+        ],
+        [
+          32.2967,
+          32.4767
+        ],
+        [
+          32.4767,
+          32.5767
+        ],
+        [
+          32.5767,
+          32.7967
+        ],
+        [
+          32.7967,
+          32.7967
+        ]
+      ]
+    },
+    {
+      "text": "一定要把買進價、賣出價和手續費都看清楚。",
+      "start": 33.1767,
+      "end": 36.3333,
+      "speaker": "dog",
+      "line": "s9",
+      "chars": [
+        [
+          33.1767,
+          33.2367
+        ],
+        [
+          33.2367,
+          33.2967
+        ],
+        [
+          33.2967,
+          33.3567
+        ],
+        [
+          33.3567,
+          33.4967
+        ],
+        [
+          33.4967,
+          33.6567
+        ],
+        [
+          33.6567,
+          33.7567
+        ],
+        [
+          33.7567,
+          33.9567
+        ],
+        [
+          33.9567,
+          33.9567
+        ],
+        [
+          34.2767,
+          34.4167
+        ],
+        [
+          34.4167,
+          34.5367
+        ],
+        [
+          34.5367,
+          34.6767
+        ],
+        [
+          34.6767,
+          34.8167
+        ],
+        [
+          34.8167,
+          34.9767
+        ],
+        [
+          34.9767,
+          35.1167
+        ],
+        [
+          35.1167,
+          35.2567
+        ],
+        [
+          35.2567,
+          35.3767
+        ],
+        [
+          35.3767,
+          35.4767
+        ],
+        [
+          35.4767,
+          35.5767
+        ],
+        [
+          35.5767,
+          35.6767
+        ],
+        [
+          35.6767,
+          35.6767
+        ]
+      ]
+    },
+    {
+      "text": "想看懂更多幣圈交易細節，",
+      "start": 36.4133,
+      "end": 38.3632,
+      "speaker": "cat",
+      "line": "s10",
+      "chars": [
+        [
+          36.4133,
+          36.4882
+        ],
+        [
+          36.5395,
+          36.6829
+        ],
+        [
+          36.6829,
+          36.8263
+        ],
+        [
+          36.898,
+          36.98
+        ],
+        [
+          37.021,
+          37.1337
+        ],
+        [
+          37.144,
+          37.267
+        ],
+        [
+          37.2669,
+          37.3899
+        ],
+        [
+          37.4411,
+          37.5333
+        ],
+        [
+          37.5333,
+          37.6255
+        ],
+        [
+          37.6665,
+          37.8919
+        ],
+        [
+          37.8919,
+          38.1173
+        ],
+        [
+          38.1173,
+          38.1173
+        ]
+      ]
+    },
+    {
+      "text": "歡迎訂閱幣圈報報。",
+      "start": 38.3632,
+      "end": 40.6,
+      "speaker": "cat",
+      "line": "s10",
+      "chars": [
+        [
+          38.3632,
+          38.4759
+        ],
+        [
+          38.4759,
+          38.5886
+        ],
+        [
+          38.6501,
+          38.7731
+        ],
+        [
+          38.773,
+          38.896
+        ],
+        [
+          38.9165,
+          38.9882
+        ],
+        [
+          39.019,
+          39.1727
+        ],
+        [
+          39.2034,
+          39.3366
+        ],
+        [
+          39.3468,
+          39.5825
+        ],
+        [
+          39.5825,
+          39.5825
+        ]
+      ]
+    }
+  ],
+  "total_dur": 40.500001
+}
