@@ -1,541 +1,89 @@
 {
- "job_id": "advanced-lesson01-orderbook-v2",
- "items": [
-  {
-   "filename": "b01_cat.wav",
-   "beat_id": "b01",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "你按下「市價買入」的那一秒，成交價真的就是你畫面上看到的那個價格嗎？如果賣盤很薄，這一鍵可能一路往上吃好幾檔，讓你在不知不覺中買貴。"
-  },
-  {
-   "filename": "b02_dog.wav",
-   "beat_id": "b02",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "汪！還有一種更悶的狀況：有人設了止損，價格插針碰到觸發價，單子卻沒有成交。這不一定是系統故障，而是止損限價單和止損市價單，本來就是兩種不同的單。"
-  },
-  {
-   "filename": "b03_cat.wav",
-   "beat_id": "b03",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "歡迎來到《幣圈進階 10 堂課》第 1 堂，我是以太喵，旁邊這位是比特汪。今天我們一起把現貨下單看懂：委託簿、市價單與滑價、限價單與掛單吃單的手續費，還有止損單。"
-  },
-  {
-   "filename": "b04_dog.wav",
-   "beat_id": "b04",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "這堂課裡的價格和數量，全部都是教學示範假設，跟任何一天的實際行情都沒有關係。我們只看懂機制，不喊單，也不給投資建議。"
-  },
-  {
-   "filename": "b05_dog.wav",
-   "beat_id": "b05",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "先從委託簿開始，英文叫 Order Book。它不是已經成交的紀錄，而是還沒成交、正在排隊等對手的買單和賣單。"
-  },
-  {
-   "filename": "b06_cat.wav",
-   "beat_id": "b06",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "綠色通常是買盤，Bids，代表有人願意用這個價格買進。紅色通常是賣盤，Asks，也有人叫 Offers，代表有人願意用這個價格賣出。顏色是介面慣例，重點是方向不要看反。"
-  },
-  {
-   "filename": "b07_dog.wav",
-   "beat_id": "b07",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "我們用一組教學示範假設的比特幣兌 USDT 委託簿。最低的賣價，也就是最佳賣價，是 100,020 USDT；最高的買價，也就是最佳買價，是 99,980 USDT。"
-  },
-  {
-   "filename": "b08_cat.wav",
-   "beat_id": "b08",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "這兩個價格中間的差距，叫做買賣價差，Spread。在這組教學示範假設裡，價差是 40 USDT。價差越小，通常代表越容易用接近中間的價格成交。"
-  },
-  {
-   "filename": "b09_dog.wav",
-   "beat_id": "b09",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "深度，Depth，看的是每一檔價格後面，堆了多少等待成交的數量。把每一檔的數量往外累加，就會看到深度圖兩邊的階梯。"
-  },
-  {
-   "filename": "b56_cat.wav",
-   "beat_id": "b56",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "如果把買盤和賣盤的累積數量畫成圖，就是深度圖。左邊綠色是買盤累積，右邊紅色是賣盤累積，中間的空隙就是價差。兩邊越陡、越厚，代表要推動價格需要吃掉越多數量。"
-  },
-  {
-   "filename": "b10_cat.wav",
-   "beat_id": "b10",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "如果某一檔的數量特別厚，常被叫做流動性牆。它可以暫時擋住價格，但也可能被大單吃掉或被撤單，所以牆不是保證。"
-  },
-  {
-   "filename": "b51_cat.wav",
-   "beat_id": "b51",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "還有一點很重要：委託簿是一直在變動的。掛單的人可以隨時撤單，也可以重新掛價，所以你前一秒看到的深度，下一秒不一定還在。判讀的時候，要把它當成當下的排隊狀況，而不是固定不變的承諾。"
-  },
-  {
-   "filename": "b11_dog.wav",
-   "beat_id": "b11",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "所以看委託簿，不能只看最上面那個價格，要看你想買的數量，會不會一路穿過好幾檔。就像排隊買雞排，你看到的是第一個人的價格，不是整排人的價格。"
-  },
-  {
-   "filename": "b12_cat.wav",
-   "beat_id": "b12",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "比特汪，雞排至少每一份都差不多大。委託簿每一檔的數量，可是差很多的。"
-  },
-  {
-   "filename": "b13_dog.wav",
-   "beat_id": "b13",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "如果你也想把下單這件事看懂，歡迎訂閱幣圈報報，接下來我們就來看，一鍵市價買入到底發生了什麼事。"
-  },
-  {
-   "filename": "b14_cat.wav",
-   "beat_id": "b14",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "市價單，Market Order，意思是：我現在就要成交，價格交給市場上現有的對手單來決定。"
-  },
-  {
-   "filename": "b15_dog.wav",
-   "beat_id": "b15",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "它的好處是快。代價是，你沒有指定成交價。撮合引擎會從最佳對手價開始，一檔一檔往上吃，直到你的數量全部成交為止。"
-  },
-  {
-   "filename": "b16_cat.wav",
-   "beat_id": "b16",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "用同一組教學示範假設。最佳賣價 100,020 USDT，這一檔只有 0.12 顆比特幣。如果你市價買入 0.50 顆，這一檔根本不夠。"
-  },
-  {
-   "filename": "b17_dog.wav",
-   "beat_id": "b17",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "剩下的數量，會繼續吃掉 100,050 USDT 那一檔的 0.18 顆，再吃 100,080 USDT 那一檔的 0.20 顆。算下來，平均成交價大約是 100,054.8 USDT。"
-  },
-  {
-   "filename": "b18_cat.wav",
-   "beat_id": "b18",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "跟按下按鈕時看到的最佳賣價相比，平均每一顆多付了大約 34.8 USDT，0.50 顆合計多付大約 17.4 USDT。這個差距，就是滑價，Slippage。以上都是教學示範假設的計算。"
-  },
-  {
-   "filename": "b57_dog.wav",
-   "beat_id": "b57",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "還有一種成本常常被忽略，就是買賣價差本身。就算沒有吃穿好幾檔，市價買入也是從賣價成交；如果之後立刻市價賣出，就會從買價成交。在這組教學示範假設裡，一來一回光是跨過 40 USDT 的價差，每一顆比特幣就可能先少掉這段差距。"
-  },
-  {
-   "filename": "b58_cat.wav",
-   "beat_id": "b58",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "所以價差、深度和手續費要一起看。價差是進出場的門口成本，深度決定你會不會一路吃到更差的價格，手續費則是交易所另外收取的費用。"
-  },
-  {
-   "filename": "b19_dog.wav",
-   "beat_id": "b19",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "深度越薄，或是行情急漲急跌、委託簿上的單瞬間被撤走，滑價就可能越大。賣出也一樣，市價賣出會從最佳買價開始往下吃，深度薄的時候，你可能賣得比畫面價格更便宜。"
-  },
-  {
-   "filename": "b52_dog.wav",
-   "beat_id": "b52",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "另外，很多交易所在下市價單時，可以選擇用金額下單，例如用多少 USDT 買，或是用數量下單，例如買多少顆。不管哪一種，成交價都是由當下的對手單決定，所以送出前，最好先看一下預估成交和深度。"
-  },
-  {
-   "filename": "b20_cat.wav",
-   "beat_id": "b20",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "市價單有點像在夜市跟老闆說「隨便，幫我配」。配出來的不一定是你心裡那個價錢，而且通常不會比較便宜。"
-  },
-  {
-   "filename": "b21_dog.wav",
-   "beat_id": "b21",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "喵，我上次隨便點的是珍奶，這次隨便點的可是成交價，後者比較傷荷包。"
-  },
-  {
-   "filename": "b22_cat.wav",
-   "beat_id": "b22",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "限價單，Limit Order，是你自己指定價格。買入限價單，只會用你指定的價格，或是更低、對你更好的價格成交。"
-  },
-  {
-   "filename": "b23_dog.wav",
-   "beat_id": "b23",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "如果你掛的買價低於目前的最佳賣價，這張單不會立刻成交，而是排進買盤，等別人來賣給你。這種提供流動性、掛在簿上等的角色，叫做 Maker，也就是掛單方。"
-  },
-  {
-   "filename": "b59_cat.wav",
-   "beat_id": "b59",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "限價單的價格，也可以掛得比對手盤更好。例如在教學示範假設裡，你想買進，卻把買價掛在 99,950 USDT，而不是追到 100,020 USDT。成交之前，你付出的是等待，換來的是比較可以控制的價格。"
-  },
-  {
-   "filename": "b60_dog.wav",
-   "beat_id": "b60",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "但如果行情一直往上走，這張限價買單就可能一直等不到成交。這不是誰比較貴的問題，而是限價單本來就不保證成交。想要價格可控，就要接受可能等不到的情況。"
-  },
-  {
-   "filename": "b24_cat.wav",
-   "beat_id": "b24",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "但如果你的限價買價，一送出就高於或等於最佳賣價，它會立刻吃掉別人已經掛好的單。這種拿走流動性的成交，叫做 Taker，也就是吃單方。所以限價單不一定是 Maker，要看它有沒有立刻成交。"
-  },
-  {
-   "filename": "b53_dog.wav",
-   "beat_id": "b53",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "限價單還有一個好處：它可以部分成交。如果對手的數量不夠，成交的部分先完成，剩下的數量會繼續掛在簿上等。你可以在委託紀錄裡，看到已成交和未成交的數量。"
-  },
-  {
-   "filename": "b25_dog.wav",
-   "beat_id": "b25",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "很多交易所的手續費，掛單和吃單不一樣。我們用教學示範費率來看：Maker 大約 0.08% 到 0.10%，Taker 大約 0.10% 到 0.15%。這是教學示範費率，實際費率請依各交易所公告。"
-  },
-  {
-   "filename": "b26_cat.wav",
-   "beat_id": "b26",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "假設成交金額是 10,000 USDT，這也是教學示範假設。用示範費率計算，Maker 0.08% 的手續費是 8 USDT，Taker 0.10% 的手續費是 10 USDT，Taker 0.15% 則是 15 USDT。"
-  },
-  {
-   "filename": "b27_dog.wav",
-   "beat_id": "b27",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "單筆看起來只差幾個 USDT，但如果常常買進賣出、又分成很多次下單，這些差距就會慢慢累積成一筆看不見的成本。"
-  },
-  {
-   "filename": "b28_cat.wav",
-   "beat_id": "b28",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "還有一個容易忽略的陷阱：你以為自己在掛限價單，結果價格填得太靠近對手盤，單子一送出就變成吃單，手續費也跟著用 Taker 計算。"
-  },
-  {
-   "filename": "b29_dog.wav",
-   "beat_id": "b29",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "這時候可以用 Post-Only，只做 Maker。如果這張限價單送出時會立刻成交，交易所會直接取消它，而不是讓你變成吃單。"
-  },
-  {
-   "filename": "b30_cat.wav",
-   "beat_id": "b30",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "不過 Post-Only 保護的是你的掛單身分，不是保證成交。它適合你願意等、又不想誤付吃單費的時候；如果一定要馬上成交，就不適合打開它。"
-  },
-  {
-   "filename": "b31_dog.wav",
-   "beat_id": "b31",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "Post-Only 就像跟店員說「我只排隊，不插隊」。排不到就算了，但至少不會被收插隊費。"
-  },
-  {
-   "filename": "b32_cat.wav",
-   "beat_id": "b32",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "接下來是止損單。止損單會先設定一個觸發價，Trigger Price。在市場價格碰到這個條件之前，它通常不會進入委託簿。"
-  },
-  {
-   "filename": "b33_dog.wav",
-   "beat_id": "b33",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "觸發之後，分成兩種。止損市價單，Stop-Market，觸發後送出的是市價單，重點是盡量成交，但成交價可能滑掉。"
-  },
-  {
-   "filename": "b34_cat.wav",
-   "beat_id": "b34",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "止損限價單，Stop-Limit，觸發後送出的是限價單。所以你要同時設定兩個價格：觸發價，和觸發後要掛出的委託價，Limit Price。"
-  },
-  {
-   "filename": "b35_dog.wav",
-   "beat_id": "b35",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "用教學示範假設來看。賣出止損的觸發價設在 95,000 USDT，委託價設在 94,800 USDT。如果價格慢慢跌到 95,000，觸發之後，這張賣出限價單會掛在 94,800。"
-  },
-  {
-   "filename": "b36_cat.wav",
-   "beat_id": "b36",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "但如果遇到急跌插針，價格一下子穿過 94,800，直接掉到更低的位置，這張限價賣單就可能掛在 94,800，卻找不到願意用這個價格或更高價格買的人。"
-  },
-  {
-   "filename": "b37_dog.wav",
-   "beat_id": "b37",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "結果就是，條件已經觸發，單子卻沒有成交。你以為風險已經被擋住，手上的部位其實還在。"
-  },
-  {
-   "filename": "b61_dog.wav",
-   "beat_id": "b61",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "換句話說，止損限價單幫你守住了價格下限，卻不保證一定賣得掉；止損市價單幫你提高成交的機會，卻不保證成交在哪個價格。先想清楚自己比較在意哪一個，再決定要用哪一種。"
-  },
-  {
-   "filename": "b38_cat.wav",
-   "beat_id": "b38",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "止損市價單比較不容易卡在沒成交，但它會沿著買盤往下吃，急跌的時候，成交價可能明顯低於觸發價。兩種都有代價，沒有哪一種是完美的保險。"
-  },
-  {
-   "filename": "b54_cat.wav",
-   "beat_id": "b54",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "不同交易所對止損單的名稱和設定欄位可能不一樣，有的寫停損，有的寫止損限價、止損市價。下單前，先確認畫面上哪一格是觸發價、哪一格是委託價，不要把兩個價格填反。"
-  },
-  {
-   "filename": "b39_dog.wav",
-   "beat_id": "b39",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "止損限價單有點像跟計程車說「低於這個價我才上車」，結果車子已經開走了，你還站在原地舉著手。"
-  },
-  {
-   "filename": "b40_cat.wav",
-   "beat_id": "b40",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "那止損市價單呢？比較像不管多少錢都先上車，上車之後才發現，跳表跳得比想像中兇。對長期現貨來說，止損比較像事先想好的風險防線，提醒你什麼時候該重新檢查自己的判斷。"
-  },
-  {
-   "filename": "b41_cat.wav",
-   "beat_id": "b41",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "最後，把今天的內容整理成現貨下單的四個步驟。"
-  },
-  {
-   "filename": "b42_dog.wav",
-   "beat_id": "b42",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "第一步，先看深度與價差。最佳買賣價只是門口，真正決定成交品質的，是後面幾檔還有多少數量。"
-  },
-  {
-   "filename": "b43_cat.wav",
-   "beat_id": "b43",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "第二步，不急的時候，優先用限價單分批掛單。讓價格來找你，也比較有機會成為 Maker。"
-  },
-  {
-   "filename": "b44_dog.wav",
-   "beat_id": "b44",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "第三步，金額比較大的時候，拆成幾筆慢慢下，避免一張市價單一次吃穿好幾檔，把滑價放大。"
-  },
-  {
-   "filename": "b45_cat.wav",
-   "beat_id": "b45",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "第四步，先設好風險防線，不要在急漲急跌時追著按市價。如果使用止損，要分清楚觸發價和委託價，也要知道止損限價單可能觸發卻沒有成交。"
-  },
-  {
-   "filename": "b46_dog.wav",
-   "beat_id": "b46",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "再加一個小檢查：送出限價單之前，看一下它會不會立刻吃到對手盤。不想誤付吃單費，就可以考慮 Post-Only。"
-  },
-  {
-   "filename": "b55_dog.wav",
-   "beat_id": "b55",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "這四個步驟，其實都在做同一件事：把成交價的決定權，盡量留在自己手上。看得懂委託簿，你就知道自己是在排隊，還是在追價。"
-  },
-  {
-   "filename": "b47_cat.wav",
-   "beat_id": "b47",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "這些是操作觀念，不是買賣建議。價格、深度和手續費都會變，下單前，請以交易所當下的畫面和公告為準。"
-  },
-  {
-   "filename": "b48_dog.wav",
-   "beat_id": "b48",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "如果你覺得這堂課有幫你看懂委託簿，歡迎訂閱幣圈報報，也把這支影片分享給常常一鍵市價買入的朋友。"
-  },
-  {
-   "filename": "b49_cat.wav",
-   "beat_id": "b49",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "我是以太喵。"
-  },
-  {
-   "filename": "b50_dog.wav",
-   "beat_id": "b50",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "我是比特汪，我們下次見，汪！"
-  },
-  {
-   "filename": "sh01_cat.wav",
-   "beat_id": "sh01",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "按「市價買入」，其實一直在多付隱形學費？"
-  },
-  {
-   "filename": "sh02_dog.wav",
-   "beat_id": "sh02",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "市價單會從最佳賣價開始往上吃，深度薄就容易買貴。"
-  },
-  {
-   "filename": "sh03_cat.wav",
-   "beat_id": "sh03",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "教學示範假設裡，平均成交價比最佳賣價高了大約 34.8 USDT，這就是滑價。"
-  },
-  {
-   "filename": "sh04_dog.wav",
-   "beat_id": "sh04",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "限價單沒立刻成交，通常是掛單 Maker；直接吃掉對手單，就是吃單 Taker。"
-  },
-  {
-   "filename": "sh05_cat.wav",
-   "beat_id": "sh05",
-   "speaker": "meow",
-   "voice": "zh-TW-HsiaoChenNeural",
-   "rate": "+8%",
-   "text": "教學示範費率中，Maker 大約 0.08%，Taker 大約 0.10% 到 0.15%。"
-  },
-  {
-   "filename": "sh06_dog.wav",
-   "beat_id": "sh06",
-   "speaker": "woof",
-   "voice": "zh-TW-YunJheNeural",
-   "rate": "+8%",
-   "text": "完整說明在下方關聯影片，歡迎訂閱幣圈報報！"
-  }
- ]
+  "job_id": "evolution-20261228-08",
+  "items": [
+    {
+      "filename": "c13_s1_0_dog.wav",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "text": "幣價跌了一半，再漲一半，就能回本嗎？"
+    },
+    {
+      "filename": "c13_s2_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "假設一枚幣從一百元跌到五十元，跌幅是百分之五十。"
+    },
+    {
+      "filename": "c13_s3_0_dog.wav",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "text": "那再漲百分之五十，不就回來了？"
+    },
+    {
+      "filename": "c13_s4_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "五十元的一半只有二十五元，漲完才七十五元。"
+    },
+    {
+      "filename": "c13_s5_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "要從五十元回到一百元，得漲百分之百。"
+    },
+    {
+      "filename": "c13_s6_0_dog.wav",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "text": "下山搭電梯，上山爬樓梯喔？"
+    },
+    {
+      "filename": "c13_s6_1_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "這座山還沒裝手扶梯。"
+    },
+    {
+      "filename": "c13_s7_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "要是一百元跌到二十元，跌幅就是百分之八十。"
+    },
+    {
+      "filename": "c13_s8_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "二十元要變回一百元，得漲百分之四百。"
+    },
+    {
+      "filename": "c13_s9_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "所以買幣之前，先想清楚自己最多能承受多少損失。"
+    },
+    {
+      "filename": "c13_s10_0_dog.wav",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "text": "原來跌得越深，回本的路越陡！"
+    },
+    {
+      "filename": "c13_s11_0_cat.wav",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "text": "想把幣圈的數學弄懂，歡迎訂閱幣圈報報。"
+    }
+  ]
 }
