@@ -1,0 +1,423 @@
+{
+  "episode_id": "anti_scam_cash10k",
+  "series": "防詐騙宣導",
+  "title": "普發現金1萬元假簡訊來了！網址有「gov」照樣假？4紅旗看穿＋誤踩止血 SOP",
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "cold_open",
+      "speaker": "cat",
+      "emotion": "shocked",
+      "tts": "手機突然跳出一則簡訊：普發現金一萬元開放提前登記，網址裡寫著 gov，還警告逾期未領視同放棄。"
+    },
+    {
+      "id": "b02",
+      "chapter": "cold_open",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "汪！收到別慌張，先停下來、千萬別點！刑事局跟財政部已經發警示：網址有 gov 照樣可能是假的。這集四個段落，帶你看穿假網址，誤踩也教你立刻止血。"
+    },
+    {
+      "id": "b03",
+      "chapter": "intro_talk",
+      "speaker": "cat",
+      "emotion": "welcome",
+      "tts": "大家好，我是以太喵。"
+    },
+    {
+      "id": "b04",
+      "chapter": "intro_talk",
+      "speaker": "dog",
+      "emotion": "welcome",
+      "tts": "我是比特汪，歡迎回到防詐騙宣導。記住我們的核心原則：收到嚇人的訊息不用慌張，先停下來，用具體方法辨別真偽。"
+    },
+    {
+      "id": "b05",
+      "chapter": "intro_talk",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "立法院已通過一一六年度「AI 紅利 全民共享」普發一萬元預算先行動支，財政部在十二月二十三日也公布初步領取規劃。"
+    },
+    {
+      "id": "b06",
+      "chapter": "intro_talk",
+      "speaker": "dog",
+      "emotion": "analyze",
+      "tts": "但錢還沒開始發，詐團已經先動手。刑事局緊急提醒，假簡訊、假 LINE 和假信件正準備趁大家關心進度，騙取個資跟信用卡。"
+    },
+    {
+      "id": "b07",
+      "chapter": "intro_talk",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "先給你定心丸：官方規劃二零二七年一月二十日才開放預登記，一路領到八月三十一日，超過半年，絕不可能今天不點就過期。"
+    },
+    {
+      "id": "b08",
+      "chapter": "part1",
+      "speaker": "dog",
+      "emotion": "emphasize",
+      "tts": "第一段，快速辨識詐騙紅旗。收到任何普發一萬元訊息，先停下來，三十秒檢查這四個地方。"
+    },
+    {
+      "id": "b09",
+      "chapter": "part1",
+      "speaker": "cat",
+      "emotion": "serious",
+      "tts": "紅旗一，看管道。財政部與刑事局明確強調：政府發一萬元，絕不會主動發簡訊、LINE 或 Email 附連結催你領錢。"
+    },
+    {
+      "id": "b10",
+      "chapter": "part1",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "只要是陌生簡訊或群組傳來的「點這裡領一萬」，排版再像公文，百分之百都是詐騙，直接關掉。"
+    },
+    {
+      "id": "b11",
+      "chapter": "part1",
+      "speaker": "cat",
+      "emotion": "serious",
+      "tts": "紅旗二，看期限。詐團最愛用「提前登記」、「資格失效」、「今晚截止」製造恐慌，讓你來不及思考。"
+    },
+    {
+      "id": "b12",
+      "chapter": "part1",
+      "speaker": "dog",
+      "emotion": "explain",
+      "tts": "記住，普發一萬元一直開放領到二零二七年八月三十一日，整整七個多月，真正趕你立刻點連結的只有詐團。"
+    },
+    {
+      "id": "b13",
+      "chapter": "part1",
+      "speaker": "cat",
+      "emotion": "emphasize",
+      "tts": "紅旗三，看網址結尾。很多人看到網址裡有 gov 就以為是政府官網，這其實是最常見的陷阱。"
+    },
+    {
+      "id": "b14",
+      "chapter": "part1",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "財政部查獲過 10000-gov.com，事實查核也抓到 cdic-gov.com。它們把 gov 塞在前面，真正網域結尾卻是點 com。"
+    },
+    {
+      "id": "b15",
+      "chapter": "part1",
+      "speaker": "cat",
+      "emotion": "emphasize",
+      "tts": "把這條紅線背起來：台灣政府官網，結尾一定是 .gov.tw！看到 .com、.top、.xyz，只要不是 .gov.tw 結尾，一律是詐騙！"
+    },
+    {
+      "id": "b16",
+      "chapter": "part1",
+      "speaker": "dog",
+      "emotion": "serious",
+      "tts": "紅旗四，看它要你填什麼。政府發一萬元，絕不會跟你要信用卡卡號、背面三碼安全碼、網銀密碼或簡訊驗證碼。"
+    },
+    {
+      "id": "b17",
+      "chapter": "part1",
+      "speaker": "cat",
+      "emotion": "warning",
+      "tts": "想想看，政府是要匯錢給你，不是要刷你的卡！只要出現信用卡欄位或要你填 OTP 驗證碼，百分百就是要盜刷。"
+    },
+    {
+      "id": "b18",
+      "chapter": "part1",
+      "speaker": "dog",
+      "emotion": "welcome",
+      "tts": "這兩句紅線就能幫自己和長輩擋掉九成釣魚簡訊。覺得實用，記得順手訂閱幣圈報報，最新詐騙變種我們第一時間拆給你看。"
+    },
+    {
+      "id": "b19",
+      "chapter": "part2",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "第二段，我們用事實查核與刑事局公開的真實畫面，逐格拆解詐騙集團怎麼設局。"
+    },
+    {
+      "id": "b20",
+      "chapter": "part2",
+      "speaker": "dog",
+      "emotion": "analyze",
+      "tts": "看左邊 MyGoPen 公開的真實釣魚簡訊：寄件人是陌生號碼，寫著全民普發現金一萬元線上申請連結。"
+    },
+    {
+      "id": "b21",
+      "chapter": "part2",
+      "speaker": "cat",
+      "emotion": "serious",
+      "tts": "看下面藍色網址 cdic-gov.com/tw。詐團前面塞 gov、斜線後面塞 tw，讓你一眼誤認，但真正網域結尾是 .com！"
+    },
+    {
+      "id": "b22",
+      "chapter": "part2",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "點進去跳到右邊山寨網頁，盜用中央存保標誌，下面竟然要求輸入信用卡卡號、有效期限跟三碼安全碼 CVC！"
+    },
+    {
+      "id": "b23",
+      "chapter": "part2",
+      "speaker": "cat",
+      "emotion": "shocked",
+      "tts": "你一填卡號跟安全碼，下一步它就會騙你輸入銀行簡訊驗證碼，幾秒鐘內你的信用卡就在海外被刷爆。"
+    },
+    {
+      "id": "b24",
+      "chapter": "part2",
+      "speaker": "dog",
+      "emotion": "analyze",
+      "tts": "不只簡訊，再看這張真實假財政部信件截圖。標題偽裝成實施計畫通知，點進去照樣導向同一個假網站偷刷卡資料。"
+    },
+    {
+      "id": "b25",
+      "chapter": "part2",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "刑事警察局十二月底也發布官方圖卡，點名四種最常出現的假通知：第一種是假登記通知，騙你現在就能提前登記。"
+    },
+    {
+      "id": "b26",
+      "chapter": "part2",
+      "speaker": "dog",
+      "emotion": "explain",
+      "tts": "第二種假資格確認，騙身分證與個資；第三種假帳戶補登，騙銀行帳號與信用卡；第四種假逾期未領，用倒數逼你點擊。"
+    },
+    {
+      "id": "b27",
+      "chapter": "part2",
+      "speaker": "cat",
+      "emotion": "serious",
+      "tts": "更危險的是二段詐騙：你在假網站留下電話後，假冒銀行行員或客服就會來電，謊稱帳戶設定錯誤、被重複扣款。"
+    },
+    {
+      "id": "b28",
+      "chapter": "part2",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "接著誘導你操作 ATM 或網路銀行輸入「解除代碼」。其實那就是人頭帳號跟轉帳金額，一按確認，存款直接被轉光。"
+    },
+    {
+      "id": "b29",
+      "chapter": "part2",
+      "speaker": "cat",
+      "emotion": "emphasize",
+      "tts": "財政部與行政院、數發部、刑事局聯合圖卡講得最明白：政府不會發簡訊通知領錢、不會要信用卡，看到可疑訊息勿點擊、勿填寫、勿轉傳。"
+    },
+    {
+      "id": "b30",
+      "chapter": "part2",
+      "speaker": "dog",
+      "emotion": "summarize",
+      "tts": "牢記刑事局防詐三不原則：不點擊不明連結、不提供個資與驗證碼、不操作 ATM 或網銀，整套劇本就傷不到你。"
+    },
+    {
+      "id": "b31",
+      "chapter": "part3",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "第三段，收到消息不確定真假，怎麼自己安全查證，又該怎麼正確領到這一萬元？"
+    },
+    {
+      "id": "b32",
+      "chapter": "part3",
+      "speaker": "dog",
+      "emotion": "emphasize",
+      "tts": "黃金動作：絕不點訊息連結，自己開瀏覽器查！直接上財政部官網 mof.gov.tw，或看行政院一月上旬正式記者會公告。"
+    },
+    {
+      "id": "b33",
+      "chapter": "part3",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "也能到警政署「165 打詐儀錶板」165dashboard.tw 查最新假網址，或直接撥打 165 反詐騙諮詢專線求證。"
+    },
+    {
+      "id": "b34",
+      "chapter": "part3",
+      "speaker": "dog",
+      "emotion": "explain",
+      "tts": "對照財政部十二月二十三日最新官方圖卡，帶你一次看懂二零二七年五種合法管道與正確日期。"
+    },
+    {
+      "id": "b35",
+      "chapter": "part3",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "第一，直接入帳：特定對象免登記，一月二十六日直接入帳。第二，造冊發放：特定偏鄉一月八日到十二日登記，一月二十六日起領取。"
+    },
+    {
+      "id": "b36",
+      "chapter": "part3",
+      "speaker": "dog",
+      "emotion": "explain",
+      "tts": "第三，登記入帳：一月二十日到二十四日分流預登記，一月二十五日全面開放，首批一月二十六日入帳。不想上網的，二月十五日開放 ATM 領現，二月二十二日開放郵局領現。"
+    },
+    {
+      "id": "b37",
+      "chapter": "part3",
+      "speaker": "cat",
+      "emotion": "emphasize",
+      "tts": "而且通通開放領到二零二七年八月三十一日！對網址沒把握，乾脆二月直接去實體 ATM 或郵局領，完全零釣魚風險。"
+    },
+    {
+      "id": "b38",
+      "chapter": "part3",
+      "speaker": "dog",
+      "emotion": "analyze",
+      "tts": "如果想上網登記，記住三秒網址解剖法：別看前面有沒有 gov，直接找第一個單斜線前面，最後兩段網域名稱。"
+    },
+    {
+      "id": "b39",
+      "chapter": "part3",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "真官網斜線前最後兩段一定是 .gov.tw；像 10000-gov.com 或 cdic-gov.com/tw，斜線前結尾是 .com，後面硬塞 /tw 依然是假網站！"
+    },
+    {
+      "id": "b40",
+      "chapter": "part3",
+      "speaker": "dog",
+      "emotion": "welcome",
+      "tts": "這招對假水電費、假罰單簡訊也全適用。快分享給家裡長輩，也按一下訂閱，接著我們講萬一真的誤踩，怎麼立刻止血。"
+    },
+    {
+      "id": "b41",
+      "chapter": "part4",
+      "speaker": "cat",
+      "emotion": "serious",
+      "tts": "第四段，止血 SOP。如果自己或家人已經點了連結、填了資料甚至轉帳，先別自責，照這四種狀況馬上處理。"
+    },
+    {
+      "id": "b42",
+      "chapter": "part4",
+      "speaker": "dog",
+      "emotion": "explain",
+      "tts": "狀況一，只點了連結、沒填資料也沒下載檔案：立刻關閉分頁、清除瀏覽器資料，不用恐慌，順手向 165 回報假網址。"
+    },
+    {
+      "id": "b43",
+      "chapter": "part4",
+      "speaker": "cat",
+      "emotion": "warning",
+      "tts": "狀況二，已輸入信用卡號、安全碼或簡訊 OTP：分秒必爭！立刻翻開實體信用卡，打卡片背面的銀行客服電話！"
+    },
+    {
+      "id": "b44",
+      "chapter": "part4",
+      "speaker": "dog",
+      "emotion": "serious",
+      "tts": "馬上辦理掛失停卡並補發新卡，請客服核對有無不明授權或海外刷卡，有的話立刻提出爭議款處理。"
+    },
+    {
+      "id": "b45",
+      "chapter": "part4",
+      "speaker": "cat",
+      "emotion": "warning",
+      "tts": "狀況三，已輸入網銀帳密或金融卡資料：立刻用官方銀行 App 改密碼、調降或關閉非約定轉帳，並致電銀行確認帳戶安全。"
+    },
+    {
+      "id": "b46",
+      "chapter": "part4",
+      "speaker": "dog",
+      "emotion": "serious",
+      "tts": "若不小心下載不明 App 或描述檔，立刻開飛航模式斷網並移除，必要時備份資料後將手機恢復原廠設定。"
+    },
+    {
+      "id": "b47",
+      "chapter": "part4",
+      "speaker": "cat",
+      "emotion": "warning",
+      "tts": "狀況四，已經操作 ATM 或網銀轉帳：黃金時間內立刻撥打 165 反詐騙專線，同時打 110 或到最近派出所報案！"
+    },
+    {
+      "id": "b48",
+      "chapter": "part4",
+      "speaker": "dog",
+      "emotion": "explain",
+      "tts": "千萬別刪任何紀錄！把釣魚簡訊、來電號碼、假網址截圖與轉帳明細全部留存帶去報案，才能第一時間啟動警示帳戶與圈存。"
+    },
+    {
+      "id": "b49",
+      "chapter": "part4",
+      "speaker": "cat",
+      "emotion": "warning",
+      "tts": "最後一定要防範二次詐騙！被騙後在社群求助，常有陌生帳號私訊自稱反詐專員、律師或駭客，號稱能幫你追回款項。"
+    },
+    {
+      "id": "b50",
+      "chapter": "part4",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "那百分之百是二次詐騙！求助只走官方管道：165、110 或派出所、.gov.tw 官網、以及官方銀行 App 或信用卡背面客服電話。"
+    },
+    {
+      "id": "b51",
+      "chapter": "wrap",
+      "speaker": "cat",
+      "emotion": "welcome",
+      "tts": "最後再幫大家安心收尾：普發一萬元開放領到二零二七年八月三十一日，完全不必急著點任何簡訊連結。"
+    },
+    {
+      "id": "b52",
+      "chapter": "wrap",
+      "speaker": "dog",
+      "emotion": "summarize",
+      "tts": "記住兩句紅線：政府不會發簡訊附連結叫你領錢、更不會要信用卡或驗證碼；網址結尾不是 .gov.tw 一律是詐騙！"
+    },
+    {
+      "id": "b53",
+      "chapter": "wrap",
+      "speaker": "cat",
+      "emotion": "welcome",
+      "tts": "最近有收到其他怪簡訊歡迎留言分享，記得別貼不明連結，也把影片轉到家族群組保護爸媽。"
+    },
+    {
+      "id": "b54",
+      "chapter": "wrap",
+      "speaker": "dog",
+      "emotion": "welcome",
+      "tts": "記得訂閱幣圈報報、開啟小鈴鐺，收到可疑訊息先停下來深呼吸，有疑問就打 165。我們下集見，拜拜！"
+    }
+  ],
+  "shorts_beats": [
+    {
+      "id": "sh01",
+      "speaker": "cat",
+      "emotion": "shocked",
+      "tts": "收到普發一萬元簡訊，網址裡面還寫著 gov，千萬別點！"
+    },
+    {
+      "id": "sh02",
+      "speaker": "dog",
+      "emotion": "warning",
+      "tts": "汪！刑事局已經發警示：網址有 gov 照樣可能是假的！"
+    },
+    {
+      "id": "sh03",
+      "speaker": "cat",
+      "emotion": "serious",
+      "tts": "像這個真實釣魚網址 cdic-gov.com，斜線前面結尾是 .com，點進去竟然叫你填信用卡號跟背面安全碼！"
+    },
+    {
+      "id": "sh04",
+      "speaker": "dog",
+      "emotion": "emphasize",
+      "tts": "記住兩條紅線：政府絕不會發簡訊附連結叫你領一萬，台灣政府官網結尾一定是 .gov.tw！"
+    },
+    {
+      "id": "sh05",
+      "speaker": "cat",
+      "emotion": "explain",
+      "tts": "官方規劃二零二七年一月二十日才開放預登記，一路領到八月三十一日，完全不用急。"
+    },
+    {
+      "id": "sh06",
+      "speaker": "dog",
+      "emotion": "welcome",
+      "tts": "萬一誤填卡號立刻打卡片背面電話停卡、撥 165。快轉給家人，訂閱幣圈報報看完整拆解！"
+    }
+  ]
+}
