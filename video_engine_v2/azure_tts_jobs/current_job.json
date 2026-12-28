@@ -1,19 +1,19 @@
 {
-  "job_id": "anti-scam-01-20261228-v3-brightline",
+  "job_id": "anti-scam-cash10k-20261228-v1",
   "items": [
     {
       "filename": "b01_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "手機突然跳出一則 iMessage：蝦皮購物支援中心通知您，帳戶出現疑似盜刷，三十五張購物卡，合計十萬五千元。"
+      "text": "手機突然跳出一則簡訊：普發現金一萬元開放提前登記，網址裡寫著 gov，還警告逾期未領視同放棄。"
     },
     {
       "filename": "b02_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "汪！最近幾乎每個人都收到這種訊息。收到詐騙不用慌張，先停下來，找到判別的方法辨別真偽。這集我們用四個步驟，帶你看穿它，萬一誤踩了，也知道怎麼止血。"
+      "text": "汪！收到別慌張，先停下來、千萬別點！刑事局跟財政部已經發警示：網址有 gov 照樣可能是假的。這集四個段落，帶你看穿假網址，誤踩也教你立刻止血。"
     },
     {
       "filename": "b03_cat.wav",
@@ -27,434 +27,399 @@
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "我是比特汪。這裡是幣圈報報全新的系列，防詐騙宣導。我們的重點，就是提醒大家：收到詐騙不用慌張，先找到判別的方式，辨別真偽。"
+      "text": "我是比特汪，歡迎回到防詐騙宣導。記住我們的核心原則：收到嚇人的訊息不用慌張，先停下來，用具體方法辨別真偽。"
     },
     {
       "filename": "b05_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "這兩張，是真實收到的詐騙截圖。寄件人是一個陌生的電子郵件，內容自稱蝦皮購物支援中心。"
+      "text": "立法院已通過一一六年度「AI 紅利 全民共享」普發一萬元預算先行動支，財政部在十二月二十三日也公布初步領取規劃。"
     },
     {
       "filename": "b06_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "同一套劇本，也會換成 Apple Pay、Apple ID，說你訂閱了十幾萬的項目。品牌一直換，套路幾乎一模一樣。"
+      "text": "但錢還沒開始發，詐團已經先動手。刑事局緊急提醒，假簡訊、假 LINE 和假信件正準備趁大家關心進度，騙取個資跟信用卡。"
     },
     {
       "filename": "b07_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第一段，快速分辨紅旗。看到嚇人的訊息，先不要急著回，三十秒內，看四個地方。"
+      "text": "先給你定心丸：官方規劃二零二七年一月二十日才開放預登記，一路領到八月三十一日，超過半年，絕不可能今天不點就過期。"
     },
     {
       "filename": "b08_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "紅旗一，看寄件人。這則是陌生的電子郵件地址，也有人收到加八四、加二三四開頭的境外號碼。台灣的蝦皮官方，不會用這種陌生信箱通知你。"
+      "text": "第一段，快速辨識詐騙紅旗。收到任何普發一萬元訊息，先停下來，三十秒檢查這四個地方。"
     },
     {
       "filename": "b09_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "紅旗二，看期限。請在二零二六年十二月二十二日二十三點五九前完成處理，否則款項將從綁定卡片扣款，帳戶可能遭到凍結。"
+      "text": "紅旗一，看管道。財政部與刑事局明確強調：政府發一萬元，絕不會主動發簡訊、LINE 或 Email 附連結催你領錢。"
     },
     {
       "filename": "b10_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "它故意給你一個今晚就到期的死線，讓你沒時間想。詐騙最怕的，就是你冷靜下來。"
+      "text": "只要是陌生簡訊或群組傳來的「點這裡領一萬」，排版再像公文，百分之百都是詐騙，直接關掉。"
     },
     {
       "filename": "b11_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "紅旗三，看金額。品項是蝦皮購物卡，每張三千元，三十五張，合計十萬五千元。一般人很少一次買三十五張購物卡。"
+      "text": "紅旗二，看期限。詐團最愛用「提前登記」、「資格失效」、「今晚截止」製造恐慌，讓你來不及思考。"
     },
     {
       "filename": "b12_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "工商時報在二零二六年十二月二十一日報導，這波假蝦皮訊息的金額，從九萬元到十二萬元不等，連藝人謝金燕都收到，還發文問：這是詐騙嗎？"
+      "text": "記住，普發一萬元一直開放領到二零二七年八月三十一日，整整七個多月，真正趕你立刻點連結的只有詐團。"
     },
     {
       "filename": "b13_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "紅旗四，看它要你做什麼。最後一行寫著：蝦皮支援官方客服 LINE ID，小老鼠五七七 r j v v x。"
+      "text": "紅旗三，看網址結尾。很多人看到網址裡有 gov 就以為是政府官網，這其實是最常見的陷阱。"
     },
     {
       "filename": "b14_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "一句話就能秒判：蝦皮官方不會用陌生信箱發 iMessage 通知盜刷，更不會叫你加不明 LINE 帳號。真正的蝦皮購物官方 LINE，ID 是小老鼠 shopee，而且有認證盾牌。"
+      "text": "財政部查獲過 10000-gov.com，事實查核也抓到 cdic-gov.com。它們把 gov 塞在前面，真正網域結尾卻是點 com。"
     },
     {
       "filename": "b15_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "四個紅旗，只要中一個，就先停下來，不要慌。陌生寄件人、恐嚇期限、異常高額、要你加 LINE 客服。停下來，才有時間辨別真偽。"
+      "text": "把這條紅線背起來：台灣政府官網，結尾一定是 .gov.tw！看到 .com、.top、.xyz，只要不是 .gov.tw 結尾，一律是詐騙！"
     },
     {
       "filename": "b16_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "喵，如果蝦皮真的要凍結我的帳戶，應該不會用一個看起來像亂數產生的信箱吧？"
+      "text": "紅旗四，看它要你填什麼。政府發一萬元，絕不會跟你要信用卡卡號、背面三碼安全碼、網銀密碼或簡訊驗證碼。"
     },
     {
       "filename": "b17_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "對啊，官方通知不會躲在陌生信箱裡，還順便塞一個 LINE 給你。"
+      "text": "想想看，政府是要匯錢給你，不是要刷你的卡！只要出現信用卡欄位或要你填 OTP 驗證碼，百分百就是要盜刷。"
     },
     {
       "filename": "b18_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "如果你也收到過這種訊息，記得訂閱幣圈報報，之後有新的詐騙手法，我們會第一時間提醒你。"
+      "text": "這兩句紅線就能幫自己和長輩擋掉九成釣魚簡訊。覺得實用，記得順手訂閱幣圈報報，最新詐騙變種我們第一時間拆給你看。"
     },
     {
       "filename": "b19_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第二段，用真實截圖解析詐騙手法。知道它怎麼一步步製造恐慌，你就更不容易慌。整條鏈，分成五步。"
+      "text": "第二段，我們用事實查核與刑事局公開的真實畫面，逐格拆解詐騙集團怎麼設局。"
     },
     {
       "filename": "b20_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第一步，收到訊息。畫面下方還有一行小字：若未預期收到來自未知寄件人的此訊息，其可能為垃圾訊息。連手機都在提醒你了。"
+      "text": "看左邊 MyGoPen 公開的真實釣魚簡訊：寄件人是陌生號碼，寫著全民普發現金一萬元線上申請連結。"
     },
     {
       "filename": "b21_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "訊息裡寫了兩種處理方式。本人消費，無需操作。非本人授權，就請你立刻聯繫蝦皮支援中心申請止付。"
+      "text": "看下面藍色網址 cdic-gov.com/tw。詐團前面塞 gov、斜線後面塞 tw，讓你一眼誤認，但真正網域結尾是 .com！"
     },
     {
       "filename": "b22_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第二步，恐慌。你明明沒買，看到十萬五千元，第一反應就是：糟了，我被盜刷了。這正是詐騙要的效果。這時候先停下來，不要照著訊息做任何動作。"
+      "text": "點進去跳到右邊山寨網頁，盜用中央存保標誌，下面竟然要求輸入信用卡卡號、有效期限跟三碼安全碼 CVC！"
     },
     {
       "filename": "b23_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第三步，加入假客服。你照著訊息裡的 LINE ID 加入，對方就開始自稱客服，說要幫你取消訂單。"
+      "text": "你一填卡號跟安全碼，下一步它就會騙你輸入銀行簡訊驗證碼，幾秒鐘內你的信用卡就在海外被刷爆。"
     },
     {
       "filename": "b24_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "這張是 MyGoPen 在二零二六年十二月整理的截圖。左邊是台灣 Pay，右邊兩張是蝦皮支援中心，一樣是截止時間、一樣要你加 LINE，只是 LINE ID 每次都不一樣。"
+      "text": "不只簡訊，再看這張真實假財政部信件截圖。標題偽裝成實施計畫通知，點進去照樣導向同一個假網站偷刷卡資料。"
     },
     {
       "filename": "b25_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "台灣事實查核中心在二零二六年十二月十七日查證過同一類訊息，判定是錯誤訊息。蝦皮主要的客服管道，是 App 裡面的蝦事通，不是透過 LINE。"
+      "text": "刑事警察局十二月底也發布官方圖卡，點名四種最常出現的假通知：第一種是假登記通知，騙你現在就能提前登記。"
     },
     {
       "filename": "b26_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "再看 Apple 版本。刑事警察局公布的這張真實截圖，寄件人一樣是陌生信箱，內容說 Apple 帳號有帳單問題，購買天堂 M 藍鑽，應付金額六萬元，付款失敗。"
+      "text": "第二種假資格確認，騙身分證與個資；第三種假帳戶補登，騙銀行帳號與信用卡；第四種假逾期未領，用倒數逼你點擊。"
     },
     {
       "filename": "b27_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "下面一樣附上 Apple 支援客服 LINE 的連結。MyGoPen 整理的另外幾張，則是冒充 Apple、和欣客運和國泰航空，金額寫到九萬元的禮物卡。"
+      "text": "更危險的是二段詐騙：你在假網站留下電話後，假冒銀行行員或客服就會來電，謊稱帳戶設定錯誤、被重複扣款。"
     },
     {
       "filename": "b28_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第四步，話術誘導。刑事局公布的案例裡，假客服把被害人轉給假冒的金融專員，還給了一組止付編號和止付密碼。"
+      "text": "接著誘導你操作 ATM 或網路銀行輸入「解除代碼」。其實那就是人頭帳號跟轉帳金額，一按確認，存款直接被轉光。"
     },
     {
       "filename": "b29_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "結果所謂的止付編號，其實是要你轉入的帳號；止付密碼，其實是轉帳金額。你以為在阻止扣款，其實正在把錢轉出去。"
+      "text": "財政部與行政院、數發部、刑事局聯合圖卡講得最明白：政府不會發簡訊通知領錢、不會要信用卡，看到可疑訊息勿點擊、勿填寫、勿轉傳。"
     },
     {
       "filename": "b30_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "對方還要求開啟 LINE 的螢幕分享，用測試帳戶當理由，一步一步看著你操作網銀。"
+      "text": "牢記刑事局防詐三不原則：不點擊不明連結、不提供個資與驗證碼、不操作 ATM 或網銀，整套劇本就傷不到你。"
     },
     {
       "filename": "b31_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第五步，錢被轉走。刑事局指出，這名被害人在短短三天內，損失五十萬餘元，其中還包括向三家銀行辦理信用卡預借現金，共四十四萬元。"
+      "text": "第三段，收到消息不確定真假，怎麼自己安全查證，又該怎麼正確領到這一萬元？"
     },
     {
       "filename": "b32_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "刑事局的提醒很直接：交易止付不用轉帳、帳戶驗證不需要借錢、金融卡加密更不需要寄卡。"
+      "text": "黃金動作：絕不點訊息連結，自己開瀏覽器查！直接上財政部官網 mof.gov.tw，或看行政院一月上旬正式記者會公告。"
     },
     {
       "filename": "b33_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "同一套恐慌加假客服的劇本，也會出現在加密貨幣交易所。假客服會說你的帳戶異常，要你配合驗證，甚至要求遠端操作。"
+      "text": "也能到警政署「165 打詐儀錶板」165dashboard.tw 查最新假網址，或直接撥打 165 反詐騙諮詢專線求證。"
     },
     {
       "filename": "b34_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "不管對方自稱蝦皮、Apple，還是交易所客服，只要是從陌生訊息把你帶到 LINE，再用安全理由要你轉帳或交出驗證碼，就是同一個陷阱。"
+      "text": "對照財政部十二月二十三日最新官方圖卡，帶你一次看懂二零二七年五種合法管道與正確日期。"
     },
     {
       "filename": "b35_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "比特汪，如果有人說要幫我解除分期，結果叫我先分期轉帳給他，這算哪門子解除？"
+      "text": "第一，直接入帳：特定對象免登記，一月二十六日直接入帳。第二，造冊發放：特定偏鄉一月八日到十二日登記，一月二十六日起領取。"
     },
     {
       "filename": "b36_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "這叫幫你解除存款，而且解除得非常徹底。"
+      "text": "第三，登記入帳：一月二十日到二十四日分流預登記，一月二十五日全面開放，首批一月二十六日入帳。不想上網的，二月十五日開放 ATM 領現，二月二十二日開放郵局領現。"
     },
     {
       "filename": "b37_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第三段，如何自行查證與日常自保。不用慌張，用這幾招，就能自己辨別真偽。"
+      "text": "而且通通開放領到二零二七年八月三十一日！對網址沒把握，乾脆二月直接去實體 ATM 或郵局領，完全零釣魚風險。"
     },
     {
       "filename": "b38_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第一招，自己打開官方 App 查。懷疑蝦皮訂單有問題，就自己打開蝦皮 App，看訂單紀錄，不要點訊息裡的任何連結。"
+      "text": "如果想上網登記，記住三秒網址解剖法：別看前面有沒有 gov，直接找第一個單斜線前面，最後兩段網域名稱。"
     },
     {
       "filename": "b39_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "懷疑 Apple 訂閱或扣款，就到 iPhone 的設定，點自己的名字，進入訂閱項目和購買紀錄查看。真的有扣款，那裡一定看得到。"
+      "text": "真官網斜線前最後兩段一定是 .gov.tw；像 10000-gov.com 或 cdic-gov.com/tw，斜線前結尾是 .com，後面硬塞 /tw 依然是假網站！"
     },
     {
       "filename": "b40_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第二招，認明官方 LINE。台灣事實查核中心整理蝦皮的說明：官方帳號名稱旁邊有認證盾牌，頁面下方註明新加坡商蝦皮娛樂電商有限公司台灣分公司。"
+      "text": "這招對假水電費、假罰單簡訊也全適用。快分享給家裡長輩，也按一下訂閱，接著我們講萬一真的誤踩，怎麼立刻止血。"
     },
     {
       "filename": "b41_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "蝦皮也強調，官方客服絕對不會提供網站連結、圖片截圖或 QR Code，要你點進去或掃描。"
+      "text": "第四段，止血 SOP。如果自己或家人已經點了連結、填了資料甚至轉帳，先別自責，照這四種狀況馬上處理。"
     },
     {
       "filename": "b42_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第三招，從源頭減少這類訊息。到 iPhone 的設定，進入 App，再進入訊息，在未知的寄件人欄位，開啟過濾未知的寄件人。"
+      "text": "狀況一，只點了連結、沒填資料也沒下載檔案：立刻關閉分頁、清除瀏覽器資料，不用恐慌，順手向 165 回報假網址。"
     },
     {
       "filename": "b43_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "看到可疑訊息，不要回覆，先封鎖寄件人，再點回報垃圾訊息並刪除。平常沒有用 iMessage 的人，也可以直接關閉 iMessage。"
+      "text": "狀況二，已輸入信用卡號、安全碼或簡訊 OTP：分秒必爭！立刻翻開實體信用卡，打卡片背面的銀行客服電話！"
     },
     {
       "filename": "b44_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第四招，有疑問就撥一六五。一六五反詐騙諮詢專線的人員也提醒，訊息附上客服聯繫方式，又要你處理訂單金額，很有可能就是詐騙。"
+      "text": "馬上辦理掛失停卡並補發新卡，請客服核對有無不明授權或海外刷卡，有的話立刻提出爭議款處理。"
     },
     {
       "filename": "b45_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "再記一句：Apple 沒有 LINE 客服帳號，叫你加 LINE 的一定是假的。台灣事實查核中心查證過，Apple 官方客服管道只有網頁和電話，不包含 LINE。"
+      "text": "狀況三，已輸入網銀帳密或金融卡資料：立刻用官方銀行 App 改密碼、調降或關閉非約定轉帳，並致電銀行確認帳戶安全。"
     },
     {
       "filename": "b46_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "家裡的爸媽可能更容易被這種恐嚇訊息嚇到。歡迎訂閱幣圈報報，也把這集分享給家人，多一個人知道，就少一個人受騙。"
+      "text": "若不小心下載不明 App 或描述檔，立刻開飛航模式斷網並移除，必要時備份資料後將手機恢復原廠設定。"
     },
     {
       "filename": "b47_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第四段，萬一已經誤踩，也先別慌，事後怎麼止血，一樣有清楚的步驟。"
+      "text": "狀況四，已經操作 ATM 或網銀轉帳：黃金時間內立刻撥打 165 反詐騙專線，同時打 110 或到最近派出所報案！"
     },
     {
       "filename": "b48_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "情況一，已經匯款或轉帳。時間非常關鍵，越快處理，越有機會把錢攔下來。"
+      "text": "千萬別刪任何紀錄！把釣魚簡訊、來電號碼、假網址截圖與轉帳明細全部留存帶去報案，才能第一時間啟動警示帳戶與圈存。"
     },
     {
       "filename": "b49_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "第一步，立刻撥打一六五，說明你被騙的經過和轉帳時間。第二步，馬上報警，請警方協助通報銀行圈存止付。"
+      "text": "最後一定要防範二次詐騙！被騙後在社群求助，常有陌生帳號私訊自稱反詐專員、律師或駭客，號稱能幫你追回款項。"
     },
     {
       "filename": "b50_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "第三步，立刻聯絡你自己銀行的客服，用卡片背面或官方 App 裡的電話，不要用對方留給你的號碼，請銀行協助處理這筆爭議款項。"
+      "text": "那百分之百是二次詐騙！求助只走官方管道：165、110 或派出所、.gov.tw 官網、以及官方銀行 App 或信用卡背面客服電話。"
     },
     {
       "filename": "b51_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "同時把詐騙訊息、LINE 對話、轉帳紀錄全部截圖保存，報案時都用得到。"
+      "text": "最後再幫大家安心收尾：普發一萬元開放領到二零二七年八月三十一日，完全不必急著點任何簡訊連結。"
     },
     {
       "filename": "b52_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "情況二，已經提供帳號密碼、驗證碼或卡號。立刻聯絡銀行掛失停卡，並更改相關帳號的密碼。"
+      "text": "記住兩句紅線：政府不會發簡訊附連結叫你領錢、更不會要信用卡或驗證碼；網址結尾不是 .gov.tw 一律是詐騙！"
     },
     {
       "filename": "b53_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "接著登出所有裝置，開啟兩步驟驗證。如果對方曾經要你安裝 App 或分享螢幕，到手機設定檢查，把不認識的遠端控制 App 移除。"
+      "text": "最近有收到其他怪簡訊歡迎留言分享，記得別貼不明連結，也把影片轉到家族群組保護爸媽。"
     },
     {
       "filename": "b54_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "還要小心二次詐騙。有人會再冒充警察、銀行或駭客，說可以幫你追回款項，然後再騙一次。"
-    },
-    {
-      "filename": "b55_cat.wav",
-      "speaker": "cat",
-      "voice": "zh-TW-HsiaoChenNeural",
-      "rate": "+8%",
-      "text": "止血四步驟：停止繼續操作、撥一六五並報警、聯絡自己的銀行、保存證據並檢查手機。"
-    },
-    {
-      "filename": "b56_dog.wav",
-      "speaker": "dog",
-      "voice": "zh-TW-YunJheNeural",
-      "rate": "+8%",
-      "text": "收到詐騙不用慌張，先停下來。記住兩句話：蝦皮不會用陌生信箱通知盜刷，也不會叫你加不明 LINE。Apple 沒有 LINE 客服，叫你加 LINE 的一定是假的。"
-    },
-    {
-      "filename": "b57_cat.wav",
-      "speaker": "cat",
-      "voice": "zh-TW-HsiaoChenNeural",
-      "rate": "+8%",
-      "text": "如果這集對你有幫助，請訂閱幣圈報報，並分享到家人的群組。防詐騙宣導會持續更新，遇到新手法，我們會盡快提醒大家。"
-    },
-    {
-      "filename": "b58_dog.wav",
-      "speaker": "dog",
-      "voice": "zh-TW-YunJheNeural",
-      "rate": "+8%",
-      "text": "我是比特汪。"
-    },
-    {
-      "filename": "b59_cat.wav",
-      "speaker": "cat",
-      "voice": "zh-TW-HsiaoChenNeural",
-      "rate": "+8%",
-      "text": "我是以太喵。收到詐騙不用慌張，先停下來，找到判別的方法辨別真偽。我們下次見。"
+      "text": "記得訂閱幣圈報報、開啟小鈴鐺，收到可疑訊息先停下來深呼吸，有疑問就打 165。我們下集見，拜拜！"
     },
     {
       "filename": "sh01_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "收到蝦皮盜刷十萬五千元的 iMessage？不用慌張，先別點！"
+      "text": "收到普發一萬元簡訊，網址裡面還寫著 gov，千萬別點！"
     },
     {
       "filename": "sh02_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "一句話秒判：蝦皮不會用陌生信箱通知盜刷，也不會叫你加不明 LINE。Apple 沒有 LINE 客服，叫你加 LINE 的一定是假的。"
+      "text": "汪！刑事局已經發警示：網址有 gov 照樣可能是假的！"
     },
     {
       "filename": "sh03_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "Apple Pay、Apple ID 的高額訂閱通知，也是同一套劇本。"
+      "text": "像這個真實釣魚網址 cdic-gov.com，斜線前面結尾是 .com，點進去竟然叫你填信用卡號跟背面安全碼！"
     },
     {
       "filename": "sh04_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "自己打開官方 App 查訂單，絕不從訊息加入 LINE，有疑問就撥一六五。"
+      "text": "記住兩條紅線：政府絕不會發簡訊附連結叫你領一萬，台灣政府官網結尾一定是 .gov.tw！"
     },
     {
       "filename": "sh05_cat.wav",
       "speaker": "cat",
       "voice": "zh-TW-HsiaoChenNeural",
       "rate": "+8%",
-      "text": "已經匯款，立刻撥一六五並報警，請銀行圈存。已經給了帳密或驗證碼，馬上掛失停卡、改密碼。"
+      "text": "官方規劃二零二七年一月二十日才開放預登記，一路領到八月三十一日，完全不用急。"
     },
     {
       "filename": "sh06_dog.wav",
       "speaker": "dog",
       "voice": "zh-TW-YunJheNeural",
       "rate": "+8%",
-      "text": "收到詐騙不用慌張，先停下來辨別真偽。完整步驟在幣圈報報的防詐騙宣導，訂閱並分享給家人！"
+      "text": "萬一誤填卡號立刻打卡片背面電話停卡、撥 165。快轉給家人，訂閱幣圈報報看完整拆解！"
     }
   ]
 }
