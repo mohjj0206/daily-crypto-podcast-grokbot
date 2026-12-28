@@ -2,9 +2,9 @@
 
 > **生成新素材前，請先查這份目錄（assets/ASSET_CATALOG.json / ASSET_CATALOG.md）與 GitHub `assets/`，確認沒有可直接使用、且本集尚未用過的素材，才自行生成。所有生成或收集的素材都要存回 GitHub；同一部影片中每個 B-roll／照片／插播素材最多只能出現一次。**
 
-Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-27 (Asia/Taipei)
+Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-28 (Asia/Taipei)
 
-Total files: **522** · Total size: **816.1 MB** (JSON catalog: 522 files / 816,097,903 bytes, incl. Cycle 6, Cycle 9, Cycle 10, Cycle 11 & Cycle 12 archives)
+Total files: **532** · Total size: **851.6 MB** (JSON catalog: 532 files / 851,648,550 bytes, incl. Cycle 6, Cycle 9, Cycle 10, Cycle 11, Cycle 12 & Cycle 13 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -59,6 +59,7 @@ Total files: **522** · Total size: **816.1 MB** (JSON catalog: 522 files / 816,
 | `assets/vtuber_v2/poses` | 20 | 10.99 | png | VTuber v2 pose sprites |
 | `assets/vtuber_v3_clips` | 8 | 26.49 | json, mp4, png | VTuber v3 dual-host studio clips + anchor |
 | `assets/vtuber_v3_showcase_sources` | 7 | 38.11 | jpg, mp4 | VTuber v3 showcase source clips (6) + raw duo anchor image |
+| `assets/evolution_c13` | 10 | 35.55 | jpg, webm | Cycle 13 licensed real footage and photography |
 
 ## File listing
 
@@ -704,3 +705,16 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 
 - assets/evolution_c12/c12_duo_order_exchange_30fps.mp4 (3,579,557 bytes, 1920×1080, 30fps, 4.9s) — 30fps 雙人對話片段：比特汪先興奮提議，以太喵接著回應；適用於提出問題、下單決策與雙人接話
 - assets/evolution_c12/c12_duo_joke_exchange_30fps.mp4 (4,404,630 bytes, 1920×1080, 30fps, 5.8s) — 30fps 雙人鬥嘴片段：比特汪先驚訝提問，以太喵接著帶笑回應；適用於生活比喻、笑點與雙人互動
+
+## evolution_c13 (Cycle 13 Real Footage and Photography, 2026-12-28)
+
+- assets/evolution_c13/mixkit_47212_crypto_chart.webm (2,059,865 bytes, 1280×720, 30fps, 21.9s) — 加密貨幣走勢螢幕實拍；僅作交易情境，不代表本片數據｜來源：https://mixkit.co/free-stock-video/online-graphs-of-cryptocurrency-47212/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_770_walking_down_stairs.webm (2,893,582 bytes, 1280×720, 30fps, 16.1s) — 女子走下樓梯的實拍；適用於下跌、下降比喻｜來源：https://mixkit.co/free-stock-video/young-woman-walking-down-the-stairs-770/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_18297_searching_wallet.webm (4,869,847 bytes, 1280×720, 30fps, 15.1s) — 從錢包取出鈔票的實拍；適用於付款、資金與消費｜來源：https://mixkit.co/free-stock-video/man-searching-for-a-banknote-in-his-wallet-close-up-18297/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_18263_counting_coins.webm (1,811,034 bytes, 1280×720, 30fps, 12.1s) — 手中數硬幣的實拍；適用於計算金額、零錢｜來源：https://mixkit.co/free-stock-video/hands-of-a-man-counting-coins-close-up-view-18263/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_43298_climbing_rock.webm (2,132,508 bytes, 1280×720, 30fps, 16.9s) — 登山者攀爬巨大岩壁的實拍；適用於回升、克服困難｜來源：https://mixkit.co/free-stock-video/mountain-climber-climbing-a-huge-rock-43298/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_45181_rollercoaster.webm (2,492,188 bytes, 1280×720, 30fps, 7.6s) — 遊樂園雲霄飛車實拍；適用於市場波動｜來源：https://mixkit.co/free-stock-video/amusement-park-rollercoaster-ride-45181/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_43300_vertical_climb.webm (3,532,992 bytes, 1280×720, 30fps, 19.6s) — 登山者攀登陡峭岩壁的實拍；適用於困難的回升過程｜來源：https://mixkit.co/free-stock-video/alpinist-climbing-a-vertical-rock-43300/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/mixkit_23524_separating_money.webm (2,651,364 bytes, 1280×720, 30fps, 17.5s) — 男子將現金分配到不同預算的實拍；適用於資金分配與風險控管｜來源：https://mixkit.co/free-stock-video/man-separating-money-for-different-budgets-23524/｜授權：Mixkit Stock Video Free License
+- assets/evolution_c13/hehuan_mountain_trail.jpg (707,924 bytes, 1920×1440) — 合歡山主峰山徑真實照片；適用於登山、回升困難的比喻｜來源：https://commons.wikimedia.org/wiki/File:Hehuan_Mountain_Main_Peak_Trails-qwop11714-001.jpg｜授權：CC BY-SA 4.0｜作者：qwop11714
+- assets/evolution_c13/mixkit_16119_mountain_ridge.webm (12,399,343 bytes, 1280×720, 30fps, 21.9s) — 登山者沿山脊步行的實拍；適用於長期行走、旅程結尾｜來源：https://mixkit.co/free-stock-video/climber-with-poles-hikes-on-mountain-ridge-16119/｜授權：Mixkit Stock Video Free License

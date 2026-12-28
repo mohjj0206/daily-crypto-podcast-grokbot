@@ -1,21 +1,26 @@
 # 幣圈報報｜YouTube 製片工藝黃金手冊（YouTube Craft Playbook）
 
 > **維護原則**：每輪研究 10 支未研究新片，只提出 2–3 項升級；通過 `videoReview` 才正式收編，並刪除過時或衝突規則。
-> **最新基準版本**：`video_engine_v2` **v2.12**（Cycle 12，2026-12-27 晚間場，已收編）｜**最新基準評分**：自評 **7.4 / 10**（本輪無法使用獨立 `videoReview`；前一基準 v2.11 為獨立評分 7.2，評分方式不同）。
+> **最新基準版本**：`video_engine_v2` **v2.12**（Cycle 12，2026-12-27 晚間場）｜**最新基準評分**：自評 **7.4 / 10**。
+> **本輪實驗版**：v2.13（Cycle 13，2026-12-28 早場）｜自評 **8.8 / 10**，尚未經獨立 `videoReview`，保留 v2.12 為預設基準。
 > **收編紀錄**：v2.12 三個引擎檔已收編至 `video_engine_v2/`，commit `c3d7cf9` 已推送至 `feat/vtuber-30fps-engine-v2`。
 
 ---
 
 ## 最新整合版製片黃金法則（精煉固定版）
 
-1. **直接入題**：第一幀就有內容與主題物件，第一句提出觀眾會遇到的矛盾或具體問題；不先自我介紹，禁用黑畫面與雜訊過場。
-2. **連續而有變化的鏡頭**：每鏡 4–6 秒，使用 30fps HTML5 Canvas；實景可連續縮成情境畫面帶入 3D 模型，再返回實景。先查 GitHub 素材庫，同一影片素材以雜湊去重。
-3. **跟著同一物件講機制**：先用生活比喻，再讓同一物件沿流程移動並轉成實際機制；跨鏡頭保留物件位置與累積狀態。比較使用相同起點與刻度，數字標明來源、期間與單位。每鏡一個主標題、最多兩種語義色，保留充足留白。
-4. **只有以太喵與比特汪主持**：貓左狗右，只有說話者張嘴；依情緒挑選 30fps 動畫並混用新舊片段，只向前播放。短問答可在同一雙人鏡頭內換手；名牌放在主播畫面下方，圖文不得遮住角色。使用頻道原本的台灣中文聲音。
-5. **逐字字幕與有目的的音效**：燒錄字幕與口播 100% 逐字一致，依 TTS `WordBoundary` 對齊；動畫對齊關鍵字，音效只用在重要揭示與包袱，笑點前可短暫停掉配樂。保留各系列原有結構、固定片頭片尾與招牌音樂；不使用 EP 集數。
-6. **交付標準**：1920×1080 @ 30fps、-14 LUFS（±1）、0 黑幀；禁用無意義裝飾動畫與靜態圖假慢推，動態畫面／數據運動 ≥70%。抽幀檢查中文字型、邊界與遮擋後才交付。
+1. **直接入題**：第一幀就有主題畫面與文字，第一句提出觀眾會遇到的具體問題；不先自我介紹，禁用黑畫面。
+2. **實景優先**：以 2–5 秒、符合旁白的實拍 B-roll 為主，穿插真實照片；先查素材庫並以雜湊去重。選取有自然動作、沒有內部跳切的片段，不循環、不對靜態圖做假慢推。
+3. **數字直接疊在影像上**：關鍵數字對齊口播出現，標明來源、期間與單位；比較使用相同刻度。文字避開人物、主體與主播，先抽樣判斷畫面亮度與細節，再人工檢查。
+4. **只有以太喵與比特汪主持**：貓左狗右，依台詞情緒挑選動畫，只讓說話者開口；裁切須保留完整耳朵與臉。使用頻道原本的台灣中文聲音與語速，不改變音調。
+5. **逐字字幕與有目的的音效**：燒錄字幕與口播 100% 逐字一致並同步；只修剪語音外側多餘靜音，保留笑點前的短暫停頓。保留各系列原有結構；不使用 EP 集數，禁用後設語。
+6. **交付標準**：1920×1080 @ 30fps、-14 LUFS（±1）、0 黑幀；動態畫面／數據運動 ≥70%。禁用無意義裝飾動畫。完整渲染前逐段檢查預覽，修正後複檢。
 
-## 已研究 YouTube 影片去重索引（共 130 支，另有腦哥專項 2 支新片，合計 132）
+### Cycle 13 新整合升級與淘汰規則
+- **新整合（v2.13 實驗版）**：依語意標籤配對 B-roll；自動選取有動作且無內部跳切的片段；在實拍上直接疊加大字與同刻度長條；依畫面內容選擇文字區域。
+- **淘汰**：新小樣不再強制每鏡 4–6 秒；不再一律從素材開頭截取；不再以大量純色背景圖解為主；主播配音不再加人為音調偏移。
+
+## 已研究 YouTube 影片去重索引（共 140 支，另有腦哥專項 2 支新片，合計 142）
 
 ### Baseline（Rounds 1–10，2026-12-19，詳見 `/workspace/evolution_10x/evolution_log.md`）
 - `iKsO0ZlK5GM` — 一起學投資 | Investors TW
@@ -180,6 +185,20 @@
 - `h2zG0Roj9Bc` — Coin Bureau｜《Cryptocurrency Explained: 101 Beginner's Guide For 2025!!》 https://www.youtube.com/watch?v=h2zG0Roj9Bc
 - `Bx9xVfUCbHQ` — 志祺七七｜《人均2證券戶、學貸也砸進去！韓國人炒股堪比魷魚遊戲？Z世代為何靠股市賭未來？｜志祺七七》 https://www.youtube.com/watch?v=Bx9xVfUCbHQ
 - `yd3fZRrjzGM` — 柴鼠兄弟 ZRBros｜《銀行定存怎麼算利息錢？一次搞懂利率&殖利率 | 夯翻鼠FQ1 投資理財》 https://www.youtube.com/watch?v=yd3fZRrjzGM
+
+---
+
+### Cycle 13（2026-12-28 早場，10 支全新影片）
+- `rnMPy4LTsxA` — CNBC｜《How Much It Costs To Mine For Cryptocurrency》 https://www.youtube.com/watch?v=rnMPy4LTsxA
+- `73ygHs4Kwcs` — Wendover Productions｜《The Broken Economics of the Oceans》 https://www.youtube.com/watch?v=73ygHs4Kwcs
+- `yloJi635Ya8` — PolyMatter｜《Apple's Money Problem (& Why It Won't Buy Netflix)》 https://www.youtube.com/watch?v=yloJi635Ya8
+- `4gn4F1VmTvM` — The Plain Bagel｜《Waiting to Invest is Costing You... A Lot》 https://www.youtube.com/watch?v=4gn4F1VmTvM
+- `FHHlfX-APxk` — Bloomberg Originals｜《How Bitcoin Mining Can Hit Climate Goals Using Stranded Energy》 https://www.youtube.com/watch?v=FHHlfX-APxk
+- `o-0HkEYKzUQ` — 柴鼠兄弟 ZRBros｜《投資ETF必須知道的十大缺點 掉了趕快撿回來啊～ | 夯翻鼠FQ&A29 股票》 https://www.youtube.com/watch?v=o-0HkEYKzUQ
+- `2XOI0ipIML8` — 柴鼠兄弟 ZRBros｜《三大法人不是三個人啦XD～吻仔魚跟著鯨魚怎麼賺錢？ | 夯翻鼠FQ22 股票投資》 https://www.youtube.com/watch?v=2XOI0ipIML8
+- `0n6gREnvixo` — 邦妮區塊鏈 Bonnie Blockchain｜《19分鐘看完美元歷史！戰爭、黃金、石油、比特幣、穩定幣！下一步是...？【邦妮區塊鏈】》 https://www.youtube.com/watch?v=0n6gREnvixo
+- `rinJ2Sb9OdA` — 腦哥 Chill塊鏈｜《下跌時最強！比特幣定期定額全網最完整攻略｜獲利細節、風險控制、配置比例、出場機制》 https://www.youtube.com/watch?v=rinJ2Sb9OdA
+- `uaOeOw0ZnKw` — 腦哥 Chill塊鏈｜《量子電腦對比特幣的真正威脅》 https://www.youtube.com/watch?v=uaOeOw0ZnKw
 
 ---
 
@@ -859,3 +878,82 @@
 - 評分：自評 **7.4 / 10**；前一基準 v2.11 為獨立 `videoReview` 7.2 / 10。本輪無法呼叫獨立評分，兩者評分方式不同。
 - 素材歸檔：`assets/evolution_c12/` 2 支雙人主播片段，commit `6ba520f`。
 - 引擎：v2.12 已收編，commit `c3d7cf9`。
+
+## Cycle 13 深度拆解與整合紀錄（2026-12-28 早場｜v2.13 實驗版）
+
+TubeAlfred 回傳 402 insufficient_credits，改用公開 YouTube 中繼資料、可取得的逐字稿、公開摘要與分鏡縮圖。共 10 支，中英文各 5 支。未完整觀看或聆聽原片。
+
+### 1. 本輪研究 10 支新片（5 英＋5 中，0 重複）
+
+1. **How Much It Costs To Mine For Cryptocurrency** — CNBC｜https://www.youtube.com/watch?v=rnMPy4LTsxA｜觀看數 1,881,834
+   - 0–15 秒：0.2 秒開始談加密貨幣熱潮，接著切入新聞原聲；分鏡在主持人、價格折線圖、新聞主播之間切換。
+   - 畫面：2:05 與 3:05 拍攝真實礦機及拆裝硬體，5:10 轉為標示「27 million」的礦機示意圖；先讓觀眾看到實體，再呈現成本。
+   - 聲音與互動：記者提問、受訪者回答，適合轉成比特汪提問、以太喵解釋。逐字稿在段落轉換處有停頓，但未標示具體音效。
+
+2. **The Broken Economics of the Oceans** — Wendover Productions｜https://www.youtube.com/watch?v=73ygHs4Kwcs｜觀看數 2,341,507
+   - 0–15 秒：公開摘要所附逐字稿從新幾內亞島的地理分割講起；0 秒分鏡為黑色，10 秒以黃色邊界標出島嶼。本頻道不採用黑色開場。
+   - 畫面：20–30 秒衛星影像，40 秒至 1:00 以黃色標示海域，8:20 至 16:40 穿插船隻、漁工與漁獲實景，18:40 展示文件。
+   - 應用：同一種強調色可跨地圖與實景標記重點。未取得完整逐字稿，無法判定音效；屬單人解說。
+
+3. **Apple's Money Problem (& Why It Won't Buy Netflix)** — PolyMatter｜https://www.youtube.com/watch?v=yloJi635Ya8｜觀看數 5,831,732
+   - 0–15 秒：0.2 秒直接說出 Apple 每秒獲利的數字，4.9 秒拿其他公司比較，10.7 秒再提出更大的現金數字。
+   - 畫面：開場空白後出現大小不同的公司標誌，15–20 秒以旗幟表示國家；後段用天平、帳單與貸款文件作視覺比喻。
+   - 應用：數字出現時立刻給比較基準。此片以平面動畫為主，本頻道改用實拍承載數字。未從逐字稿辨識出具體音效；單人旁白。
+
+4. **Waiting to Invest is Costing You... A Lot** — The Plain Bagel｜https://www.youtube.com/watch?v=4gn4F1VmTvM｜觀看數 345,853
+   - 0–15 秒：主持人先打招呼，5 秒出現大型文字標題；開場較慢，本頻道不採用。
+   - 畫面：多數取樣畫面維持主持人，4:10 起在主持人側邊加入通膨資訊，5:10 標示「Cost #2」，8:20 至 9:20 並排不同年齡與金額。
+   - 應用：比較數字固定在同一位置，方便觀眾對照；但主持人長時間置中會降低豐富度。資料來自公開逐字稿摘要與分鏡，未判定音效。
+
+5. **How Bitcoin Mining Can Hit Climate Goals Using Stranded Energy** — Bloomberg Originals｜https://www.youtube.com/watch?v=FHHlfX-APxk｜觀看數 108,263
+   - 0–15 秒：3.7 秒先承認加密挖礦的波動與環境爭議，14.6 秒轉向具體事件；畫面從礦場、價格圖、綠色礦機切到標誌。
+   - 畫面：2:05 街景、3:05 能源現場、6:15 訪談、7:15 倉庫；135 秒附近由現場人物直接說明所在地與設施規模。
+   - 聲音與互動：旁白與現場受訪者交替，156 秒附近受訪者提到現場噪音。可讓實景本身提供情境；雙人版可在現場畫面後接一句追問。
+
+6. **投資ETF必須知道的十大缺點 掉了趕快撿回來啊～ | 夯翻鼠FQ&A29 股票** — 柴鼠兄弟 ZRBros｜https://www.youtube.com/watch?v=o-0HkEYKzUQ｜觀看數 1,285,559
+   - 0–15 秒：兩位主持人同框，5 秒在兩人之間放大「ETF」字樣，20 秒顯示網友問題；公開文字稿以網友疑問展開。
+   - 畫面：取樣畫面大多是雙人棚內對話，依靠字幕、手勢與少量插圖；章節把十個缺點分成短段。
+   - 雙人互動：保留兩人同框，讓表情與接話本身成為內容。這支片實拍穿插少，適合借鏡互動，不適合作為 B-roll 密度範本。
+
+7. **三大法人不是三個人啦XD～吻仔魚跟著鯨魚怎麼賺錢？ | 夯翻鼠FQ22 股票投資** — 柴鼠兄弟 ZRBros｜https://www.youtube.com/watch?v=2XOI0ipIML8｜觀看數 439,836
+   - 0–15 秒：前 5 秒為節目標題動畫，10 秒進入雙人對話，15 秒在兩人之間出現大字「三大法人」。
+   - 畫面：3:05 將三種外資並列，6:15 用折線與長條圖表示外資買進；標題以鯨魚和吻仔魚比喻法人與散戶。
+   - 應用：抽象名詞可用生活化比喻，並由另一位主持人接話。未取得完整逐字稿，音效與停頓未判定。
+
+8. **19分鐘看完美元歷史！戰爭、黃金、石油、比特幣、穩定幣！下一步是...？【邦妮區塊鏈】** — 邦妮區塊鏈 Bonnie Blockchain｜https://www.youtube.com/watch?v=0n6gREnvixo｜觀看數 215,414
+   - 0–15 秒：主持人出鏡，10 秒在畫面上疊出兩行大字，提出貨幣與黃金變動的問題；章節從問候開始。
+   - 畫面：4:10 歷史照片、6:10 歷史影像旁保留主持人小畫面、12:30 人群、14:30 城市實景旁保留主持人。
+   - 應用：主持人縮小放在側邊，主畫面留給歷史照片或實景。未取得完整逐字稿，音效未判定；單人主持。
+
+9. **下跌時最強！比特幣定期定額全網最完整攻略｜獲利細節、風險控制、配置比例、出場機制** — 腦哥 Chill塊鏈｜https://www.youtube.com/watch?v=rinJ2Sb9OdA｜觀看數 70,329
+   - 0–15 秒：0 秒分鏡為黑畫面，10 秒是下跌折線上標示買點的圖；第一章標題為「最糟的時機」。
+   - 畫面：30 秒插入生活情境短劇，4:10 與 6:10 在主持人身旁放小圖，12:30 全幅圖表保留主持人小窗，14:30 使用地圖。
+   - 應用：下跌情境先給圖或生活畫面，再解釋方法。未取得完整逐字稿，音效未判定；主要為單人解說。
+
+10. **量子電腦對比特幣的真正威脅** — 腦哥 Chill塊鏈｜https://www.youtube.com/watch?v=uaOeOw0ZnKw｜觀看數 81,649
+   - 0–15 秒：主持人近距離出鏡，10 秒在胸前位置出現一行重點字。
+   - 畫面：20 秒轉為圖形說明，6:10 展示文件，12:30 解釋量子電腦，14:30 放入人物照片與姓名標示。
+   - 應用：證據或人物出現時只加一行識別文字。此片多數時間是主持人講話，本頻道應提高實景比例。未取得完整逐字稿，音效未判定。
+
+### 2. GitHub 開源專案
+- [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect)：以 HSV 色彩差異偵測鏡頭切換，並設定最短鏡頭長度。移植為 FFmpeg + NumPy 分析，排除 B-roll 內部跳切。
+- [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor)：依音量或動作標記保留與剪除區段，前後可設定不同保留邊界。移植為只修剪語音外側靜音，前留 0.08 秒、後留 0.20 秒，笑點停頓另外保留。
+- [RayVentura/ShortGPT](https://github.com/RayVentura/ShortGPT)：依關鍵字搜尋素材，篩選方向與解析度，並排除已用影片。移植為本機語意標籤配對、長度檢查與雜湊去重；未採用其配音設定。
+
+### 3. X 與網頁社群
+- [X：@gambrill](https://x.com/gambrill/status/2135714874877493310) 與 [Grok Bot 影片剪輯指南](https://grok.com/guides/bot/grok-bot-for-video-editing)：先從既有成片整理風格，渲染前寫好剪輯計畫；自動檢查標出的問題要用實際畫面與音訊確認。
+- [X：@RichSilver](https://x.com/RichSilver/status/2130012483314499600)：以 FFmpeg 完成剪輯與調色，再用 Whisper 對齊字幕。本輪 Azure 配音即用本機 Whisper 取得字詞時間，字幕文字仍使用原稿。
+- [X：@wosiinmo](https://x.com/wosiinmo/status/2132332252021579961)：剪輯前先規劃前 3 秒、分鏡順序與白話字幕。
+- [Reddit：Descript 社群](https://www.reddit.com/r/Descript/comments/1pmh827/anyone_using_descript_for_aigenerated_videos/)：自動配圖容易只照字面理解，使用者最後仍手動挑素材；配對時要寫清楚需要與排除的內容。
+
+### 4. 小樣技術自檢與狀態
+- **小樣**：幣價下跌後需要多少漲幅才能回本｜`/workspace/daily_evolution/20261228_08/evolution_cycle13_sample_pass2.mp4`
+- **規格**：37.93 秒、11 鏡、1920×1080、30fps、-14.26 LUFS、true peak -4.23 dBTP、黑幀 0；12 段字幕與原稿完全一致。
+- **畫面比例**：實拍影片 31.20 秒（82.2%）、真實照片 2.17 秒（5.7%）、雙人主持 4.57 秒（12.0%）。
+- **配音**：Azure AI Speech；比特汪 zh-TW-YunJheNeural +20%，以太喵 zh-TW-HsiaoChenNeural +22%，皆不改變音調。免費 Edge TTS 的比特汪聲音當時無法合成，因此改用既有 Azure 批次流程，共 214 字。
+- **評分**：自評 **8.8 / 10**（88/100）；前一輪 v2.12 自評 7.4 / 10。本輪沒有 videoReview 工具，採 FFmpeg 抽幀逐幕檢視與技術量測，未完整聆聽全片。
+- **修正**：預覽時修正主播裁切、文字遮住攀岩者、雙人鏡頭文字壓到耳朵，以及偏暗或模糊的素材。第一版完整渲染自評 8.5 / 10；發現第 5、8 鏡來源文字與主播名牌重疊，第 3 鏡比特汪耳朵被裁到，修正後重新渲染並複檢。
+- **剩餘缺點**：第 2 鏡的長條圖仍部分蓋住下樓梯的人；第 5、8 鏡構圖相近；真實照片只有 1 張；主播動畫未逐音節對嘴；轉場全部為直接切換。
+- **審片建議**：保留實景疊字方向；下一輪加入主體位置偵測，讓文字與長條避開移動中的人物，並增加不同版型。
+
+- **引擎狀態**：v2.13 以實驗版存入 `video_engine_v2/evolution_templates_v13.py`，預設基準仍為 v2.12。

@@ -1,0 +1,1954 @@
+{
+  "fps": 30,
+  "total_dur": 37.933333,
+  "shots": [
+    {
+      "id": "s1",
+      "beats": [
+        {
+          "speaker": "dog",
+          "text": "幣價跌了一半，再漲一半，就能回本嗎？",
+          "dur": 2.7,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.11,
+              "w": "幣"
+            },
+            {
+              "t": 0.19,
+              "dur": 0.08,
+              "w": "價"
+            },
+            {
+              "t": 0.27,
+              "dur": 0.12,
+              "w": "跌"
+            },
+            {
+              "t": 0.39,
+              "dur": 0.08,
+              "w": "了"
+            },
+            {
+              "t": 0.47,
+              "dur": 0.12,
+              "w": "一"
+            },
+            {
+              "t": 0.59,
+              "dur": 0.14,
+              "w": "半"
+            },
+            {
+              "t": 1.07,
+              "dur": 0.14,
+              "w": "再"
+            },
+            {
+              "t": 1.21,
+              "dur": 0.14,
+              "w": "漲"
+            },
+            {
+              "t": 1.35,
+              "dur": 0.08,
+              "w": "一"
+            },
+            {
+              "t": 1.43,
+              "dur": 0.16,
+              "w": "半"
+            },
+            {
+              "t": 1.91,
+              "dur": 0.1,
+              "w": "就"
+            },
+            {
+              "t": 2.01,
+              "dur": 0.1,
+              "w": "能"
+            },
+            {
+              "t": 2.11,
+              "dur": 0.1,
+              "w": "回"
+            },
+            {
+              "t": 2.21,
+              "dur": 0.14,
+              "w": "本"
+            },
+            {
+              "t": 2.35,
+              "dur": 0.15,
+              "w": "嗎"
+            }
+          ],
+          "wav": "c13_s1_0_dog.wav",
+          "voice": "zh-TW-YunJheNeural",
+          "rate": "+20%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "幣價跌了一半，再漲一半，就能回本嗎，",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 2.9,
+      "start": 0,
+      "speaker": "dog",
+      "emotion": "驚訝提問",
+      "media": "assets/evolution_c13/mixkit_47212_crypto_chart.webm",
+      "media_source": "https://mixkit.co/free-stock-video/online-graphs-of-cryptocurrency-47212/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 7.0,
+        "score": 12.577,
+        "median_motion": 4.682,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 7.0,
+      "host": "assets/vtuber_v3/woof_v3_talk_shocked_drama.mp4",
+      "host_crop": [
+        0.27,
+        0,
+        0.46,
+        0.885
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "dog",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "幣價跌了一半",
+            "dy": 0,
+            "size": 112,
+            "color": "white",
+            "at": 0
+          },
+          {
+            "kind": "text",
+            "text": "再漲一半",
+            "dy": 155,
+            "size": 112,
+            "color": "yellow",
+            "at": 1.1033
+          },
+          {
+            "kind": "text",
+            "text": "就能回本嗎？",
+            "dy": 310,
+            "size": 112,
+            "color": "white",
+            "at": 1.9433,
+            "underline": true
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "left",
+        "text_region": {
+          "x": 80,
+          "y": 90,
+          "w": 1050,
+          "h": 570,
+          "cost": 14.182,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "假設一枚幣從一百元跌到五十元，跌幅是百分之五十。",
+          "dur": 3.94,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.11,
+              "w": "假"
+            },
+            {
+              "t": 0.19,
+              "dur": 0.14,
+              "w": "設"
+            },
+            {
+              "t": 0.33,
+              "dur": 0.16,
+              "w": "一"
+            },
+            {
+              "t": 0.49,
+              "dur": 0.14,
+              "w": "枚"
+            },
+            {
+              "t": 0.63,
+              "dur": 0.14,
+              "w": "幣"
+            },
+            {
+              "t": 0.77,
+              "dur": 0.14,
+              "w": "從"
+            },
+            {
+              "t": 0.91,
+              "dur": 0.14,
+              "w": "一"
+            },
+            {
+              "t": 1.05,
+              "dur": 0.12,
+              "w": "百"
+            },
+            {
+              "t": 1.17,
+              "dur": 0.18,
+              "w": "元"
+            },
+            {
+              "t": 1.35,
+              "dur": 0.14,
+              "w": "跌"
+            },
+            {
+              "t": 1.49,
+              "dur": 0.14,
+              "w": "到"
+            },
+            {
+              "t": 1.63,
+              "dur": 0.14,
+              "w": "五"
+            },
+            {
+              "t": 1.77,
+              "dur": 0.14,
+              "w": "十"
+            },
+            {
+              "t": 1.91,
+              "dur": 0.24,
+              "w": "元"
+            },
+            {
+              "t": 2.43,
+              "dur": 0.16,
+              "w": "跌"
+            },
+            {
+              "t": 2.59,
+              "dur": 0.14,
+              "w": "幅"
+            },
+            {
+              "t": 2.73,
+              "dur": 0.12,
+              "w": "是"
+            },
+            {
+              "t": 2.85,
+              "dur": 0.14,
+              "w": "百"
+            },
+            {
+              "t": 2.99,
+              "dur": 0.14,
+              "w": "分"
+            },
+            {
+              "t": 3.13,
+              "dur": 0.12,
+              "w": "之"
+            },
+            {
+              "t": 3.25,
+              "dur": 0.14,
+              "w": "五"
+            },
+            {
+              "t": 3.39,
+              "dur": 0.35,
+              "w": "十"
+            }
+          ],
+          "wav": "c13_s2_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "假設一枚幣從一百元跌到五十元，跌幅是百分之五十。",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 4.133333333333334,
+      "start": 2.9,
+      "speaker": "cat",
+      "emotion": "平靜解釋",
+      "media": "assets/evolution_c13/mixkit_770_walking_down_stairs.webm",
+      "media_source": "https://mixkit.co/free-stock-video/young-woman-walking-down-the-stairs-770/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 9.5,
+        "score": 15.311,
+        "median_motion": 7.453,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 9.5,
+      "host": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+      "host_crop": [
+        0.245,
+        0,
+        0.455,
+        0.875
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "假設一枚幣的價格",
+            "dy": 0,
+            "size": 82,
+            "color": "white",
+            "at": 0,
+            "until": 0.9433
+          },
+          {
+            "kind": "text",
+            "text": "原本 100 元",
+            "dy": 0,
+            "size": 82,
+            "color": "white",
+            "at": 0.9433
+          },
+          {
+            "kind": "text",
+            "text": "跌幅 −50%",
+            "dy": 125,
+            "size": 150,
+            "color": "red",
+            "at": 2.8833
+          },
+          {
+            "kind": "bars",
+            "bars": [
+              {
+                "label": "原本",
+                "value": 100,
+                "display": "100 元",
+                "color": "cyan",
+                "at": 0.9433
+              },
+              {
+                "label": "下跌後",
+                "value": 100,
+                "display": "100 元",
+                "color": "red",
+                "at": 1.3833,
+                "change_at": 1.6633,
+                "change_to": 50,
+                "changed_display": "50 元"
+              }
+            ],
+            "dy": 350,
+            "max": 100,
+            "label_width": 180,
+            "value_width": 180
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "right",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 790,
+          "y": 90,
+          "w": 1050,
+          "h": 570,
+          "cost": 27.061,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "beats": [
+        {
+          "speaker": "dog",
+          "text": "那再漲百分之五十，不就回來了？",
+          "dur": 2.16,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.08,
+              "w": "那"
+            },
+            {
+              "t": 0.16,
+              "dur": 0.14,
+              "w": "再"
+            },
+            {
+              "t": 0.3,
+              "dur": 0.12,
+              "w": "漲"
+            },
+            {
+              "t": 0.42,
+              "dur": 0.08,
+              "w": "百"
+            },
+            {
+              "t": 0.5,
+              "dur": 0.14,
+              "w": "分"
+            },
+            {
+              "t": 0.64,
+              "dur": 0.1,
+              "w": "之"
+            },
+            {
+              "t": 0.74,
+              "dur": 0.12,
+              "w": "五"
+            },
+            {
+              "t": 0.86,
+              "dur": 0.2,
+              "w": "十"
+            },
+            {
+              "t": 1.36,
+              "dur": 0.14,
+              "w": "不"
+            },
+            {
+              "t": 1.5,
+              "dur": 0.1,
+              "w": "就"
+            },
+            {
+              "t": 1.6,
+              "dur": 0.1,
+              "w": "回"
+            },
+            {
+              "t": 1.7,
+              "dur": 0.09,
+              "w": "來"
+            },
+            {
+              "t": 1.79,
+              "dur": 0.17,
+              "w": "了"
+            }
+          ],
+          "wav": "c13_s3_0_dog.wav",
+          "voice": "zh-TW-YunJheNeural",
+          "rate": "+20%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "那再漲百分之五十，不就回來了，",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 2.3666666666666667,
+      "start": 7.033333,
+      "speaker": "dog",
+      "emotion": "自信地猜錯",
+      "media": "assets/evolution_c13/mixkit_18297_searching_wallet.webm",
+      "media_source": "https://mixkit.co/free-stock-video/man-searching-for-a-banknote-in-his-wallet-close-up-18297/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 1.5,
+        "score": 19.977,
+        "median_motion": 17.236,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 1.5,
+      "host": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+      "host_crop": [
+        0.435,
+        0,
+        0.52,
+        1.0
+      ],
+      "host_offset": 0.0,
+      "params": {
+        "speaker": "dog",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "如果接著反彈",
+            "dy": 0,
+            "size": 100,
+            "color": "white",
+            "at": 0
+          },
+          {
+            "kind": "text",
+            "text": "+50%",
+            "dy": 145,
+            "size": 190,
+            "color": "yellow",
+            "at": 0.4533
+          },
+          {
+            "kind": "text",
+            "text": "就回本了？",
+            "dy": 390,
+            "size": 100,
+            "color": "white",
+            "at": 1.3933
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "left",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 80,
+          "y": 150,
+          "w": 1050,
+          "h": 570,
+          "cost": 34.155,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "五十元的一半只有二十五元，漲完才七十五元。",
+          "dur": 3.52,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.09,
+              "w": "五"
+            },
+            {
+              "t": 0.17,
+              "dur": 0.16,
+              "w": "十"
+            },
+            {
+              "t": 0.33,
+              "dur": 0.14,
+              "w": "元"
+            },
+            {
+              "t": 0.47,
+              "dur": 0.1,
+              "w": "的"
+            },
+            {
+              "t": 0.57,
+              "dur": 0.12,
+              "w": "一"
+            },
+            {
+              "t": 0.69,
+              "dur": 0.14,
+              "w": "半"
+            },
+            {
+              "t": 0.83,
+              "dur": 0.11,
+              "w": "隻"
+            },
+            {
+              "t": 0.94,
+              "dur": 0.11,
+              "w": "有"
+            },
+            {
+              "t": 1.05,
+              "dur": 0.22,
+              "w": "二"
+            },
+            {
+              "t": 1.27,
+              "dur": 0.14,
+              "w": "十"
+            },
+            {
+              "t": 1.41,
+              "dur": 0.16,
+              "w": "五"
+            },
+            {
+              "t": 1.57,
+              "dur": 0.24,
+              "w": "元"
+            },
+            {
+              "t": 2.07,
+              "dur": 0.16,
+              "w": "漲"
+            },
+            {
+              "t": 2.23,
+              "dur": 0.12,
+              "w": "完"
+            },
+            {
+              "t": 2.35,
+              "dur": 0.16,
+              "w": "才"
+            },
+            {
+              "t": 2.51,
+              "dur": 0.18,
+              "w": "七"
+            },
+            {
+              "t": 2.69,
+              "dur": 0.14,
+              "w": "十"
+            },
+            {
+              "t": 2.83,
+              "dur": 0.16,
+              "w": "五"
+            },
+            {
+              "t": 2.99,
+              "dur": 0.33,
+              "w": "元"
+            }
+          ],
+          "wav": "c13_s4_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "五十元的一半只有二十五元，漲完才七十五元。",
+          "alignment_match": 0.947,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 3.7333333333333334,
+      "start": 9.4,
+      "speaker": "cat",
+      "emotion": "強調計算基準",
+      "media": "assets/evolution_c13/mixkit_18263_counting_coins.webm",
+      "media_source": "https://mixkit.co/free-stock-video/hands-of-a-man-counting-coins-close-up-view-18263/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 0.0,
+        "score": 17.495,
+        "median_motion": 9.495,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 0.0,
+      "host": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
+      "host_crop": [
+        0.26,
+        0,
+        0.455,
+        0.875
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "50 元的一半",
+            "dy": 0,
+            "size": 88,
+            "color": "white",
+            "at": 0
+          },
+          {
+            "kind": "text",
+            "text": "只有 25 元",
+            "dy": 120,
+            "size": 132,
+            "color": "yellow",
+            "at": 1.0833
+          },
+          {
+            "kind": "bars",
+            "bars": [
+              {
+                "label": "原本",
+                "value": 100,
+                "display": "100 元",
+                "color": "cyan",
+                "at": 0
+              },
+              {
+                "label": "反彈計算",
+                "value": 50,
+                "display": "50 元",
+                "color": "red",
+                "at": 0,
+                "change_at": 2.5433,
+                "change_to": 75,
+                "changed_display": "75 元"
+              }
+            ],
+            "dy": 330,
+            "max": 100,
+            "label_width": 230,
+            "value_width": 180
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "right",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 790,
+          "y": 90,
+          "w": 1050,
+          "h": 570,
+          "cost": 25.307,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "要從五十元回到一百元，得漲百分之百。",
+          "dur": 3.0,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.09,
+              "w": "要"
+            },
+            {
+              "t": 0.17,
+              "dur": 0.14,
+              "w": "從"
+            },
+            {
+              "t": 0.31,
+              "dur": 0.16,
+              "w": "五"
+            },
+            {
+              "t": 0.47,
+              "dur": 0.14,
+              "w": "十"
+            },
+            {
+              "t": 0.61,
+              "dur": 0.14,
+              "w": "元"
+            },
+            {
+              "t": 0.75,
+              "dur": 0.18,
+              "w": "回"
+            },
+            {
+              "t": 0.93,
+              "dur": 0.14,
+              "w": "到"
+            },
+            {
+              "t": 1.07,
+              "dur": 0.14,
+              "w": "一"
+            },
+            {
+              "t": 1.21,
+              "dur": 0.12,
+              "w": "百"
+            },
+            {
+              "t": 1.33,
+              "dur": 0.3,
+              "w": "元"
+            },
+            {
+              "t": 1.83,
+              "dur": 0.16,
+              "w": "得"
+            },
+            {
+              "t": 1.99,
+              "dur": 0.16,
+              "w": "漲"
+            },
+            {
+              "t": 2.15,
+              "dur": 0.12,
+              "w": "百"
+            },
+            {
+              "t": 2.27,
+              "dur": 0.14,
+              "w": "分"
+            },
+            {
+              "t": 2.41,
+              "dur": 0.14,
+              "w": "之"
+            },
+            {
+              "t": 2.55,
+              "dur": 0.25,
+              "w": "百"
+            }
+          ],
+          "wav": "c13_s5_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "要從五十元回到一百元，得漲百分之百。",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 3.2,
+      "start": 13.133333,
+      "speaker": "cat",
+      "emotion": "揭示答案",
+      "media": "assets/evolution_c13/mixkit_43298_climbing_rock.webm",
+      "media_source": "https://mixkit.co/free-stock-video/mountain-climber-climbing-a-huge-rock-43298/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 0.5,
+        "score": 7.351,
+        "median_motion": 1.042,
+        "active_ratio": 0.789,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 0.5,
+      "host": "assets/vtuber_v3/meow_v3_talk_excited.mp4",
+      "host_crop": [
+        0.27,
+        0,
+        0.46,
+        0.885
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "50 元 → 100 元",
+            "dy": 0,
+            "size": 76,
+            "color": "white",
+            "at": 0.3433
+          },
+          {
+            "kind": "text",
+            "text": "需要上漲",
+            "dy": 105,
+            "size": 52,
+            "color": "white",
+            "at": 1.8633
+          },
+          {
+            "kind": "text",
+            "text": "+100%",
+            "dy": 175,
+            "size": 140,
+            "color": "yellow",
+            "at": 2.1833,
+            "underline": true
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "right",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 80,
+          "y": 55,
+          "w": 1050,
+          "h": 570,
+          "cost": 39.97,
+          "reason": "sampled luminance and edges"
+        },
+        "source_x": 700
+      },
+      "focus": 0.85
+    },
+    {
+      "id": "s6",
+      "beats": [
+        {
+          "speaker": "dog",
+          "text": "下山搭電梯，上山爬樓梯喔？",
+          "dur": 2.05,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.12,
+              "w": "下"
+            },
+            {
+              "t": 0.2,
+              "dur": 0.16,
+              "w": "山"
+            },
+            {
+              "t": 0.36,
+              "dur": 0.1,
+              "w": "搭"
+            },
+            {
+              "t": 0.46,
+              "dur": 0.12,
+              "w": "電"
+            },
+            {
+              "t": 0.58,
+              "dur": 0.22,
+              "w": "梯"
+            },
+            {
+              "t": 1.04,
+              "dur": 0.18,
+              "w": "上"
+            },
+            {
+              "t": 1.22,
+              "dur": 0.14,
+              "w": "山"
+            },
+            {
+              "t": 1.36,
+              "dur": 0.16,
+              "w": "爬"
+            },
+            {
+              "t": 1.52,
+              "dur": 0.06,
+              "w": "樓"
+            },
+            {
+              "t": 1.58,
+              "dur": 0.14,
+              "w": "梯"
+            },
+            {
+              "t": 1.72,
+              "dur": 0.13,
+              "w": "喔"
+            }
+          ],
+          "wav": "c13_s6_0_dog.wav",
+          "voice": "zh-TW-YunJheNeural",
+          "rate": "+20%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "下山搭電梯，上山爬樓梯喔，",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        },
+        {
+          "speaker": "cat",
+          "text": "這座山還沒裝手扶梯。",
+          "dur": 1.81,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.11,
+              "w": "這"
+            },
+            {
+              "t": 0.19,
+              "dur": 0.18,
+              "w": "座"
+            },
+            {
+              "t": 0.37,
+              "dur": 0.14,
+              "w": "山"
+            },
+            {
+              "t": 0.51,
+              "dur": 0.2,
+              "w": "還"
+            },
+            {
+              "t": 0.71,
+              "dur": 0.16,
+              "w": "沒"
+            },
+            {
+              "t": 0.87,
+              "dur": 0.16,
+              "w": "裝"
+            },
+            {
+              "t": 1.03,
+              "dur": 0.18,
+              "w": "手"
+            },
+            {
+              "t": 1.21,
+              "dur": 0.14,
+              "w": "扶"
+            },
+            {
+              "t": 1.35,
+              "dur": 0.26,
+              "w": "梯"
+            }
+          ],
+          "wav": "c13_s6_1_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "這座山還沒裝手扶梯。",
+          "alignment_match": 1.0,
+          "local": 2.466666666666667
+        }
+      ],
+      "dur": 4.566666666666666,
+      "start": 16.333333,
+      "speaker": "dog",
+      "emotion": "比特汪打趣，以太喵冷面接梗",
+      "scene": "v13_duo",
+      "params": {
+        "speaker": "dog",
+        "elements": [],
+        "turns": [
+          {
+            "speaker": "dog",
+            "at": 0,
+            "host": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+            "offset": 0
+          },
+          {
+            "speaker": "cat",
+            "at": 2.466666666666667,
+            "host": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+            "offset": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "要是一百元跌到二十元，跌幅就是百分之八十。",
+          "dur": 3.5,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.11,
+              "w": "要"
+            },
+            {
+              "t": 0.19,
+              "dur": 0.14,
+              "w": "是"
+            },
+            {
+              "t": 0.33,
+              "dur": 0.1,
+              "w": "一"
+            },
+            {
+              "t": 0.43,
+              "dur": 0.14,
+              "w": "百"
+            },
+            {
+              "t": 0.57,
+              "dur": 0.14,
+              "w": "元"
+            },
+            {
+              "t": 0.71,
+              "dur": 0.16,
+              "w": "跌"
+            },
+            {
+              "t": 0.87,
+              "dur": 0.16,
+              "w": "到"
+            },
+            {
+              "t": 1.03,
+              "dur": 0.16,
+              "w": "二"
+            },
+            {
+              "t": 1.19,
+              "dur": 0.14,
+              "w": "十"
+            },
+            {
+              "t": 1.33,
+              "dur": 0.26,
+              "w": "元"
+            },
+            {
+              "t": 1.81,
+              "dur": 0.16,
+              "w": "跌"
+            },
+            {
+              "t": 1.97,
+              "dur": 0.16,
+              "w": "幅"
+            },
+            {
+              "t": 2.13,
+              "dur": 0.11,
+              "w": "就"
+            },
+            {
+              "t": 2.24,
+              "dur": 0.11,
+              "w": "是"
+            },
+            {
+              "t": 2.35,
+              "dur": 0.16,
+              "w": "百"
+            },
+            {
+              "t": 2.51,
+              "dur": 0.16,
+              "w": "分"
+            },
+            {
+              "t": 2.67,
+              "dur": 0.12,
+              "w": "之"
+            },
+            {
+              "t": 2.79,
+              "dur": 0.18,
+              "w": "八"
+            },
+            {
+              "t": 2.97,
+              "dur": 0.33,
+              "w": "十"
+            }
+          ],
+          "wav": "c13_s7_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "要是一百元跌到二十元，跌幅就是百分之八十。",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 3.7,
+      "start": 20.9,
+      "speaker": "cat",
+      "emotion": "提出更大跌幅",
+      "media": "assets/evolution_c13/mixkit_45181_rollercoaster.webm",
+      "media_source": "https://mixkit.co/free-stock-video/amusement-park-rollercoaster-ride-45181/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 0.0,
+        "score": 13.632,
+        "median_motion": 5.632,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 0.0,
+      "host": "assets/vtuber_speaker_bound_clips/cat_solo_shocked.mp4",
+      "host_crop": [
+        0.245,
+        0,
+        0.455,
+        0.875
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "100 元 → 20 元",
+            "dy": 0,
+            "size": 100,
+            "color": "white",
+            "at": 0.3633
+          },
+          {
+            "kind": "text",
+            "text": "−80%",
+            "dy": 170,
+            "size": 210,
+            "color": "red",
+            "at": 2.3833,
+            "underline": true
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "right",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 790,
+          "y": 90,
+          "w": 1050,
+          "h": 570,
+          "cost": 36.276,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    },
+    {
+      "id": "s8",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "二十元要變回一百元，得漲百分之四百。",
+          "dur": 3.01,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.09,
+              "w": "二"
+            },
+            {
+              "t": 0.17,
+              "dur": 0.14,
+              "w": "十"
+            },
+            {
+              "t": 0.31,
+              "dur": 0.16,
+              "w": "元"
+            },
+            {
+              "t": 0.47,
+              "dur": 0.16,
+              "w": "要"
+            },
+            {
+              "t": 0.63,
+              "dur": 0.14,
+              "w": "變"
+            },
+            {
+              "t": 0.77,
+              "dur": 0.18,
+              "w": "回"
+            },
+            {
+              "t": 0.95,
+              "dur": 0.12,
+              "w": "一"
+            },
+            {
+              "t": 1.07,
+              "dur": 0.14,
+              "w": "百"
+            },
+            {
+              "t": 1.21,
+              "dur": 0.3,
+              "w": "元"
+            },
+            {
+              "t": 1.73,
+              "dur": 0.12,
+              "w": "得"
+            },
+            {
+              "t": 1.85,
+              "dur": 0.18,
+              "w": "漲"
+            },
+            {
+              "t": 2.03,
+              "dur": 0.1,
+              "w": "百"
+            },
+            {
+              "t": 2.13,
+              "dur": 0.16,
+              "w": "分"
+            },
+            {
+              "t": 2.29,
+              "dur": 0.12,
+              "w": "之"
+            },
+            {
+              "t": 2.41,
+              "dur": 0.18,
+              "w": "四"
+            },
+            {
+              "t": 2.59,
+              "dur": 0.22,
+              "w": "百"
+            }
+          ],
+          "wav": "c13_s8_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "二十元要變回一百元，得漲百分之四百。",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 3.2333333333333334,
+      "start": 24.6,
+      "speaker": "cat",
+      "emotion": "驚訝強調",
+      "media": "assets/evolution_c13/mixkit_43300_vertical_climb.webm",
+      "media_source": "https://mixkit.co/free-stock-video/alpinist-climbing-a-vertical-rock-43300/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 7.0,
+        "score": 15.611,
+        "median_motion": 7.716,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 7.0,
+      "host": "assets/vtuber_v3/meow_v3_talk_shocked_roast.mp4",
+      "host_crop": [
+        0.27,
+        0,
+        0.46,
+        0.885
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "20 元 → 100 元",
+            "dy": 0,
+            "size": 76,
+            "color": "white",
+            "at": 0
+          },
+          {
+            "kind": "text",
+            "text": "需要上漲",
+            "dy": 105,
+            "size": 52,
+            "color": "white",
+            "at": 1.7633
+          },
+          {
+            "kind": "text",
+            "text": "+400%",
+            "dy": 175,
+            "size": 140,
+            "color": "yellow",
+            "at": 2.0633,
+            "underline": true
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "right",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 80,
+          "y": 65,
+          "w": 1050,
+          "h": 570,
+          "cost": 39.178,
+          "reason": "sampled luminance and edges"
+        },
+        "source_x": 700
+      }
+    },
+    {
+      "id": "s9",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "所以買幣之前，先想清楚自己最多能承受多少損失。",
+          "dur": 4.009979166666667,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.04,
+              "w": "所"
+            },
+            {
+              "t": 0.12,
+              "dur": 0.17,
+              "w": "以"
+            },
+            {
+              "t": 0.29,
+              "dur": 0.18,
+              "w": "買"
+            },
+            {
+              "t": 0.47,
+              "dur": 0.16,
+              "w": "幣"
+            },
+            {
+              "t": 0.63,
+              "dur": 0.16,
+              "w": "之"
+            },
+            {
+              "t": 0.79,
+              "dur": 0.16,
+              "w": "前"
+            },
+            {
+              "t": 1.31,
+              "dur": 0.12,
+              "w": "先"
+            },
+            {
+              "t": 1.43,
+              "dur": 0.18,
+              "w": "想"
+            },
+            {
+              "t": 1.61,
+              "dur": 0.13,
+              "w": "清"
+            },
+            {
+              "t": 1.74,
+              "dur": 0.13,
+              "w": "楚"
+            },
+            {
+              "t": 1.87,
+              "dur": 0.13,
+              "w": "自"
+            },
+            {
+              "t": 2.0,
+              "dur": 0.13,
+              "w": "己"
+            },
+            {
+              "t": 2.13,
+              "dur": 0.24,
+              "w": "最"
+            },
+            {
+              "t": 2.37,
+              "dur": 0.18,
+              "w": "多"
+            },
+            {
+              "t": 2.55,
+              "dur": 0.1,
+              "w": "能"
+            },
+            {
+              "t": 2.65,
+              "dur": 0.16,
+              "w": "承"
+            },
+            {
+              "t": 2.81,
+              "dur": 0.16,
+              "w": "受"
+            },
+            {
+              "t": 2.97,
+              "dur": 0.09,
+              "w": "多"
+            },
+            {
+              "t": 3.06,
+              "dur": 0.09,
+              "w": "少"
+            },
+            {
+              "t": 3.15,
+              "dur": 0.36,
+              "w": "損"
+            },
+            {
+              "t": 3.51,
+              "dur": 0.3,
+              "w": "失"
+            }
+          ],
+          "wav": "c13_s9_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "所以買幣之前，先想清楚自己最多能承受多少損失。",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 4.233333333333333,
+      "start": 27.833333,
+      "speaker": "cat",
+      "emotion": "認真提醒",
+      "media": "assets/evolution_c13/mixkit_23524_separating_money.webm",
+      "media_source": "https://mixkit.co/free-stock-video/man-separating-money-for-different-budgets-23524/",
+      "scene": "v13_split_footage",
+      "selection": {
+        "offset": 4.5,
+        "score": 19.933,
+        "median_motion": 12.326,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 4.5,
+      "media2": "assets/scene_library/videos/wall_street_nyse_street.mp4",
+      "media2_source": "既有素材庫：assets/scene_library/videos/wall_street_nyse_street.mp4",
+      "selection2": {
+        "offset": 0.5,
+        "score": 16.828,
+        "median_motion": 8.835,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset2": 0.5,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "先分配預算",
+            "dy": 0,
+            "size": 88,
+            "color": "white",
+            "at": 0,
+            "x": 480,
+            "y": 100,
+            "anchor": "ma"
+          },
+          {
+            "kind": "text",
+            "text": "能承受多少損失？",
+            "dy": 0,
+            "size": 88,
+            "color": "yellow",
+            "at": 1.3433,
+            "x": 1440,
+            "y": 100,
+            "anchor": "ma"
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "split_at": 0,
+        "text_region": {
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "reason": "split"
+        },
+        "source_x": 700
+      },
+      "focus": 0.5,
+      "focus2": 0.5
+    },
+    {
+      "id": "s10",
+      "beats": [
+        {
+          "speaker": "dog",
+          "text": "原來跌得越深，回本的路越陡！",
+          "dur": 1.96,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.06,
+              "w": "原"
+            },
+            {
+              "t": 0.14,
+              "dur": 0.14,
+              "w": "來"
+            },
+            {
+              "t": 0.28,
+              "dur": 0.12,
+              "w": "跌"
+            },
+            {
+              "t": 0.4,
+              "dur": 0.08,
+              "w": "得"
+            },
+            {
+              "t": 0.48,
+              "dur": 0.1,
+              "w": "越"
+            },
+            {
+              "t": 0.58,
+              "dur": 0.22,
+              "w": "深"
+            },
+            {
+              "t": 1.08,
+              "dur": 0.1,
+              "w": "回"
+            },
+            {
+              "t": 1.18,
+              "dur": 0.14,
+              "w": "本"
+            },
+            {
+              "t": 1.32,
+              "dur": 0.08,
+              "w": "的"
+            },
+            {
+              "t": 1.4,
+              "dur": 0.06,
+              "w": "路"
+            },
+            {
+              "t": 1.46,
+              "dur": 0.14,
+              "w": "越"
+            },
+            {
+              "t": 1.6,
+              "dur": 0.16,
+              "w": "陡"
+            }
+          ],
+          "wav": "c13_s10_0_dog.wav",
+          "voice": "zh-TW-YunJheNeural",
+          "rate": "+20%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "原來跌得越深，回本的路越陡，",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 2.1666666666666665,
+      "start": 32.066666,
+      "speaker": "dog",
+      "emotion": "理解後總結",
+      "media": "assets/evolution_c13/hehuan_mountain_trail.jpg",
+      "media_source": "https://commons.wikimedia.org/wiki/File:Hehuan_Mountain_Main_Peak_Trails-qwop11714-001.jpg",
+      "scene": "v13_footage_callout",
+      "offset": 0,
+      "host": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+      "host_crop": [
+        0.43,
+        0,
+        0.46,
+        0.885
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "dog",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "跌得越深，回本越難",
+            "dy": 0,
+            "size": 88,
+            "color": "white",
+            "at": 0
+          },
+          {
+            "kind": "bars",
+            "bars": [
+              {
+                "label": "跌 50%",
+                "value": 100,
+                "display": "漲 100%",
+                "color": "cyan",
+                "at": 0
+              },
+              {
+                "label": "跌 80%",
+                "value": 400,
+                "display": "漲 400%",
+                "color": "yellow",
+                "at": 1.1133
+              }
+            ],
+            "dy": 220,
+            "max": 400,
+            "label_width": 210,
+            "value_width": 260,
+            "row_height": 145
+          }
+        ],
+        "credit": "照片：qwop11714／Wikimedia Commons／CC BY-SA 4.0",
+        "region": "left",
+        "source": {
+          "who": "教學假設（同一枚幣）",
+          "period": "下跌前至回到原價",
+          "unit": "元／枚、漲跌幅 %"
+        },
+        "text_region": {
+          "x": 80,
+          "y": 90,
+          "w": 1050,
+          "h": 570,
+          "cost": 19.834,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    },
+    {
+      "id": "s11",
+      "beats": [
+        {
+          "speaker": "cat",
+          "text": "想把幣圈的數學弄懂，歡迎訂閱幣圈報報。",
+          "dur": 3.2,
+          "words": [
+            {
+              "t": 0.08,
+              "dur": 0.12,
+              "w": "想"
+            },
+            {
+              "t": 0.2,
+              "dur": 0.16,
+              "w": "把"
+            },
+            {
+              "t": 0.36,
+              "dur": 0.16,
+              "w": "幣"
+            },
+            {
+              "t": 0.52,
+              "dur": 0.14,
+              "w": "圈"
+            },
+            {
+              "t": 0.66,
+              "dur": 0.14,
+              "w": "的"
+            },
+            {
+              "t": 0.8,
+              "dur": 0.14,
+              "w": "數"
+            },
+            {
+              "t": 0.94,
+              "dur": 0.18,
+              "w": "學"
+            },
+            {
+              "t": 1.12,
+              "dur": 0.16,
+              "w": "弄"
+            },
+            {
+              "t": 1.28,
+              "dur": 0.14,
+              "w": "懂"
+            },
+            {
+              "t": 1.7,
+              "dur": 0.11,
+              "w": "歡"
+            },
+            {
+              "t": 1.81,
+              "dur": 0.11,
+              "w": "迎"
+            },
+            {
+              "t": 1.92,
+              "dur": 0.13,
+              "w": "訂"
+            },
+            {
+              "t": 2.05,
+              "dur": 0.13,
+              "w": "閱"
+            },
+            {
+              "t": 2.18,
+              "dur": 0.28,
+              "w": "幣"
+            },
+            {
+              "t": 2.46,
+              "dur": 0.14,
+              "w": "圈"
+            },
+            {
+              "t": 2.6,
+              "dur": 0.14,
+              "w": "報"
+            },
+            {
+              "t": 2.74,
+              "dur": 0.26,
+              "w": "報"
+            }
+          ],
+          "wav": "c13_s11_0_cat.wav",
+          "voice": "zh-TW-HsiaoChenNeural",
+          "rate": "+22%",
+          "pitch": "+0Hz",
+          "provider": "Azure AI Speech",
+          "recognized": "想把幣圈的數學弄懂，歡迎訂閱幣圈報報。",
+          "alignment_match": 1.0,
+          "local": 0.03333333333333333
+        }
+      ],
+      "dur": 3.7,
+      "start": 34.233333,
+      "speaker": "cat",
+      "emotion": "親切邀請訂閱",
+      "media": "assets/evolution_c13/mixkit_16119_mountain_ridge.webm",
+      "media_source": "https://mixkit.co/free-stock-video/climber-with-poles-hikes-on-mountain-ridge-16119/",
+      "scene": "v13_footage_callout",
+      "selection": {
+        "offset": 9.0,
+        "score": 15.897,
+        "median_motion": 8.032,
+        "active_ratio": 1.0,
+        "cuts": [],
+        "dark_ratio": 0.0
+      },
+      "offset": 9.0,
+      "host": "assets/vtuber_v3/meow_v3_talk_warm_cta.mp4",
+      "host_crop": [
+        0.27,
+        0,
+        0.46,
+        0.885
+      ],
+      "host_offset": 0,
+      "params": {
+        "speaker": "cat",
+        "elements": [
+          {
+            "kind": "text",
+            "text": "幣圈報報",
+            "dy": 0,
+            "size": 64,
+            "color": "white",
+            "at": 0
+          },
+          {
+            "kind": "text",
+            "text": "看懂幣圈裡的數學",
+            "dy": 100,
+            "size": 88,
+            "color": "yellow",
+            "at": 0,
+            "underline": true
+          },
+          {
+            "kind": "text",
+            "text": "訂閱幣圈報報",
+            "dy": 265,
+            "size": 76,
+            "color": "cyan",
+            "at": 1.7333
+          }
+        ],
+        "credit": "示意實拍：Mixkit",
+        "region": "right",
+        "text_region": {
+          "x": 80,
+          "y": 60,
+          "w": 1050,
+          "h": 570,
+          "cost": 50.945,
+          "reason": "sampled luminance and edges"
+        }
+      }
+    }
+  ],
+  "sfx": [
+    [
+      5.7833000000000006,
+      "whoosh",
+      0.25
+    ],
+    [
+      15.316633,
+      "ding",
+      0.32
+    ],
+    [
+      20.509999666666662,
+      "rimshot",
+      0.28
+    ],
+    [
+      23.283299999999997,
+      "whoosh",
+      0.25
+    ],
+    [
+      26.6633,
+      "pop",
+      0.3
+    ]
+  ]
+}

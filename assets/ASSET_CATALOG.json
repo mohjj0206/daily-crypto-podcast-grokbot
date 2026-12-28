@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-27 20:33 UTC+8",
+  "generated": "2026-12-28 08:38 UTC+8",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 522,
-  "total_bytes": 816097903,
+  "total_files": 532,
+  "total_bytes": 851648550,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -4771,6 +4771,198 @@
         "cat"
       ],
       "emotion": "surprise to playful response"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_47212_crypto_chart.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 2059865,
+      "sha256": "73fbd1e0c89d636d76ef0be91724af8012f00b159c03057334e36a80eb1b1c4b",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 21.866,
+      "description": "加密貨幣走勢螢幕實拍；僅作交易情境，不代表本片數據",
+      "tags": [
+        "幣價",
+        "交易",
+        "加密貨幣"
+      ],
+      "source": "https://mixkit.co/free-stock-video/online-graphs-of-cryptocurrency-47212/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "2b416497f345e5235bfdfba1e5effc533429ff63f3db8fb7e106eb31ac998209"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_770_walking_down_stairs.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 2893582,
+      "sha256": "14dbc198318540db1828cff3d6e47e09110a5f1bcd90b7cebecf61f7b8b0f511",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 16.1,
+      "description": "女子走下樓梯的實拍；適用於下跌、下降比喻",
+      "tags": [
+        "下跌",
+        "樓梯"
+      ],
+      "source": "https://mixkit.co/free-stock-video/young-woman-walking-down-the-stairs-770/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "69bfa8fdc7950bed159e8d5be0703348a7de55f7bb7c4bf82b5b2e784f605f38"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_18297_searching_wallet.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 4869847,
+      "sha256": "eacf4d1e74c871994a1680d6d6d923dc55747b37fca56b30fbdb07bc94434c91",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 15.133,
+      "description": "從錢包取出鈔票的實拍；適用於付款、資金與消費",
+      "tags": [
+        "錢包",
+        "現金"
+      ],
+      "source": "https://mixkit.co/free-stock-video/man-searching-for-a-banknote-in-his-wallet-close-up-18297/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "e998875f29f8ed262a3d200a290e293d371f71af36722eb886ae4ffaf2fd517c"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_18263_counting_coins.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 1811034,
+      "sha256": "5724463f95e94901276966825be0d22da5f41140a585a075fdd9d4bc27cb44d6",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 12.1,
+      "description": "手中數硬幣的實拍；適用於計算金額、零錢",
+      "tags": [
+        "計算",
+        "硬幣"
+      ],
+      "source": "https://mixkit.co/free-stock-video/hands-of-a-man-counting-coins-close-up-view-18263/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "f625f63ecd5f4ab60406b6c92df5b4ad8e0b6bfd252ad42374f6a74d5848bca0"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_43298_climbing_rock.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 2132508,
+      "sha256": "23d5729c0bc6fbcb1df05675d5a6bbdcccb97b76b3512c097f0fc17bbda4f9d8",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 16.9,
+      "description": "登山者攀爬巨大岩壁的實拍；適用於回升、克服困難",
+      "tags": [
+        "回升",
+        "攀爬"
+      ],
+      "source": "https://mixkit.co/free-stock-video/mountain-climber-climbing-a-huge-rock-43298/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "c2c1cc8f327c1d89186238b899b7c6f601a6c96f3b902629d5c3a5b87d6d5ac3"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_45181_rollercoaster.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 2492188,
+      "sha256": "dee3b1053940623c4dea2ed4b6cb4f7fc3a4826e8ce9cbf17aa08c49e7b66571",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 7.633,
+      "description": "遊樂園雲霄飛車實拍；適用於市場波動",
+      "tags": [
+        "波動",
+        "大跌"
+      ],
+      "source": "https://mixkit.co/free-stock-video/amusement-park-rollercoaster-ride-45181/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "fd671df0a4ac09638bacaf47b953c0c426e998d2618d96b173333a6fb80e7d05"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_43300_vertical_climb.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 3532992,
+      "sha256": "f3cad51f4a03ccbc6ccfea9829ab3b2e496bd6718d79f72c9d1156e5b2953598",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 19.6,
+      "description": "登山者攀登陡峭岩壁的實拍；適用於困難的回升過程",
+      "tags": [
+        "陡峭",
+        "回升困難"
+      ],
+      "source": "https://mixkit.co/free-stock-video/alpinist-climbing-a-vertical-rock-43300/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "ac62af864edca7c1d40506638cca0d835a3f6bee86f9c07b9162b0f28527d9dd"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_23524_separating_money.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 2651364,
+      "sha256": "c6a5d7bea2a059ef53601481d84352f571782392c9cc853d2d23a2d2b8df5180",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 17.466,
+      "description": "男子將現金分配到不同預算的實拍；適用於資金分配與風險控管",
+      "tags": [
+        "分配",
+        "風險",
+        "預算"
+      ],
+      "source": "https://mixkit.co/free-stock-video/man-separating-money-for-different-budgets-23524/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "a425924fa81fec6397148af69add8fcf4549b0e6cb0ff6ad52a410425dec4cca"
+    },
+    {
+      "path": "assets/evolution_c13/hehuan_mountain_trail.jpg",
+      "folder": "evolution_c13",
+      "file_type": "jpg",
+      "size_bytes": 707924,
+      "sha256": "60541a15eb4006f47f01d2dd042e1b0ba9be7416b6d948374acce1bf2fccedf9",
+      "width": 1920,
+      "height": 1440,
+      "description": "合歡山主峰山徑真實照片；適用於登山、回升困難的比喻",
+      "tags": [
+        "山路",
+        "陡坡",
+        "合歡山"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Hehuan_Mountain_Main_Peak_Trails-qwop11714-001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "qwop11714",
+      "title": "File:Hehuan Mountain Main Peak Trails-qwop11714-001.jpg"
+    },
+    {
+      "path": "assets/evolution_c13/mixkit_16119_mountain_ridge.webm",
+      "folder": "evolution_c13",
+      "file_type": "webm",
+      "size_bytes": 12399343,
+      "sha256": "dee9ecd7cfa678abb5a9094359c85eeca5415a4f92e718a645b5da9eaf8f39c9",
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 21.933,
+      "description": "登山者沿山脊步行的實拍；適用於長期行走、旅程結尾",
+      "tags": [
+        "山路",
+        "長期"
+      ],
+      "source": "https://mixkit.co/free-stock-video/climber-with-poles-hikes-on-mountain-ridge-16119/",
+      "license": "Mixkit Stock Video Free License",
+      "original_sha256": "850c65a2394c70d86c8a76a48c7d84bf4bdb9b7779ef8a7e84a809f2532ce286"
     }
   ]
 }
