@@ -76,5 +76,47 @@ class Cycle15Tests(unittest.TestCase):
             self.assertEqual(total, round(p["total_dur"] * E.FPS))
 
 
+    def test_review_fix_keeps_every_line_bound(self):
+        p = self.compiled()
+        E.validate(p)
+        self.assertTrue(p["require_line_bindings"])
+        clips = []
+        for ln in p["lines"]:
+            self.assertEqual(ln["host_binding"]["clip"], ln["host"]["clip"])
+            clips.append(ln["host"]["clip"])
+        self.assertEqual(len(clips), len(set(clips)))
+        for s in p["shots"]:
+            ln = next(l for l in p["lines"] if l["id"] == s["line"])
+            self.assertNotIn("host", s)
+            self.assertEqual(ln["host"]["speaker"], ln["speaker"])
+
+    def test_stale_line_binding_is_rejected(self):
+        p = self.compiled()
+        p["lines"][0]["text"] += "不同內容"
+        with self.assertRaisesRegex(ValueError, "stale or mismatched"):
+            E.validate(p)
+
+    def test_disruptive_effects_are_rejected(self):
+        p = self.compiled()
+        p["shots"][7]["transition"] = "tv_static"
+        with self.assertRaisesRegex(ValueError, "disruptive transition"):
+            E.validate(p)
+        p = self.compiled()
+        p["sounds"].append(dict(line="l5", after_speech=True, kind="beep", volume=.2))
+        with self.assertRaisesRegex(ValueError, "Disruptive sound"):
+            E.validate(p)
+
+    def test_notebook_card_is_peripheral_summary(self):
+        p = self.compiled()
+        s = p["shots"][9]
+        panel = next(q for q in p["panels"] if q["id"] == "p07")
+        panel = E.panel_for_shot(panel, s)
+        self.assertEqual(panel["style"], "summary")
+        x0, y0, x1, y1 = panel["box"]
+        self.assertGreaterEqual(x0, 1536 * .9)
+        self.assertLess((x1 - x0) * (y1 - y0), .10 * 1920 * 1080)
+        self.assertEqual(E.draw_panel(panel, 30).size, (x1 - x0, y1 - y0))
+        self.assertFalse(any(e.get("kind") == "rimshot" for e in p["sounds"]))
+
 if __name__ == "__main__":
     unittest.main()

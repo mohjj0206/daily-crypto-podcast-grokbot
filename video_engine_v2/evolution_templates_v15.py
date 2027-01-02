@@ -110,10 +110,14 @@ def compile_plan(plan: dict[str, Any]) -> dict[str, Any]:
 def panel_for_shot(panel: dict, shot: dict) -> dict:
     """Keep content and timing across cuts while avoiding the new shot's subject."""
     box = shot.get("panel_boxes", {}).get(panel["id"])
-    if box is None:
+    style = shot.get("panel_styles", {}).get(panel["id"])
+    if box is None and style is None:
         return panel
     result = dict(panel)
-    result["box"] = list(box)
+    if box is not None:
+        result["box"] = list(box)
+    if style is not None:
+        result["style"] = style
     return result
 
 
@@ -163,6 +167,7 @@ def xywh(b):
 
 def validate(plan: dict) -> dict:
     p = plan
+    validate_review_guards(p)
     bad = v14.CHAIN_KEYS.intersection(v14._walk_keys(p))
     if bad:
         raise ValueError(f"Automatic host chaining is forbidden: {sorted(bad)}")
@@ -320,8 +325,75 @@ def _fit_font(d, text: str, size: int, max_width: float, minimum: int = 24):
     return v13.font(size)
 
 
+def draw_summary_card(panel: dict, t: float) -> Image.Image:
+    """Compact, readable summary for footage that leaves only a peripheral area free."""
+    x0, y0, x1, y1 = [int(v) for v in panel["box"]]
+    w, h = x1 - x0, y1 - y0
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=18, fill=(10, 18, 32, 222),
+                        outline=(255, 255, 255, 90), width=2)
+    pad = 22
+    rows = panel["rows"]
+    count_row = next((r for r in rows if "units" in r), None)
+    footer_h = 70 if panel.get("source") else 12
+    marks_h = 42 if count_row is not None else 0
+    top = 12
+    rh = (h - top - footer_h - marks_h) / max(1, len(rows))
+    if rh < 42:
+        raise ValueError(f'{panel["id"]}: compact summary is too short')
+    for i, r in enumerate(rows):
+        if t + 1e-6 < r["at"]:
+            continue
+        mid = top + i * rh + rh / 2
+        value = str(r.get("value", ""))
+        vf = _fit_font(d, value, 40, (w - 2 * pad) * .42, minimum=28)
+        vw = d.textlength(value, font=vf)
+        tf = _fit_font(d, str(r.get("compact_text", r.get("text", ""))), 32,
+                       w - 2 * pad - vw - 16, minimum=24)
+        d.text((pad, mid), str(r.get("compact_text", r.get("text", ""))), font=tf,
+               fill=WHITE, anchor="lm")
+        d.text((w - pad, mid), value, font=vf, fill=COLORS[r.get("color", "yellow")], anchor="rm")
+    if count_row is not None and t + 1e-6 >= count_row["at"]:
+        count = int(count_row["units"])
+        maximum = int(count_row.get("maximum", count))
+        per = int(panel.get("summary_per_row", 15))
+        nlines = math.ceil(maximum / per)
+        gap = 5
+        cell = (w - 2 * pad - gap * (per - 1)) / per
+        ch = (marks_h - 10 - gap * (nlines - 1)) / nlines
+        if cell < 6 or ch < 6:
+            raise ValueError(f'{panel["id"]}: compact unit marks overflow')
+        elapsed = t - count_row["at"]
+        shown = count if count_row["at"] <= 1e-6 or elapsed >= .32 else int(count * v13.ease(elapsed / .32))
+        # Show the first unit together with the spoken quantity.
+        shown = max(1, shown) if count else 0
+        uy = top + len(rows) * rh + 2
+        for k in range(shown):
+            col = COLORS[count_row.get("color", "yellow")]
+            if count_row.get("second_group") is not None and k >= int(count_row["second_group"]):
+                col = COLORS[count_row.get("second_color", "cyan")]
+            ux = pad + (k % per) * (cell + gap)
+            yy = uy + (k // per) * (ch + gap)
+            d.rounded_rectangle((ux, yy, ux + cell, yy + ch), radius=3, fill=col)
+    if panel.get("source"):
+        src = panel["source"]
+        lines = [str(src["who"]), f'{src.get("period", "")}｜單位：{src["unit"]}']
+        # Prefer the complete original source label on one line when it fits.
+        full = v14.source_label(src)
+        if d.textlength(full, font=v13.font(20)) <= w - 2 * pad:
+            lines = [full]
+        d.line((pad, h - footer_h + 2, w - pad, h - footer_h + 2), fill=(255, 255, 255, 55), width=1)
+        for i, text in enumerate(lines):
+            f = _fit_font(d, text, 21, w - 2 * pad, minimum=18)
+            d.text((pad, h - footer_h + 12 + i * 28), text, font=f, fill=(225, 230, 238, 255), anchor="lt")
+    return im
+
+
 def draw_panel(panel: dict, t: float) -> Image.Image:
     """Draw one side panel. A shared numeric signal drives its value and unit marks."""
+    if panel.get("style") == "summary":
+        return draw_summary_card(panel, t)
     x0, y0, x1, y1 = [int(v) for v in panel["box"]]
     w, h = x1 - x0, y1 - y0
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -556,6 +628,45 @@ def host_frame_index(frame: int, count: int, line_duration: float) -> int:
     return v14.host_index(frame, count)
 
 
+@lru_cache(maxsize=32)
+def host_duration(path: str) -> float:
+    return float(v13.probe_duration(Path(path)))
+
+
+def validate_review_guards(p: dict) -> None:
+    """Prevent abrupt noise effects and stale per-line host bindings."""
+    forbidden_transitions = {"static", "tv_static", "glitch", "noise", "flash", "no_signal", "color_bars"}
+    forbidden_sounds = {"beep", "glitch", "static", "tv_static"}
+    for s in p.get("shots", []):
+        if str(s.get("transition", "cut")).lower() in forbidden_transitions:
+            raise ValueError(f'{s["id"]}: disruptive transition is forbidden: {s.get("transition")}')
+    for e in p.get("sounds", []):
+        if str(e.get("kind", "")).lower() in forbidden_sounds:
+            raise ValueError(f'Disruptive sound effect is forbidden: {e.get("kind")}')
+    for ln in p["lines"]:
+        h = ln.get("host", {})
+        lid = ln["id"]
+        binding = ln.get("host_binding")
+        if p.get("require_line_bindings") or binding is not None:
+            if not isinstance(binding, dict):
+                raise ValueError(f"{lid}: per-line visual host binding is required")
+            expected = dict(text=ln["text"], speaker=ln["speaker"], emotion=ln.get("emotion"),
+                            clip=h.get("clip"), crop=h.get("crop"), segment=h.get("segment"))
+            for k, value in expected.items():
+                if binding.get(k) != value:
+                    raise ValueError(f"{lid}: stale or mismatched host binding: {k}")
+            if binding.get("verified_visually") is not True or not binding.get("observation"):
+                raise ValueError(f"{lid}: per-line host binding lacks visual observation")
+        if "segment" in h:
+            seg = h["segment"]
+            if (not isinstance(seg, list) or len(seg) != 2 or
+                    not all(isinstance(v, (int, float)) and math.isfinite(v) for v in seg)):
+                raise ValueError(f"{lid}: invalid host segment")
+            duration = host_duration(str(v13.resolve_media(h["clip"])))
+            if not (0 <= seg[0] < seg[1] <= duration + .04) or seg[1] - seg[0] < .5:
+                raise ValueError(f"{lid}: host segment outside clip: {seg}")
+
+
 def _reader(s: dict, extra: float = 0):
     m = s["media"]
     return v13.FrameReader(m["path"], float(s["dur"]), float(m.get("offset", 0)) + extra,
@@ -576,6 +687,12 @@ def render_shot(p: dict, index: int, work: Path, preview: bool = False) -> Path:
         hp, box = host_layout(ln, s)
         size = (box[2] - box[0], box[3] - box[1])
         frames = v14._host_frames(str(v13.resolve_media(ln["host"]["clip"])), tuple(hp["crop"]), size)
+        segment = ln["host"].get("segment")
+        if segment is not None:
+            first, last = round(float(segment[0]) * FPS), round(float(segment[1]) * FPS)
+            frames = frames[first:last]
+            if not frames:
+                raise ValueError(f'{ln["id"]}: empty host segment')
         mask = Image.new("L", size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), radius=18, fill=255)
 
@@ -706,8 +823,10 @@ def export_timeline(p: dict, out: Path) -> Path:
     footage = [(s["start"], s["start"] + s["dur"], s["id"], s["media"]["path"],
                 float(s["media"].get("offset", 0)), {"source": s["media"]["source"], "license": s["media"]["license"]})
                for s in p["shots"]]
-    hosts = [(l["start"], l["start"] + l["dur"], l["id"], l["host"]["clip"], 0,
+    hosts = [(l["start"], l["start"] + l["dur"], l["id"], l["host"]["clip"],
+              float(l["host"].get("segment", [0])[0]),
               {"speaker": l["speaker"], "emotion": l["emotion"],
+               "crop": l["host"].get("crop"), "segment": l["host"].get("segment"),
                "extension": "ping-pong-same-clip"}) for l in p["lines"]]
     voice = [(l["start"] + l.get("local", 0), l["start"] + l.get("local", 0) + l["speech_dur"],
               l["id"], l["wav"], 0, {"voice": l["voice"], "text": l["text"]}) for l in p["lines"]]

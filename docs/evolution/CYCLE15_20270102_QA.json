@@ -23,13 +23,13 @@
     ],
     "format": {
       "duration": "39.166667",
-      "size": "23723449"
+      "size": "24508040"
     }
   },
-  "loudness_summary": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.5 LUFS\n\n  Loudness range:\n    LRA:         2.4 LU\n    Threshold: -34.5 LUFS\n    LRA low:   -15.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x557c90640e00] video:505KiB audio:7344KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe= 1175 fps=899 q=-0.0 Lsize=N/A time=00:00:39.16 bitrate=N/A speed=  30x",
+  "loudness_summary": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.5 LUFS\n\n  Loudness range:\n    LRA:         2.5 LU\n    Threshold: -34.5 LUFS\n    LRA low:   -15.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS",
   "blackdetect": [],
   "decoded_frames": 1175,
-  "minimum_frame_mean_luma": 33.84,
+  "minimum_frame_mean_luma": 35.75,
   "frames_below_mean_10": 0,
   "caption_text_matches_script": true,
   "voices": [
@@ -116,10 +116,10 @@
       "speaker": "dog",
       "text": "幣價這個月跌了，我的定期定額還要繼續嗎？",
       "emotion": "question",
-      "host_clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
       "host_box": [
-        1272,
-        523,
+        1452,
+        489,
         1884,
         867
       ],
@@ -127,7 +127,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 0.973
+      "mean_interframe_difference": 1.099,
+      "host_segment": [
+        1.1,
+        3.95
+      ],
+      "host_crop": [
+        0.17,
+        0,
+        0.61,
+        0.95
+      ],
+      "host_visual_observation": "比特汪看向鏡頭說話，神情略帶疑惑，手掌向下示意；符合詢問幣價下跌後是否繼續定期定額"
     },
     {
       "id": "s02",
@@ -140,7 +151,7 @@
       "emotion": "curious",
       "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
       "host_box": [
-        1438,
+        1480,
         78,
         1884,
         518
@@ -149,7 +160,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 1.736
+      "mean_interframe_difference": 1.751,
+      "host_segment": [
+        1.0,
+        5.6
+      ],
+      "host_crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "host_visual_observation": "以太喵睜大眼睛提問，接著以手托下巴思考；符合詢問這筆錢何時會用到"
     },
     {
       "id": "s03",
@@ -162,7 +184,7 @@
       "emotion": "curious",
       "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
       "host_box": [
-        1438,
+        1480,
         427,
         1884,
         867
@@ -171,7 +193,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 1.682
+      "mean_interframe_difference": 1.716,
+      "host_segment": [
+        1.0,
+        5.6
+      ],
+      "host_crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "host_visual_observation": "以太喵睜大眼睛提問，接著以手托下巴思考；符合詢問這筆錢何時會用到"
     },
     {
       "id": "s04",
@@ -184,7 +217,7 @@
       "emotion": "question",
       "host_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
       "host_box": [
-        1324,
+        1398,
         427,
         1884,
         867
@@ -193,7 +226,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 0.552
+      "mean_interframe_difference": 0.539,
+      "host_segment": [
+        1.0,
+        5.8
+      ],
+      "host_crop": [
+        0.19,
+        0,
+        0.59,
+        0.95
+      ],
+      "host_visual_observation": "比特汪張開手掌追問，神情專注；符合詢問價格從一百元跌到五十元的差別"
     },
     {
       "id": "s05",
@@ -204,10 +248,10 @@
       "speaker": "cat",
       "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
       "emotion": "explain",
-      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+      "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
       "host_box": [
-        1272,
-        523,
+        1480,
+        427,
         1884,
         867
       ],
@@ -215,7 +259,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 2.688
+      "mean_interframe_difference": 3.077,
+      "host_segment": [
+        1.5,
+        5.5
+      ],
+      "host_crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "host_visual_observation": "以太喵近景開口說明數量，後段舉起兩根手指；符合兩種價格與兩倍數量的說明"
     },
     {
       "id": "s06",
@@ -226,10 +281,10 @@
       "speaker": "cat",
       "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
       "emotion": "explain",
-      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+      "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
       "host_box": [
-        1272,
-        523,
+        1480,
+        427,
         1884,
         867
       ],
@@ -237,7 +292,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 1.525
+      "mean_interframe_difference": 1.688,
+      "host_segment": [
+        1.5,
+        5.5
+      ],
+      "host_crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "host_visual_observation": "以太喵近景開口說明數量，後段舉起兩根手指；符合兩種價格與兩倍數量的說明"
     },
     {
       "id": "s07",
@@ -248,10 +314,10 @@
       "speaker": "dog",
       "text": "一樣的錢買兩倍，比夜市雞排買一送一還乾脆耶！",
       "emotion": "joke",
-      "host_clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
       "host_box": [
-        1334,
-        557,
+        1358,
+        471,
         1884,
         867
       ],
@@ -259,7 +325,18 @@
       "credit": "Credit: Ash rex／Wikimedia Commons",
       "material_kind": "photo",
       "relevance": 5,
-      "mean_interframe_difference": 0.14
+      "mean_interframe_difference": 0.395,
+      "host_segment": [
+        1.2,
+        4.8
+      ],
+      "host_crop": [
+        0.18,
+        0,
+        0.71,
+        0.95
+      ],
+      "host_visual_observation": "比特汪張嘴大笑、雙眼明亮，興奮地張開雙臂；符合雞排買一送一的興奮比喻"
     },
     {
       "id": "s08",
@@ -270,10 +347,10 @@
       "speaker": "cat",
       "text": "可惜幣不能煎來吃，而且價格還可能繼續往下掉喔。",
       "emotion": "tease",
-      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4",
       "host_box": [
-        1334,
-        557,
+        1328,
+        571,
         1884,
         867
       ],
@@ -281,7 +358,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 2.689
+      "mean_interframe_difference": 2.709,
+      "host_segment": [
+        1.1,
+        5.3
+      ],
+      "host_crop": [
+        0.04,
+        0.02,
+        0.93,
+        0.88
+      ],
+      "host_visual_observation": "以太喵收起笑容、皺眉認真說話並舉手提醒，比特汪閉口安靜聆聽；符合價格仍可能下跌的提醒"
     },
     {
       "id": "s09",
@@ -294,7 +382,7 @@
       "emotion": "explain",
       "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
       "host_box": [
-        1478,
+        1480,
         78,
         1884,
         518
@@ -303,7 +391,18 @@
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 0.865
+      "mean_interframe_difference": 0.876,
+      "host_segment": [
+        0.8,
+        5.6
+      ],
+      "host_crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "host_visual_observation": "以太喵近景平靜說話，張開手掌說明計算結果；符合平均成本的解釋"
     },
     {
       "id": "s10",
@@ -318,14 +417,25 @@
       "host_box": [
         36,
         78,
-        442,
+        440,
         518
       ],
       "media": "assets/evolution_c15/coverr_a_crypto_portfolio_8649.webm",
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 0.667
+      "mean_interframe_difference": 0.751,
+      "host_segment": [
+        0.8,
+        5.6
+      ],
+      "host_crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "host_visual_observation": "以太喵近景平靜說話，張開手掌說明計算結果；符合平均成本的解釋"
     },
     {
       "id": "s11",
@@ -336,18 +446,29 @@
       "speaker": "dog",
       "text": "所以分散買進也不一定會賺錢，這點要想清楚。",
       "emotion": "serious_warning",
-      "host_clip": "assets/evolution_c15/dog_serious_hands_down.webm",
+      "host_clip": "assets/evolution_c15/dog_serious_closeup.webm",
       "host_box": [
         36,
-        585,
-        538,
+        427,
+        428,
         867
       ],
       "media": "assets/evolution_c15/coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm",
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 0.257
+      "mean_interframe_difference": 0.266,
+      "host_segment": [
+        0,
+        2.35
+      ],
+      "host_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "host_visual_observation": "比特汪近景明顯皺眉、沒有笑容，雙手放低並認真說話；符合分散買進不保證獲利的結尾提醒"
     },
     {
       "id": "s12",
@@ -362,14 +483,25 @@
       "host_box": [
         36,
         537,
-        624,
+        656,
         867
       ],
       "media": "assets/evolution_c15/coverr_organizing_monthly_bills.webm",
       "credit": "Credit: Coverr",
       "material_kind": "stock_video",
       "relevance": 5,
-      "mean_interframe_difference": 0.738
+      "mean_interframe_difference": 0.791,
+      "host_segment": [
+        0.8,
+        5.8
+      ],
+      "host_crop": [
+        0.04,
+        0.02,
+        0.93,
+        0.88
+      ],
+      "host_visual_observation": "以太喵親切微笑並張開雙手邀請訂閱，比特汪閉口平靜聆聽"
     }
   ],
   "layout_report": {
@@ -406,10 +538,10 @@
             ]
           ],
           "host_rect": [
-            1272,
-            523,
-            612,
-            344
+            1452,
+            489,
+            432,
+            378
           ],
           "relevance": 5
         },
@@ -427,9 +559,9 @@
           "card_rect": null,
           "card_rects": [],
           "host_rect": [
-            1438,
+            1480,
             78,
-            446,
+            404,
             440
           ],
           "relevance": 5
@@ -460,9 +592,9 @@
             ]
           ],
           "host_rect": [
-            1438,
+            1480,
             78,
-            446,
+            404,
             440
           ],
           "relevance": 5
@@ -493,9 +625,9 @@
             ]
           ],
           "host_rect": [
-            1438,
+            1480,
             427,
-            446,
+            404,
             440
           ],
           "relevance": 5
@@ -514,9 +646,9 @@
           "card_rect": null,
           "card_rects": [],
           "host_rect": [
-            1324,
+            1398,
             427,
-            560,
+            486,
             440
           ],
           "relevance": 5
@@ -547,9 +679,9 @@
             ]
           ],
           "host_rect": [
-            1324,
+            1398,
             427,
-            560,
+            486,
             440
           ],
           "relevance": 5
@@ -568,10 +700,10 @@
           "card_rect": null,
           "card_rects": [],
           "host_rect": [
-            1272,
-            523,
-            612,
-            344
+            1480,
+            427,
+            404,
+            440
           ],
           "relevance": 5
         },
@@ -601,10 +733,10 @@
             ]
           ],
           "host_rect": [
-            1272,
-            523,
-            612,
-            344
+            1480,
+            427,
+            404,
+            440
           ],
           "relevance": 5
         },
@@ -634,10 +766,10 @@
             ]
           ],
           "host_rect": [
-            1272,
-            523,
-            612,
-            344
+            1480,
+            427,
+            404,
+            440
           ],
           "relevance": 5
         },
@@ -655,10 +787,10 @@
           "card_rect": null,
           "card_rects": [],
           "host_rect": [
-            1334,
-            557,
-            550,
-            310
+            1358,
+            471,
+            526,
+            396
           ],
           "relevance": 5
         },
@@ -688,10 +820,10 @@
             ]
           ],
           "host_rect": [
-            1334,
-            557,
-            550,
-            310
+            1358,
+            471,
+            526,
+            396
           ],
           "relevance": 5
         },
@@ -709,10 +841,10 @@
           "card_rect": null,
           "card_rects": [],
           "host_rect": [
-            1334,
-            557,
-            550,
-            310
+            1328,
+            571,
+            556,
+            296
           ],
           "relevance": 5
         },
@@ -742,10 +874,10 @@
             ]
           ],
           "host_rect": [
-            1334,
-            557,
-            550,
-            310
+            1328,
+            571,
+            556,
+            296
           ],
           "relevance": 5
         },
@@ -763,9 +895,9 @@
           "card_rect": null,
           "card_rects": [],
           "host_rect": [
-            1478,
+            1480,
             78,
-            406,
+            404,
             440
           ],
           "relevance": 5
@@ -784,21 +916,21 @@
           "card_rect": [
             40,
             78,
-            1400,
-            322
+            620,
+            382
           ],
           "card_rects": [
             [
               40,
               78,
-              1400,
-              322
+              620,
+              382
             ]
           ],
           "host_rect": [
-            1478,
+            1480,
             78,
-            406,
+            404,
             440
           ],
           "relevance": 5
@@ -815,23 +947,23 @@
             1080
           ],
           "card_rect": [
-            520,
-            566,
-            1360,
-            312
+            1388,
+            568,
+            496,
+            310
           ],
           "card_rects": [
             [
-              520,
-              566,
-              1360,
-              312
+              1388,
+              568,
+              496,
+              310
             ]
           ],
           "host_rect": [
             36,
             78,
-            406,
+            404,
             440
           ],
           "relevance": 5
@@ -852,7 +984,7 @@
           "host_rect": [
             36,
             78,
-            406,
+            404,
             440
           ],
           "relevance": 5
@@ -872,9 +1004,9 @@
           "card_rects": [],
           "host_rect": [
             36,
-            585,
-            502,
-            282
+            427,
+            392,
+            440
           ],
           "relevance": 5
         },
@@ -905,9 +1037,9 @@
           ],
           "host_rect": [
             36,
-            585,
-            502,
-            282
+            427,
+            392,
+            440
           ],
           "relevance": 5
         },
@@ -926,9 +1058,9 @@
           "card_rects": [],
           "host_rect": [
             36,
-            585,
-            502,
-            282
+            427,
+            392,
+            440
           ],
           "relevance": 5
         },
@@ -948,7 +1080,7 @@
           "host_rect": [
             36,
             537,
-            588,
+            620,
             330
           ],
           "relevance": 5
@@ -981,7 +1113,7 @@
           "host_rect": [
             36,
             537,
-            588,
+            620,
             330
           ],
           "relevance": 5
@@ -993,8 +1125,284 @@
     "version": "2.15",
     "status": "experimental"
   },
+  "review_history": [
+    {
+      "date": "2027-01-02 (Asia/Taipei)",
+      "reviewer": "independent videoReview provided by user",
+      "reviewed_version": "Cycle 15 before revision 2",
+      "reviewed_file": "/workspace/daily_evolution/20270102_20/sample.mp4",
+      "reviewed_video_sha256": "8f993252e5b18b19e9e14839df211c71a64dd139eb0d31cb704908719351ed72",
+      "score": 62,
+      "max_score": 100,
+      "issues": [
+        "VTuber 表情未綁定台詞情緒（講雞排無興奮感、結尾提醒無嚴肅感），有輪播感",
+        "約 0:28 長條圖資訊卡擋住畫面中央手寫筆記本主體",
+        "約 0:21 出現突兀電視雜訊閃爍＋嗶聲"
+      ],
+      "fixes": [
+        "九句台詞逐句重新目視挑選情緒與說話者相符的主持片段，每句固定一個片段及其有效區間，超出時僅對同一片段做往返循環；新增逐句綁定驗證。雞排段改為張嘴大笑、張開雙臂的興奮比特汪；結尾提醒改為皺眉、雙手未舉起的嚴肅比特汪近景。",
+        "s10（28.43–30.93 秒）p07 由 [520,566,1880,878] 移至右下角 [1388,568,1884,878]，改為精簡摘要卡，畫面占比由約 20.5% 降至約 7.4%，中央書寫的手、筆與手寫內容完整可見；s09 同步改為左側精簡卡 [40,78,660,460]。",
+        "複查 62 分版本：0:21 附近未重現電視雜訊閃爍或獨立嗶聲；21.80 秒為直接剪接。移除該處附近唯一的其他音效，即 21.347 秒雞排台詞後的 rimshot，保留 21.80 秒直接剪接；統一建置器新增檢查，拒絕雜訊、故障、閃爍轉場及嗶聲、雜訊音效。"
+      ],
+      "revised_independent_videoReview": "not yet performed"
+    }
+  ],
   "review": {
-    "independent_videoReview": "unavailable in this execution environment",
-    "self_score": 90
-  }
+    "independent_videoReview": {
+      "date": "2027-01-02 (Asia/Taipei)",
+      "reviewer": "independent videoReview provided by user",
+      "reviewed_version": "Cycle 15 before revision 2",
+      "reviewed_file": "/workspace/daily_evolution/20270102_20/sample.mp4",
+      "reviewed_video_sha256": "8f993252e5b18b19e9e14839df211c71a64dd139eb0d31cb704908719351ed72",
+      "score": 62,
+      "max_score": 100,
+      "issues": [
+        "VTuber 表情未綁定台詞情緒（講雞排無興奮感、結尾提醒無嚴肅感），有輪播感",
+        "約 0:28 長條圖資訊卡擋住畫面中央手寫筆記本主體",
+        "約 0:21 出現突兀電視雜訊閃爍＋嗶聲"
+      ],
+      "fixes": [
+        "九句台詞逐句重新目視挑選情緒與說話者相符的主持片段，每句固定一個片段及其有效區間，超出時僅對同一片段做往返循環；新增逐句綁定驗證。雞排段改為張嘴大笑、張開雙臂的興奮比特汪；結尾提醒改為皺眉、雙手未舉起的嚴肅比特汪近景。",
+        "s10（28.43–30.93 秒）p07 由 [520,566,1880,878] 移至右下角 [1388,568,1884,878]，改為精簡摘要卡，畫面占比由約 20.5% 降至約 7.4%，中央書寫的手、筆與手寫內容完整可見；s09 同步改為左側精簡卡 [40,78,660,460]。",
+        "複查 62 分版本：0:21 附近未重現電視雜訊閃爍或獨立嗶聲；21.80 秒為直接剪接。移除該處附近唯一的其他音效，即 21.347 秒雞排台詞後的 rimshot，保留 21.80 秒直接剪接；統一建置器新增檢查，拒絕雜訊、故障、閃爍轉場及嗶聲、雜訊音效。"
+      ],
+      "revised_independent_videoReview": "not yet performed"
+    },
+    "revised_independent_videoReview": "not yet performed",
+    "self_score": 93
+  },
+  "revision": 2,
+  "video_sha256": "b6ce4cfc85f365e163e9ae90433cc4eb552092e79cf54c0f1f2acfe2960ec11a",
+  "technical": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "integrated_lufs": -14.0,
+    "true_peak_dbfs": -1.5,
+    "black_frames": 0
+  },
+  "self_assessment": {
+    "score": 93,
+    "maximum": 100,
+    "channel_gate": 95,
+    "meets_channel_gate": false,
+    "notes": [
+      "三項審片意見所指位置已修正或複查；雞排興奮表情與結尾嚴肅表情清楚。",
+      "開場行情素材仍較模糊，風險段背景偏暗。",
+      "s10 左上主持小窗仍壓到筆記本外緣，但中央主體未被遮擋；精簡卡的數字與底部來源文字較小。",
+      "s02、s05 等卡片仍有等待後續內容出現時的空白；s09 至 s10 資訊卡位置改變。",
+      "個別主持小窗邊緣仍可看到極小的相鄰物件或手部邊緣（如 s04 後段）。"
+    ],
+    "checks": {
+      "ten_second_frames": [
+        0,
+        10,
+        20,
+        30,
+        39.1
+      ],
+      "scene_frames": 12,
+      "host_frames_per_line": 3,
+      "unit_tests": "11 passed"
+    }
+  },
+  "host_bindings": [
+    {
+      "line": "l1",
+      "text": "幣價這個月跌了，我的定期定額還要繼續嗎？",
+      "speaker": "dog",
+      "emotion": "question",
+      "clip": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+      "crop": [
+        0.17,
+        0,
+        0.61,
+        0.95
+      ],
+      "segment": [
+        1.1,
+        3.95
+      ],
+      "verified_visually": true,
+      "observation": "比特汪看向鏡頭說話，神情略帶疑惑，手掌向下示意；符合詢問幣價下跌後是否繼續定期定額"
+    },
+    {
+      "line": "l2",
+      "text": "這筆錢最近會用到嗎？如果是長期閒錢，可以照原計畫投入。",
+      "speaker": "cat",
+      "emotion": "curious",
+      "clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+      "crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "segment": [
+        1.0,
+        5.6
+      ],
+      "verified_visually": true,
+      "observation": "以太喵睜大眼睛提問，接著以手托下巴思考；符合詢問這筆錢何時會用到"
+    },
+    {
+      "line": "l3",
+      "text": "這筆是長期存的。那一枚從一百元跌到五十元，會差多少？",
+      "speaker": "dog",
+      "emotion": "question",
+      "clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+      "crop": [
+        0.19,
+        0,
+        0.59,
+        0.95
+      ],
+      "segment": [
+        1.0,
+        5.8
+      ],
+      "verified_visually": true,
+      "observation": "比特汪張開手掌追問，神情專注；符合詢問價格從一百元跌到五十元的差別"
+    },
+    {
+      "line": "l4",
+      "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
+      "speaker": "cat",
+      "emotion": "explain",
+      "clip": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
+      "crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "segment": [
+        1.5,
+        5.5
+      ],
+      "verified_visually": true,
+      "observation": "以太喵近景開口說明數量，後段舉起兩根手指；符合兩種價格與兩倍數量的說明"
+    },
+    {
+      "line": "l5",
+      "text": "一樣的錢買兩倍，比夜市雞排買一送一還乾脆耶！",
+      "speaker": "dog",
+      "emotion": "joke",
+      "clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+      "crop": [
+        0.18,
+        0,
+        0.71,
+        0.95
+      ],
+      "segment": [
+        1.2,
+        4.8
+      ],
+      "verified_visually": true,
+      "observation": "比特汪張嘴大笑、雙眼明亮，興奮地張開雙臂；符合雞排買一送一的興奮比喻"
+    },
+    {
+      "line": "l6",
+      "text": "可惜幣不能煎來吃，而且價格還可能繼續往下掉喔。",
+      "speaker": "cat",
+      "emotion": "tease",
+      "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4",
+      "crop": [
+        0.04,
+        0.02,
+        0.93,
+        0.88
+      ],
+      "segment": [
+        1.1,
+        5.3
+      ],
+      "verified_visually": true,
+      "observation": "以太喵收起笑容、皺眉認真說話並舉手提醒，比特汪閉口安靜聆聽；符合價格仍可能下跌的提醒"
+    },
+    {
+      "line": "l7",
+      "text": "兩個月一共投入兩千元，買到三十枚，平均每枚大約六十七元。",
+      "speaker": "cat",
+      "emotion": "explain",
+      "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+      "crop": [
+        0.235,
+        0,
+        0.465,
+        0.9
+      ],
+      "segment": [
+        0.8,
+        5.6
+      ],
+      "verified_visually": true,
+      "observation": "以太喵近景平靜說話，張開手掌說明計算結果；符合平均成本的解釋"
+    },
+    {
+      "line": "l8",
+      "text": "所以分散買進也不一定會賺錢，這點要想清楚。",
+      "speaker": "dog",
+      "emotion": "serious_warning",
+      "clip": "assets/evolution_c15/dog_serious_closeup.webm",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "segment": [
+        0,
+        2.35
+      ],
+      "verified_visually": true,
+      "observation": "比特汪近景明顯皺眉、沒有笑容，雙手放低並認真說話；符合分散買進不保證獲利的結尾提醒"
+    },
+    {
+      "line": "l9",
+      "text": "沒錯。想用生活例子看懂幣圈，就訂閱幣圈報報吧。",
+      "speaker": "cat",
+      "emotion": "warm",
+      "clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
+      "crop": [
+        0.04,
+        0.02,
+        0.93,
+        0.88
+      ],
+      "segment": [
+        0.8,
+        5.8
+      ],
+      "verified_visually": true,
+      "observation": "以太喵親切微笑並張開雙手邀請訂閱，比特汪閉口平靜聆聽"
+    }
+  ],
+  "sound_cues": [
+    {
+      "line": "l4",
+      "cue": "十枚",
+      "kind": "pop",
+      "volume": 0.18
+    },
+    {
+      "line": "l4",
+      "cue": "二十枚",
+      "kind": "pop",
+      "volume": 0.18
+    },
+    {
+      "line": "l6",
+      "cue": "價格",
+      "kind": "whoosh",
+      "volume": 0.12
+    },
+    {
+      "line": "l7",
+      "cue": "六十七元",
+      "kind": "ding",
+      "volume": 0.2
+    }
+  ]
 }

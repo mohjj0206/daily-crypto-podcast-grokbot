@@ -2,8 +2,8 @@
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
   "generated": "2027-01-02 (UTC+8)",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 562,
-  "total_bytes": 953735346,
+  "total_files": 563,
+  "total_bytes": 954450364,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -5924,6 +5924,36 @@
       "fps": 30.0,
       "duration_s": 2.533,
       "source_offset_s": 0,
+      "added": "2027-01-02",
+      "cycle": 15
+    },
+    {
+      "path": "assets/evolution_c15/dog_serious_closeup.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 715018,
+      "sha256": "5c46ca938647af234f4cdb34607a01ad0a1da9a466dbaa498d3679c7cf640803",
+      "width": 768,
+      "height": 864,
+      "description": "比特汪嚴肅提醒近景：皺眉說話、雙手未舉起。取自 dual_dog_talks_warn.mp4 右側比特汪，3.40–5.80 秒",
+      "tags": [
+        "比特汪",
+        "提醒",
+        "嚴肅"
+      ],
+      "source": "assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4",
+      "license": "Channel original asset",
+      "original_sha256": "1f559b92773fc479b436ea4065535e507a8ad3647df74bf85877201967ae81a7",
+      "material_kind": "vtuber",
+      "fps": 30.0,
+      "duration_s": 2.4,
+      "source_offset_s": 3.4,
+      "source_crop": [
+        956,
+        0,
+        864,
+        972
+      ],
       "added": "2027-01-02",
       "cycle": 15
     }

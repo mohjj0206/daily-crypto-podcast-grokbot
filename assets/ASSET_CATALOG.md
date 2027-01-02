@@ -4,7 +4,7 @@
 
 Branch: feat/vtuber-30fps-engine-v2 · Generated: 2027-01-02 (Asia/Taipei)
 
-Total files: **562** · Total size: **953.7 MB** (JSON catalog: 562 files / 953,735,346 bytes, incl. Cycle 6 and Cycle 9–15 archives)
+Total files: **563** · Total size: **954.5 MB** (JSON catalog: 563 files / 954,450,364 bytes, incl. Cycle 6 and Cycle 9–15 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -61,7 +61,7 @@ Total files: **562** · Total size: **953.7 MB** (JSON catalog: 562 files / 953,
 | `assets/vtuber_v3_showcase_sources` | 7 | 38.11 | jpg, mp4 | VTuber v3 showcase source clips (6) + raw duo anchor image |
 | `assets/evolution_c13` | 14 | 48.25 | jpg, webm | Cycle 13 licensed real footage and photography |
 | `assets/evolution_c14` | 13 | 67.27 | jpg, webm | Cycle 14 licensed real footage and photography |
-| `assets/evolution_c15` | 13 | 22.12 | jpg, webm | Cycle 15 licensed real footage, photography and verified host clip |
+| `assets/evolution_c15` | 14 | 22.83 | jpg, webm | Cycle 15 licensed real footage, photography and verified host clip |
 
 ## File listing
 
@@ -756,5 +756,6 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/evolution_c15/coverr_organizing_monthly_bills.webm (898,455 bytes, 1920×1080, 30fps, 6s) — 整理每月帳單並在紙上記錄；適用於日常理財算帳｜來源：https://coverr.co/videos/organizing-monthly-bills｜授權：Coverr License (https://coverr.co/license)
 - assets/evolution_c15/commons_shilin_fried_chicken.jpg (1,201,301 bytes, 1920×1440) — 2007 年士林夜市雞排真實照片；適用於夜市雞排比喻｜來源：https://commons.wikimedia.org/wiki/File:Fried_chicken_steak_at_Shilin_Market_20070729.jpg｜授權：Public domain｜作者：(WT-en) Ash rex at English Wikivoyage
 - assets/evolution_c15/dog_serious_hands_down.webm (926,355 bytes, 1920×1080, 30fps, 2.533s) — 比特汪皺眉嚴肅說話，雙手未舉起；以太喵安靜聆聽。取自 dual_dog_talks_warn.mp4 的 3.35–5.88 秒｜來源：assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4｜授權：Channel original asset
+- assets/evolution_c15/dog_serious_closeup.webm (715,018 bytes, 768×864, 30fps, 2.4s) — 比特汪嚴肅提醒近景：皺眉說話、雙手未舉起。取自 dual_dog_talks_warn.mp4 右側比特汪，3.40–5.80 秒｜來源：assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4｜授權：Channel original asset
 
 - assets/evolution_c15/audio/ 內 9 個 WAV 為 Cycle 15 小樣配音製作證據，供重現分鏡使用，不列入可重用素材目錄。

@@ -107,14 +107,18 @@
       "pitch": "+0Hz",
       "emotion": "question",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4",
         "speaker": "dog",
-        "framing": "dual",
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+        "framing": "solo",
         "crop": [
+          0.17,
           0,
-          0,
-          1,
-          1
+          0.61,
+          0.95
+        ],
+        "segment": [
+          1.1,
+          3.95
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l1_0_dog.wav",
@@ -124,7 +128,26 @@
       "keywords": [
         "幣價",
         "定期定額"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4",
+      "host_binding": {
+        "text": "幣價這個月跌了，我的定期定額還要繼續嗎？",
+        "speaker": "dog",
+        "emotion": "question",
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4",
+        "crop": [
+          0.17,
+          0,
+          0.61,
+          0.95
+        ],
+        "segment": [
+          1.1,
+          3.95
+        ],
+        "verified_visually": true,
+        "observation": "比特汪看向鏡頭說話，神情略帶疑惑，手掌向下示意；符合詢問幣價下跌後是否繼續定期定額"
+      }
     },
     {
       "id": "l2",
@@ -260,14 +283,18 @@
       "pitch": "+0Hz",
       "emotion": "curious",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
         "speaker": "cat",
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
         "framing": "solo",
         "crop": [
-          0.22,
+          0.235,
           0,
-          0.5,
-          0.875
+          0.465,
+          0.9
+        ],
+        "segment": [
+          1.0,
+          5.6
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l2_0_cat.wav",
@@ -277,7 +304,26 @@
       "keywords": [
         "長期閒錢",
         "原計畫"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+      "host_binding": {
+        "text": "這筆錢最近會用到嗎？如果是長期閒錢，可以照原計畫投入。",
+        "speaker": "cat",
+        "emotion": "curious",
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+        "crop": [
+          0.235,
+          0,
+          0.465,
+          0.9
+        ],
+        "segment": [
+          1.0,
+          5.6
+        ],
+        "verified_visually": true,
+        "observation": "以太喵睜大眼睛提問，接著以手托下巴思考；符合詢問這筆錢何時會用到"
+      }
     },
     {
       "id": "l3",
@@ -408,14 +454,18 @@
       "pitch": "+0Hz",
       "emotion": "question",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
         "speaker": "dog",
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
         "framing": "solo",
         "crop": [
-          0.16,
+          0.19,
           0,
-          0.68,
+          0.59,
           0.95
+        ],
+        "segment": [
+          1.0,
+          5.8
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l3_0_dog.wav",
@@ -425,7 +475,26 @@
       "keywords": [
         "一百元",
         "五十元"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+      "host_binding": {
+        "text": "這筆是長期存的。那一枚從一百元跌到五十元，會差多少？",
+        "speaker": "dog",
+        "emotion": "question",
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+        "crop": [
+          0.19,
+          0,
+          0.59,
+          0.95
+        ],
+        "segment": [
+          1.0,
+          5.8
+        ],
+        "verified_visually": true,
+        "observation": "比特汪張開手掌追問，神情專注；符合詢問價格從一百元跌到五十元的差別"
+      }
     },
     {
       "id": "l4",
@@ -566,14 +635,18 @@
       "pitch": "+0Hz",
       "emotion": "explain",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
         "speaker": "cat",
-        "framing": "dual",
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
+        "framing": "solo",
         "crop": [
+          0.235,
           0,
-          0,
-          1,
-          1
+          0.465,
+          0.9
+        ],
+        "segment": [
+          1.5,
+          5.5
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l4_0_cat.wav",
@@ -584,7 +657,26 @@
         "一千元",
         "十枚",
         "二十枚"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+      "host_binding": {
+        "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
+        "speaker": "cat",
+        "emotion": "explain",
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4",
+        "crop": [
+          0.235,
+          0,
+          0.465,
+          0.9
+        ],
+        "segment": [
+          1.5,
+          5.5
+        ],
+        "verified_visually": true,
+        "observation": "以太喵近景開口說明數量，後段舉起兩根手指；符合兩種價格與兩倍數量的說明"
+      }
     },
     {
       "id": "l5",
@@ -700,14 +792,18 @@
       "pitch": "+0Hz",
       "emotion": "joke",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
         "speaker": "dog",
-        "framing": "dual",
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+        "framing": "solo",
         "crop": [
+          0.18,
           0,
-          0,
-          1,
-          1
+          0.71,
+          0.95
+        ],
+        "segment": [
+          1.2,
+          4.8
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l5_0_dog.wav",
@@ -717,7 +813,26 @@
       "keywords": [
         "兩倍",
         "雞排"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+      "host_binding": {
+        "text": "一樣的錢買兩倍，比夜市雞排買一送一還乾脆耶！",
+        "speaker": "dog",
+        "emotion": "joke",
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4",
+        "crop": [
+          0.18,
+          0,
+          0.71,
+          0.95
+        ],
+        "segment": [
+          1.2,
+          4.8
+        ],
+        "verified_visually": true,
+        "observation": "比特汪張嘴大笑、雙眼明亮，興奮地張開雙臂；符合雞排買一送一的興奮比喻"
+      }
     },
     {
       "id": "l6",
@@ -838,14 +953,18 @@
       "pitch": "+0Hz",
       "emotion": "tease",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
         "speaker": "cat",
+        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4",
         "framing": "dual",
         "crop": [
-          0,
-          0,
-          1,
-          1
+          0.04,
+          0.02,
+          0.93,
+          0.88
+        ],
+        "segment": [
+          1.1,
+          5.3
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l6_0_cat.wav",
@@ -854,7 +973,26 @@
       "alignment": "TTS WordBoundary",
       "keywords": [
         "繼續往下掉"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+      "host_binding": {
+        "text": "可惜幣不能煎來吃，而且價格還可能繼續往下掉喔。",
+        "speaker": "cat",
+        "emotion": "tease",
+        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4",
+        "crop": [
+          0.04,
+          0.02,
+          0.93,
+          0.88
+        ],
+        "segment": [
+          1.1,
+          5.3
+        ],
+        "verified_visually": true,
+        "observation": "以太喵收起笑容、皺眉認真說話並舉手提醒，比特汪閉口安靜聆聽；符合價格仍可能下跌的提醒"
+      }
     },
     {
       "id": "l7",
@@ -995,14 +1133,18 @@
       "pitch": "+0Hz",
       "emotion": "explain",
       "host": {
-        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
         "speaker": "cat",
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
         "framing": "solo",
         "crop": [
-          0.245,
+          0.235,
           0,
-          0.455,
-          0.875
+          0.465,
+          0.9
+        ],
+        "segment": [
+          0.8,
+          5.6
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l7_0_cat.wav",
@@ -1013,7 +1155,26 @@
         "兩千元",
         "三十枚",
         "六十七元"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+      "host_binding": {
+        "text": "兩個月一共投入兩千元，買到三十枚，平均每枚大約六十七元。",
+        "speaker": "cat",
+        "emotion": "explain",
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+        "crop": [
+          0.235,
+          0,
+          0.465,
+          0.9
+        ],
+        "segment": [
+          0.8,
+          5.6
+        ],
+        "verified_visually": true,
+        "observation": "以太喵近景平靜說話，張開手掌說明計算結果；符合平均成本的解釋"
+      }
     },
     {
       "id": "l8",
@@ -1124,14 +1285,18 @@
       "pitch": "+0Hz",
       "emotion": "serious_warning",
       "host": {
-        "clip": "assets/evolution_c15/dog_serious_hands_down.webm",
         "speaker": "dog",
-        "framing": "dual",
+        "clip": "assets/evolution_c15/dog_serious_closeup.webm",
+        "framing": "solo",
         "crop": [
           0,
           0,
           1,
           1
+        ],
+        "segment": [
+          0,
+          2.35
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l8_0_dog.wav",
@@ -1141,7 +1306,26 @@
       "keywords": [
         "不一定會賺錢",
         "也不一定會賺錢"
-      ]
+      ],
+      "previous_host_clip": "assets/evolution_c15/dog_serious_hands_down.webm",
+      "host_binding": {
+        "text": "所以分散買進也不一定會賺錢，這點要想清楚。",
+        "speaker": "dog",
+        "emotion": "serious_warning",
+        "clip": "assets/evolution_c15/dog_serious_closeup.webm",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "segment": [
+          0,
+          2.35
+        ],
+        "verified_visually": true,
+        "observation": "比特汪近景明顯皺眉、沒有笑容，雙手放低並認真說話；符合分散買進不保證獲利的結尾提醒"
+      }
     },
     {
       "id": "l9",
@@ -1257,14 +1441,18 @@
       "pitch": "+0Hz",
       "emotion": "warm",
       "host": {
-        "clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
         "speaker": "cat",
+        "clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
         "framing": "dual",
         "crop": [
-          0,
-          0,
-          1,
-          1
+          0.04,
+          0.02,
+          0.93,
+          0.88
+        ],
+        "segment": [
+          0.8,
+          5.8
         ]
       },
       "wav": "assets/evolution_c15/audio/c15_l9_0_cat.wav",
@@ -1273,22 +1461,39 @@
       "alignment": "TTS WordBoundary",
       "keywords": [
         "幣圈報報"
-      ]
+      ],
+      "previous_host_clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
+      "host_binding": {
+        "text": "沒錯。想用生活例子看懂幣圈，就訂閱幣圈報報吧。",
+        "speaker": "cat",
+        "emotion": "warm",
+        "clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
+        "crop": [
+          0.04,
+          0.02,
+          0.93,
+          0.88
+        ],
+        "segment": [
+          0.8,
+          5.8
+        ],
+        "verified_visually": true,
+        "observation": "以太喵親切微笑並張開雙手邀請訂閱，比特汪閉口平靜聆聽"
+      }
     }
   ],
   "host_audits": {
-    "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4": {
-      "sha256": "bbd8d09a55937fd78918d1c29ad16114d21ad8d6f383b81d7d9f688bd60eb763",
+    "assets/vtuber_speaker_bound_clips/dog_solo_summarize.mp4": {
+      "sha256": "af39ec1fc3564573867262017d840ae126faf97fb92b135dfbae0b629959bb66",
       "speaker": "dog",
-      "framing": "dual",
+      "framing": "solo",
       "emotions": [
         "question"
       ],
       "verified_visually": true,
-      "notes": "比特汪開口提問並比手勢，以太喵安靜聆聽",
-      "verified_at": "2027-01-02",
-      "listener": "cat",
-      "listener_state": "calm_listening"
+      "notes": "比特汪看向鏡頭說話，神情略帶疑惑，手掌向下示意；符合詢問幣價下跌後是否繼續定期定額",
+      "verified_at": "2027-01-02"
     },
     "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4": {
       "sha256": "66ef9224c335844b2761494072b519a29d116bc0728d6b2428d55a65886c74b1",
@@ -1298,7 +1503,7 @@
         "curious"
       ],
       "verified_visually": true,
-      "notes": "以太喵帶著疑惑表情開口反問",
+      "notes": "以太喵睜大眼睛提問，接著以手托下巴思考；符合詢問這筆錢何時會用到",
       "verified_at": "2027-01-02"
     },
     "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4": {
@@ -1309,44 +1514,40 @@
         "question"
       ],
       "verified_visually": true,
-      "notes": "比特汪攤手開口追問",
+      "notes": "比特汪張開手掌追問，神情專注；符合詢問價格從一百元跌到五十元的差別",
       "verified_at": "2027-01-02"
     },
-    "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4": {
-      "sha256": "93b2b8fff5f4dbce84e3d639d32a27037565fee8e55d64552a4fc56ca9acbd4c",
+    "assets/vtuber_speaker_bound_clips/cat_solo_emphasize.mp4": {
+      "sha256": "eb6334c551f432df74119b91e7b06ad6bde57396e69fa0c72c557cb94b8f2f97",
       "speaker": "cat",
-      "framing": "dual",
+      "framing": "solo",
       "emotions": [
         "explain"
       ],
       "verified_visually": true,
-      "notes": "以太喵開口解釋，比特汪閉嘴聆聽",
-      "verified_at": "2027-01-02",
-      "listener": "dog",
-      "listener_state": "calm_listening"
+      "notes": "以太喵近景開口說明數量，後段舉起兩根手指；符合兩種價格與兩倍數量的說明",
+      "verified_at": "2027-01-02"
     },
-    "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4": {
-      "sha256": "ad945e77b98aa9c01310a1d714aa9198b0e55cb3ce93bae52f6314e1f7bd132e",
+    "assets/vtuber_speaker_bound_clips/dog_solo_excited.mp4": {
+      "sha256": "e11300994ec4e92105b9c477f27251ba2856abf4789edf1a9f20548e34138b23",
       "speaker": "dog",
-      "framing": "dual",
+      "framing": "solo",
       "emotions": [
         "joke"
       ],
       "verified_visually": true,
-      "notes": "比特汪開心地開口打趣，以太喵平靜聆聽",
-      "verified_at": "2027-01-02",
-      "listener": "cat",
-      "listener_state": "calm_listening"
+      "notes": "比特汪張嘴大笑、雙眼明亮，興奮地張開雙臂；符合雞排買一送一的興奮比喻",
+      "verified_at": "2027-01-02"
     },
-    "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4": {
-      "sha256": "01636498dba395cb649c65882df27c64e2be08ff57045ea9b6766bc9755a4cf6",
+    "assets/vtuber_speaker_bound_clips/dual_cat_talks_serious.mp4": {
+      "sha256": "215262b8df11c442ddb623d7f60878544fdc9ee6069a06bd2d0ab84d65fbf17f",
       "speaker": "cat",
       "framing": "dual",
       "emotions": [
         "tease"
       ],
       "verified_visually": true,
-      "notes": "以太喵輕鬆吐槽，比特汪聽她說話",
+      "notes": "以太喵收起笑容、皺眉認真說話並舉手提醒，比特汪閉口安靜聆聽；符合價格仍可能下跌的提醒",
       "verified_at": "2027-01-02",
       "listener": "dog",
       "listener_state": "calm_listening"
@@ -1359,21 +1560,19 @@
         "explain"
       ],
       "verified_visually": true,
-      "notes": "以太喵平靜開口解釋並以手勢說明",
+      "notes": "以太喵近景平靜說話，張開手掌說明計算結果；符合平均成本的解釋",
       "verified_at": "2027-01-02"
     },
-    "assets/evolution_c15/dog_serious_hands_down.webm": {
-      "sha256": "6ba3b2c7e7830ab0cc555b28ca9b59e709091f753a277b5e76d03e96720ac624",
+    "assets/evolution_c15/dog_serious_closeup.webm": {
+      "sha256": "5c46ca938647af234f4cdb34607a01ad0a1da9a466dbaa498d3679c7cf640803",
       "speaker": "dog",
-      "framing": "dual",
+      "framing": "solo",
       "emotions": [
         "serious_warning"
       ],
       "verified_visually": true,
-      "notes": "比特汪皺眉嚴肅提醒，雙手未舉起；以太喵安靜聆聽",
-      "verified_at": "2027-01-02",
-      "listener": "cat",
-      "listener_state": "calm_listening"
+      "notes": "比特汪近景明顯皺眉、沒有笑容，雙手放低並認真說話；符合分散買進不保證獲利的結尾提醒",
+      "verified_at": "2027-01-02"
     },
     "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4": {
       "sha256": "6e74d6db89af2eec8a83fb127f999c030c47f10ea97ae2070ded8dc47d03a3ec",
@@ -1383,7 +1582,7 @@
         "warm"
       ],
       "verified_visually": true,
-      "notes": "以太喵親切微笑說話，比特汪安靜聆聽",
+      "notes": "以太喵親切微笑並張開雙手邀請訂閱，比特汪閉口平靜聆聽",
       "verified_at": "2027-01-02",
       "listener": "dog",
       "listener_state": "calm_listening"
@@ -1448,7 +1647,8 @@
         ]
       },
       "broll_query": "幣價 加密貨幣",
-      "evidence_claim": false
+      "evidence_claim": false,
+      "host_scale": 0.86
     },
     {
       "id": "s02",
@@ -1869,7 +2069,7 @@
       },
       "broll_query": "煎 肉排",
       "evidence_claim": false,
-      "host_scale": 0.9
+      "host_scale": 0.86
     },
     {
       "id": "s09",
@@ -1929,7 +2129,18 @@
         ]
       },
       "broll_query": "投入 合計",
-      "evidence_claim": false
+      "evidence_claim": false,
+      "panel_boxes": {
+        "p07": [
+          40,
+          78,
+          660,
+          460
+        ]
+      },
+      "panel_styles": {
+        "p07": "summary"
+      }
     },
     {
       "id": "s10",
@@ -1967,10 +2178,22 @@
       "host_corner": "upper_left",
       "subject_boxes": [
         [
-          0.45,
-          0.18,
-          0.85,
-          0.52
+          0.3,
+          0.0,
+          0.8,
+          0.5
+        ],
+        [
+          0.24,
+          0.27,
+          0.64,
+          1.0
+        ],
+        [
+          0.1,
+          0.49,
+          0.64,
+          1.0
         ]
       ],
       "transition": "cut",
@@ -1993,11 +2216,14 @@
       "evidence_claim": false,
       "panel_boxes": {
         "p07": [
-          520,
-          566,
-          1880,
+          1388,
+          568,
+          1884,
           878
         ]
+      },
+      "panel_styles": {
+        "p07": "summary"
       }
     },
     {
@@ -2065,7 +2291,7 @@
       },
       "broll_query": "風險 投資",
       "evidence_claim": false,
-      "host_scale": 0.82
+      "host_scale": 1.0
     },
     {
       "id": "s12",
@@ -2418,7 +2644,8 @@
             "b": 1000,
             "result": 2000,
             "tolerance": 1e-06
-          }
+          },
+          "compact_text": "合計投入"
         },
         {
           "line": "l7",
@@ -2438,7 +2665,8 @@
             "b": 20,
             "result": 30,
             "tolerance": 1e-06
-          }
+          },
+          "compact_text": "合計買到"
         },
         {
           "line": "l7",
@@ -2455,7 +2683,8 @@
             "b": 30,
             "result": 67,
             "tolerance": 0.5
-          }
+          },
+          "compact_text": "平均成本"
         }
       ],
       "style": "card",
@@ -2556,12 +2785,6 @@
       "volume": 0.18
     },
     {
-      "line": "l5",
-      "after_speech": true,
-      "kind": "rimshot",
-      "volume": 0.2
-    },
-    {
       "line": "l6",
       "cue": "價格",
       "kind": "whoosh",
@@ -2601,5 +2824,6 @@
       "detail": "1000/100=10；1000/50=20；2000/30=66.666…，約67元",
       "checked": "2027-01-02"
     }
-  ]
+  ],
+  "require_line_bindings": true
 }
