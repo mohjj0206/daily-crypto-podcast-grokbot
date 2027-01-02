@@ -1,0 +1,1000 @@
+{
+  "file": "/workspace/daily_evolution/20270102_20/sample.mp4",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "1175"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "nb_frames": "1837"
+      }
+    ],
+    "format": {
+      "duration": "39.166667",
+      "size": "23723449"
+    }
+  },
+  "loudness_summary": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.5 LUFS\n\n  Loudness range:\n    LRA:         2.4 LU\n    Threshold: -34.5 LUFS\n    LRA low:   -15.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x557c90640e00] video:505KiB audio:7344KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe= 1175 fps=899 q=-0.0 Lsize=N/A time=00:00:39.16 bitrate=N/A speed=  30x",
+  "blackdetect": [],
+  "decoded_frames": 1175,
+  "minimum_frame_mean_luma": 33.84,
+  "frames_below_mean_10": 0,
+  "caption_text_matches_script": true,
+  "voices": [
+    {
+      "line": "l1",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l2",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l3",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l4",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l5",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l6",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l7",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l8",
+      "speaker": "dog",
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    },
+    {
+      "line": "l9",
+      "speaker": "cat",
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "provider": "Edge TTS (Microsoft Azure neural voice)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "duration": 2.8,
+      "inspection_time": 1.68,
+      "line": "l1",
+      "speaker": "dog",
+      "text": "幣價這個月跌了，我的定期定額還要繼續嗎？",
+      "emotion": "question",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4",
+      "host_box": [
+        1272,
+        523,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_analyzing_cryptocurrency_trends_3453.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 0.973
+    },
+    {
+      "id": "s02",
+      "start": 2.8,
+      "duration": 2.3,
+      "inspection_time": 4.18,
+      "line": "l2",
+      "speaker": "cat",
+      "text": "這筆錢最近會用到嗎？如果是長期閒錢，可以照原計畫投入。",
+      "emotion": "curious",
+      "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+      "host_box": [
+        1438,
+        78,
+        1884,
+        518
+      ],
+      "media": "assets/evolution_c15/coverr_woman_putting_coins_in_a_jar_4877.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 1.736
+    },
+    {
+      "id": "s03",
+      "start": 5.1,
+      "duration": 3.167,
+      "inspection_time": 7.0,
+      "line": "l2",
+      "speaker": "cat",
+      "text": "這筆錢最近會用到嗎？如果是長期閒錢，可以照原計畫投入。",
+      "emotion": "curious",
+      "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+      "host_box": [
+        1438,
+        427,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_july_calendar_5192.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 1.682
+    },
+    {
+      "id": "s04",
+      "start": 8.267,
+      "duration": 4.933,
+      "inspection_time": 11.227,
+      "line": "l3",
+      "speaker": "dog",
+      "text": "這筆是長期存的。那一枚從一百元跌到五十元，會差多少？",
+      "emotion": "question",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+      "host_box": [
+        1324,
+        427,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_a_girl_tracking_a_trade_graph_cryptocurrency_on_her_smartphone_8939.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 0.552
+    },
+    {
+      "id": "s05",
+      "start": 13.2,
+      "duration": 2.533,
+      "inspection_time": 14.72,
+      "line": "l4",
+      "speaker": "cat",
+      "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
+      "emotion": "explain",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+      "host_box": [
+        1272,
+        523,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_masculine_hands_counting_euro_notes_5044.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 2.688
+    },
+    {
+      "id": "s06",
+      "start": 15.733,
+      "duration": 2.567,
+      "inspection_time": 17.273,
+      "line": "l4",
+      "speaker": "cat",
+      "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
+      "emotion": "explain",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+      "host_box": [
+        1272,
+        523,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_picking_citrus_at_the_grocery_store.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 1.525
+    },
+    {
+      "id": "s07",
+      "start": 18.3,
+      "duration": 3.5,
+      "inspection_time": 20.4,
+      "line": "l5",
+      "speaker": "dog",
+      "text": "一樣的錢買兩倍，比夜市雞排買一送一還乾脆耶！",
+      "emotion": "joke",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+      "host_box": [
+        1334,
+        557,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/commons_shilin_fried_chicken.jpg",
+      "credit": "Credit: Ash rex／Wikimedia Commons",
+      "material_kind": "photo",
+      "relevance": 5,
+      "mean_interframe_difference": 0.14
+    },
+    {
+      "id": "s08",
+      "start": 21.8,
+      "duration": 4.167,
+      "inspection_time": 24.3,
+      "line": "l6",
+      "speaker": "cat",
+      "text": "可惜幣不能煎來吃，而且價格還可能繼續往下掉喔。",
+      "emotion": "tease",
+      "host_clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+      "host_box": [
+        1334,
+        557,
+        1884,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_deep_frying_schnitzels_67.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 2.689
+    },
+    {
+      "id": "s09",
+      "start": 25.967,
+      "duration": 2.467,
+      "inspection_time": 27.447,
+      "line": "l7",
+      "speaker": "cat",
+      "text": "兩個月一共投入兩千元，買到三十枚，平均每枚大約六十七元。",
+      "emotion": "explain",
+      "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+      "host_box": [
+        1478,
+        78,
+        1884,
+        518
+      ],
+      "media": "assets/evolution_c15/coverr_calculating_finances_close_up.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 0.865
+    },
+    {
+      "id": "s10",
+      "start": 28.433,
+      "duration": 2.5,
+      "inspection_time": 29.933,
+      "line": "l7",
+      "speaker": "cat",
+      "text": "兩個月一共投入兩千元，買到三十枚，平均每枚大約六十七元。",
+      "emotion": "explain",
+      "host_clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+      "host_box": [
+        36,
+        78,
+        442,
+        518
+      ],
+      "media": "assets/evolution_c15/coverr_a_crypto_portfolio_8649.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 0.667
+    },
+    {
+      "id": "s11",
+      "start": 30.933,
+      "duration": 3.367,
+      "inspection_time": 32.953,
+      "line": "l8",
+      "speaker": "dog",
+      "text": "所以分散買進也不一定會賺錢，這點要想清楚。",
+      "emotion": "serious_warning",
+      "host_clip": "assets/evolution_c15/dog_serious_hands_down.webm",
+      "host_box": [
+        36,
+        585,
+        538,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 0.257
+    },
+    {
+      "id": "s12",
+      "start": 34.3,
+      "duration": 4.867,
+      "inspection_time": 37.22,
+      "line": "l9",
+      "speaker": "cat",
+      "text": "沒錯。想用生活例子看懂幣圈，就訂閱幣圈報報吧。",
+      "emotion": "warm",
+      "host_clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
+      "host_box": [
+        36,
+        537,
+        624,
+        867
+      ],
+      "media": "assets/evolution_c15/coverr_organizing_monthly_bills.webm",
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "relevance": 5,
+      "mean_interframe_difference": 0.738
+    }
+  ],
+  "layout_report": {
+    "duration": 39.1667,
+    "relevance_average": 5.0,
+    "photo_ratio": 0.0894,
+    "layout_evidence": {
+      "width": 1920,
+      "height": 1080,
+      "scenes": [
+        {
+          "scene": "s01",
+          "kind": "broll",
+          "start": 0.0,
+          "end": 2.8,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            545,
+            960,
+            310
+          ],
+          "card_rects": [
+            [
+              40,
+              545,
+              960,
+              310
+            ]
+          ],
+          "host_rect": [
+            1272,
+            523,
+            612,
+            344
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s02",
+          "kind": "broll",
+          "start": 2.8,
+          "end": 2.9667,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            1438,
+            78,
+            446,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s02",
+          "kind": "broll",
+          "start": 2.9667,
+          "end": 5.1,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            660,
+            312
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              660,
+              312
+            ]
+          ],
+          "host_rect": [
+            1438,
+            78,
+            446,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s03",
+          "kind": "broll",
+          "start": 5.1,
+          "end": 8.2667,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            660,
+            312
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              660,
+              312
+            ]
+          ],
+          "host_rect": [
+            1438,
+            427,
+            446,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s04",
+          "kind": "broll",
+          "start": 8.2667,
+          "end": 10.9333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            1324,
+            427,
+            560,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s04",
+          "kind": "broll",
+          "start": 10.9333,
+          "end": 13.2,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            695,
+            312
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              695,
+              312
+            ]
+          ],
+          "host_rect": [
+            1324,
+            427,
+            560,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s05",
+          "kind": "broll",
+          "start": 13.2,
+          "end": 14.2333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            1272,
+            523,
+            612,
+            344
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s05",
+          "kind": "broll",
+          "start": 14.2333,
+          "end": 15.7333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            1280,
+            312
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              1280,
+              312
+            ]
+          ],
+          "host_rect": [
+            1272,
+            523,
+            612,
+            344
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s06",
+          "kind": "broll",
+          "start": 15.7333,
+          "end": 18.3,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            1280,
+            312
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              1280,
+              312
+            ]
+          ],
+          "host_rect": [
+            1272,
+            523,
+            612,
+            344
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s07",
+          "kind": "broll",
+          "start": 18.3,
+          "end": 19.9333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            1334,
+            557,
+            550,
+            310
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s07",
+          "kind": "broll",
+          "start": 19.9333,
+          "end": 21.8,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            560,
+            162
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              560,
+              162
+            ]
+          ],
+          "host_rect": [
+            1334,
+            557,
+            550,
+            310
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s08",
+          "kind": "broll",
+          "start": 21.8,
+          "end": 21.9667,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            1334,
+            557,
+            550,
+            310
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s08",
+          "kind": "broll",
+          "start": 21.9667,
+          "end": 25.9667,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            650,
+            650,
+            215
+          ],
+          "card_rects": [
+            [
+              40,
+              650,
+              650,
+              215
+            ]
+          ],
+          "host_rect": [
+            1334,
+            557,
+            550,
+            310
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s09",
+          "kind": "broll",
+          "start": 25.9667,
+          "end": 27.0,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            1478,
+            78,
+            406,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s09",
+          "kind": "broll",
+          "start": 27.0,
+          "end": 28.4333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            1400,
+            322
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              1400,
+              322
+            ]
+          ],
+          "host_rect": [
+            1478,
+            78,
+            406,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s10",
+          "kind": "broll",
+          "start": 28.4333,
+          "end": 30.9333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            520,
+            566,
+            1360,
+            312
+          ],
+          "card_rects": [
+            [
+              520,
+              566,
+              1360,
+              312
+            ]
+          ],
+          "host_rect": [
+            36,
+            78,
+            406,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s10",
+          "kind": "broll",
+          "start": 30.9333,
+          "end": 30.9333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            36,
+            78,
+            406,
+            440
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s11",
+          "kind": "broll",
+          "start": 30.9333,
+          "end": 31.3,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            36,
+            585,
+            502,
+            282
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s11",
+          "kind": "broll",
+          "start": 31.3,
+          "end": 34.3,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            72,
+            580,
+            220
+          ],
+          "card_rects": [
+            [
+              40,
+              72,
+              580,
+              220
+            ]
+          ],
+          "host_rect": [
+            36,
+            585,
+            502,
+            282
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s11",
+          "kind": "broll",
+          "start": 34.3,
+          "end": 34.3,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            36,
+            585,
+            502,
+            282
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s12",
+          "kind": "broll",
+          "start": 34.3,
+          "end": 35.9333,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": null,
+          "card_rects": [],
+          "host_rect": [
+            36,
+            537,
+            588,
+            330
+          ],
+          "relevance": 5
+        },
+        {
+          "scene": "s12",
+          "kind": "broll",
+          "start": 35.9333,
+          "end": 39.1667,
+          "material_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "card_rect": [
+            40,
+            78,
+            760,
+            232
+          ],
+          "card_rects": [
+            [
+              40,
+              78,
+              760,
+              232
+            ]
+          ],
+          "host_rect": [
+            36,
+            537,
+            588,
+            330
+          ],
+          "relevance": 5
+        }
+      ]
+    },
+    "mode": "sample",
+    "builder": "video_engine_v2/evolution_templates_v15.py",
+    "version": "2.15",
+    "status": "experimental"
+  },
+  "review": {
+    "independent_videoReview": "unavailable in this execution environment",
+    "self_score": 90
+  }
+}

@@ -1,0 +1,2605 @@
+{
+  "version": "2.15",
+  "status": "experimental",
+  "topic": "幣價下跌時，定期定額還要繼續嗎？",
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "dog",
+      "text": "幣價這個月跌了，我的定期定額還要繼續嗎？",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.1,
+          "w": "幣"
+        },
+        {
+          "t": 0.18,
+          "dur": 0.12,
+          "w": "價"
+        },
+        {
+          "t": 0.3,
+          "dur": 0.07,
+          "w": "這"
+        },
+        {
+          "t": 0.37,
+          "dur": 0.07,
+          "w": "個"
+        },
+        {
+          "t": 0.44,
+          "dur": 0.14,
+          "w": "月"
+        },
+        {
+          "t": 0.58,
+          "dur": 0.12,
+          "w": "跌"
+        },
+        {
+          "t": 0.7,
+          "dur": 0.14,
+          "w": "了"
+        },
+        {
+          "t": 1.16,
+          "dur": 0.07,
+          "w": "我"
+        },
+        {
+          "t": 1.23,
+          "dur": 0.07,
+          "w": "的"
+        },
+        {
+          "t": 1.3,
+          "dur": 0.14,
+          "w": "定"
+        },
+        {
+          "t": 1.44,
+          "dur": 0.12,
+          "w": "期"
+        },
+        {
+          "t": 1.56,
+          "dur": 0.12,
+          "w": "定"
+        },
+        {
+          "t": 1.68,
+          "dur": 0.16,
+          "w": "額"
+        },
+        {
+          "t": 1.84,
+          "dur": 0.14,
+          "w": "還"
+        },
+        {
+          "t": 1.98,
+          "dur": 0.06,
+          "w": "要"
+        },
+        {
+          "t": 2.04,
+          "dur": 0.08,
+          "w": "繼"
+        },
+        {
+          "t": 2.12,
+          "dur": 0.08,
+          "w": "續"
+        },
+        {
+          "t": 2.2,
+          "dur": 0.18,
+          "w": "嗎"
+        }
+      ],
+      "start": 0,
+      "dur": 2.8,
+      "local": 0,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "question",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4",
+        "speaker": "dog",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l1_0_dog.wav",
+      "speech_dur": 2.61,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "faster-whisper forced mapping",
+      "keywords": [
+        "幣價",
+        "定期定額"
+      ]
+    },
+    {
+      "id": "l2",
+      "speaker": "cat",
+      "text": "這筆錢最近會用到嗎？如果是長期閒錢，可以照原計畫投入。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.034,
+          "w": "這"
+        },
+        {
+          "t": 0.114,
+          "dur": 0.123,
+          "w": "筆"
+        },
+        {
+          "t": 0.2676,
+          "dur": 0.1639,
+          "w": "錢"
+        },
+        {
+          "t": 0.493,
+          "dur": 0.1178,
+          "w": "最"
+        },
+        {
+          "t": 0.6109,
+          "dur": 0.1178,
+          "w": "近"
+        },
+        {
+          "t": 0.7902,
+          "dur": 0.1332,
+          "w": "會"
+        },
+        {
+          "t": 0.9438,
+          "dur": 0.1127,
+          "w": "用"
+        },
+        {
+          "t": 1.1078,
+          "dur": 0.1435,
+          "w": "到"
+        },
+        {
+          "t": 1.2615,
+          "dur": 0.2664,
+          "w": "嗎"
+        },
+        {
+          "t": 2.2258,
+          "dur": 0.1486,
+          "w": "如"
+        },
+        {
+          "t": 2.3744,
+          "dur": 0.1486,
+          "w": "果"
+        },
+        {
+          "t": 2.5435,
+          "dur": 0.1127,
+          "w": "是"
+        },
+        {
+          "t": 2.6766,
+          "dur": 0.1383,
+          "w": "長"
+        },
+        {
+          "t": 2.8149,
+          "dur": 0.1383,
+          "w": "期"
+        },
+        {
+          "t": 2.9943,
+          "dur": 0.2305,
+          "w": "閒"
+        },
+        {
+          "t": 3.2248,
+          "dur": 0.2305,
+          "w": "錢"
+        },
+        {
+          "t": 3.732,
+          "dur": 0.0871,
+          "w": "可"
+        },
+        {
+          "t": 3.819,
+          "dur": 0.0871,
+          "w": "以"
+        },
+        {
+          "t": 3.9574,
+          "dur": 0.1281,
+          "w": "照"
+        },
+        {
+          "t": 4.0855,
+          "dur": 0.1281,
+          "w": "原"
+        },
+        {
+          "t": 4.2648,
+          "dur": 0.1537,
+          "w": "計"
+        },
+        {
+          "t": 4.4184,
+          "dur": 0.1537,
+          "w": "畫"
+        },
+        {
+          "t": 4.5721,
+          "dur": 0.21,
+          "w": "投"
+        },
+        {
+          "t": 4.7822,
+          "dur": 0.21,
+          "w": "入"
+        }
+      ],
+      "start": 2.8,
+      "dur": 5.466666666666667,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "curious",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4",
+        "speaker": "cat",
+        "framing": "solo",
+        "crop": [
+          0.22,
+          0,
+          0.5,
+          0.875
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l2_0_cat.wav",
+      "speech_dur": 5.22,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "長期閒錢",
+        "原計畫"
+      ]
+    },
+    {
+      "id": "l3",
+      "speaker": "dog",
+      "text": "這筆是長期存的。那一枚從一百元跌到五十元，會差多少？",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0627,
+          "w": "這"
+        },
+        {
+          "t": 0.1427,
+          "dur": 0.1927,
+          "w": "筆"
+        },
+        {
+          "t": 0.3354,
+          "dur": 0.1146,
+          "w": "是"
+        },
+        {
+          "t": 0.45,
+          "dur": 0.1302,
+          "w": "長"
+        },
+        {
+          "t": 0.5802,
+          "dur": 0.1302,
+          "w": "期"
+        },
+        {
+          "t": 0.7104,
+          "dur": 0.2865,
+          "w": "存"
+        },
+        {
+          "t": 0.9969,
+          "dur": 0.2865,
+          "w": "的"
+        },
+        {
+          "t": 1.9833,
+          "dur": 0.2604,
+          "w": "那"
+        },
+        {
+          "t": 2.2437,
+          "dur": 0.1042,
+          "w": "一"
+        },
+        {
+          "t": 2.3479,
+          "dur": 0.1042,
+          "w": "枚"
+        },
+        {
+          "t": 2.4521,
+          "dur": 0.125,
+          "w": "從"
+        },
+        {
+          "t": 2.5771,
+          "dur": 0.1528,
+          "w": "一"
+        },
+        {
+          "t": 2.7299,
+          "dur": 0.1528,
+          "w": "百"
+        },
+        {
+          "t": 2.8826,
+          "dur": 0.1528,
+          "w": "元"
+        },
+        {
+          "t": 3.0354,
+          "dur": 0.1042,
+          "w": "跌"
+        },
+        {
+          "t": 3.1396,
+          "dur": 0.0938,
+          "w": "到"
+        },
+        {
+          "t": 3.2333,
+          "dur": 0.099,
+          "w": "五"
+        },
+        {
+          "t": 3.3323,
+          "dur": 0.099,
+          "w": "十"
+        },
+        {
+          "t": 3.4312,
+          "dur": 0.4271,
+          "w": "元"
+        },
+        {
+          "t": 3.9521,
+          "dur": 0.1458,
+          "w": "會"
+        },
+        {
+          "t": 4.0979,
+          "dur": 0.0938,
+          "w": "差"
+        },
+        {
+          "t": 4.1917,
+          "dur": 0.2448,
+          "w": "多"
+        },
+        {
+          "t": 4.4365,
+          "dur": 0.1435,
+          "w": "少"
+        }
+      ],
+      "start": 8.266667,
+      "dur": 4.933333333333334,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "question",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4",
+        "speaker": "dog",
+        "framing": "solo",
+        "crop": [
+          0.16,
+          0,
+          0.68,
+          0.95
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l3_0_dog.wav",
+      "speech_dur": 4.78,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "一百元",
+        "五十元"
+      ]
+    },
+    {
+      "id": "l4",
+      "speaker": "cat",
+      "text": "假設每月投入一千元，一百元能買十枚，五十元就能買二十枚。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.09,
+          "w": "假"
+        },
+        {
+          "t": 0.17,
+          "dur": 0.169,
+          "w": "設"
+        },
+        {
+          "t": 0.3391,
+          "dur": 0.1383,
+          "w": "每"
+        },
+        {
+          "t": 0.4774,
+          "dur": 0.1383,
+          "w": "月"
+        },
+        {
+          "t": 0.626,
+          "dur": 0.1486,
+          "w": "投"
+        },
+        {
+          "t": 0.7746,
+          "dur": 0.1486,
+          "w": "入"
+        },
+        {
+          "t": 0.9436,
+          "dur": 0.1708,
+          "w": "一"
+        },
+        {
+          "t": 1.1144,
+          "dur": 0.1708,
+          "w": "千"
+        },
+        {
+          "t": 1.2852,
+          "dur": 0.1708,
+          "w": "元"
+        },
+        {
+          "t": 1.7428,
+          "dur": 0.1332,
+          "w": "一"
+        },
+        {
+          "t": 1.876,
+          "dur": 0.1332,
+          "w": "百"
+        },
+        {
+          "t": 2.0092,
+          "dur": 0.1332,
+          "w": "元"
+        },
+        {
+          "t": 2.1526,
+          "dur": 0.123,
+          "w": "能"
+        },
+        {
+          "t": 2.2756,
+          "dur": 0.1332,
+          "w": "買"
+        },
+        {
+          "t": 2.4293,
+          "dur": 0.1537,
+          "w": "十"
+        },
+        {
+          "t": 2.6137,
+          "dur": 0.2459,
+          "w": "枚"
+        },
+        {
+          "t": 3.085,
+          "dur": 0.123,
+          "w": "五"
+        },
+        {
+          "t": 3.208,
+          "dur": 0.123,
+          "w": "十"
+        },
+        {
+          "t": 3.3514,
+          "dur": 0.1947,
+          "w": "元"
+        },
+        {
+          "t": 3.6383,
+          "dur": 0.1127,
+          "w": "就"
+        },
+        {
+          "t": 3.7715,
+          "dur": 0.1025,
+          "w": "能"
+        },
+        {
+          "t": 3.8739,
+          "dur": 0.1537,
+          "w": "買"
+        },
+        {
+          "t": 4.0276,
+          "dur": 0.1332,
+          "w": "二"
+        },
+        {
+          "t": 4.1608,
+          "dur": 0.1332,
+          "w": "十"
+        },
+        {
+          "t": 4.335,
+          "dur": 0.2357,
+          "w": "枚"
+        }
+      ],
+      "start": 13.2,
+      "dur": 5.1,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "explain",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4",
+        "speaker": "cat",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l4_0_cat.wav",
+      "speech_dur": 4.85,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "一千元",
+        "十枚",
+        "二十枚"
+      ]
+    },
+    {
+      "id": "l5",
+      "speaker": "dog",
+      "text": "一樣的錢買兩倍，比夜市雞排買一送一還乾脆耶！",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0,
+          "w": "一"
+        },
+        {
+          "t": 0.08,
+          "dur": 0.13,
+          "w": "樣"
+        },
+        {
+          "t": 0.21,
+          "dur": 0.14,
+          "w": "的"
+        },
+        {
+          "t": 0.35,
+          "dur": 0.1,
+          "w": "錢"
+        },
+        {
+          "t": 0.45,
+          "dur": 0.1,
+          "w": "買"
+        },
+        {
+          "t": 0.55,
+          "dur": 0.12,
+          "w": "兩"
+        },
+        {
+          "t": 0.67,
+          "dur": 0.14,
+          "w": "倍"
+        },
+        {
+          "t": 1.21,
+          "dur": 0.12,
+          "w": "比"
+        },
+        {
+          "t": 1.33,
+          "dur": 0.1,
+          "w": "夜"
+        },
+        {
+          "t": 1.43,
+          "dur": 0.12,
+          "w": "市"
+        },
+        {
+          "t": 1.55,
+          "dur": 0.12,
+          "w": "雞"
+        },
+        {
+          "t": 1.67,
+          "dur": 0.12,
+          "w": "排"
+        },
+        {
+          "t": 1.79,
+          "dur": 0.12,
+          "w": "買"
+        },
+        {
+          "t": 1.91,
+          "dur": 0.12,
+          "w": "一"
+        },
+        {
+          "t": 2.03,
+          "dur": 0.1,
+          "w": "送"
+        },
+        {
+          "t": 2.13,
+          "dur": 0.12,
+          "w": "一"
+        },
+        {
+          "t": 2.25,
+          "dur": 0.1,
+          "w": "還"
+        },
+        {
+          "t": 2.35,
+          "dur": 0.08,
+          "w": "乾"
+        },
+        {
+          "t": 2.43,
+          "dur": 0.16,
+          "w": "脆"
+        },
+        {
+          "t": 2.59,
+          "dur": 0.12,
+          "w": "耶"
+        }
+      ],
+      "start": 18.3,
+      "dur": 3.5,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "joke",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4",
+        "speaker": "dog",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l5_0_dog.wav",
+      "speech_dur": 2.98,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "faster-whisper forced mapping",
+      "keywords": [
+        "兩倍",
+        "雞排"
+      ]
+    },
+    {
+      "id": "l6",
+      "speaker": "cat",
+      "text": "可惜幣不能煎來吃，而且價格還可能繼續往下掉喔。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0901,
+          "w": "可"
+        },
+        {
+          "t": 0.1701,
+          "dur": 0.1691,
+          "w": "惜"
+        },
+        {
+          "t": 0.3596,
+          "dur": 0.1332,
+          "w": "幣"
+        },
+        {
+          "t": 0.5133,
+          "dur": 0.0922,
+          "w": "不"
+        },
+        {
+          "t": 0.6055,
+          "dur": 0.0922,
+          "w": "能"
+        },
+        {
+          "t": 0.7489,
+          "dur": 0.123,
+          "w": "煎"
+        },
+        {
+          "t": 0.8719,
+          "dur": 0.1435,
+          "w": "來"
+        },
+        {
+          "t": 1.0461,
+          "dur": 0.3176,
+          "w": "吃"
+        },
+        {
+          "t": 1.5686,
+          "dur": 0.1434,
+          "w": "而"
+        },
+        {
+          "t": 1.7121,
+          "dur": 0.1434,
+          "w": "且"
+        },
+        {
+          "t": 1.8965,
+          "dur": 0.1434,
+          "w": "價"
+        },
+        {
+          "t": 2.0399,
+          "dur": 0.1434,
+          "w": "格"
+        },
+        {
+          "t": 2.2038,
+          "dur": 0.1127,
+          "w": "還"
+        },
+        {
+          "t": 2.3165,
+          "dur": 0.1127,
+          "w": "可"
+        },
+        {
+          "t": 2.4292,
+          "dur": 0.1127,
+          "w": "能"
+        },
+        {
+          "t": 2.5932,
+          "dur": 0.1076,
+          "w": "繼"
+        },
+        {
+          "t": 2.7008,
+          "dur": 0.1076,
+          "w": "續"
+        },
+        {
+          "t": 2.8596,
+          "dur": 0.1434,
+          "w": "往"
+        },
+        {
+          "t": 3.003,
+          "dur": 0.1434,
+          "w": "下"
+        },
+        {
+          "t": 3.1567,
+          "dur": 0.1127,
+          "w": "掉"
+        },
+        {
+          "t": 3.3002,
+          "dur": 0.2459,
+          "w": "喔"
+        }
+      ],
+      "start": 21.8,
+      "dur": 4.166666666666667,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "tease",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4",
+        "speaker": "cat",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l6_0_cat.wav",
+      "speech_dur": 3.78,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "繼續往下掉"
+      ]
+    },
+    {
+      "id": "l7",
+      "speaker": "cat",
+      "text": "兩個月一共投入兩千元，買到三十枚，平均每枚大約六十七元。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0544,
+          "w": "兩"
+        },
+        {
+          "t": 0.1344,
+          "dur": 0.1434,
+          "w": "個"
+        },
+        {
+          "t": 0.2881,
+          "dur": 0.123,
+          "w": "月"
+        },
+        {
+          "t": 0.4111,
+          "dur": 0.1127,
+          "w": "一"
+        },
+        {
+          "t": 0.5238,
+          "dur": 0.1127,
+          "w": "共"
+        },
+        {
+          "t": 0.6775,
+          "dur": 0.123,
+          "w": "投"
+        },
+        {
+          "t": 0.8004,
+          "dur": 0.123,
+          "w": "入"
+        },
+        {
+          "t": 0.9438,
+          "dur": 0.1912,
+          "w": "兩"
+        },
+        {
+          "t": 1.1351,
+          "dur": 0.1913,
+          "w": "千"
+        },
+        {
+          "t": 1.3263,
+          "dur": 0.1912,
+          "w": "元"
+        },
+        {
+          "t": 1.784,
+          "dur": 0.123,
+          "w": "買"
+        },
+        {
+          "t": 1.907,
+          "dur": 0.123,
+          "w": "到"
+        },
+        {
+          "t": 2.0299,
+          "dur": 0.1486,
+          "w": "三"
+        },
+        {
+          "t": 2.1785,
+          "dur": 0.1486,
+          "w": "十"
+        },
+        {
+          "t": 2.3475,
+          "dur": 0.2562,
+          "w": "枚"
+        },
+        {
+          "t": 2.8598,
+          "dur": 0.123,
+          "w": "平"
+        },
+        {
+          "t": 2.9828,
+          "dur": 0.123,
+          "w": "均"
+        },
+        {
+          "t": 3.1365,
+          "dur": 0.1332,
+          "w": "每"
+        },
+        {
+          "t": 3.2799,
+          "dur": 0.0922,
+          "w": "枚"
+        },
+        {
+          "t": 3.4131,
+          "dur": 0.1383,
+          "w": "大"
+        },
+        {
+          "t": 3.5514,
+          "dur": 0.1383,
+          "w": "約"
+        },
+        {
+          "t": 3.7,
+          "dur": 0.1366,
+          "w": "六"
+        },
+        {
+          "t": 3.8366,
+          "dur": 0.1366,
+          "w": "十"
+        },
+        {
+          "t": 3.9732,
+          "dur": 0.1366,
+          "w": "七"
+        },
+        {
+          "t": 4.1713,
+          "dur": 0.2459,
+          "w": "元"
+        }
+      ],
+      "start": 25.966667,
+      "dur": 4.966666666666667,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "explain",
+      "host": {
+        "clip": "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4",
+        "speaker": "cat",
+        "framing": "solo",
+        "crop": [
+          0.245,
+          0,
+          0.455,
+          0.875
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l7_0_cat.wav",
+      "speech_dur": 4.73,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "兩千元",
+        "三十枚",
+        "六十七元"
+      ]
+    },
+    {
+      "id": "l8",
+      "speaker": "dog",
+      "text": "所以分散買進也不一定會賺錢，這點要想清楚。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.0315,
+          "w": "所"
+        },
+        {
+          "t": 0.1115,
+          "dur": 0.1615,
+          "w": "以"
+        },
+        {
+          "t": 0.2729,
+          "dur": 0.1198,
+          "w": "分"
+        },
+        {
+          "t": 0.3927,
+          "dur": 0.1198,
+          "w": "散"
+        },
+        {
+          "t": 0.5125,
+          "dur": 0.2083,
+          "w": "買"
+        },
+        {
+          "t": 0.7208,
+          "dur": 0.2083,
+          "w": "進"
+        },
+        {
+          "t": 0.9292,
+          "dur": 0.1146,
+          "w": "也"
+        },
+        {
+          "t": 1.0438,
+          "dur": 0.0833,
+          "w": "不"
+        },
+        {
+          "t": 1.1271,
+          "dur": 0.0833,
+          "w": "一"
+        },
+        {
+          "t": 1.2104,
+          "dur": 0.0833,
+          "w": "定"
+        },
+        {
+          "t": 1.2938,
+          "dur": 0.1042,
+          "w": "會"
+        },
+        {
+          "t": 1.3979,
+          "dur": 0.3073,
+          "w": "賺"
+        },
+        {
+          "t": 1.7052,
+          "dur": 0.3073,
+          "w": "錢"
+        },
+        {
+          "t": 2.1063,
+          "dur": 0.1458,
+          "w": "這"
+        },
+        {
+          "t": 2.2521,
+          "dur": 0.0729,
+          "w": "點"
+        },
+        {
+          "t": 2.325,
+          "dur": 0.0729,
+          "w": "要"
+        },
+        {
+          "t": 2.3979,
+          "dur": 0.1146,
+          "w": "想"
+        },
+        {
+          "t": 2.5125,
+          "dur": 0.2865,
+          "w": "清"
+        },
+        {
+          "t": 2.799,
+          "dur": 0.121,
+          "w": "楚"
+        }
+      ],
+      "start": 30.933334,
+      "dur": 3.3666666666666667,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-YunJheNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz",
+      "emotion": "serious_warning",
+      "host": {
+        "clip": "assets/evolution_c15/dog_serious_hands_down.webm",
+        "speaker": "dog",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l8_0_dog.wav",
+      "speech_dur": 3.12,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "不一定會賺錢",
+        "也不一定會賺錢"
+      ]
+    },
+    {
+      "id": "l9",
+      "speaker": "cat",
+      "text": "沒錯。想用生活例子看懂幣圈，就訂閱幣圈報報吧。",
+      "words": [
+        {
+          "t": 0.08,
+          "dur": 0.1264,
+          "w": "沒"
+        },
+        {
+          "t": 0.2064,
+          "dur": 0.2254,
+          "w": "錯"
+        },
+        {
+          "t": 1.1605,
+          "dur": 0.2049,
+          "w": "想"
+        },
+        {
+          "t": 1.3962,
+          "dur": 0.1127,
+          "w": "用"
+        },
+        {
+          "t": 1.5396,
+          "dur": 0.1486,
+          "w": "生"
+        },
+        {
+          "t": 1.6881,
+          "dur": 0.1486,
+          "w": "活"
+        },
+        {
+          "t": 1.8675,
+          "dur": 0.1127,
+          "w": "例"
+        },
+        {
+          "t": 1.9802,
+          "dur": 0.1127,
+          "w": "子"
+        },
+        {
+          "t": 2.1441,
+          "dur": 0.123,
+          "w": "看"
+        },
+        {
+          "t": 2.2875,
+          "dur": 0.1025,
+          "w": "懂"
+        },
+        {
+          "t": 2.4413,
+          "dur": 0.082,
+          "w": "幣"
+        },
+        {
+          "t": 2.5744,
+          "dur": 0.2664,
+          "w": "圈"
+        },
+        {
+          "t": 3.1175,
+          "dur": 0.0922,
+          "w": "就"
+        },
+        {
+          "t": 3.2302,
+          "dur": 0.123,
+          "w": "訂"
+        },
+        {
+          "t": 3.3531,
+          "dur": 0.123,
+          "w": "閱"
+        },
+        {
+          "t": 3.5068,
+          "dur": 0.0717,
+          "w": "幣"
+        },
+        {
+          "t": 3.599,
+          "dur": 0.1435,
+          "w": "圈"
+        },
+        {
+          "t": 3.7732,
+          "dur": 0.1332,
+          "w": "報"
+        },
+        {
+          "t": 3.9064,
+          "dur": 0.1332,
+          "w": "報"
+        },
+        {
+          "t": 4.0601,
+          "dur": 0.2049,
+          "w": "吧"
+        }
+      ],
+      "start": 34.300001,
+      "dur": 4.866666666666666,
+      "local": 0.06666666666666667,
+      "voice": "zh-TW-HsiaoChenNeural",
+      "rate": "+22%",
+      "pitch": "+0Hz",
+      "emotion": "warm",
+      "host": {
+        "clip": "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4",
+        "speaker": "cat",
+        "framing": "dual",
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "wav": "assets/evolution_c15/audio/c15_l9_0_cat.wav",
+      "speech_dur": 4.48,
+      "provider": "Edge TTS (Microsoft Azure neural voice)",
+      "alignment": "TTS WordBoundary",
+      "keywords": [
+        "幣圈報報"
+      ]
+    }
+  ],
+  "host_audits": {
+    "assets/vtuber_speaker_bound_clips/dual_dog_talks_explain.mp4": {
+      "sha256": "bbd8d09a55937fd78918d1c29ad16114d21ad8d6f383b81d7d9f688bd60eb763",
+      "speaker": "dog",
+      "framing": "dual",
+      "emotions": [
+        "question"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪開口提問並比手勢，以太喵安靜聆聽",
+      "verified_at": "2027-01-02",
+      "listener": "cat",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/cat_solo_curious.mp4": {
+      "sha256": "66ef9224c335844b2761494072b519a29d116bc0728d6b2428d55a65886c74b1",
+      "speaker": "cat",
+      "framing": "solo",
+      "emotions": [
+        "curious"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵帶著疑惑表情開口反問",
+      "verified_at": "2027-01-02"
+    },
+    "assets/vtuber_speaker_bound_clips/dog_solo_analyze.mp4": {
+      "sha256": "4488ff7f24d72e3cace5d1c893d4ccd10ed20496d8741465aecb5bf8ef4ad0e4",
+      "speaker": "dog",
+      "framing": "solo",
+      "emotions": [
+        "question"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪攤手開口追問",
+      "verified_at": "2027-01-02"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_cat_talks_explain.mp4": {
+      "sha256": "93b2b8fff5f4dbce84e3d639d32a27037565fee8e55d64552a4fc56ca9acbd4c",
+      "speaker": "cat",
+      "framing": "dual",
+      "emotions": [
+        "explain"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵開口解釋，比特汪閉嘴聆聽",
+      "verified_at": "2027-01-02",
+      "listener": "dog",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_dog_talks_excited.mp4": {
+      "sha256": "ad945e77b98aa9c01310a1d714aa9198b0e55cb3ce93bae52f6314e1f7bd132e",
+      "speaker": "dog",
+      "framing": "dual",
+      "emotions": [
+        "joke"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪開心地開口打趣，以太喵平靜聆聽",
+      "verified_at": "2027-01-02",
+      "listener": "cat",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/dual_cat_talks_roast.mp4": {
+      "sha256": "01636498dba395cb649c65882df27c64e2be08ff57045ea9b6766bc9755a4cf6",
+      "speaker": "cat",
+      "framing": "dual",
+      "emotions": [
+        "tease"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵輕鬆吐槽，比特汪聽她說話",
+      "verified_at": "2027-01-02",
+      "listener": "dog",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_speaker_bound_clips/cat_solo_explain.mp4": {
+      "sha256": "a415a62b7ce5f0c109ab880c97db9020cb56cbddd7c4931a456bb178ad63904d",
+      "speaker": "cat",
+      "framing": "solo",
+      "emotions": [
+        "explain"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵平靜開口解釋並以手勢說明",
+      "verified_at": "2027-01-02"
+    },
+    "assets/evolution_c15/dog_serious_hands_down.webm": {
+      "sha256": "6ba3b2c7e7830ab0cc555b28ca9b59e709091f753a277b5e76d03e96720ac624",
+      "speaker": "dog",
+      "framing": "dual",
+      "emotions": [
+        "serious_warning"
+      ],
+      "verified_visually": true,
+      "notes": "比特汪皺眉嚴肅提醒，雙手未舉起；以太喵安靜聆聽",
+      "verified_at": "2027-01-02",
+      "listener": "cat",
+      "listener_state": "calm_listening"
+    },
+    "assets/vtuber_v3_clips/clip01_cat_welcome_dog_nod.mp4": {
+      "sha256": "6e74d6db89af2eec8a83fb127f999c030c47f10ea97ae2070ded8dc47d03a3ec",
+      "speaker": "cat",
+      "framing": "dual",
+      "emotions": [
+        "warm"
+      ],
+      "verified_visually": true,
+      "notes": "以太喵親切微笑說話，比特汪安靜聆聽",
+      "verified_at": "2027-01-02",
+      "listener": "dog",
+      "listener_state": "calm_listening"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "line": "l1",
+      "start": 0.0,
+      "dur": 2.8,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_analyzing_cryptocurrency_trends_3453.webm",
+        "source": "https://coverr.co/videos/analyzing-cryptocurrency-trends-pzm2kl1dd3",
+        "offset": 2.9,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "幣價",
+            "行情",
+            "加密貨幣"
+          ],
+          "actions": [
+            "查看"
+          ],
+          "emotions": [
+            "疑問"
+          ],
+          "contexts": [
+            "螢幕"
+          ]
+        }
+      },
+      "category": "crypto_screen",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.05,
+          0.15,
+          0.95,
+          0.43
+        ]
+      ],
+      "transition": "cut",
+      "narration_tags": {
+        "subjects": [
+          "幣價",
+          "加密貨幣"
+        ],
+        "actions": [
+          "查看"
+        ],
+        "emotions": [
+          "疑問"
+        ],
+        "contexts": [
+          "螢幕"
+        ]
+      },
+      "broll_query": "幣價 加密貨幣",
+      "evidence_claim": false
+    },
+    {
+      "id": "s02",
+      "line": "l2",
+      "start": 2.8,
+      "dur": 2.3,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_woman_putting_coins_in_a_jar_4877.webm",
+        "source": "https://coverr.co/videos/woman-putting-coins-in-a-jar-vewqz0mlmp",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "閒錢",
+            "儲蓄",
+            "硬幣"
+          ],
+          "actions": [
+            "存錢"
+          ],
+          "emotions": [
+            "平靜"
+          ],
+          "contexts": [
+            "居家"
+          ]
+        }
+      },
+      "category": "savings",
+      "host_corner": "upper_right",
+      "subject_boxes": [
+        [
+          0.39,
+          0.02,
+          0.62,
+          0.65
+        ]
+      ],
+      "transition": "dissolve",
+      "narration_tags": {
+        "subjects": [
+          "閒錢",
+          "儲蓄"
+        ],
+        "actions": [
+          "存錢"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "居家"
+        ]
+      },
+      "broll_query": "閒錢 儲蓄",
+      "evidence_claim": false
+    },
+    {
+      "id": "s03",
+      "line": "l2",
+      "start": 5.1,
+      "dur": 3.166667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_july_calendar_5192.webm",
+        "source": "https://coverr.co/videos/july-calendar-vtfce5hrof",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "每月",
+            "月曆",
+            "定期定額"
+          ],
+          "actions": [
+            "固定時間"
+          ],
+          "emotions": [
+            "平靜"
+          ],
+          "contexts": [
+            "規劃"
+          ]
+        }
+      },
+      "category": "calendar",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.43,
+          0.2,
+          0.55,
+          0.75
+        ]
+      ],
+      "transition": "cut",
+      "narration_tags": {
+        "subjects": [
+          "定期定額",
+          "每月"
+        ],
+        "actions": [
+          "固定時間"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "規劃"
+        ]
+      },
+      "broll_query": "定期定額 每月",
+      "evidence_claim": false
+    },
+    {
+      "id": "s04",
+      "line": "l3",
+      "start": 8.266667,
+      "dur": 4.933333,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_a_girl_tracking_a_trade_graph_cryptocurrency_on_her_smartphone_8939.webm",
+        "source": "https://coverr.co/videos/a-girl-tracking-a-trade-graph-cryptocurrency-on-her-smartphone-be6oyb4jer",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "幣價",
+            "行情",
+            "加密貨幣"
+          ],
+          "actions": [
+            "查看"
+          ],
+          "emotions": [
+            "疑問"
+          ],
+          "contexts": [
+            "手機"
+          ]
+        }
+      },
+      "category": "mobile",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.4,
+          0.25,
+          0.53,
+          0.8
+        ]
+      ],
+      "transition": "cut",
+      "narration_tags": {
+        "subjects": [
+          "幣價",
+          "行情"
+        ],
+        "actions": [
+          "查看"
+        ],
+        "emotions": [
+          "疑問"
+        ],
+        "contexts": [
+          "手機"
+        ]
+      },
+      "broll_query": "幣價 行情",
+      "evidence_claim": false
+    },
+    {
+      "id": "s05",
+      "line": "l4",
+      "start": 13.2,
+      "dur": 2.533333,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_masculine_hands_counting_euro_notes_5044.webm",
+        "source": "https://coverr.co/videos/masculine-hands-counting-euro-notes-nj7orla7jt",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "投入",
+            "現金",
+            "預算"
+          ],
+          "actions": [
+            "付款"
+          ],
+          "emotions": [
+            "平靜"
+          ],
+          "contexts": [
+            "計算"
+          ]
+        }
+      },
+      "category": "cash",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.12,
+          0.48,
+          0.43,
+          0.82
+        ]
+      ],
+      "transition": "dissolve",
+      "narration_tags": {
+        "subjects": [
+          "投入",
+          "現金"
+        ],
+        "actions": [
+          "付款"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "計算"
+        ]
+      },
+      "broll_query": "投入 現金",
+      "evidence_claim": false
+    },
+    {
+      "id": "s06",
+      "line": "l4",
+      "start": 15.733333,
+      "dur": 2.566667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_picking_citrus_at_the_grocery_store.webm",
+        "source": "https://coverr.co/videos/picking-citrus-at-the-grocery-store",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "購買",
+            "商品",
+            "數量"
+          ],
+          "actions": [
+            "挑選"
+          ],
+          "emotions": [
+            "好奇"
+          ],
+          "contexts": [
+            "超市"
+          ]
+        }
+      },
+      "category": "groceries",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.15,
+          0.53,
+          0.43,
+          0.88
+        ]
+      ],
+      "transition": "cut",
+      "narration_tags": {
+        "subjects": [
+          "購買",
+          "數量"
+        ],
+        "actions": [
+          "挑選"
+        ],
+        "emotions": [
+          "好奇"
+        ],
+        "contexts": [
+          "超市"
+        ]
+      },
+      "broll_query": "購買 數量",
+      "evidence_claim": false
+    },
+    {
+      "id": "s07",
+      "line": "l5",
+      "start": 18.3,
+      "dur": 3.5,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/commons_shilin_fried_chicken.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fried_chicken_steak_at_Shilin_Market_20070729.jpg",
+        "offset": 0,
+        "focus": 0.5,
+        "credit": "Credit: Ash rex／Wikimedia Commons",
+        "license": "Public domain",
+        "material_kind": "photo",
+        "tags": {
+          "subjects": [
+            "雞排",
+            "夜市"
+          ],
+          "actions": [
+            "購買"
+          ],
+          "emotions": [
+            "開心"
+          ],
+          "contexts": [
+            "台灣夜市"
+          ]
+        }
+      },
+      "category": "nightmarket_food",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.37,
+          0.12,
+          0.68,
+          0.76
+        ]
+      ],
+      "transition": "wipe",
+      "narration_tags": {
+        "subjects": [
+          "雞排",
+          "夜市"
+        ],
+        "actions": [
+          "購買"
+        ],
+        "emotions": [
+          "開心"
+        ],
+        "contexts": [
+          "台灣夜市"
+        ]
+      },
+      "broll_query": "雞排 夜市",
+      "evidence_claim": false,
+      "host_scale": 0.9
+    },
+    {
+      "id": "s08",
+      "line": "l6",
+      "start": 21.8,
+      "dur": 4.166667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_deep_frying_schnitzels_67.webm",
+        "source": "https://coverr.co/videos/deep-frying-schnitzels-71siqhqhoc",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "煎",
+            "肉排",
+            "炸物"
+          ],
+          "actions": [
+            "烹飪"
+          ],
+          "emotions": [
+            "打趣"
+          ],
+          "contexts": [
+            "廚房"
+          ]
+        }
+      },
+      "category": "cooking",
+      "host_corner": "lower_right",
+      "subject_boxes": [
+        [
+          0.37,
+          0.12,
+          0.68,
+          0.76
+        ]
+      ],
+      "transition": "cut",
+      "narration_tags": {
+        "subjects": [
+          "煎",
+          "肉排"
+        ],
+        "actions": [
+          "烹飪"
+        ],
+        "emotions": [
+          "打趣"
+        ],
+        "contexts": [
+          "廚房"
+        ]
+      },
+      "broll_query": "煎 肉排",
+      "evidence_claim": false,
+      "host_scale": 0.9
+    },
+    {
+      "id": "s09",
+      "line": "l7",
+      "start": 25.966667,
+      "dur": 2.466667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_calculating_finances_close_up.webm",
+        "source": "https://coverr.co/videos/calculating-finances-close-up",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "投入",
+            "合計",
+            "現金"
+          ],
+          "actions": [
+            "計算"
+          ],
+          "emotions": [
+            "平靜"
+          ],
+          "contexts": [
+            "桌面"
+          ]
+        }
+      },
+      "category": "budget",
+      "host_corner": "upper_right",
+      "subject_boxes": [
+        [
+          0.1,
+          0.52,
+          0.85,
+          0.85
+        ]
+      ],
+      "transition": "dissolve",
+      "narration_tags": {
+        "subjects": [
+          "投入",
+          "合計"
+        ],
+        "actions": [
+          "計算"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "桌面"
+        ]
+      },
+      "broll_query": "投入 合計",
+      "evidence_claim": false
+    },
+    {
+      "id": "s10",
+      "line": "l7",
+      "start": 28.433334,
+      "dur": 2.5,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_a_crypto_portfolio_8649.webm",
+        "source": "https://coverr.co/videos/a-crypto-portfolio-9skdkriauy",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "加密貨幣",
+            "成本",
+            "持有量"
+          ],
+          "actions": [
+            "記錄",
+            "計算"
+          ],
+          "emotions": [
+            "平靜"
+          ],
+          "contexts": [
+            "桌面"
+          ]
+        }
+      },
+      "category": "accounting",
+      "host_corner": "upper_left",
+      "subject_boxes": [
+        [
+          0.45,
+          0.18,
+          0.85,
+          0.52
+        ]
+      ],
+      "transition": "cut",
+      "narration_tags": {
+        "subjects": [
+          "成本",
+          "持有量"
+        ],
+        "actions": [
+          "計算"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "桌面"
+        ]
+      },
+      "broll_query": "成本 持有量",
+      "evidence_claim": false,
+      "panel_boxes": {
+        "p07": [
+          520,
+          566,
+          1880,
+          878
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "line": "l8",
+      "start": 30.933334,
+      "dur": 3.366667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm",
+        "source": "https://coverr.co/videos/a-trader-looking-upset-because-of-a-failure-in-his-analyses-abikgauhl3",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "風險",
+            "行情",
+            "投資"
+          ],
+          "actions": [
+            "查看"
+          ],
+          "emotions": [
+            "嚴肅"
+          ],
+          "contexts": [
+            "螢幕"
+          ]
+        }
+      },
+      "category": "risk",
+      "host_corner": "lower_left",
+      "subject_boxes": [
+        [
+          0.31,
+          0.29,
+          0.47,
+          0.82
+        ],
+        [
+          0.7,
+          0.15,
+          0.99,
+          0.7
+        ]
+      ],
+      "transition": "dissolve",
+      "narration_tags": {
+        "subjects": [
+          "風險",
+          "投資"
+        ],
+        "actions": [
+          "查看"
+        ],
+        "emotions": [
+          "嚴肅"
+        ],
+        "contexts": [
+          "螢幕"
+        ]
+      },
+      "broll_query": "風險 投資",
+      "evidence_claim": false,
+      "host_scale": 0.82
+    },
+    {
+      "id": "s12",
+      "line": "l9",
+      "start": 34.300001,
+      "dur": 4.866667,
+      "layout": "full",
+      "media": {
+        "path": "assets/evolution_c15/coverr_organizing_monthly_bills.webm",
+        "source": "https://coverr.co/videos/organizing-monthly-bills",
+        "offset": 0.1,
+        "focus": 0.5,
+        "credit": "Credit: Coverr",
+        "license": "Coverr License",
+        "material_kind": "stock_video",
+        "tags": {
+          "subjects": [
+            "日常理財",
+            "帳單",
+            "預算"
+          ],
+          "actions": [
+            "記錄",
+            "計算"
+          ],
+          "emotions": [
+            "平靜"
+          ],
+          "contexts": [
+            "居家"
+          ]
+        }
+      },
+      "category": "budget_notes",
+      "host_corner": "lower_left",
+      "subject_boxes": [
+        [
+          0.35,
+          0.3,
+          0.7,
+          0.82
+        ]
+      ],
+      "transition": "dissolve",
+      "narration_tags": {
+        "subjects": [
+          "日常理財",
+          "帳單"
+        ],
+        "actions": [
+          "計算"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "居家"
+        ]
+      },
+      "broll_query": "日常理財 帳單",
+      "evidence_claim": false,
+      "host_scale": 0.96
+    }
+  ],
+  "panels": [
+    {
+      "id": "p01",
+      "box": [
+        40,
+        545,
+        1000,
+        855
+      ],
+      "from": {
+        "line": "l1",
+        "start": true
+      },
+      "to": {
+        "line": "l1",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l1",
+          "start": true,
+          "text": "幣價跌了",
+          "value": "",
+          "color": "white",
+          "size": 70
+        },
+        {
+          "line": "l1",
+          "cue": "定期定額",
+          "text": "定期定額還要繼續嗎？",
+          "value": "",
+          "color": "yellow",
+          "size": 76,
+          "underline": true
+        }
+      ],
+      "style": "text"
+    },
+    {
+      "id": "p02",
+      "box": [
+        40,
+        78,
+        700,
+        390
+      ],
+      "from": {
+        "line": "l2",
+        "cue": "這筆錢"
+      },
+      "to": {
+        "line": "l2",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l2",
+          "cue": "這筆錢",
+          "text": "這筆錢最近會用到嗎？",
+          "value": "",
+          "color": "white",
+          "size": 48
+        },
+        {
+          "line": "l2",
+          "cue": "長期閒錢",
+          "text": "長期閒錢：照原計畫",
+          "value": "",
+          "color": "cyan",
+          "size": 48
+        }
+      ],
+      "style": "card"
+    },
+    {
+      "id": "p03",
+      "box": [
+        40,
+        78,
+        735,
+        390
+      ],
+      "from": {
+        "line": "l3",
+        "cue": "一百元"
+      },
+      "to": {
+        "line": "l3",
+        "end": true
+      },
+      "title": "假設價格改變",
+      "rows": [
+        {
+          "line": "l3",
+          "cue": "一百元",
+          "text": "原本每枚",
+          "value": "100 元",
+          "color": "white"
+        },
+        {
+          "line": "l3",
+          "cue": "五十元",
+          "text": "下跌後每枚",
+          "value": "50 元",
+          "color": "cyan"
+        }
+      ],
+      "style": "card",
+      "size": 44,
+      "source": {
+        "who": "教學假設（同一種幣）",
+        "period": "連續兩個月",
+        "unit": "元／枚"
+      }
+    },
+    {
+      "id": "p04",
+      "box": [
+        40,
+        78,
+        1320,
+        390
+      ],
+      "from": {
+        "line": "l4",
+        "cue": "一千元"
+      },
+      "to": {
+        "line": "l4",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l4",
+          "cue": "一千元",
+          "text": "每月固定投入",
+          "value": "1,000 元",
+          "color": "white",
+          "height": 0.8,
+          "size": 38,
+          "value_size": 44
+        },
+        {
+          "line": "l4",
+          "cue": "十枚",
+          "text": "第一個月：每枚 100 元",
+          "value": "10 枚",
+          "color": "yellow",
+          "units": 10,
+          "per_row": 30,
+          "maximum": 30,
+          "calculation": {
+            "a": 1000,
+            "op": "/",
+            "b": 100,
+            "result": 10,
+            "tolerance": 1e-06
+          }
+        },
+        {
+          "line": "l4",
+          "cue": "二十枚",
+          "text": "第二個月：每枚 50 元",
+          "value": "20 枚",
+          "color": "cyan",
+          "units": 20,
+          "per_row": 30,
+          "maximum": 30,
+          "calculation": {
+            "a": 1000,
+            "op": "/",
+            "b": 50,
+            "result": 20,
+            "tolerance": 1e-06
+          }
+        }
+      ],
+      "style": "card",
+      "source": {
+        "who": "教學假設（同一種幣）",
+        "period": "連續兩個月",
+        "unit": "金額：元；每格代表 1 枚"
+      }
+    },
+    {
+      "id": "p05",
+      "box": [
+        40,
+        78,
+        600,
+        240
+      ],
+      "from": {
+        "line": "l5",
+        "cue": "雞排"
+      },
+      "to": {
+        "line": "l5",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l5",
+          "cue": "雞排",
+          "text": "同額買兩倍？",
+          "value": "",
+          "color": "yellow",
+          "size": 64,
+          "underline": true
+        }
+      ],
+      "style": "text"
+    },
+    {
+      "id": "p06",
+      "box": [
+        40,
+        650,
+        690,
+        865
+      ],
+      "from": {
+        "line": "l6",
+        "cue": "可惜"
+      },
+      "to": {
+        "line": "l6",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l6",
+          "cue": "可惜",
+          "text": "幣不能煎來吃",
+          "value": "",
+          "color": "white",
+          "size": 56
+        },
+        {
+          "line": "l6",
+          "cue": "價格",
+          "text": "價格還可能繼續跌",
+          "value": "",
+          "color": "red",
+          "size": 56,
+          "underline": true
+        }
+      ],
+      "style": "card"
+    },
+    {
+      "id": "p07",
+      "box": [
+        40,
+        78,
+        1440,
+        400
+      ],
+      "from": {
+        "line": "l7",
+        "cue": "兩千元"
+      },
+      "to": {
+        "line": "l7",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l7",
+          "cue": "兩千元",
+          "text": "兩個月合計投入",
+          "value": "2,000 元",
+          "color": "white",
+          "height": 0.9,
+          "size": 40,
+          "value_size": 46,
+          "calculation": {
+            "a": 1000,
+            "op": "+",
+            "b": 1000,
+            "result": 2000,
+            "tolerance": 1e-06
+          }
+        },
+        {
+          "line": "l7",
+          "cue": "三十枚",
+          "text": "兩個月合計買到",
+          "value": "30 枚",
+          "color": "yellow",
+          "units": 30,
+          "per_row": 30,
+          "maximum": 30,
+          "height": 1.5,
+          "second_group": 10,
+          "second_color": "cyan",
+          "calculation": {
+            "a": 10,
+            "op": "+",
+            "b": 20,
+            "result": 30,
+            "tolerance": 1e-06
+          }
+        },
+        {
+          "line": "l7",
+          "cue": "六十七元",
+          "text": "平均每枚成本",
+          "value": "67 元",
+          "color": "green",
+          "height": 0.9,
+          "size": 40,
+          "value_size": 50,
+          "calculation": {
+            "a": 2000,
+            "op": "/",
+            "b": 30,
+            "result": 67,
+            "tolerance": 0.5
+          }
+        }
+      ],
+      "style": "card",
+      "source": {
+        "who": "教學假設（同一種幣）",
+        "period": "2,000 元 ÷ 30 枚，約數",
+        "unit": "元／枚"
+      }
+    },
+    {
+      "id": "p08",
+      "box": [
+        40,
+        72,
+        620,
+        292
+      ],
+      "from": {
+        "line": "l8",
+        "cue": "分散"
+      },
+      "to": {
+        "line": "l8",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l8",
+          "cue": "分散",
+          "text": "分散買進時間",
+          "value": "",
+          "color": "white",
+          "size": 62
+        },
+        {
+          "line": "l8",
+          "cue": "不一定",
+          "text": "不保證獲利",
+          "value": "",
+          "color": "yellow",
+          "size": 84,
+          "underline": true
+        }
+      ],
+      "style": "card"
+    },
+    {
+      "id": "p09",
+      "box": [
+        40,
+        78,
+        800,
+        310
+      ],
+      "from": {
+        "line": "l9",
+        "cue": "生活例子"
+      },
+      "to": {
+        "line": "l9",
+        "end": true
+      },
+      "title": "",
+      "rows": [
+        {
+          "line": "l9",
+          "cue": "生活例子",
+          "text": "用生活例子看懂幣圈",
+          "value": "",
+          "color": "white",
+          "size": 48
+        },
+        {
+          "line": "l9",
+          "cue": "訂閱",
+          "text": "訂閱幣圈報報",
+          "value": "",
+          "color": "cyan",
+          "size": 76,
+          "underline": true
+        }
+      ],
+      "style": "card"
+    }
+  ],
+  "sounds": [
+    {
+      "line": "l4",
+      "cue": "十枚",
+      "kind": "pop",
+      "volume": 0.18
+    },
+    {
+      "line": "l4",
+      "cue": "二十枚",
+      "kind": "pop",
+      "volume": 0.18
+    },
+    {
+      "line": "l5",
+      "after_speech": true,
+      "kind": "rimshot",
+      "volume": 0.2
+    },
+    {
+      "line": "l6",
+      "cue": "價格",
+      "kind": "whoosh",
+      "volume": 0.12
+    },
+    {
+      "line": "l7",
+      "cue": "六十七元",
+      "kind": "ding",
+      "volume": 0.2
+    }
+  ],
+  "music": "assets/audio/custom_bgm.mp3",
+  "music_dips": [
+    {
+      "line": "l6",
+      "cue": "價格",
+      "before": 0.25,
+      "after": 0.5
+    },
+    {
+      "line": "l8",
+      "cue": "不一定",
+      "before": 0.2,
+      "after": 0.6
+    }
+  ],
+  "total_dur": 39.166668,
+  "fact_sources": [
+    {
+      "title": "Investor.gov：Dollar-Cost Averaging",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging",
+      "checked": "2027-01-02"
+    },
+    {
+      "title": "教學假設算術",
+      "detail": "1000/100=10；1000/50=20；2000/30=66.666…，約67元",
+      "checked": "2027-01-02"
+    }
+  ]
+}

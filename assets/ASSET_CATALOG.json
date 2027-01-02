@@ -1,9 +1,9 @@
 {
   "description": "幣圈報報 Grok Bot asset library catalog. Check this catalog (and GitHub assets/) before generating any new asset; reuse existing unused assets first. Each B-roll/photo/cutaway asset may appear at most once within a single video.",
-  "generated": "2026-12-28 13:45 UTC+8",
+  "generated": "2027-01-02 (UTC+8)",
   "branch": "feat/vtuber-30fps-engine-v2",
-  "total_files": 549,
-  "total_bytes": 931617020,
+  "total_files": 562,
+  "total_bytes": 953735346,
   "files": [
     {
       "path": "assets/asset_manifest.json",
@@ -5303,6 +5303,629 @@
       "original_sha256": "fbff01a06db6e60bb47d9d594c80ac1391b7faa73cc7b8718c49c2ba08b1f2ff",
       "fps": 30.0,
       "duration_s": 6.0
+    },
+    {
+      "path": "assets/evolution_c15/coverr_analyzing_cryptocurrency_trends_3453.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 430249,
+      "sha256": "865b3aab5ad8ca9a3ff776ad804c55abc08131f90fabe2a6189af2af84807c2d",
+      "width": 1920,
+      "height": 1080,
+      "description": "手指在螢幕上查看加密貨幣價格走勢；僅作行情情境",
+      "tags": [
+        "幣價",
+        "行情",
+        "加密貨幣",
+        "查看",
+        "疑問",
+        "螢幕"
+      ],
+      "source": "https://coverr.co/videos/analyzing-cryptocurrency-trends-pzm2kl1dd3",
+      "license": "Coverr License",
+      "original_sha256": "e56b62363d27c656a2e3d6c3f9c03dc2bd9dc9c40f06949db49c79518ffdb49f",
+      "broll": {
+        "subjects": [
+          "幣價",
+          "行情",
+          "加密貨幣"
+        ],
+        "actions": [
+          "查看"
+        ],
+        "emotions": [
+          "疑問"
+        ],
+        "contexts": [
+          "螢幕"
+        ]
+      },
+      "title": "Analyzing cryptocurrency trends",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 6.0,
+      "source_offset_s": 8.5,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_woman_putting_coins_in_a_jar_4877.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 2251082,
+      "sha256": "d4040fce58526d9ce9606ebbac44cee78ca793b27aeb745b27e115b5926749e7",
+      "width": 1920,
+      "height": 1080,
+      "description": "女子把硬幣存入玻璃罐；適用於儲蓄與長期閒錢",
+      "tags": [
+        "閒錢",
+        "儲蓄",
+        "硬幣",
+        "存錢",
+        "平靜",
+        "居家"
+      ],
+      "source": "https://coverr.co/videos/woman-putting-coins-in-a-jar-vewqz0mlmp",
+      "license": "Coverr License",
+      "original_sha256": "f5dbf358190f08b18b37c6b758cd91e4c36af2192261e3f1d8b6ec7663cd315d",
+      "broll": {
+        "subjects": [
+          "閒錢",
+          "儲蓄",
+          "硬幣"
+        ],
+        "actions": [
+          "存錢"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "居家"
+        ]
+      },
+      "title": "Woman putting coins in a jar ",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 1.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_july_calendar_5192.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 948262,
+      "sha256": "2e57019e48649d48cf9f7277f58d5e30e41d5556df53c0d53ddef6af8dab4c11",
+      "width": 1920,
+      "height": 1080,
+      "description": "手持筆指向七月月曆；適用於每月固定時間投入",
+      "tags": [
+        "每月",
+        "月曆",
+        "定期定額",
+        "固定時間",
+        "平靜",
+        "規劃"
+      ],
+      "source": "https://coverr.co/videos/july-calendar-vtfce5hrof",
+      "license": "Coverr License",
+      "original_sha256": "5e733ce07e029d0fdf9dcbeef05ff7a4e650139a7e64b5b98f04e86a767db068",
+      "broll": {
+        "subjects": [
+          "每月",
+          "月曆",
+          "定期定額"
+        ],
+        "actions": [
+          "固定時間"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "規劃"
+        ]
+      },
+      "title": "July calendar",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 3.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_a_girl_tracking_a_trade_graph_cryptocurrency_on_her_smartphone_8939.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 805795,
+      "sha256": "4a819aee355a8ecffb87728391330784757c1c6f15e535ee0fc0590386626bce",
+      "width": 1920,
+      "height": 1080,
+      "description": "女子用手機查看加密貨幣行情；僅作查價情境",
+      "tags": [
+        "幣價",
+        "行情",
+        "加密貨幣",
+        "查看",
+        "疑問",
+        "手機"
+      ],
+      "source": "https://coverr.co/videos/a-girl-tracking-a-trade-graph-cryptocurrency-on-her-smartphone-be6oyb4jer",
+      "license": "Coverr License",
+      "original_sha256": "b69619d7ea1e12fc197ce874e3f0c5f5bc5c5003f6f4a8ee1ad710f845e3dfa8",
+      "broll": {
+        "subjects": [
+          "幣價",
+          "行情",
+          "加密貨幣"
+        ],
+        "actions": [
+          "查看"
+        ],
+        "emotions": [
+          "疑問"
+        ],
+        "contexts": [
+          "手機"
+        ]
+      },
+      "title": "A girl tracking a trade graph cryptocurrency on her smartphone",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 6.0,
+      "source_offset_s": 7.5,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_masculine_hands_counting_euro_notes_5044.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 1319274,
+      "sha256": "8df6379f0c4ed7ac2812ce0badf36613eb9168ad926f19f74f494bbbf78663b7",
+      "width": 1920,
+      "height": 1080,
+      "description": "雙手數鈔票；適用於投入固定金額",
+      "tags": [
+        "投入",
+        "現金",
+        "預算",
+        "付款",
+        "平靜",
+        "計算"
+      ],
+      "source": "https://coverr.co/videos/masculine-hands-counting-euro-notes-nj7orla7jt",
+      "license": "Coverr License",
+      "original_sha256": "78b0264feb9b0a43c0da31c2727ecad303804b85b42aade0b847520c4abc69f9",
+      "broll": {
+        "subjects": [
+          "投入",
+          "現金",
+          "預算"
+        ],
+        "actions": [
+          "付款"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "計算"
+        ]
+      },
+      "title": "Masculine hands counting euro notes",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 5.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_picking_citrus_at_the_grocery_store.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 2671970,
+      "sha256": "478b670815f03acc8394cba651a84edf4be7d30a6b77b0dccc3d75068350fbdc",
+      "width": 1920,
+      "height": 1080,
+      "description": "顧客在超市挑選橘子；適用於同一筆錢購買不同數量",
+      "tags": [
+        "購買",
+        "商品",
+        "數量",
+        "挑選",
+        "好奇",
+        "超市"
+      ],
+      "source": "https://coverr.co/videos/picking-citrus-at-the-grocery-store",
+      "license": "Coverr License",
+      "original_sha256": "6590d88ab27ce2c919018be05eae7f487d99affdcd1d51d31886c0341eefa578",
+      "broll": {
+        "subjects": [
+          "購買",
+          "商品",
+          "數量"
+        ],
+        "actions": [
+          "挑選"
+        ],
+        "emotions": [
+          "好奇"
+        ],
+        "contexts": [
+          "超市"
+        ]
+      },
+      "title": "Woman Selecting Fresh Citrus at Modern Grocery Store",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 1.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_deep_frying_schnitzels_67.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 8780499,
+      "sha256": "c63aa0811af766dbb3f3301ae27e6b98ada963236b3a8f7167309ccc04c73d50",
+      "width": 1920,
+      "height": 1080,
+      "description": "平底鍋中油炸肉排；適用於煎炸食物的生活比喻",
+      "tags": [
+        "煎",
+        "肉排",
+        "炸物",
+        "烹飪",
+        "打趣",
+        "廚房"
+      ],
+      "source": "https://coverr.co/videos/deep-frying-schnitzels-71siqhqhoc",
+      "license": "Coverr License",
+      "original_sha256": "967294f16e97a926eb310cb0dd81654faff88e37e50bb427f886f886a9c82c66",
+      "broll": {
+        "subjects": [
+          "煎",
+          "肉排",
+          "炸物"
+        ],
+        "actions": [
+          "烹飪"
+        ],
+        "emotions": [
+          "打趣"
+        ],
+        "contexts": [
+          "廚房"
+        ]
+      },
+      "title": "Deep-frying schnitzels",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 6.0,
+      "source_offset_s": 1.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_calculating_finances_close_up.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 556408,
+      "sha256": "d725fafafb669f34de93bf574cad431680f3a15311abf2103b934c1cbeeb5278",
+      "width": 1920,
+      "height": 1080,
+      "description": "桌上現金與帳單旁整理財務；適用於合計投入金額",
+      "tags": [
+        "投入",
+        "合計",
+        "現金",
+        "計算",
+        "平靜",
+        "桌面"
+      ],
+      "source": "https://coverr.co/videos/calculating-finances-close-up",
+      "license": "Coverr License",
+      "original_sha256": "f4877a138a33dc317ce3d0fd2b6055a38d163aaa6292f6decd4f8d1425334bea",
+      "broll": {
+        "subjects": [
+          "投入",
+          "合計",
+          "現金"
+        ],
+        "actions": [
+          "計算"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "桌面"
+        ]
+      },
+      "title": "Close-Up of Woman Calculating Expenses on Tablet",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 0.5,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_a_crypto_portfolio_8649.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 656875,
+      "sha256": "f316cad60392b3ccae6867140ed59603f4f8eb914d2b5568f8be237daaaa2715",
+      "width": 1920,
+      "height": 1080,
+      "description": "在筆記本上記錄加密貨幣持有量；適用於記錄成本與數量",
+      "tags": [
+        "加密貨幣",
+        "成本",
+        "持有量",
+        "記錄",
+        "計算",
+        "平靜",
+        "桌面"
+      ],
+      "source": "https://coverr.co/videos/a-crypto-portfolio-9skdkriauy",
+      "license": "Coverr License",
+      "original_sha256": "5acd6a5f6101c82ccf3112fdd94f1f87cc42f935cda452b9f50907aaca89a8ba",
+      "broll": {
+        "subjects": [
+          "加密貨幣",
+          "成本",
+          "持有量"
+        ],
+        "actions": [
+          "記錄",
+          "計算"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "桌面"
+        ]
+      },
+      "title": "A crypto portfolio",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 0.8,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 671801,
+      "sha256": "572bf08f633a430b50250b0ee4145ba3513f2cff2d6ad96ae6d2b66cc170f58a",
+      "width": 1920,
+      "height": 1080,
+      "description": "交易者看著行情螢幕思考；適用於提醒投資風險",
+      "tags": [
+        "風險",
+        "行情",
+        "投資",
+        "查看",
+        "嚴肅",
+        "螢幕"
+      ],
+      "source": "https://coverr.co/videos/a-trader-looking-upset-because-of-a-failure-in-his-analyses-abikgauhl3",
+      "license": "Coverr License",
+      "original_sha256": "961d3374e7b2027e45126d2c1d489ecdd912de1ce0eb7d828ea7ddb23322be8b",
+      "broll": {
+        "subjects": [
+          "風險",
+          "行情",
+          "投資"
+        ],
+        "actions": [
+          "查看"
+        ],
+        "emotions": [
+          "嚴肅"
+        ],
+        "contexts": [
+          "螢幕"
+        ]
+      },
+      "title": "A trader looking upset because of a failure in his analyses",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 5.5,
+      "source_offset_s": 1.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/coverr_organizing_monthly_bills.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 898455,
+      "sha256": "c29d0d981082bdc2949ea7d7938940ed4571642771cf6117eaff80a4af6995f9",
+      "width": 1920,
+      "height": 1080,
+      "description": "整理每月帳單並在紙上記錄；適用於日常理財算帳",
+      "tags": [
+        "日常理財",
+        "帳單",
+        "預算",
+        "記錄",
+        "計算",
+        "平靜",
+        "居家"
+      ],
+      "source": "https://coverr.co/videos/organizing-monthly-bills",
+      "license": "Coverr License",
+      "original_sha256": "3d07117dc8194c6194de639b5f096899f4aaf95496c4a79bc4d72d823d004484",
+      "broll": {
+        "subjects": [
+          "日常理財",
+          "帳單",
+          "預算"
+        ],
+        "actions": [
+          "記錄",
+          "計算"
+        ],
+        "emotions": [
+          "平靜"
+        ],
+        "contexts": [
+          "居家"
+        ]
+      },
+      "title": "Woman Organizing Monthly Bills and Planning Budget",
+      "license_url": "https://coverr.co/license",
+      "license_checked": "2027-01-02",
+      "ai_generated": false,
+      "credit": "Credit: Coverr",
+      "material_kind": "stock_video",
+      "fps": 30.0,
+      "duration_s": 6.0,
+      "source_offset_s": 1.0,
+      "added": "2027-01-02",
+      "cycle": 15,
+      "license_notes": "Use within edited videos; do not sell or re-upload the standalone raw file as stock footage."
+    },
+    {
+      "path": "assets/evolution_c15/commons_shilin_fried_chicken.jpg",
+      "folder": "evolution_c15",
+      "file_type": "jpg",
+      "size_bytes": 1201301,
+      "sha256": "4089f37e7a0ec8f12333aa5ad5910932ac66729662e331cd66636483f29786c6",
+      "width": 1920,
+      "height": 1440,
+      "description": "2007 年士林夜市雞排真實照片；適用於夜市雞排比喻",
+      "tags": [
+        "雞排",
+        "夜市",
+        "購買",
+        "開心",
+        "台灣夜市"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Fried_chicken_steak_at_Shilin_Market_20070729.jpg",
+      "license": "Public domain",
+      "original_sha256": "5ce12581cd668ca91870cb779d6a456495a41fdbe86ddd581cbed3a4249846eb",
+      "broll": {
+        "subjects": [
+          "雞排",
+          "夜市"
+        ],
+        "actions": [
+          "購買"
+        ],
+        "emotions": [
+          "開心"
+        ],
+        "contexts": [
+          "台灣夜市"
+        ]
+      },
+      "artist": "(WT-en) Ash rex at English Wikivoyage",
+      "title": "File:Fried chicken steak at Shilin Market 20070729.jpg",
+      "credit": "Credit: Ash rex／Wikimedia Commons",
+      "material_kind": "photo",
+      "added": "2027-01-02",
+      "cycle": 15
+    },
+    {
+      "path": "assets/evolution_c15/dog_serious_hands_down.webm",
+      "folder": "evolution_c15",
+      "file_type": "webm",
+      "size_bytes": 926355,
+      "sha256": "6ba3b2c7e7830ab0cc555b28ca9b59e709091f753a277b5e76d03e96720ac624",
+      "width": 1920,
+      "height": 1080,
+      "description": "比特汪皺眉嚴肅說話，雙手未舉起；以太喵安靜聆聽。取自 dual_dog_talks_warn.mp4 的 3.35–5.88 秒",
+      "tags": [
+        "比特汪",
+        "提醒",
+        "嚴肅",
+        "播音室"
+      ],
+      "source": "assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4",
+      "license": "Channel original asset",
+      "original_sha256": "afad11fe65006c44f7b1be51b81d54631de22aab4ca9b9d967da06c0b18addba",
+      "broll": {
+        "subjects": [
+          "比特汪"
+        ],
+        "actions": [
+          "提醒"
+        ],
+        "emotions": [
+          "嚴肅"
+        ],
+        "contexts": [
+          "播音室"
+        ]
+      },
+      "material_kind": "vtuber",
+      "fps": 30.0,
+      "duration_s": 2.533,
+      "source_offset_s": 0,
+      "added": "2027-01-02",
+      "cycle": 15
     }
   ]
 }

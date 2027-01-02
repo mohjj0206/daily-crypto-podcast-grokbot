@@ -2,9 +2,9 @@
 
 > **生成新素材前，請先查這份目錄（assets/ASSET_CATALOG.json / ASSET_CATALOG.md）與 GitHub `assets/`，確認沒有可直接使用、且本集尚未用過的素材，才自行生成。所有生成或收集的素材都要存回 GitHub；同一部影片中每個 B-roll／照片／插播素材最多只能出現一次。**
 
-Branch: feat/vtuber-30fps-engine-v2 · Generated: 2026-12-28 (Asia/Taipei)
+Branch: feat/vtuber-30fps-engine-v2 · Generated: 2027-01-02 (Asia/Taipei)
 
-Total files: **549** · Total size: **931.6 MB** (JSON catalog: 549 files / 931,617,020 bytes, incl. Cycle 6 and Cycle 9–14 archives)
+Total files: **562** · Total size: **953.7 MB** (JSON catalog: 562 files / 953,735,346 bytes, incl. Cycle 6 and Cycle 9–15 archives)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -61,6 +61,7 @@ Total files: **549** · Total size: **931.6 MB** (JSON catalog: 549 files / 931,
 | `assets/vtuber_v3_showcase_sources` | 7 | 38.11 | jpg, mp4 | VTuber v3 showcase source clips (6) + raw duo anchor image |
 | `assets/evolution_c13` | 14 | 48.25 | jpg, webm | Cycle 13 licensed real footage and photography |
 | `assets/evolution_c14` | 13 | 67.27 | jpg, webm | Cycle 14 licensed real footage and photography |
+| `assets/evolution_c15` | 13 | 22.12 | jpg, webm | Cycle 15 licensed real footage, photography and verified host clip |
 
 ## File listing
 
@@ -739,3 +740,21 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/evolution_c14/commons_twse_investors.jpg (650,677 bytes, 1920×1280) — 2016 年臺灣證券交易所投資人參考室照片；固定呈現｜來源：https://commons.wikimedia.org/wiki/File:Taiwan_Stock_Exchange_Investors_Reference_Room_in_3rd_Floor,_Taipei_101_20160422.jpg｜授權：CC0｜作者：玄史生
 - assets/evolution_c14/commons_twse_market_data.jpg (696,776 bytes, 1920×1218) — 2021 年臺灣證券交易所行情看板照片；歷史畫面，不代表本片數據｜來源：https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg｜授權：CC BY 2.0｜作者：​中華民國總統府
 - assets/evolution_c14/mixkit_47214_man_analyzing_the_stock_market_in_real_time.webm (703,093 bytes, 1280×720, 30fps, 6.0s) — 單一投資人查看行情螢幕的實拍；適用於個別交易者與市場情境｜來源：https://mixkit.co/free-stock-video/man-analyzing-the-stock-market-in-real-time-47214/｜授權：Mixkit Stock Video Free License
+
+## evolution_c15 (Cycle 15 Real Footage, Photography and Host Clip, 2027-01-02)
+
+- assets/evolution_c15/coverr_analyzing_cryptocurrency_trends_3453.webm (430,249 bytes, 1920×1080, 30fps, 6s) — 手指在螢幕上查看加密貨幣價格走勢；僅作行情情境｜來源：https://coverr.co/videos/analyzing-cryptocurrency-trends-pzm2kl1dd3｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_woman_putting_coins_in_a_jar_4877.webm (2,251,082 bytes, 1920×1080, 30fps, 5.5s) — 女子把硬幣存入玻璃罐；適用於儲蓄與長期閒錢｜來源：https://coverr.co/videos/woman-putting-coins-in-a-jar-vewqz0mlmp｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_july_calendar_5192.webm (948,262 bytes, 1920×1080, 30fps, 5.5s) — 手持筆指向七月月曆；適用於每月固定時間投入｜來源：https://coverr.co/videos/july-calendar-vtfce5hrof｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_a_girl_tracking_a_trade_graph_cryptocurrency_on_her_smartphone_8939.webm (805,795 bytes, 1920×1080, 30fps, 6s) — 女子用手機查看加密貨幣行情；僅作查價情境｜來源：https://coverr.co/videos/a-girl-tracking-a-trade-graph-cryptocurrency-on-her-smartphone-be6oyb4jer｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_masculine_hands_counting_euro_notes_5044.webm (1,319,274 bytes, 1920×1080, 30fps, 5.5s) — 雙手數鈔票；適用於投入固定金額｜來源：https://coverr.co/videos/masculine-hands-counting-euro-notes-nj7orla7jt｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_picking_citrus_at_the_grocery_store.webm (2,671,970 bytes, 1920×1080, 30fps, 5.5s) — 顧客在超市挑選橘子；適用於同一筆錢購買不同數量｜來源：https://coverr.co/videos/picking-citrus-at-the-grocery-store｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_deep_frying_schnitzels_67.webm (8,780,499 bytes, 1920×1080, 30fps, 6s) — 平底鍋中油炸肉排；適用於煎炸食物的生活比喻｜來源：https://coverr.co/videos/deep-frying-schnitzels-71siqhqhoc｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_calculating_finances_close_up.webm (556,408 bytes, 1920×1080, 30fps, 5.5s) — 桌上現金與帳單旁整理財務；適用於合計投入金額｜來源：https://coverr.co/videos/calculating-finances-close-up｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_a_crypto_portfolio_8649.webm (656,875 bytes, 1920×1080, 30fps, 5.5s) — 在筆記本上記錄加密貨幣持有量；適用於記錄成本與數量｜來源：https://coverr.co/videos/a-crypto-portfolio-9skdkriauy｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm (671,801 bytes, 1920×1080, 30fps, 5.5s) — 交易者看著行情螢幕思考；適用於提醒投資風險｜來源：https://coverr.co/videos/a-trader-looking-upset-because-of-a-failure-in-his-analyses-abikgauhl3｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/coverr_organizing_monthly_bills.webm (898,455 bytes, 1920×1080, 30fps, 6s) — 整理每月帳單並在紙上記錄；適用於日常理財算帳｜來源：https://coverr.co/videos/organizing-monthly-bills｜授權：Coverr License (https://coverr.co/license)
+- assets/evolution_c15/commons_shilin_fried_chicken.jpg (1,201,301 bytes, 1920×1440) — 2007 年士林夜市雞排真實照片；適用於夜市雞排比喻｜來源：https://commons.wikimedia.org/wiki/File:Fried_chicken_steak_at_Shilin_Market_20070729.jpg｜授權：Public domain｜作者：(WT-en) Ash rex at English Wikivoyage
+- assets/evolution_c15/dog_serious_hands_down.webm (926,355 bytes, 1920×1080, 30fps, 2.533s) — 比特汪皺眉嚴肅說話，雙手未舉起；以太喵安靜聆聽。取自 dual_dog_talks_warn.mp4 的 3.35–5.88 秒｜來源：assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4｜授權：Channel original asset
+
+- assets/evolution_c15/audio/ 內 9 個 WAV 為 Cycle 15 小樣配音製作證據，供重現分鏡使用，不列入可重用素材目錄。

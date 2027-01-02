@@ -223,3 +223,92 @@
 1. **標題與字幕同步**：22.77 秒頂部標題已顯示「買賣的人比較少」，字幕仍是「曬完太陽，價差還是照收喔。」。下一輪將標題延後到對應口播與字幕「買賣的人比較少時，價差往往會變大。」出現時再顯示，並檢查所有轉場前後的標題與字幕是否同步。
 2. **舉掌手勢**：34 秒比特汪舉起張開手掌的動作容易被誤認為揮手。下一輪嚴肅提醒改用經實際抽幀確認、沒有舉手動作的嚴肅片段，或剪掉原片段中的舉掌段；仍須維持同一句台詞只綁定一個片段。
 3. **審片誤判時的複審方式**：若審片意見與成片不符，先抽幀核對；確認為誤判時，改送標註秒數、說話者與字幕的抽幀證據包，加上爭議段落的分段短片重新送審，不要直接依錯誤回報更換原本正確的素材。
+
+## Cycle 15 — 2027-01-02 晚間場 20:10（20270102_20，Asia/Taipei）
+
+- **基準**：v2.12（Cycle 12，自評 7.4/10）；上一輪 v2.14 自評約 88/100，獨立 videoReview 65/100、60/100。本輪 v2.15 為實驗版。
+- **規則**：開始時已更新功能分支，並讀取 mohjj0206/daily-crypto-podcast 最新 `docs/CHANNEL_SOUL_RULES_HUB.md`。
+- **研究限制**：TubeAlfred 回傳 402 額度不足，改用公開 YouTube 資料。8 支中 6 支取得逐字稿；畫面分析依據分鏡圖與影片縮圖，未完整觀看或聆聽原片，因此不推定原片的精確剪接秒數或音效。
+
+### YouTube（8 支，4 英＋4 中，皆未重複）
+- [What are stablecoins, and how do they work?](https://www.youtube.com/watch?v=Aqi4qxmFVJU) — CNBC International：開場先對比加密貨幣劇烈波動與穩定幣的承諾，約 22 秒以 Terra 崩盤轉入風險。分鏡在解釋圖、現金、手部與受訪畫面間交替；縮圖以三種代幣圖示搭配簡短問句。借鏡「先講好處，再指出限制」。
+- [What are stablecoins and how do they work? | FT](https://www.youtube.com/watch?v=uiAhPyxJi18) — Financial Times：前 20 秒以穩定幣規模增加的數字帶出監管問題。主持人待在固定位置，旁邊以硬幣、箭頭與圓形圖逐步呈現資金流向；縮圖保留主持人與加大的代幣背景。借鏡同一圖形持續累積資訊，不隨每個解說句重設。
+- [穩定幣是什麼？和比特幣差在哪？適合投資嗎？川普「天才法案」引爆數位美中貨幣戰【8分鐘看懂天下】Ep.46](https://www.youtube.com/watch?v=TsvSVMiCF-w) — 天下雜誌 video：開場直接想像結帳頁面多出穩定幣的生活情境，約 10 秒提出「它到底是什麼」。之後的自我介紹與訂閱提醒較晚，本頻道仍把訂閱放在結尾。中段交替主持人、日常購物與手機實拍；縮圖用主持人手持大型硬幣配兩行大字。
+- [10個必學加密貨幣投資知識 |【穩定幣, defi, 出入金, 充值, 交易所, 轉幣】](https://www.youtube.com/watch?v=6hCC2nkyk3c) — Better Leaf 好葉：約 13 秒起列出觀眾的真實問題。主要是手繪白板逐步增加圖文，資訊清楚但本頻道不照搬這種大面積白板；縮圖以「10個必學」和大型黃色「加密貨幣知識」突出主題。採用其觀眾提問，改由真實雙主持問答呈現。
+- [You need $500. How should you get it?](https://www.youtube.com/watch?v=hNQk4325W9w) — Vox：第一句就是「Say your car breaks down.」，6 秒內問觀眾會怎麼付錢，再給統計數字。以綠色金額方塊、投資組合比例等可數單位呈現抽象金錢，穿插受訪者；縮圖用傾斜的 DEBT TRAP 與少數字形成記憶點。本輪以一格代表一枚的數量圖借鏡此法。
+- [The Economics of Uber](https://www.youtube.com/watch?v=jzFTwBkIC5o) — PolyMatter：開頭先有贊助廣告，不採用；正題以規模數字進入，再回到日常叫車情境。地圖、圖表與手機／街景實拍交替，旁白先替觀眾提出反駁再回答；縮圖只有短標題、車與定位圖示。借鏡反方提問必須由具體畫面回應。
+- [【震撼】比特幣，人類進入虛擬世界的第一步 | 老高與小茉 Mr & Mrs Gao](https://www.youtube.com/watch?v=7B-1vDFuYRk) — 老高與小茉 Mr & Mrs Gao：未取得逐字稿，只依分鏡與縮圖分析。雙人主持並坐互動，穿插比料金錢、歷史影像與其他實拍；縮圖只有「比特幣」、大硬幣與上漲線。借鏡雙人場景中穿插具體物件，避免長時間只看主持人。
+- [穩定幣是什麼？為何掀起全球金融戰？｜公視 #獨立特派員 單元精華](https://www.youtube.com/watch?v=r6hCzHEtB5I) — 公共電視-獨立特派員 PTS INNEWS：未取得逐字稿，只依簡介、分鏡與縮圖分析。虛擬代幣特寫、訪談、資訊圖與現場畫面交替，鏡頭底部有字幕；縮圖以一排實體感代幣和新聞式標題呈現。本頻道把字幕固定在底部 18% 安全區，避免與說明文字相疊。
+
+### GitHub
+- [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO)（Apache-2.0）：以獨立軌道與整數影格記錄剪輯。本輪自行匯出 Footage、Hosts、Graphics、Voice 四類軌道的 OTIO JSON，未安裝該套件。
+- [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas)：參考以訊號驅動動畫及配合語音時間的做法。本輪由同一口播提示驅動數字與數量格，背景換鏡時圖形進度不重設；未引入其執行環境。
+- [francozanardi/pycaps](https://github.com/francozanardi/pycaps)（MIT）：參考逐字字幕與關鍵字標記。本輪字幕以說話者顏色標示關鍵字，並以底線標示目前讀到的字；未安裝 pycaps。
+
+### X 與網頁社群
+- [X：@WatTyler2022](https://x.com/WatTyler2022/status/2136501294894403823)：Grok Bot 直接讀取音訊切點與逐字字幕時間，將片段剪到精確影格；素材進入時間軸前先逐幀檢查一致性。
+- [X：@MichaelGannotti](https://x.com/MichaelGannotti/status/2129346081662394523)：Grok Bot 影片工作室加入可量測的對嘴步驟，修改後重新量測；本輪據此在轉成立體聲後重新量測響度。
+- [X：@DJQuantumTY](https://x.com/DJQuantumTY/status/2132306502056878158)：在故事板逐鏡接受、拒絕或重做，先預覽再做正式鏡頭。
+- [X：@JeebsTX](https://x.com/JeebsTX/status/2133990679441526822)：以程式、旁白、字幕與音效完成解說影片，不使用付費影片生成額度。
+- [X：@russellbuilds](https://x.com/russellbuilds/status/2136509407890690536)：固定角色素材搭配同步音效，以 Python 與 FFmpeg 完成短片。
+- [Grok Bot for video editing](https://grok.com/guides/bot/grok-bot-for-video-editing)：自動偵測的問題要回到畫面與音訊核實。
+- [Reddit r/aitubers：先做聲音還是畫面](https://www.reddit.com/r/aitubers/comments/1r5s2uh/do_you_build_audio_first_or_visuals_first_for_ai/)：先完成聲音，停頓本身就是節奏。
+
+### 學到的技法與素材應用
+- 主題為「幣價下跌時，定期定額還要繼續嗎？」。比特汪先提出問題，以太喵追問這筆錢的用途，再以固定金額計算；比特汪用夜市雞排打趣，以太喵接著指出不能忽略的下跌風險。
+- 每月 1,000 元的數字皆為教學假設：每枚 100 元買 10 枚，50 元買 20 枚，共 30 枚、平均約 67 元。定期定額概念參考 [Investor.gov](https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging)（2027-01-02 查閱）。
+- 數量解說使用同一張卡跨兩個鏡頭保留；s10 為露出筆記本上的字，將卡移到下方。談到價格風險與不保證獲利前，短暫降低背景音樂，笑點後留短暫空隙並加輕微音效。
+- 共 12 鏡，每鏡 2.3–4.93 秒：11 支 Coverr 實拍與 1 張固定的士林夜市雞排照片。新增 13 項素材（另含 1 支嚴肅比特汪片段）至 `assets/evolution_c15/`，以檔案雜湊、原始雜湊及來源去重。
+- `assets/evolution_c15/coverr_analyzing_cryptocurrency_trends_3453.webm` — 手指在螢幕上查看加密貨幣價格走勢；僅作行情情境｜https://coverr.co/videos/analyzing-cryptocurrency-trends-pzm2kl1dd3｜Coverr License
+- `assets/evolution_c15/coverr_woman_putting_coins_in_a_jar_4877.webm` — 女子把硬幣存入玻璃罐；適用於儲蓄與長期閒錢｜https://coverr.co/videos/woman-putting-coins-in-a-jar-vewqz0mlmp｜Coverr License
+- `assets/evolution_c15/coverr_july_calendar_5192.webm` — 手持筆指向七月月曆；適用於每月固定時間投入｜https://coverr.co/videos/july-calendar-vtfce5hrof｜Coverr License
+- `assets/evolution_c15/coverr_a_girl_tracking_a_trade_graph_cryptocurrency_on_her_smartphone_8939.webm` — 女子用手機查看加密貨幣行情；僅作查價情境｜https://coverr.co/videos/a-girl-tracking-a-trade-graph-cryptocurrency-on-her-smartphone-be6oyb4jer｜Coverr License
+- `assets/evolution_c15/coverr_masculine_hands_counting_euro_notes_5044.webm` — 雙手數鈔票；適用於投入固定金額｜https://coverr.co/videos/masculine-hands-counting-euro-notes-nj7orla7jt｜Coverr License
+- `assets/evolution_c15/coverr_picking_citrus_at_the_grocery_store.webm` — 顧客在超市挑選橘子；適用於同一筆錢購買不同數量｜https://coverr.co/videos/picking-citrus-at-the-grocery-store｜Coverr License
+- `assets/evolution_c15/coverr_deep_frying_schnitzels_67.webm` — 平底鍋中油炸肉排；適用於煎炸食物的生活比喻｜https://coverr.co/videos/deep-frying-schnitzels-71siqhqhoc｜Coverr License
+- `assets/evolution_c15/coverr_calculating_finances_close_up.webm` — 桌上現金與帳單旁整理財務；適用於合計投入金額｜https://coverr.co/videos/calculating-finances-close-up｜Coverr License
+- `assets/evolution_c15/coverr_a_crypto_portfolio_8649.webm` — 在筆記本上記錄加密貨幣持有量；適用於記錄成本與數量｜https://coverr.co/videos/a-crypto-portfolio-9skdkriauy｜Coverr License
+- `assets/evolution_c15/coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm` — 交易者看著行情螢幕思考；適用於提醒投資風險｜https://coverr.co/videos/a-trader-looking-upset-because-of-a-failure-in-his-analyses-abikgauhl3｜Coverr License
+- `assets/evolution_c15/coverr_organizing_monthly_bills.webm` — 整理每月帳單並在紙上記錄；適用於日常理財算帳｜https://coverr.co/videos/organizing-monthly-bills｜Coverr License
+- `assets/evolution_c15/commons_shilin_fried_chicken.jpg` — 2007 年士林夜市雞排真實照片；適用於夜市雞排比喻｜https://commons.wikimedia.org/wiki/File:Fried_chicken_steak_at_Shilin_Market_20070729.jpg｜Public domain
+- `assets/evolution_c15/dog_serious_hands_down.webm` — 比特汪皺眉嚴肅說話，雙手未舉起；以太喵安靜聆聽。取自 dual_dog_talks_warn.mp4 的 3.35–5.88 秒｜assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4｜Channel original asset
+
+### 淘汰／修正舊法
+- 淘汰背景換鏡時重設同一組數字的做法；改為持續圖形。
+- 淘汰數量格使用固定偏移、與標籤重疊的繪製方式；改為分欄，空間不足時依實際文字邊界排列並拒絕重疊。
+- 淘汰標題預先出現：除首幀開場外，所有圖形均由口播提示觸發。
+- 上一輪嚴肅提醒中的舉掌動作不再使用；本輪剪取 `dual_dog_talks_warn.mp4` 3.35–5.88 秒，比特汪皺眉、雙手未舉起。
+- 修正單聲道量測後再轉立體聲造成的響度偏高，以及 FFmpeg concat 參數順序錯誤。
+- 不再預設採用素材開頭；第一版首幀被大拇指遮住，改從 2.9 秒開始。
+
+### 小樣評分與 videoReview
+- 成片：`/workspace/daily_evolution/20270102_20/sample.mp4`，39.17 秒、1920×1080、30fps、1175 幀、立體聲 48kHz。
+- 配音：比特汪 zh-TW-YunJheNeural +20%，以太喵 zh-TW-HsiaoChenNeural +22%，音調不變。使用免費 Edge TTS 產生相同的 Microsoft 台灣聲音；正式集仍使用 Azure AI Speech。
+- **videoReview**：目前執行環境沒有 videoReview 子代理或其他可附檔審片的工具，因此沒有獨立審片分數。影片已保留，供之後補做獨立審片。
+- 第一版自檢：響度 **-11.3 LUFS**，首幀大拇指遮住部分行情畫面。修正後完整重新渲染。
+- 第二版：**-14.0 LUFS**，true peak -1.4 dBFS；blackdetect 與逐幀亮度檢查均未發現黑幀，最低平均亮度 33.84；字幕文字與原稿一致。
+- 抽幀：檢查 0、10、20、30、39.10 秒，另檢查 12 鏡各自的畫面。逐幕主持、素材、時間與版面證據見 `docs/evolution/CYCLE15_20270102_QA.json`；分鏡見 `docs/evolution/CYCLE15_20270102_PLAN.json`。
+- **自評 90/100**，較上一輪自評約 88/100 略高；兩者皆為自評，且未達 95/100。與基準 v2.12 的 7.4/10 條件不同，加上缺少獨立審片，**v2.15 維持實驗版**，v2.12 基準不變。
+- 剩餘缺點：預留後續文字使開場卡與部分數字卡在初期顯得較空；s09 到 s10 的資訊卡與主播同時換位；食物特寫的角落疊加仍壓到雞排或煎肉的邊緣；風險鏡頭 s11 偏暗；真實照片只有一張；開場行情畫面較模糊；主播動畫未逐音節對嘴。
+
+| 鏡號 | 開始（秒） | 長度（秒） | 說話者／情緒 | 主持片段 | 背景素材 |
+|---|---:|---:|---|---|---|
+| s01 | 0.00 | 2.80 | dog／question | dual_dog_talks_explain.mp4 | coverr_analyzing_cryptocurrency_trends_3453.webm |
+| s02 | 2.80 | 2.30 | cat／curious | cat_solo_curious.mp4 | coverr_woman_putting_coins_in_a_jar_4877.webm |
+| s03 | 5.10 | 3.17 | cat／curious | cat_solo_curious.mp4 | coverr_july_calendar_5192.webm |
+| s04 | 8.27 | 4.93 | dog／question | dog_solo_analyze.mp4 | coverr_a_girl_tracking_a_trade_graph_cryptocurrency_on_her_smartphone_8939.webm |
+| s05 | 13.20 | 2.53 | cat／explain | dual_cat_talks_explain.mp4 | coverr_masculine_hands_counting_euro_notes_5044.webm |
+| s06 | 15.73 | 2.57 | cat／explain | dual_cat_talks_explain.mp4 | coverr_picking_citrus_at_the_grocery_store.webm |
+| s07 | 18.30 | 3.50 | dog／joke | dual_dog_talks_excited.mp4 | commons_shilin_fried_chicken.jpg |
+| s08 | 21.80 | 4.17 | cat／tease | dual_cat_talks_roast.mp4 | coverr_deep_frying_schnitzels_67.webm |
+| s09 | 25.97 | 2.47 | cat／explain | cat_solo_explain.mp4 | coverr_calculating_finances_close_up.webm |
+| s10 | 28.43 | 2.50 | cat／explain | cat_solo_explain.mp4 | coverr_a_crypto_portfolio_8649.webm |
+| s11 | 30.93 | 3.37 | dog／serious_warning | dog_serious_hands_down.webm | coverr_a_trader_looking_upset_because_of_a_failure_in_his_analyses_6797.webm |
+| s12 | 34.30 | 4.87 | cat／warm | clip01_cat_welcome_dog_nod.mp4 | coverr_organizing_monthly_bills.webm |
+
+### 下一輪修正點
+1. 補做獨立 videoReview，並依實際畫面核對其意見。
+2. 讓資訊卡背景高度隨已出現的內容增加，減少初期空白；同時盡量讓相鄰鏡頭的圖形與主播維持同一位置。
+3. 開場改找更清晰的行情實拍，風險段選較明亮的素材；增加至少第二張真實照片。
+4. 讓第一個數量格在數字出現的同一幀就顯示，避免數字已出現、數量格尚未出現的瞬間。
+5. 在功能分支驗證統一入口；本 repo 尚無主頻道 repo 的素材池帳本，未宣稱已完成 §31、§34 的跨 repo 整合。
