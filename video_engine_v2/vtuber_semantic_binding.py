@@ -176,6 +176,94 @@ for _k in (
     VERIFIED_CLIP_MANIFEST[_k].setdefault("style", DUO_STUDIO_STYLE if "dual_" in _k else "studio_solo")
     VERIFIED_CLIP_MANIFEST[_k].setdefault("resolution", "1920x1080")
 
+# --- vtuber_v4 batch, visually audited 2027-01-03 ---
+# Studio desk style. Trimmed so the registered span matches the verified emotion.
+# Active-nod listening was NOT achieved; quiet-listen clips are labeled honestly.
+NEW_2027_01_03_VTUBER_V4_CLIPS: dict[str, dict[str, Any]] = {
+    "assets/vtuber_v4/dog_solo_stern_warning_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "dog", "framing": "solo", "style": "studio_solo",
+        "duration_s": 3.533, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Trimmed from source 2.50s to end. 比特汪 solo at the studio desk, furrowed brows, narrowed serious eyes, paws flat on the desk, talking. No smile and no waving paw in this trimmed span. The untrimmed source smiled through about 2.4s, so only this trim is registered.",
+        "mouth_state": "talking", "verified_emotions": ('serious_warning', 'stern_warning', 'skeptical_breakdown'),
+        "avoid_for": ('joke', 'friendly_wave', 'cheerful_cta', 'banter_laugh'),
+        "serious_warning_ok": True, "safe_for_warning": True,
+        "gap": "solo stern warning",
+    },
+    "assets/vtuber_v4/cat_solo_thinking_skeptical_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "cat", "framing": "solo", "style": "studio_solo",
+        "duration_s": 5.333, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Trimmed from source 0.70s to end. 以太喵 solo, skeptical furrowed brows, chin resting on paw for most of the clip, then skeptical talking with paws on desk. Brief blink around 4.0s. No smile and no wave. Opening cheerful smile before 0.7s was removed.",
+        "mouth_state": "thinking_then_talking", "verified_emotions": ('thinking', 'skeptical', 'analyzing'),
+        "avoid_for": ('joke', 'cheerful_cta', 'friendly_wave'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "thinking / skeptical analyzing",
+    },
+    "assets/vtuber_v4/dog_solo_thinking_chinrest_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "dog", "framing": "solo", "style": "studio_solo",
+        "duration_s": 1.767, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Trimmed source 0.90-2.70s. 比特汪 solo, chin on paw, looking aside, thoughtful, mouth mostly closed, slight thoughtful smile, no wave. Short 1.77s clip; extend only by ping-pong of this same clip.",
+        "mouth_state": "closed_thinking", "verified_emotions": ('thinking', 'analyzing', 'checking_data'),
+        "avoid_for": ('serious_warning', 'joke'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "thinking / chin-rest analyzing",
+    },
+    "assets/vtuber_v4/dog_solo_skeptical_analyzing_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "dog", "framing": "solo", "style": "studio_solo",
+        "duration_s": 2.4, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Trimmed from source 3.60s to end. 比特汪 solo, skeptical narrowed eyes, paws on desk, mouth closed or slightly open. Not a chin-rest. No broad smile and no waving.",
+        "mouth_state": "skeptical", "verified_emotions": ('skeptical', 'analyzing', 'checking_data'),
+        "avoid_for": ('joke', 'cheerful_cta', 'friendly_wave'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "skeptical analyzing after thinking",
+    },
+    "assets/vtuber_v4/duo_shocked_disbelief_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "duo", "framing": "dual", "style": "duo_studio",
+        "duration_s": 3.533, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Trimmed from source 2.50s to end. Both hosts shocked: 以太喵 wide eyes, open mouth, raised paw as a wait-a-second reaction; 比特汪 wide eyes and open mouth. About 0.8s into this trim 以太喵 briefly closes her mouth but stays concerned with the paw raised, then returns to shock. Smiling opening was removed. Not a laugh.",
+        "mouth_state": "shocked_reaction", "verified_emotions": ('shocked', 'disbelief', 'wait_a_second'),
+        "avoid_for": ('serious_warning', 'calm_reassuring', 'joke'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "shocked / disbelief reaction",
+    },
+    "assets/vtuber_v4/duo_calm_reassuring_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "duo", "framing": "dual", "style": "duo_studio",
+        "duration_s": 5.6, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Regenerated dual clip, trimmed from 0.40s to drop the eyes-closed opening. Both hosts calm and warm, gentle slight smiles, eyes mostly open, paws on the desk. 以太喵 talks softly at times. No laughing and no waving. Not a stern warning face.",
+        "mouth_state": "calm_talking", "verified_emotions": ('calm_reassuring', 'empathetic', 'dont_panic'),
+        "avoid_for": ('serious_warning', 'joke', 'banter_laugh', 'shocked'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "calm reassuring / empathetic host",
+    },
+    "assets/vtuber_v4/cat_solo_calm_reassuring_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "cat", "framing": "solo", "style": "studio_solo",
+        "duration_s": 5.7, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Regenerated solo clip, trimmed from 0.30s. 以太喵 calm, gentle slight smile, paws on the desk, soft talking. Eyes close briefly around the middle as a serene blink, not a laugh. No waving paw.",
+        "mouth_state": "calm_talking", "verified_emotions": ('calm_reassuring', 'empathetic', 'dont_panic'),
+        "avoid_for": ('serious_warning', 'joke', 'friendly_wave'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "solo calm reassuring 以太喵",
+    },
+    "assets/vtuber_v4/duo_cat_talks_dog_quiet_listen_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "cat", "framing": "dual", "style": "duo_studio",
+        "duration_s": 5.2, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Regenerated dual clip, trimmed from 0.80s so 比特汪 eyes are open. 以太喵 (left) talks and gestures. 比特汪 (right) keeps his mouth closed, calm slight smile, paws on desk. Frame comparison shows no vertical nod: the listener stays nearly still. Do NOT label this active nodding.",
+        "mouth_state": "cat_talking_dog_listening", "verified_emotions": ('cat_explains_dog_quiet_listen',),
+        "avoid_for": ('active_listen_nod', 'serious_warning', 'lines spoken by 比特汪'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "dual quiet listener only; active nod NOT achieved",
+    },
+    "assets/vtuber_v4/duo_dog_talks_cat_quiet_listen_30fps.mp4": {
+        "created": "2027-01-03", "speaker": "dog", "framing": "dual", "style": "duo_studio",
+        "duration_s": 3.5, "resolution": "1920x1080", "fps": 30,
+        "visual_truth": "Regenerated dual clip, source 0.20-3.70s, stopped before 以太喵 opens her mouth around source 4.0s. 比特汪 (right) talks. 以太喵 (left) mouth closed, attentive slightly skeptical look toward 比特汪. No clear nod. Her tail is visible at the left edge, which is part of the character, not an extra limb.",
+        "mouth_state": "dog_talking_cat_listening", "verified_emotions": ('dog_explains_cat_quiet_listen',),
+        "avoid_for": ('active_listen_nod', 'serious_warning', 'lines spoken by 以太喵'),
+        "serious_warning_ok": False, "safe_for_warning": False,
+        "gap": "dual quiet listener only; active nod NOT achieved",
+    },
+}
+VERIFIED_CLIP_MANIFEST.update(NEW_2027_01_03_VTUBER_V4_CLIPS)
+
 
 def clip_style(clip: str | Path) -> str | None:
     """Return the visual style family of a registered clip, if known."""

@@ -2,9 +2,9 @@
 
 > **生成新素材前，請先查這份目錄（assets/ASSET_CATALOG.json / ASSET_CATALOG.md）與 GitHub `assets/`，確認沒有可直接使用、且本集尚未用過的素材，才自行生成。所有生成或收集的素材都要存回 GitHub；同一部影片中每個 B-roll／照片／插播素材最多只能出現一次。**
 
-Branch: feat/vtuber-30fps-engine-v2 · Generated: 2027-01-02 (Asia/Taipei)
+Branch: feat/vtuber-30fps-engine-v2 · Generated: 2027-01-03 (Asia/Taipei)
 
-Total files: **563** · Total size: **954.5 MB** (JSON catalog: 563 files / 954,450,364 bytes, incl. Cycle 6 and Cycle 9–15 archives)
+Total files: **573** · Total size: **984.8 MB** (JSON catalog: 573 files, incl. Cycle 6 and Cycle 9–15 archives and vtuber_v4)
 
 | Folder | Files | Size (MB) | Types | Purpose |
 |---|---:|---:|---|---|
@@ -62,6 +62,7 @@ Total files: **563** · Total size: **954.5 MB** (JSON catalog: 563 files / 954,
 | `assets/evolution_c13` | 14 | 48.25 | jpg, webm | Cycle 13 licensed real footage and photography |
 | `assets/evolution_c14` | 13 | 67.27 | jpg, webm | Cycle 14 licensed real footage and photography |
 | `assets/evolution_c15` | 14 | 22.83 | jpg, webm | Cycle 15 licensed real footage, photography and verified host clip |
+| `assets/vtuber_v4` | 10 | 30.33 | mp4, png | 2027-01-03 visually audited 以太喵 / 比特汪 studio clips |
 
 ## File listing
 
@@ -759,3 +760,16 @@ Reusable emotion clips generated from the channel originals cat_single.png and d
 - assets/evolution_c15/dog_serious_closeup.webm (715,018 bytes, 768×864, 30fps, 2.4s) — 比特汪嚴肅提醒近景：皺眉說話、雙手未舉起。取自 dual_dog_talks_warn.mp4 右側比特汪，3.40–5.80 秒｜來源：assets/vtuber_speaker_bound_clips/dual_dog_talks_warn.mp4｜授權：Channel original asset
 
 - assets/evolution_c15/audio/ 內 9 個 WAV 為 Cycle 15 小樣配音製作證據，供重現分鏡使用，不列入可重用素材目錄。
+
+## vtuber_v4 (2027-01-03 visually audited studio clips)
+
+- assets/vtuber_v4/dog_solo_stern_warning_30fps.mp4 (3,069,451 bytes, 1920×1080, 30fps, 3.533s) — 比特汪單人嚴肅警告：皺眉、雙手在桌上、不笑不揮手｜授權：Channel original asset
+- assets/vtuber_v4/cat_solo_thinking_skeptical_30fps.mp4 (3,885,159 bytes, 1920×1080, 30fps, 5.333s) — 以太喵托腮思考、懷疑分析｜授權：Channel original asset
+- assets/vtuber_v4/dog_solo_thinking_chinrest_30fps.mp4 (1,201,702 bytes, 1920×1080, 30fps, 1.767s) — 比特汪托腮思考、分析資料｜授權：Channel original asset
+- assets/vtuber_v4/dog_solo_skeptical_analyzing_30fps.mp4 (1,449,135 bytes, 1920×1080, 30fps, 2.4s) — 比特汪懷疑分析、雙手在桌上｜授權：Channel original asset
+- assets/vtuber_v4/duo_shocked_disbelief_30fps.mp4 (3,344,709 bytes, 1920×1080, 30fps, 3.533s) — 雙人驚訝不敢置信：等一下！｜授權：Channel original asset
+- assets/vtuber_v4/duo_calm_reassuring_30fps.mp4 (3,982,048 bytes, 1920×1080, 30fps, 5.6s) — 雙人溫和安撫：先不用慌張｜授權：Channel original asset
+- assets/vtuber_v4/cat_solo_calm_reassuring_30fps.mp4 (3,242,196 bytes, 1920×1080, 30fps, 5.7s) — 以太喵單人溫和安撫：雙手在桌上、不揮手｜授權：Channel original asset
+- assets/vtuber_v4/duo_cat_talks_dog_quiet_listen_30fps.mp4 (4,033,813 bytes, 1920×1080, 30fps, 5.2s) — 以太喵說話、比特汪閉嘴安靜聆聽（沒有點頭）｜授權：Channel original asset
+- assets/vtuber_v4/duo_dog_talks_cat_quiet_listen_30fps.mp4 (3,218,885 bytes, 1920×1080, 30fps, 3.5s) — 比特汪說話、以太喵閉嘴聆聽（沒有點頭）｜授權：Channel original asset
+- assets/vtuber_v4/vtuber_v4_preview_grid.png — vtuber_v4 九支已逐格確認動作的預覽拼圖｜授權：Channel original asset
